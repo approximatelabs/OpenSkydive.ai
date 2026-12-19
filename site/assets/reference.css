@@ -881,38 +881,40 @@ tr:not(:last-child)>*,thead th{border-bottom:1px solid var(--rule)}
 .skydive-ref strong{font-weight:720}
 
 /* Cost calculator (/costs/) */
-.cost-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px 4%;margin-top:22px}
-.cost-form fieldset{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 16px;align-content:start;margin:0;padding:0;border:0;min-width:0}
-.cost-form legend{width:100%;padding:14px 0 12px;border-top:1px solid var(--ink);font-weight:720;color:var(--ink)}
+.cost-form{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.1fr);gap:24px;align-items:stretch;margin-top:24px}
+.cost-form fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-content:start;margin:0;padding:18px 20px 20px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--mist);min-width:0}
+.cost-form fieldset:nth-of-type(2){grid-template-columns:repeat(3,minmax(0,1fr))}
+.cost-form legend{float:left;grid-column:1/-1;width:100%;padding:0 0 10px;margin:0 0 2px;border-bottom:1px solid var(--rule);font-weight:720;font-size:.98rem;color:var(--ink)}
 .cost-form legend span{font-weight:450;color:var(--muted)}
-.cost-form label{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:var(--small);font-weight:600;color:var(--ink);line-height:1.3}
+.cost-form label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:var(--small);font-weight:600;color:var(--ink);line-height:1.3}
 .cost-form label[hidden]{display:none}
-.cost-form :is(input,select){width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:3px;font:400 1rem var(--sans);color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
-.cost-form :is(input,select):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.cost-form :is(input,select){width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #b8c4d4;border-radius:6px;font:400 .96rem var(--sans);color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.cost-form :is(input,select):hover{border-color:var(--ink)}
+.cost-form :is(input,select):focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .cost-form input::placeholder{color:var(--muted);opacity:1}
-.cost-form .fine{grid-column:1/-1;margin:0}
-.cost-form .cost-metric{grid-column:1/-1;justify-content:flex-start;gap:0 28px;margin:4px 0 0}
-.cost-figure{margin-top:10px}
+.cost-form .fine{grid-column:1/-1;margin:4px 0 0;line-height:1.45}
+.cost-form .cost-metric{grid-column:1/-1;justify-content:flex-start;gap:0 28px;margin:6px 0 0}
+.cost-figure{margin-top:16px}
 .cost-bars{list-style:none;margin:0;padding:0;font-size:var(--small);font-variant-numeric:tabular-nums}
-.cost-bars li{display:grid;grid-template-columns:minmax(0,20em) minmax(0,1fr) 10em;align-items:center;gap:6px 16px;min-height:36px;padding-block:5px;border-bottom:1px solid var(--rule)}
+.cost-bars li{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr) minmax(7.5em,auto);align-items:center;gap:8px 18px;min-height:38px;padding-block:7px;border-bottom:1px solid var(--rule)}
 .cost-bars .name{color:var(--text);line-height:1.3}
 .cost-bars :is(.own,.api) .name{color:var(--ink);font-weight:700}
-.cost-bars .track{display:block;height:14px}
-.cost-bars i{display:block;height:100%;background:#64748b;border-radius:0 2px 2px 0;transition:width .25s}
+.cost-bars .track{display:block;height:14px;background:#edf1f7;border-radius:3px;overflow:hidden}
+.cost-bars i{display:block;height:100%;background:#64748b;border-radius:3px;transition:width .25s}
 .cost-bars .own i{background:var(--orange)}
 .cost-bars .api i{background:var(--blue)}
-.cost-bars .val{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+.cost-bars .val{font-family:var(--mono);font-size:.92em;color:var(--ink);text-align:right;white-space:nowrap}
 .token-split{margin-top:20px;max-width:94ch}
-.split-bar{display:flex;gap:2px;height:28px}
+.split-bar{display:flex;gap:2px;height:28px;border-radius:4px;overflow:hidden}
 .split-bar i{display:block;flex-basis:0;min-width:3px}
 .token-split .img{--swatch:var(--blue)}
 .token-split .txt{--swatch:#8aa0f6}
 .token-split .out{--swatch:var(--orange)}
 .split-bar i,.split-legend span:before{background:var(--swatch)}
-.split-legend{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:var(--small);color:var(--text);max-width:none}
-.split-legend span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:7px;vertical-align:-.04em}
+.split-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:var(--small);color:var(--text);max-width:none}
+.split-legend span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:7px;vertical-align:-.04em;border-radius:2px}
 .split-legend strong{margin-left:auto}
-.token-split .fine{margin-top:6px}
+.token-split .fine{margin-top:8px}
 .cost-method{display:grid;gap:10px;margin:14px 0 0;padding-left:1.2em;max-width:94ch;line-height:1.5;color:var(--text)}
 .costs code{font-family:var(--mono);font-size:.88em}
 .cost-tbl tbody th span{display:block;margin-top:2px;font-size:.92em;font-weight:440;color:var(--muted)}
@@ -922,13 +924,20 @@ tr:not(:last-child)>*,thead th{border-bottom:1px solid var(--rule)}
 .cost-tbl thead th:nth-child(4){width:14%}
 .cost-tbl thead th:nth-child(5){width:8%}
 @media(prefers-reduced-motion:reduce){.cost-bars i{transition:none}}
-@media(max-width:860px){.cost-form{grid-template-columns:1fr}}
+@media(max-width:1040px){
+  .cost-form{grid-template-columns:1fr;gap:18px}
+  .cost-form fieldset:nth-of-type(2){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:700px){
-  .cost-bars li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .cost-form fieldset,.cost-form fieldset:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}
+  .cost-bars li{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}
   .cost-bars .track{grid-column:1/-1;grid-row:2}
   .cost-form .cost-metric{display:flex;flex-wrap:nowrap;gap:0 16px;overflow-x:auto}
   .cost-form .cost-metric button{flex:none}
   .split-legend strong{margin-left:0;flex-basis:100%}
+}
+@media(max-width:440px){
+  .cost-form fieldset,.cost-form fieldset:nth-of-type(2){grid-template-columns:1fr}
 }
 
 /* Cost teaser (/how-it-works/) and banner-style next link */
