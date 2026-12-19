@@ -1747,6 +1747,91 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based"
+    },
+    {
+      "id": "aninstein-openskydive",
+      "name": "OpenSkydive (aninstein)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "aninstein",
+      "license": "GPL-3.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-17",
+      "summary": "Real-time macOS voice assistant for guiding and automating desktop tasks with local vision models, plus CLI and MCP bridges to Codex, Claude Code, and other AI agents.",
+      "links": {
+        "github": "https://github.com/aninstein/openskydive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "osmodive",
+      "name": "Osmodive",
+      "layer": "app",
+      "category": "shells",
+      "creator": "shreyvaughn",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-16",
+      "summary": "Voice-controlled desktop computer-use app for macOS (early Windows build) that clicks, types, and scrolls using Claude, ChatGPT, Ollama, LM Studio, or custom API keys.",
+      "links": {
+        "github": "https://github.com/shreyvaughn/osmodive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "freefall-windows",
+      "name": "Freefall Windows",
+      "layer": "app",
+      "category": "shells",
+      "creator": "huangciallo67-dotcom",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-15",
+      "summary": "Offline-first Windows fork of Freefall combining Chinese voice control and local OCR desktop automation.",
+      "links": {
+        "github": "https://github.com/huangciallo67-dotcom/freefall-windows"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "openpeep",
+      "name": "OpenPeeP",
+      "layer": "app",
+      "category": "shells",
+      "creator": "the-ternellius",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-14",
+      "summary": "Voice-driven macOS computer-use shell pairing a Claude or Qwen planner with Dexter-1 visual grounding and Skydive-style on-screen captions.",
+      "links": {
+        "github": "https://github.com/the-ternellius/OpenPeeP"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
     }
   ],
   "user_experiences": [
