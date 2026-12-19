@@ -81,11 +81,11 @@
       <form class="registry-filters" hidden>
           <label>Substrate<select name="substrate"><option value="">All</option><option>Linux VM</option><option>Headless browser</option><option>Physical clock</option><option>macOS VM</option><option>macOS desktop</option><option>Game</option></select></label>
           <label>Time model<select name="time_model"><option value="">All</option><option>Real-time wall-clock</option><option>Turn-based</option></select></label>
-          <label>Verifier<select name="verifier"><option value="">All</option><option>OS / file state</option><option>DOM / canvas</option><option>Timed hit</option><option>Rubric judge</option><option>Game score</option></select></label>
+          <label>Verifier<select name="verifier"><option value="">All</option><option>OS / file state</option><option>DOM / canvas</option><option>Timed hit</option><option>Game score</option><option>Rubric judge</option></select></label>
           <label>Role<select name="role"><option value="">All</option><option>Both (split)</option><option>Eval holdout</option><option>Open eval</option><option>Diagnostic</option><option>RL / data generation</option></select></label>
       </form>
       <div class="registry-tools">
-        <span role="status"><span id="matches">18</span> environments</span>
+        <span role="status"><span id="matches">19</span> environments</span>
         <button type="button" hidden>Reset filters</button>
         <a href="/research/environments.json" download>environments.json ↓</a>
       </div>
@@ -167,6 +167,13 @@
           <div><b>OS / file state</b><span>Isolated macOS session, 5 runs per applicable condition.</span></div>
           <div class="policy">Open eval</div>
           <p>Compares foreground and background macOS agent drivers across real desktop apps. Verifies GUI task completion while a focus sentinel checks whether background runs stole the user window.</p>
+        </article>
+        <article id="playerbench" data-substrate="Headless browser|Game" data-time_model="Real-time wall-clock" data-verifier="Game score" data-role="Open eval">
+          <h2><a href="https://game2player.github.io/skydives.html">PlayerBench (Game2Player)&nbsp;↗</a><span>50 held-out web games · 287 tasks · 6 genres</span></h2>
+          <div><b>Headless browser · Game</b><span>Real-time wall-clock</span></div>
+          <div><b>Game score</b><span>Local browser harness (Apache-2.0). Supports both real-time and paused turn-based evaluation.</span></div>
+          <div class="policy">Open eval</div>
+          <p>Pixels-only real-time browser games (10 min/task, no pausing) graded by deterministic 0 to 100% internal game-state progress and completion. OpenAI Skydive scored 59.2% vs. 51.9% for 16 humans (77.3% vs. 56.4% on strategy/puzzle; 44.2% vs. 47.4% on timing-intensive games). Apache-2.0 one-command installer; separate 568-game training suite.</p>
         </article>
         <article id="cua-gym" data-substrate="Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Both (split)">
           <h2><a href="https://huggingface.co/datasets/xlangai/CUA-Gym">CUA-Gym&nbsp;↗</a><span>~10,900 task packages</span></h2>

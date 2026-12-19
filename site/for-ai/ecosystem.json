@@ -1832,6 +1832,34 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based"
+    },
+    {
+      "id": "game2player-playerbench",
+      "name": "Game2Player & PlayerBench",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "UIUC / UCSB / GT / Northwestern / IBM",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "summary": "Real-time pixels-only browser benchmark spanning 50 held-out web games and 287 tasks across 6 genres with deterministic 0 to 100% progress scoring, plus open Game2Player-4B and Game2Player-9B weights and a 568-game environment builder. Systematic Dec 19 study timed OpenAI Skydive (59.2%, median 64 s) against 16 humans (51.9%, median 97 s) and paused turn-based models (41.1% best).",
+      "caveat": "15.7K-trajectory training dataset is marked coming soon on the repo; PlayerBench real-time evaluation code and 50-game one-command installer are public now.",
+      "links": {
+        "report": "https://game2player.github.io/skydives.html",
+        "website": "https://game2player.github.io/",
+        "github": "https://github.com/game2player/Game2Player",
+        "huggingface": "https://huggingface.co/game2player",
+        "paper": "https://arxiv.org/abs/2611.24154"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "real-time-eval"
     }
   ],
   "user_experiences": [

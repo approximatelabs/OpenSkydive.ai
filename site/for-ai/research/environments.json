@@ -185,6 +185,23 @@
       "runtime": "Isolated macOS session, 5 runs per applicable condition."
     },
     {
+      "id": "playerbench",
+      "name": "PlayerBench (Game2Player)",
+      "source": "https://game2player.github.io/skydives.html",
+      "scale": "50 held-out web games · 287 tasks · 6 genres",
+      "substrate": [
+        "Headless browser",
+        "Game"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Game score"
+      ],
+      "role": "Open eval",
+      "note": "Pixels-only real-time browser games (10 min/task, no pausing) graded by deterministic 0 to 100% internal game-state progress and completion. OpenAI Skydive scored 59.2% vs. 51.9% for 16 humans (77.3% vs. 56.4% on strategy/puzzle; 44.2% vs. 47.4% on timing-intensive games). Apache-2.0 one-command installer; separate 568-game training suite.",
+      "runtime": "Local browser harness (Apache-2.0). Supports both real-time and paused turn-based evaluation."
+    },
+    {
       "id": "cua-gym",
       "name": "CUA-Gym",
       "source": "https://huggingface.co/datasets/xlangai/CUA-Gym",
