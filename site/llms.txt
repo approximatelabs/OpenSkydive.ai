@@ -35,9 +35,15 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - Home: https://openskydive.ai/
 - How live control works (interactive video-scrubber comparison, OpenSkydive stack, 5 user experiences, hardware tiers): https://openskydive.ai/how-it-works/
 - Open ecosystem directory (continuous vs. pre-Skydive turn-based comparison, trained weights, desktop apps, closed clients): https://openskydive.ai/ecosystem/
-- Benchmarks (SkydiveLiveBench, OSWorld, ComponentBench, DeixisBench, ScreenSpot-Pro-100, and same-GPU 720p X-Y Pareto charts): https://openskydive.ai/benchmarks/
+- Benchmarks (SkydiveLiveBench, OSWorld, ComponentBench, DeixisBench, ScreenSpot-Pro-100, and same-GPU 720p X-Y Pareto charts): https://openskydive.ai/benchmarks/ (and free open-model benchmark queue: https://openskydive.ai/benchmarks/queue/)
 - Cost & speed (GPU time per step for 13 same-GPU model configs vs. per-token hosted vision API billing, screenshot token math, calculator): https://openskydive.ai/costs/
-- Research notes (OpenSkydive-9B v0.2 preview release, v0.1 baseline, metrics, demos): https://openskydive.ai/research/
+- Research map and lab log (OpenSkydive-9B v0.2 preview release, v0.1 baseline, metrics, demos): https://openskydive.ai/research/
+- Datasets (modalities, scale, token estimates and training policy): https://openskydive.ai/research/data/datasets/
+- Environments (executable tasks, clocks, verifiers and evaluation splits): https://openskydive.ai/research/data/environments/
+- Architecture (model streams, perception, action and orchestration): https://openskydive.ai/research/architecture/
+- Training recipes (distillation, voice, relabeling, recovery and checkpoint merging): https://openskydive.ai/research/recipes/
+- Dataset registry: https://openskydive.ai/research/datasets.json (mirror: https://openskydive.ai/for-ai/research/datasets.json)
+- Environment registry: https://openskydive.ai/research/environments.json (mirror: https://openskydive.ai/for-ai/research/environments.json)
 - OpenSkydive-9B preview weights (canonical HF repo, v0.2 latest): https://huggingface.co/approximatelabs/OpenSkydive-9B-preview
 - OpenSkydive code (GitHub): https://github.com/approximatelabs/OpenSkydive
 - Ecosystem JSON (v3.0): https://openskydive.ai/ecosystem.json

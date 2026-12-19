@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-19",
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
+  "request_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml",
+  "submit_results_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=submit-results.yml",
+  "suites": [
+    "SkydiveCapBench v0.1 (17 real-browser interactive tasks)",
+    "ScreenSpot-Pro-100 (100 high-res pro desktop controls)",
+    "DeixisBench EN150 (50 click, 50 drag, 50 missing-target refusal)",
+    "SkydiveLiveBench v0.1 (84 physical-clock latency trials)",
+    "Open 720p Grounding (19 desktop targets)"
+  ],
+  "queued": [
+    {
+      "model": "OpenSkydive-9B-preview (v0.3 upcoming)",
+      "repo": "approximatelabs/OpenSkydive-9B-preview",
+      "runtime": "SASH native fp8 KV",
+      "suites": "All 5 suites",
+      "status": "Waiting on checkpoint release",
+      "notes": "Next Approximate Labs cut adding labeled visual annotations and natural conversational voice duplex."
+    },
+    {
+      "model": "UI-TARS-1.5-7B (native pixel-coord adapter)",
+      "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "runtime": "PyTorch SDPA bf16",
+      "suites": "SkydiveCapBench v0.1",
+      "status": "Queued (adapter update)",
+      "notes": "Already live on ScreenSpot-Pro-100, LiveBench and DeixisBench; held back on CapBench until raw 1280x720 pixel-coord adapter lands."
+    },
+    {
+      "model": "Fara-7B (native tool_call adapter)",
+      "repo": "bartowski/microsoft_Fara-7B-GGUF",
+      "runtime": "llama.cpp CUDA Q8_0",
+      "suites": "SkydiveCapBench v0.1",
+      "status": "Queued (adapter update)",
+      "notes": "Already live on ScreenSpot-Pro-100 and LiveBench; needs native tool_call parser and higher token cap for CapBench."
+    },
+    {
+      "model": "Dexter-1-0.8B (30 Hz closed-loop adapter)",
+      "repo": "SteelmanLabs/Dexter-1-0.8B",
+      "runtime": "PyTorch 0-token motor",
+      "suites": "SkydiveCapBench v0.1 (paired with planner)",
+      "status": "Queued (adapter update)",
+      "notes": "Already live on LiveBench (38.4 ms, 91.7% @ 320 px/s) and 720p (18/19); bare mouse motor requires paired planner for multi-step CapBench."
+    },
+    {
+      "model": "NorthCUA-Mini (35B-A3B bf16)",
+      "repo": "beipo-ai/NorthCUA-Mini",
+      "runtime": "PyTorch SDPA bf16",
+      "suites": "720p, LiveBench, ScreenSpot-Pro-100, DeixisBench",
+      "status": "Queued (re-run with EOS fix)",
+      "notes": "Already scored 15/17 on SkydiveCapBench v0.1 once <|im_end|> EOS stopping was applied."
+    },
+    {
+      "model": "Skysurf (upcoming open weights)",
+      "repo": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml",
+      "runtime": "TBD",
+      "suites": "All 5 suites",
+      "status": "Waiting on public HF weights",
+      "notes": "Queued automatically once weights publish on Hugging Face."
+    }
+  ],
+  "recently_completed": [
+    {
+      "date": "2026-12-19",
+      "model": "Open-Skydive-Reflex-4B-v3",
+      "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+      "suites": "All 5 suites (768x448 reflex + 1920x1088 crisp)",
+      "headline": "19/19 (1.4 px) on 720p, 30.0% SSP-100 @ 275 ms, 11/17 CapBench (3/3 dynamic, 3/3 safety, 2/2 guide)"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "OpenSkydive-9B-preview (v0.2)",
+      "repo": "approximatelabs/OpenSkydive-9B-preview",
+      "suites": "All 5 suites (SASH stream + single-shot)",
+      "headline": "17/17 (100%) CapBench @ 146.9 ms/step, 100% 200 ms toasts, 8.0% raw 720p-downscaled SSP-100"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "Holo4-27B (bf16)",
+      "repo": "Hcompany/Holo4-27B",
+      "suites": "All 5 suites",
+      "headline": "19/19 (5.3 px) 720p, 42.0% SSP-100 @ 1,448 ms, 54% Deixis drag, 16/17 CapBench (3.57 s ms wall)"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "Deixis-4B-Games (Q8_0 GGUF)",
+      "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+      "suites": "All 5 suites",
+      "headline": "17/17 (100%) CapBench @ 254 ms (5.9 GB VRAM), 78% missing-target refusal"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "Holo2-30B-A3B, NorthCUA-Nano, NorthCUA-Mini, Holo-3.1, Swooplet, GUI-Owl-1.5, MAI-UI, LFM3-VL",
+      "repo": "https://openskydive.ai/benchmarks/#capbench",
+      "suites": "SkydiveCapBench v0.1 (15 configs total)",
+      "headline": "Full 15-model interactive capability scorecard + per-task raw JSON traces live"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "model": "Microsoft Sico-GUI (0.8B to 9B)",
+      "repo": "microsoft/Sico-GUI-9B",
+      "reason": "Model card explicitly restricts scope to Android mobile (desktop and web out of scope)."
+    },
+    {
+      "model": "OpenDive Kinglet-2B",
+      "repo": "sahilmahendrakar/Kinglet-2B",
+      "reason": "Text-only over macOS Accessibility trees with no pixel vision input; cannot evaluate image or canvas suites."
+    },
+    {
+      "model": "Self-Improving Computer Use (computer-use-2b-v1)",
+      "repo": "preconquer/computer-use-2b-v1",
+      "reason": "Multiple-choice UI candidate box selector rather than direct pixel coordinate grounding."
+    }
+  ]
+}

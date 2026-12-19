@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research notes | OpenSkydive</title>
-  <meta name="description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag, 92.5% screen annotations and 99% absent-target refusal.">
+  <title>Research map &amp; lab log | OpenSkydive</title>
+  <meta name="description" content="Explore datasets, environments, architectures and training recipes for real-time computer use. Read OpenSkydive-9B releases, measurements and lab notes.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://openskydive.ai/research/">
   <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenSkydive">
-  <meta property="og:title" content="Research notes | OpenSkydive">
-  <meta property="og:description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag and 92.5% screen annotations.">
+  <meta property="og:title" content="Research map &amp; lab log | OpenSkydive">
+  <meta property="og:description" content="Explore datasets, environments, architectures and training recipes for real-time computer use. Read OpenSkydive-9B releases, measurements and lab notes.">
   <meta property="og:url" content="https://openskydive.ai/research/">
   <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
@@ -24,26 +24,32 @@
   <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://openskydive.ai/research/">
-  <meta name="twitter:title" content="Research notes | OpenSkydive">
-  <meta name="twitter:description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag and 92.5% screen annotations.">
+  <meta name="twitter:title" content="Research map &amp; lab log | OpenSkydive">
+  <meta name="twitter:description" content="Explore datasets, environments, architectures and training recipes for real-time computer use. Read OpenSkydive-9B releases, measurements and lab notes.">
   <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v=20261218g">
   <script defer src="/assets/site.js?v=20261218g"></script>
   <script src="/assets/research.js?v=20261218g" defer></script>
-  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "headline": "OpenSkydive-9B v0.2 preview weights release",
+        "@type": "CollectionPage",
+        "headline": "OpenSkydive research map and release notes",
         "url": "https://openskydive.ai/research/",
         "author": {"@type": "Organization", "name": "Approximate Labs"},
-        "dateModified": "2026-12-18",
-        "description": "OpenSkydive-9B v0.2 preview weights are live at approximatelabs/OpenSkydive-9B-preview with major gains in continuous drag, screen annotations, absent-target refusal, ComponentBench and OSWorld Holdout-60."
+        "dateModified": "2026-12-19",
+        "description": "Datasets, environments, architecture and training recipes for real-time computer use, with OpenSkydive-9B release notes.",
+        "hasPart": [
+          {"@type": "CollectionPage", "name": "Datasets", "url": "https://openskydive.ai/research/data/datasets/"},
+          {"@type": "CollectionPage", "name": "Environments", "url": "https://openskydive.ai/research/data/environments/"},
+          {"@type": "TechArticle", "name": "Architecture", "url": "https://openskydive.ai/research/architecture/"},
+          {"@type": "TechArticle", "name": "Recipes", "url": "https://openskydive.ai/research/recipes/"}
+        ]
       },
       {
         "@type": "VideoObject",
@@ -76,12 +82,70 @@
 </header>
 <main id="main">
   <article class="page log">
-    <div class="page-title">
+    <nav class="atlas-nav" aria-label="Breadcrumb">
+      <div><a href="/">Home</a><span>/</span><span aria-current="page">Research</span></div>
+      <a href="#log">Releases &amp; lab log <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </nav>
+    <div class="map-heading">
       <img class="chapter" src="/assets/notes.webp" width="400" height="292" alt="">
-      <h1>Research notes</h1>
+      <h1>Research <em>map</em></h1>
+    </div>
+    <nav class="tree" aria-label="Research pages">
+      <div class="branch data-branch" id="data">
+        <h2>Data</h2>
+        <p>What models learn from and get tested on.</p>
+        <a class="leaf" href="/research/data/datasets/">
+          <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path class="paper" d="M9 61 46 42l41 18-38 20Z"/><path class="paper" d="M9 50 46 31l41 18-38 20Z"/><path class="paper" d="M9 39 46 20l41 18-38 20Z"/>
+        <path d="m21 39 26-13 27 12-25 13ZM17 48v5m6-2v5m6-2v5m6-2v5m6-2v5M17 59v5m6-2v5m6-2v5m6-2v5m6-2v5"/>
+        <path class="accent" d="m32 40 10-5 9 5 9-5"/><circle class="spot" cx="60" cy="35" r="3.5"/>
+      </svg>
+          <span><span class="leaf-name">Datasets</span> <span class="leaf-count" data-count="datasets">12 sources</span>
+          <span class="leaf-note">Recorded frames, actions and labels.</span></span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="leaf" href="/research/data/environments/">
+          <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path class="paper" d="m12 65 42-19 32 15-42 19Z"/><path d="m12 65 0 5 32 15 42-19v-5M44 80v5M19 61V21l56-9 5 4v40l-5 2V12M80 16l-5 1"/>
+        <path class="paper" d="M19 21l56-9v46l-56 9Z"/><path d="M19 30l56-9M24 25l2-.3m3-.5 2-.3m3-.5 2-.3M26 37l13-2M26 42l9-1.4M26 47l7-1.1"/>
+        <path class="accent" d="m41 45 7 6 16-21"/><path d="m49 75 29-13m-21 13 21-9"/>
+      </svg>
+          <span><span class="leaf-name">Environments</span> <span class="leaf-count" data-count="environments">10 worlds</span>
+          <span class="leaf-note">Runnable tasks with verifiable results.</span></span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="branch methods" id="methods">
+        <h2>Architecture &amp; Recipes</h2>
+        <p>How models work and how we train them.</p>
+        <a class="leaf" href="/research/architecture/">
+          <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path d="M17 27h62M17 48h62M17 69h62M25 27c19 0 12 42 31 42m-31 0c19 0 12-42 31-42M41 48c20 0 13-21 29-21M41 48c20 0 13 21 29 21"/>
+        <path class="paper" d="M11 21h12v12H11zm0 21h12v12H11zm0 21h12v12H11zm62-42h12v12H73zm0 21h12v12H73zm0 21h12v12H73z"/>
+        <path class="accent" d="M23 69c19 0 15-42 33-42h16"/><circle cx="41" cy="48" r="5" class="spot"/>
+      </svg>
+          <span><span class="leaf-name">Architecture</span> <span class="leaf-count" data-count="architecture">3 layers</span>
+          <span class="leaf-note">Model streams and agent coordination.</span></span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="leaf" href="/research/recipes/">
+          <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path d="M9 25h16c19 0 8 22 30 22M9 69h16c19 0 8-22 30-22M9 47h73M58 37l7 10-7 10M71 37l7 10-7 10"/>
+        <path class="paper" d="M9 18h14v14H9zm0 22h14v14H9zm0 22h14v14H9z"/><path d="m13 29 7-7m-7 29 7-7m-7 29 7-7"/>
+        <path class="accent" d="M23 25c20 0 9 22 32 22h27"/><circle class="spot" cx="82" cy="47" r="5"/>
+      </svg>
+          <span><span class="leaf-name">Recipes</span> <span class="leaf-count" data-count="recipes">5 methods</span>
+          <span class="leaf-note">From recorded actions to training runs.</span></span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+    <div class="page-title" id="log">
+      <h2>Releases &amp; lab log</h2>
       <nav class="log-links" aria-label="Research sections">
         <a href="#v02-release">v0.2 weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#v01-release">v0.1 baseline <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#sparse-gaze">Sparse gaze <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#update-2026-12-16">Dec 16 update <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#benchmarks">OSWorld benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#foveated">Foveated masking <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>

@@ -37,6 +37,54 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://openskydive.ai/research/data/datasets/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/research/data/environments/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/research/architecture/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/research/recipes/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/research/datasets.json</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/research/environments.json</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/for-ai/research/datasets.json</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/for-ai/research/environments.json</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://openskydive.ai/how-it-works/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -89,5 +137,9 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://openskydive.ai/benchmarks/queue/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

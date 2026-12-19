@@ -1,0 +1,54 @@
+name: Request a free benchmark
+description: Submit an open-weight computer-use or GUI model for free same-GPU evaluation on our NVIDIA RTX PRO 6000 (96 GB).
+title: "[Benchmark Request] "
+labels: ["benchmark-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We evaluate open-weight computer-use, GUI grounding, and real-time control models for free on our canonical **1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB)** across `SkydiveCapBench v0.1`, `ScreenSpot-Pro-100`, `DeixisBench EN150`, `SkydiveLiveBench v0.1`, and `720p Grounding`.
+        Every completed run gets published with reproducible raw JSON outputs under `/for-ai/benchmarks/` and a README-ready table.
+  - type: input
+    id: repo
+    attributes:
+      label: Hugging Face model repository (and exact revision/tag)
+      description: Must be publicly downloadable (ungated or standard open weights).
+      placeholder: "org/model-name (revision: main)"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Recommended local runtime & precision
+      options:
+        - PyTorch Transformers (bf16)
+        - llama.cpp GGUF (Q8_0 / Q4_K_M)
+        - vLLM / SGLang (OpenAI-compatible server)
+        - Custom open serving engine (link below)
+    validations:
+      required: true
+  - type: textarea
+    id: prompt_format
+    attributes:
+      label: Exact native system prompt, coordinate scale, and resolution
+      description: Paste your exact recommended prompt, coordinate format (0-1000 normalized, 0-1 float, raw pixel, relative delta), and target resolution/letterboxing so we evaluate your model fairly on the first pass.
+      placeholder: |
+        Prompt: ...
+        Coordinates: normalized 0-1000 JSON {"x": ..., "y": ...}
+        Resolution: 1920x1080 max pixels
+    validations:
+      required: true
+  - type: input
+    id: license_vram
+    attributes:
+      label: License and approximate VRAM requirement
+      placeholder: "Apache-2.0, ~10 GB bf16"
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Supported capabilities and known limitations
+      description: Does it support single clicks, continuous/2-point drags, missing-target refusal, non-clicking screen annotations, or multi-step workflows? Any platforms out of scope (e.g., Android-only)?
+    validations:
+      required: false

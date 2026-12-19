@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "role_note": "Roles describe use here. Only training tasks can supply rollouts. Sandbox and example rows describe protocols. Benchmark scores are reported separately.",
+  "time_note": "The time model describes the task protocol. Turn-based tasks accept discrete steps. In real time the delay before an action can change the outcome or score.",
+  "environments": [
+    {
+      "id": "osworld",
+      "name": "OSWorld",
+      "source": "https://github.com/xlang-ai/OSWorld",
+      "scale": "361 tasks · sealed 60",
+      "substrate": [
+        "Linux VM"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "OS / file state"
+      ],
+      "role": "Eval holdout",
+      "note": "Inspect files and app settings after a sequence of actions in Ubuntu. Our Holdout-60 stays sealed.",
+      "runtime": "Reset a VM per task. The agent steps in turns while apps can keep running."
+    },
+    {
+      "id": "componentbench",
+      "name": "ComponentBench",
+      "source": "https://componentbench.com/results",
+      "scale": "96 widgets",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "Eval holdout",
+      "note": "Open a dropdown or drag a slider. Check the final value and record elapsed time.",
+      "runtime": "5.46 s median per widget in the v0.2 run."
+    },
+    {
+      "id": "capbench",
+      "name": "SkydiveCapBench v0.1",
+      "source": "https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench",
+      "scale": "17 tasks · 6 capabilities",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "Open eval",
+      "note": "Chromium checks workflows, canvas drags, timed traps, restraint, zero-click guidance and goal changes.",
+      "runtime": "Local Playwright at 1280 × 720. The v0.2 run averaged 1.75 s on multi-step tasks."
+    },
+    {
+      "id": "livebench",
+      "name": "SkydiveLiveBench v0.1",
+      "source": "https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench",
+      "scale": "84 trials",
+      "substrate": [
+        "Physical clock"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Timed hit"
+      ],
+      "role": "Diagnostic",
+      "note": "Advance the target during inference. Score the click where the target actually is when input arrives.",
+      "runtime": "Local synthetic clock. Includes expiring notices and 150 ms layout shifts."
+    },
+    {
+      "id": "lume",
+      "name": "Cua / Lume",
+      "source": "https://github.com/trycua/cua",
+      "scale": "Custom task sets",
+      "substrate": [
+        "macOS VM",
+        "Linux VM"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "OS / file state"
+      ],
+      "role": "Both (split)",
+      "note": "Restore a known desktop, run one policy step at a time and attach an app or file check. Reserve separate tasks for evaluation.",
+      "runtime": "Local VM on Apple silicon. Budget for boot and snapshot restore."
+    },
+    {
+      "id": "driverbench",
+      "name": "CuaDriverBench-AgentEnv",
+      "source": "https://huggingface.co/datasets/earakely-scale/CuaDriverBench-AgentEnv",
+      "scale": "10 task types",
+      "substrate": [
+        "macOS desktop"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "OS / file state"
+      ],
+      "role": "Open eval",
+      "note": "Compare foreground and background control. Verify that the task finished and check whether the driver stole focus.",
+      "runtime": "Run in an isolated session. The linked dataset records the trials."
+    },
+    {
+      "id": "2048",
+      "name": "2048",
+      "source": "/research/#2048",
+      "scale": "Game sandbox",
+      "substrate": [
+        "Game",
+        "Headless browser"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "Game score"
+      ],
+      "role": "RL / data generation",
+      "note": "Each move changes the board. Read the score and largest tile, then replay from a saved seed.",
+      "runtime": "Local browser. A delayed move costs time but the tiles wait."
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "source": "/research/#foveated",
+      "scale": "720p sandbox",
+      "substrate": [
+        "Game"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Game score"
+      ],
+      "role": "RL / data generation",
+      "note": "The game continues during inference. For a collection task, check the inventory at a fixed deadline.",
+      "runtime": "Requires a game client and a renderer. Sample at 5 Hz and replay inputs at 30 Hz."
+    },
+    {
+      "id": "canvas",
+      "name": "Excalidraw",
+      "source": "/research/#macos",
+      "scale": "Canvas sandbox",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "RL / data generation",
+      "note": "Ask for two boxes and a connector. Inspect shape types and bindings to catch an arrow that only looks attached.",
+      "runtime": "Use a fresh browser document and save the scene after each attempt."
+    },
+    {
+      "id": "tutor",
+      "name": "Open-ended tutoring",
+      "source": "/research/recipes/#targeted",
+      "scale": "Example protocol",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Rubric judge"
+      ],
+      "role": "Both (split)",
+      "note": "Have a vision-language judge score whether a highlight explains the next step without covering the control. Hold out prompts and calibrate against human ratings.",
+      "runtime": "One judge pass per recording. Check clicks separately with the event log."
+    }
+  ]
+}

@@ -2,14 +2,16 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-19T09:15:24Z",
+  "updated_utc": "2026-12-19T14:24:43Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
-    "ecosystem_projects": 56,
+    "ecosystem_projects": 57,
     "skydive_capbench_v01_configs": 15,
     "skydive_livebench_v01_configs": 67,
     "screenspot_pro_100_configs": 67,
-    "deixisbench_en150_configs": 33
+    "deixisbench_en150_configs": 33,
+    "research_datasets": 12,
+    "research_environments": 10
   },
   "files": [
     {
@@ -104,9 +106,33 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 64897,
-      "sha256": "f441081a9f56f18e3354b29a4a5571ae70e281eb307d6bacaeb9ff9062b2af74",
-      "description": "Structured catalog of 56 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
+      "bytes": 65810,
+      "sha256": "1d954db27b6167046601ef3428d215712b4ee26a4d141e944a466aa76e7d8825",
+      "description": "Structured catalog of 57 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
+    },
+    {
+      "path": "/for-ai/research/datasets.json",
+      "url": "https://openskydive.ai/for-ai/research/datasets.json",
+      "media_type": "application/json",
+      "bytes": 9116,
+      "sha256": "d327dc67ad5fe77b0636b24867b77b8f787368ac62e78199fa3de1f092793f2e",
+      "description": "Static sources with modalities, scale, token calculations, SPDX licenses and training policy."
+    },
+    {
+      "path": "/for-ai/research/environments.json",
+      "url": "https://openskydive.ai/for-ai/research/environments.json",
+      "media_type": "application/json",
+      "bytes": 5967,
+      "sha256": "265de15503d0b36a286faba813c21079b67c0620a7a366455c0268a0ac8494e6",
+      "description": "Runnable tasks with substrates, clocks, verifiers and train or evaluation roles."
+    },
+    {
+      "path": "/for-ai/benchmarks/queue.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/queue.json",
+      "media_type": "application/json",
+      "bytes": 5233,
+      "sha256": "a5276843b907a8fa5c15c464b78c9dc950c772632d18639c3b4f62e78780caf2",
+      "description": "Public RTX PRO 6000 benchmark service queue: upcoming runs, recently completed models, and scope-excluded models."
     }
   ]
 }

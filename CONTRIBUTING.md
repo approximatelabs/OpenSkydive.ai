@@ -12,6 +12,12 @@ Pull requests adding open-source computer-use projects, corrections, UI improvem
    python3 scripts/validate.py
    ```
 
+## Research registries
+
+Add a record to `site/research/datasets.json` or `site/research/environments.json` using the existing fields and a unique ID. Link the original release. Give the split, sample rate, units and calculation behind each estimate. Reserve `measured` for tokenizer counts backed by a log. Keep evaluation examples out of training even when the license allows reuse. For environments, explain how to reset the task and check the result.
+
+Run `python3 scripts/render_research.py` and `python3 scripts/validate.py`. Include the generated rows, research map counts, mirrors and catalog changes with your PR.
+
 ## Submitting benchmark results
 
 - All same-GPU comparisons on `/benchmarks/` run our open harness in `bench/`.

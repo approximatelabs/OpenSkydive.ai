@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "policy_note": "OpenSkydive training policy is separate from the source license. Use training splits only. All evaluation splits are excluded.",
+  "token_note": "Estimated visual input at 880 tokens per screen, sampling video at 5 Hz. Speech uses an illustrative 25 audio tokens/s. Excludes text, actions and repeated passes. Scope is the listed sample unless marked per frame. Measured values require a tokenizer and log.",
+  "datasets": [
+    {
+      "id": "lumine",
+      "name": "Lumine-2 gameplay",
+      "org": "Lumine Research",
+      "source": "https://huggingface.co/datasets/LumineResearch/Lumine2-data",
+      "modalities": [
+        "Video",
+        "Mouse / keys"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "hours": 8788.6,
+        "recordings": 7689,
+        "size_tb": 41.02,
+        "video_hz": 60
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 139211424000,
+        "calculation": "8,788.6 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Mouse and keyboard events accompany video across 134 PC games. CC-BY covers Lumine’s materials. Check publisher rights separately."
+    },
+    {
+      "id": "videocua",
+      "name": "VideoCUA",
+      "org": "ServiceNow",
+      "source": "https://huggingface.co/datasets/ServiceNow/VideoCUA",
+      "modalities": [
+        "Video",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "hours": 55,
+        "approx_tasks": 10000,
+        "approx_frames": 6000000,
+        "size_gb": 26.1,
+        "video_hz": 30
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 871200000,
+        "calculation": "55 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Millisecond event logs preserve the pauses between moves across 87 desktop apps."
+    },
+    {
+      "id": "groundcua",
+      "name": "GroundCUA",
+      "org": "ServiceNow · Fhrozen edition",
+      "source": "https://huggingface.co/datasets/Fhrozen/GroundCUA",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "images": 50680,
+        "size_gb": 20.7
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 44598400,
+        "calculation": "50,680 images × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Each screen has labeled controls. Count the image once even when it contains dozens of boxes."
+    },
+    {
+      "id": "jedi",
+      "name": "Jedi",
+      "org": "XLang NLP Lab",
+      "source": "https://huggingface.co/datasets/xlangai/Jedi",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "approx_examples": 4000000,
+        "size_gb": 99.2
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 3520000000,
+        "calculation": "~4M examples × 1 image × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Icon, layout, component and refusal examples. Match the image resize to the coordinates before training."
+    },
+    {
+      "id": "gui-360",
+      "name": "GUI-360",
+      "org": "GUI-360 team",
+      "source": "https://huggingface.co/datasets/vyokky/GUI-360",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "successful_train_episodes": 13750,
+        "train_images": 210736,
+        "full_release_gb": 574
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 185447680,
+        "calculation": "210,736 train images × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Word, Excel and PowerPoint workflows include GUI and API steps. Keep GUI-360 Bench separate."
+    },
+    {
+      "id": "android-control",
+      "name": "AndroidControl",
+      "org": "Google Research",
+      "source": "https://github.com/google-research/google-research/tree/master/android_control",
+      "modalities": [
+        "Screenshots",
+        "AX tree",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "min_episodes": 15000,
+        "apps": 833
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 13200000,
+        "calculation": "15,000 episodes × 1 initial screen × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Android pairs each screen with an accessibility tree and a touch action. This lower bound counts only the initial screens."
+    },
+    {
+      "id": "weblinx",
+      "name": "WebLINX",
+      "org": "McGill NLP",
+      "source": "https://huggingface.co/datasets/McGill-NLP/WebLINX",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "approx_chat_train_rows": 24400
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 21472000,
+        "calculation": "~24,400 turns × 1 screen × 880"
+      },
+      "license_spdx": "CC-BY-NC-SA-4.0",
+      "training_policy": "Research-Only",
+      "note": "Conversational web navigation. This estimate pairs each turn with a screenshot. Dialogue alone gives no speech timing."
+    },
+    {
+      "id": "speech-commands",
+      "name": "Speech Commands v0.02",
+      "org": "Google",
+      "source": "https://huggingface.co/datasets/google/speech_commands",
+      "modalities": [
+        "Audio / voice",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "clips": 105829
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 2645725,
+        "calculation": "105,829 clips × 1 padded second × 25 audio tokens/s"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Isolated words such as “stop” can supplement a silent drag. There is no aligned desktop recording."
+    },
+    {
+      "id": "v02-mix",
+      "name": "OpenSkydive v0.2 mix",
+      "org": "Approximate Labs",
+      "source": "/research/#v02-release",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "task_families": 4,
+        "examples": null
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 880,
+        "calculation": "1 example frame × 880 (per frame only)",
+        "scope": "per frame"
+      },
+      "license_spdx": "CC-BY-4.0 AND MIT",
+      "training_policy": "Training OK",
+      "note": "CleanDrag, zero-click tutor overlays, absent-target refusal and mid-drag abort. The release describes the mix without publishing the underlying traces."
+    },
+    {
+      "id": "deixis",
+      "name": "DeixisBench",
+      "org": "Eschatia Labs",
+      "source": "https://huggingface.co/datasets/eschatialabs/DeixisBench",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "items": 13980,
+        "size_mb": 124
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 12302400,
+        "calculation": "13,980 items × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Eval-Only Holdout (Do Not Train)",
+      "note": "The EN150 slice has 50 clicks, 50 drags and 50 absent targets. A drag label gives endpoints, without a timed path."
+    },
+    {
+      "id": "screenspot-pro",
+      "name": "ScreenSpot-Pro",
+      "org": "ScreenSpot team",
+      "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "items": 1581,
+        "size_gb": 3.38
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 1391280,
+        "calculation": "1,581 items × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Eval-Only Holdout (Do Not Train)",
+      "note": "High-resolution professional controls, including tiny CAD icons. Our 100-item slice samples ten apps."
+    },
+    {
+      "id": "osworld-g",
+      "name": "OSWorld-G",
+      "org": "XLang NLP Lab",
+      "source": "https://github.com/xlang-ai/OSWorld-G",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "items": 564
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 496320,
+        "calculation": "564 items × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Eval-Only Holdout (Do Not Train)",
+      "note": "Static grounding and refusal tests. The separate OSWorld VM checks what actually changed after an action."
+    }
+  ]
+}

@@ -23,14 +23,14 @@
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v=20261218g">
   <script defer src="/assets/site.js?v=20261218g"></script>
-  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "DataCatalog",
     "name": "OpenSkydive Raw AI & Agent Data Hub",
     "url": "https://openskydive.ai/for-ai/",
-    "description": "Raw per-trial JSON benchmark outputs, manifests, methodology notes and project disambiguation files maintained by Approximate Labs.",
+    "description": "Dataset and environment registries, raw per-trial JSON benchmark outputs, manifests, methodology notes and project disambiguation files maintained by Approximate Labs.",
     "publisher": {"@type": "Organization", "name": "Approximate Labs", "url": "https://approximatelabs.com/"},
     "dateModified": "2026-12-19"
   }
@@ -56,7 +56,7 @@
   <article class="page results">
     <header class="page-title">
       <h1>Raw data for AI agents &amp; researchers</h1>
-      <p>Every JSON output, benchmark manifest, methodology sheet and project disambiguation note behind openskydive.ai. Start with <a href="/for-ai/index.json"><code>/for-ai/index.json</code></a> (includes SHA-256 hashes) or <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
+      <p>Explore the <a href="/research/">research map</a>, <a href="/research/architecture/">architecture diagrams</a> and <a href="/research/recipes/">training recipes</a>. This catalog includes every research registry, benchmark manifest, methodology sheet and project disambiguation note behind openskydive.ai. Start with <a href="/for-ai/index.json"><code>/for-ai/index.json</code></a> (includes SHA-256 hashes) or <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
       <nav class="feed-links" aria-label="Primary machine-readable entrypoints">
         <a href="/for-ai/index.json">index.json</a>
         <a href="/llms.txt">llms.txt</a>
@@ -66,8 +66,8 @@
       </nav>
     </header>
     <section aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Published files (12 raw artifacts)</h2>
-      <p>All same-GPU measurements were executed on 1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB). Updated 2026-12-19T09:15:24Z.</p>
+      <h2 id="catalog-title">Published files (15 raw artifacts)</h2>
+      <p>All same-GPU measurements were executed on 1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB). Updated 2026-12-19T14:24:43Z.</p>
       <table class="measured" role="table" aria-label="Raw files in /for-ai/">
         <thead role="rowgroup">
           <tr role="row">
@@ -147,9 +147,29 @@
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/ecosystem.json"><code>/for-ai/ecosystem.json</code></a></th>
             <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">63.4&nbsp;KB</td>
-            <td role="cell" data-label="Description">Structured catalog of 56 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json).</td>
+            <td role="cell" data-label="Size">64.3&nbsp;KB</td>
+            <td role="cell" data-label="Description">Structured catalog of 57 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json).</td>
           </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/queue.json"><code>/for-ai/benchmarks/queue.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">5.1&nbsp;KB</td>
+            <td role="cell" data-label="Description">Public RTX PRO 6000 benchmark service queue: upcoming runs, recently completed models, and scope-excluded models.</td>
+          </tr>
+<!-- research-files:start -->
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/research/datasets.json"><code>/for-ai/research/datasets.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">8.9&nbsp;KB</td>
+            <td role="cell" data-label="Description"><a href="/research/data/datasets/">Datasets</a>. Static sources with modalities, scale, token calculations, SPDX licenses and training policy.</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/research/environments.json"><code>/for-ai/research/environments.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">5.8&nbsp;KB</td>
+            <td role="cell" data-label="Description"><a href="/research/data/environments/">Environments</a>. Runnable tasks with substrates, clocks, verifiers and train or evaluation roles.</td>
+          </tr>
+<!-- research-files:end -->
         </tbody>
       </table>
     </section>

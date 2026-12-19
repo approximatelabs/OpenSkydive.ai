@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datasets · Research | OpenSkydive</title>
+  <meta name="description" content="Static computer-use data by modality, dynamics, raw scale, estimated input tokens, SPDX license and training policy.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/research/data/datasets/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Datasets · Research | OpenSkydive">
+  <meta property="og:description" content="Static computer-use data by modality, dynamics, raw scale, estimated input tokens, SPDX license and training policy.">
+  <meta property="og:url" content="https://openskydive.ai/research/data/datasets/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/research/data/datasets/">
+  <meta name="twitter:title" content="Datasets · Research | OpenSkydive">
+  <meta name="twitter:description" content="Static computer-use data by modality, dynamics, raw scale, estimated input tokens, SPDX license and training policy.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
+  <script src="/assets/registry.js?v=20261219c" defer></script>
+  <link rel="alternate" type="application/json" href="/research/datasets.json" title="Datasets">
+</head>
+<body class="research">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/" aria-current="true">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page atlas data-branch">
+    <div class="atlas-nav">
+      <nav aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#data">Data</a><span class="sr" aria-current="page">Datasets</span></nav>
+      <nav aria-label="Research pages">
+        <a href="/research/data/datasets/" aria-current="page">Datasets</a>
+        <a href="/research/data/environments/">Environments</a>
+        <a href="/research/architecture/">Architecture</a>
+        <a href="/research/recipes/">Recipes</a>
+      </nav>
+    </div>
+    <header class="atlas-title">
+      <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path class="paper" d="M9 61 46 42l41 18-38 20Z"/><path class="paper" d="M9 50 46 31l41 18-38 20Z"/><path class="paper" d="M9 39 46 20l41 18-38 20Z"/>
+        <path d="m21 39 26-13 27 12-25 13ZM17 48v5m6-2v5m6-2v5m6-2v5m6-2v5M17 59v5m6-2v5m6-2v5m6-2v5m6-2v5"/>
+        <path class="accent" d="m32 40 10-5 9 5 9-5"/><circle class="spot" cx="60" cy="35" r="3.5"/>
+      </svg>
+      <h1>Datasets</h1>
+      <p>A dataset records what happened. A video can show how long a drag took. To try a different drag, you need an <a href="/research/data/environments/">environment</a>.</p>
+    </header>
+    <details class="key">
+      <summary>How to read token counts and training policy</summary>
+      <p>We estimate visual input at <a href="/research/#sparse-gaze">880 tokens per frame</a>, sampling video at 5 Hz. A 30 Hz action stream can still carry six moves per frame. Speech uses an illustrative 25 tokens per second. We exclude text, actions and repeated passes. A measured count requires a tokenizer and a run log.</p>
+      <p>SPDX identifiers describe the source licenses. The policy describes our use. Train only on permitted training splits, check third-party rights and keep all holdouts out of training, including synthetic derivatives.</p>
+    </details>
+    <section aria-label="Datasets registry" class="registry">
+<!-- registry:start -->
+      <form class="registry-filters" hidden>
+          <label>Modality<select name="modalities"><option value="">All</option><option>Video</option><option>Mouse / keys</option><option>Annotations</option><option>Screenshots</option><option>AX tree</option><option>Audio / voice</option></select></label>
+          <label>Dynamics<select name="dynamics"><option value="">All</option><option>Continuous</option><option>1-shot</option><option>Multi-step</option></select></label>
+          <label>Training policy<select name="training_policy"><option value="">All</option><option>Training OK</option><option>Research-Only</option><option>Eval-Only Holdout (Do Not Train)</option></select></label>
+      </form>
+      <div class="registry-tools">
+        <span role="status"><span id="matches">12</span> datasets</span>
+        <button type="button" hidden>Reset filters</button>
+        <a href="/research/datasets.json" download>datasets.json ↓</a>
+      </div>
+      <p class="no-results" hidden>No matches. Change a filter or reset to see all entries.</p>
+      <div class="registry-labels" aria-hidden="true"><b>Dataset</b><b>Format</b><b>Scale &amp; input tokens</b><b>Policy &amp; SPDX</b></div>
+        <article id="lumine" data-modalities="Video|Mouse / keys" data-dynamics="Continuous" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/LumineResearch/Lumine2-data">Lumine-2 gameplay&nbsp;↗</a><span>Lumine Research</span></h2>
+          <div><b>Continuous</b><span>Video · Mouse / keys</span></div>
+          <div><b>8,788.6 h · 7,689 recordings · 41.02 TB · 60 fps</b><span>139,211,424,000 tokens (estimated)</span><span class="calculation">8,788.6 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Mouse and keyboard events accompany video across 134 PC games. CC-BY covers Lumine’s materials. Check publisher rights separately.</p>
+        </article>
+        <article id="videocua" data-modalities="Video|Mouse / keys|Annotations" data-dynamics="Continuous" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/ServiceNow/VideoCUA">VideoCUA&nbsp;↗</a><span>ServiceNow</span></h2>
+          <div><b>Continuous</b><span>Video · Mouse / keys · Annotations</span></div>
+          <div><b>55 h · ~10,000 tasks · ~6,000,000 frames · 26.1 GB · 30 fps</b><span>871,200,000 tokens (estimated)</span><span class="calculation">55 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Millisecond event logs preserve the pauses between moves across 87 desktop apps.</p>
+        </article>
+        <article id="groundcua" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/Fhrozen/GroundCUA">GroundCUA&nbsp;↗</a><span>ServiceNow · Fhrozen edition</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>50,680 images · 20.7 GB</b><span>44,598,400 tokens (estimated)</span><span class="calculation">50,680 images × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Each screen has labeled controls. Count the image once even when it contains dozens of boxes.</p>
+        </article>
+        <article id="jedi" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/xlangai/Jedi">Jedi&nbsp;↗</a><span>XLang NLP Lab</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>~4,000,000 examples · 99.2 GB</b><span>3,520,000,000 tokens (estimated)</span><span class="calculation">~4M examples × 1 image × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Icon, layout, component and refusal examples. Match the image resize to the coordinates before training.</p>
+        </article>
+        <article id="gui-360" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/vyokky/GUI-360">GUI-360&nbsp;↗</a><span>GUI-360 team</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>13,750 successful train episodes · 210,736 train images · 574 GB full release</b><span>185,447,680 tokens (estimated)</span><span class="calculation">210,736 train images × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Word, Excel and PowerPoint workflows include GUI and API steps. Keep GUI-360 Bench separate.</p>
+        </article>
+        <article id="android-control" data-modalities="Screenshots|AX tree|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://github.com/google-research/google-research/tree/master/android_control">AndroidControl&nbsp;↗</a><span>Google Research</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · AX tree · Annotations</span></div>
+          <div><b>≥15,000 episodes · 833 apps</b><span>13,200,000 tokens (estimated)</span><span class="calculation">15,000 episodes × 1 initial screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Android pairs each screen with an accessibility tree and a touch action. This lower bound counts only the initial screens.</p>
+        </article>
+        <article id="weblinx" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Research-Only">
+          <h2><a href="https://huggingface.co/datasets/McGill-NLP/WebLINX">WebLINX&nbsp;↗</a><span>McGill NLP</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>~24,400 chat train rows</b><span>21,472,000 tokens (estimated)</span><span class="calculation">~24,400 turns × 1 screen × 880</span></div>
+          <div class="policy caution"><b>Research-Only</b><span>CC-BY-NC-SA-4.0</span></div>
+          <p>Conversational web navigation. This estimate pairs each turn with a screenshot. Dialogue alone gives no speech timing.</p>
+        </article>
+        <article id="speech-commands" data-modalities="Audio / voice|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/google/speech_commands">Speech Commands v0.02&nbsp;↗</a><span>Google</span></h2>
+          <div><b>1-shot</b><span>Audio / voice · Annotations</span></div>
+          <div><b>105,829 clips</b><span>2,645,725 tokens (estimated)</span><span class="calculation">105,829 clips × 1 padded second × 25 audio tokens/s</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Isolated words such as “stop” can supplement a silent drag. There is no aligned desktop recording.</p>
+        </article>
+        <article id="v02-mix" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="/research/#v02-release">OpenSkydive v0.2 mix&nbsp;→</a><span>Approximate Labs</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>4 task families · examples unpublished</b><span>880 tokens per frame (estimated)</span><span class="calculation">1 example frame × 880 (per frame only)</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0 AND MIT</span></div>
+          <p>CleanDrag, zero-click tutor overlays, absent-target refusal and mid-drag abort. The release describes the mix without publishing the underlying traces.</p>
+        </article>
+        <article id="deixis" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
+          <h2><a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench&nbsp;↗</a><span>Eschatia Labs</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>13,980 items · 124 MB</b><span>12,302,400 tokens (estimated)</span><span class="calculation">13,980 items × 880</span></div>
+          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>CC-BY-4.0</span></div>
+          <p>The EN150 slice has 50 clicks, 50 drags and 50 absent targets. A drag label gives endpoints, without a timed path.</p>
+        </article>
+        <article id="screenspot-pro" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
+          <h2><a href="https://huggingface.co/datasets/likaixin/ScreenSpot-Pro">ScreenSpot-Pro&nbsp;↗</a><span>ScreenSpot team</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>1,581 items · 3.38 GB</b><span>1,391,280 tokens (estimated)</span><span class="calculation">1,581 items × 880</span></div>
+          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>MIT</span></div>
+          <p>High-resolution professional controls, including tiny CAD icons. Our 100-item slice samples ten apps.</p>
+        </article>
+        <article id="osworld-g" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
+          <h2><a href="https://github.com/xlang-ai/OSWorld-G">OSWorld-G&nbsp;↗</a><span>XLang NLP Lab</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>564 items</b><span>496,320 tokens (estimated)</span><span class="calculation">564 items × 880</span></div>
+          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>Apache-2.0</span></div>
+          <p>Static grounding and refusal tests. The separate OSWorld VM checks what actually changed after an action.</p>
+        </article>
+<!-- registry:end -->
+    </section>
+    <aside class="gaps" id="gaps">
+      <h2>Open data gaps</h2>
+      <div>
+        <p>We’re looking for desktop sessions with two-way speech and interruptions, timestamped CAD drags and screen-ink tutorials with stroke paths. A short, consented session with synchronized events is useful.</p>
+        <p><a href="https://github.com/approximatelabs/OpenSkydive.ai/blob/main/CONTRIBUTING.md#research-registries">Propose a dataset by pull request</a>. Include the source, rights, sample rate and split.</p>
+      </div>
+    </aside>
+    <a class="next" href="/research/data/environments/">Environments <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

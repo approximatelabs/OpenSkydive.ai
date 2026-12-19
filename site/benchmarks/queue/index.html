@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Benchmark Queue &amp; Free Model Testing | OpenSkydive</title>
+  <meta name="description" content="Released an open computer-use or GUI model? Submit your Hugging Face checkpoint for free same-GPU evaluation on our NVIDIA RTX PRO 6000 (96 GB) across SkydiveCapBench, ScreenSpot-Pro-100, DeixisBench and SkydiveLiveBench.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/benchmarks/queue/">
+  <link rel="alternate" type="application/json" title="Benchmark queue JSON" href="https://openskydive.ai/benchmarks/queue.json">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Public Benchmark Queue &amp; Free Model Testing | OpenSkydive">
+  <meta property="og:description" content="Submit any open-weight computer-use model for free same-GPU evaluation on one NVIDIA RTX PRO 6000 (96 GB) with reproducible raw logs.">
+  <meta property="og:url" content="https://openskydive.ai/benchmarks/queue/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/benchmarks-v3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/benchmarks-v3.jpg">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218h">
+  <script defer src="/assets/site.js?v=20261218h"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
+</head>
+<body class="benchmarks">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/ecosystem/">Ecosystem</a>
+      <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+      <a href="/research/">Research</a>
+      <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page results">
+    <header class="page-title">
+      <img class="chapter" src="/assets/watch.webp" width="400" height="460" alt="">
+      <h1>Public benchmark queue</h1>
+      <p>Released an open-weight computer-use, GUI grounding, or live control model? Submit your Hugging Face checkpoint and we will evaluate it for free on our canonical <strong>1× NVIDIA RTX PRO 6000 (96&nbsp;GB)</strong> across all five same-GPU suites, publishing your scores, charts, and raw per-trial JSON traces.</p>
+      <nav class="bench-links" aria-label="Queue actions">
+        <a href="https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml" target="_blank" rel="noopener"><strong>Request a free benchmark</strong> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=submit-results.yml" target="_blank" rel="noopener">Submit your own GPU run <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench" target="_blank" rel="noopener">Run locally with bench/ <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/benchmarks/">All live leaderboards <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </nav>
+      <nav class="feed-links" aria-label="Machine-readable queue feeds">
+        <a href="/benchmarks/queue.json">queue.json</a>
+        <a href="/benchmarks.json">benchmarks.json</a>
+        <a href="/for-ai/">/for-ai/ raw traces</a>
+      </nav>
+    </header>
+
+    <section id="how-testing-works" aria-labelledby="policy-title">
+      <h2 id="policy-title">What you get &amp; independent testing rules</h2>
+      <p class="skydive-ref"><strong>Evaluation package:</strong> Every open model we test receives entries in the live <a href="/benchmarks/">same-GPU leaderboards</a>, updated Pareto charts, reproducible raw JSON outputs under <a href="/for-ai/"><code>/for-ai/benchmarks/</code></a>, and a copyable Markdown summary table you can paste into your GitHub or Hugging Face README.</p>
+      <ul>
+        <li><strong>Free and non-commercial:</strong> Listings and benchmark runs are completely free; rankings cannot be sponsored or purchased.</li>
+        <li><strong>Native prompts verified first:</strong> We inspect raw sample outputs before publishing any score. If a prompt, coordinate scale, or EOS stop token mismatches your model, we hold the run back and fix the adapter rather than publishing a broken zero.</li>
+        <li><strong>Symmetric rules for Approximate Labs:</strong> Our own <a href="/research/#v02-release">OpenSkydive-9B</a> checkpoints run on the exact same GPU and suites, and we publish our weak numbers (such as 8.0% raw 720p-downscaled ScreenSpot-Pro-100) right beside our strengths.</li>
+        <li><strong>Retests &amp; corrections welcome:</strong> If you ship a new checkpoint, better GGUF quant, or sharper system prompt, open an issue or PR and we will retest and document the delta.</li>
+      </ul>
+    </section>
+
+    <section id="up-next" aria-labelledby="queued-title">
+      <h2 id="queued-title">Queued next on RTX PRO 6000</h2>
+      <p>Models and adapter retests currently queued for our local backfill runner (updated Dec 19, 2026).</p>
+      <table class="probe" role="table" aria-label="Models queued for RTX PRO 6000 evaluation">
+        <thead role="rowgroup"><tr role="row">
+          <th scope="col" role="columnheader">Model</th>
+          <th scope="col" role="columnheader">Target suites</th>
+          <th scope="col" role="columnheader">Status</th>
+          <th scope="col" role="columnheader">Notes</th>
+        </tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">OpenSkydive-9B-preview (v0.3)</a> <span>SASH fp8 KV</span></th>
+            <td role="cell" data-label="Target suites">All 5 suites</td>
+            <td role="cell" data-label="Status">Waiting on checkpoint</td>
+            <td role="cell" data-label="Notes">Upcoming duplex voice + labeled visual annotations checkpoint.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B</a> <span>PyTorch bf16</span></th>
+            <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
+            <td role="cell" data-label="Status">Adapter update</td>
+            <td role="cell" data-label="Notes">Already on ScreenSpot-Pro-100, LiveBench and DeixisBench; adding raw 1280×720 pixel-coord adapter for CapBench.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/bartowski/microsoft_Fara-7B-GGUF">Fara-7B (Q8_0)</a> <span>llama.cpp CUDA</span></th>
+            <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
+            <td role="cell" data-label="Status">Adapter update</td>
+            <td role="cell" data-label="Notes">Already on ScreenSpot-Pro-100 and LiveBench; adding native <code>&lt;tool_call&gt;</code> parser with higher token limit for CapBench.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1-0.8B</a> <span>30 Hz motor</span></th>
+            <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
+            <td role="cell" data-label="Status">Planner pairing</td>
+            <td role="cell" data-label="Notes">Already #1 on LiveBench (38.4 ms, 91.7% @ 320 px/s); bare mouse motor needs a paired planner for multi-step CapBench.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B)</a> <span>PyTorch bf16</span></th>
+            <td role="cell" data-label="Target suites">720p, LiveBench, SSP-100, Deixis</td>
+            <td role="cell" data-label="Status">Queued re-run</td>
+            <td role="cell" data-label="Notes">Scored 15/17 on CapBench after <code>&lt;|im_end|&gt;</code> EOS fix; queued for remaining 4 suites.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Skysurf <span>Upcoming open weights</span></th>
+            <td role="cell" data-label="Target suites">All 5 suites</td>
+            <td role="cell" data-label="Status">Waiting on weights</td>
+            <td role="cell" data-label="Notes">Queued automatically once weights publish on Hugging Face.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="recent" aria-labelledby="recent-title">
+      <h2 id="recent-title">Recently completed runs</h2>
+      <table class="probe" role="table" aria-label="Recently completed RTX PRO 6000 evaluations">
+        <thead role="rowgroup"><tr role="row">
+          <th scope="col" role="columnheader">Model</th>
+          <th scope="col" role="columnheader">Date</th>
+          <th scope="col" role="columnheader">Suites run</th>
+          <th scope="col" role="columnheader">Headline finding</th>
+        </tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B-v3</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">All 5 suites (dual-res)</td>
+            <td role="cell" data-label="Headline">19/19 (1.4 px) 720p, 30.0% SSP-100 @ 275 ms, 11/17 CapBench (3/3 dynamic, 3/3 safety, 2/2 guide, 0/4 standalone multi-step).</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">OpenSkydive-9B-preview (v0.2)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">All 5 suites</td>
+            <td role="cell" data-label="Headline">17/17 (100%) CapBench @ 146.9 ms/step with zero-click <code>[ANNOTATE: box]</code>, 100% 200 ms toasts, 8.0% raw 720p-downscaled SSP-100.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/Hcompany/Holo4-27B">Holo4-27B (bf16)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">All 5 suites</td>
+            <td role="cell" data-label="Headline">19/19 (5.3 px) 720p, 42.0% SSP-100 @ 1,448 ms, 54% Deixis drag, 16/17 CapBench (3.57 s multi-step wall, missed 350 ms offer).</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/eschatialabs/Deixis-4B-Games-GGUF">Deixis-4B-Games (Q8_0)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">All 5 suites</td>
+            <td role="cell" data-label="Headline">17/17 (100%) CapBench @ 254 ms in 5.9 GB VRAM; 78% missing-target refusal on DeixisBench.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title">Intentionally excluded (scope mismatch)</h2>
+      <p>We do not run models on desktop pixel benchmarks when their own model card places desktop pixel grounding out of scope:</p>
+      <ul>
+        <li><strong><a href="https://huggingface.co/microsoft/Sico-GUI-9B">Microsoft Sico-GUI (0.8B to 9B)</a>:</strong> Model card marks desktop and web platforms out of scope (AndroidWorld mobile agent).</li>
+        <li><strong><a href="https://huggingface.co/sahilmahendrakar/Kinglet-2B">OpenDive Kinglet-2B</a>:</strong> Text-only over macOS Accessibility trees with no vision encoder; cannot read pixel-only canvas or image suites.</li>
+        <li><strong><a href="https://huggingface.co/preconquer/computer-use-2b-v1">Self-Improving Computer Use (computer-use-2b-v1)</a>:</strong> Evaluates multiple-choice candidate UI boxes rather than direct pixel coordinate grounding.</li>
+      </ul>
+    </section>
+
+    <a class="next" href="/benchmarks/">Back to all benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

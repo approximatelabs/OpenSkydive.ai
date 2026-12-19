@@ -1617,6 +1617,28 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client"
+    },
+    {
+      "id": "skyfall",
+      "name": "Skyfall",
+      "layer": "app",
+      "category": "shells",
+      "creator": "joshdeanski",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "summary": "Native Swift macOS 26+ menu-bar voice and text computer-use app running on Claude computer-use tools, with optional TypeSafe Jev fast grounding, local Parakeet TDT 0.6B v3 ASR, on-screen ring and label overlays, local per-app memory, code-enforced safety pauses, and instant mouse-move takeover.",
+      "caveat": "Requires an Anthropic API key (and optional TypeSafe/ElevenLabs/OpenRouter keys); ships no open model weights.",
+      "links": {
+        "github": "https://github.com/joshdeanski/skyfall"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
     }
   ],
   "user_experiences": [

@@ -10,6 +10,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from render_research import render
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SKIP_DIRS = {".git", ".wrangler", "node_modules", "__pycache__", "scratch"}
@@ -25,6 +27,11 @@ SECRET_PATTERNS = [
 ]
 
 ASSET_REF_RE = re.compile(r"""(?:src|href|poster)=["'](/[^"'?#]+)["']""")
+
+# Only these two public URLs contain the same segment as a private data root.
+PUBLIC_RESEARCH_URL = re.compile(
+    r"""(?<![\w./-])(?:https://openskydive\.ai)?/research/data/(?:datasets|environments)/(?=["'?#\s<]|$)"""
+)
 
 
 def iter_files(base: Path):
@@ -88,10 +95,16 @@ def main() -> int:
             continue
         rel = p.relative_to(ROOT).as_posix()
         text = p.read_text(encoding="utf-8", errors="ignore")
+        text = PUBLIC_RESEARCH_URL.sub("", text)
         for rx, label in SECRET_PATTERNS:
             m = rx.search(text)
             if m:
                 errors.append(f"Disallowed {label} in {rel}: {m.group(0)!r}")
+
+    if not errors:
+        for path, content in render().items():
+            if not path.is_file() or path.read_bytes() != content:
+                errors.append(f"Stale {path.relative_to(ROOT)}. Run python3 scripts/render_research.py")
 
     if errors:
         print(f"FAILED ({len(errors)} error(s)):", file=sys.stderr)

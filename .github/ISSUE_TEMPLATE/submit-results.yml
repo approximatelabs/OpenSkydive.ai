@@ -1,0 +1,26 @@
+name: Submit community benchmark results
+description: Share reproducible results run with bench/skydive_capbench.py or bench/run_bench.py on your own GPU or Apple Silicon machine.
+title: "[Community Results] "
+labels: ["community-results"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model & Hugging Face link
+      placeholder: "org/model-name (quantization / runtime)"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Exact hardware & OS
+      placeholder: "RTX 4090 24 GB (Ubuntu 24.04) or M4 Max 64 GB (macOS 26)"
+    validations:
+      required: true
+  - type: textarea
+    id: results_json
+    attributes:
+      label: Output JSON or link to gist/PR
+      description: Paste the raw JSON produced by bench/skydive_capbench.py or bench/run_bench.py.
+    validations:
+      required: true

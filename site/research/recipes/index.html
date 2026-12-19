@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes · Research | OpenSkydive</title>
+  <meta name="description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/research/recipes/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Recipes · Research | OpenSkydive">
+  <meta property="og:description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta property="og:url" content="https://openskydive.ai/research/recipes/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/research/recipes/">
+  <meta name="twitter:title" content="Recipes · Research | OpenSkydive">
+  <meta name="twitter:description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
+</head>
+<body class="research">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/" aria-current="true">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page atlas methods">
+    <div class="atlas-nav">
+      <nav aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#methods">Architecture &amp; Recipes</a><span class="sr" aria-current="page">Recipes</span></nav>
+      <nav aria-label="Research pages">
+        <a href="/research/data/datasets/">Datasets</a>
+        <a href="/research/data/environments/">Environments</a>
+        <a href="/research/architecture/">Architecture</a>
+        <a href="/research/recipes/" aria-current="page">Recipes</a>
+      </nav>
+    </div>
+    <header class="atlas-title">
+      <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path d="M9 25h16c19 0 8 22 30 22M9 69h16c19 0 8-22 30-22M9 47h73M58 37l7 10-7 10M71 37l7 10-7 10"/>
+        <path class="paper" d="M9 18h14v14H9zm0 22h14v14H9zm0 22h14v14H9z"/><path d="m13 29 7-7m-7 29 7-7m-7 29 7-7"/>
+        <path class="accent" d="M23 25c20 0 9 22 32 22h27"/><circle class="spot" cx="82" cy="47" r="5"/>
+      </svg>
+      <h1>Recipes</h1>
+      <p>Turn <a href="/research/data/datasets/">recordings</a> and live runs into training examples. Change one behavior at a time and test it on unseen tasks.</p>
+    </header>
+    <div class="recipe-book">
+      <nav aria-label="Recipe index">
+        <a href="#distillation"><span>01</span>Teacher traces</a>
+        <a href="#voice"><span>02</span>Voice &amp; audio</a>
+        <a href="#hindsight"><span>03</span>Hindsight goals</a>
+        <a href="#recovery"><span>04</span>Self-recovery</a>
+        <a href="#targeted"><span>05</span>Targeted training</a>
+      </nav>
+      <div>
+        <section id="distillation" data-chapter>
+          <span class="recipe-number">Recipe 01</span>
+          <h2>Teacher distillation with timing fuzzing</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 26h68M10 12v20m18-20v20m18-20v20m18-20v20"/></svg>
+              <span><b>Input</b>A verified teacher run</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 26h68M10 12v20m9-14v14m27-20v20m8-14v14m10-20v20"/></svg>
+              <span><b>Transform</b>Vary waits and spacing</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 26h68M10 12v20m9-14v14m9-14v14m9-14v14m9-20v20m9-14v14m9-20v20"/></svg>
+              <span><b>Output</b>Timed action sequences</span>
+            </li>
+          </ol>
+          <p>Reset a training task in a <a href="/research/data/environments/">verifiable environment</a>. Run a teacher agent with a planner such as DeepSeek-V4.1-Flash. Log frames, input events and timestamps. Keep runs that pass the state check.</p>
+          <p>Sample delays from real interaction logs. Jitter the gaps, insert <code>WAIT</code> while a page loads and resample drag paths at 30 Hz. Replay each variant and discard any that fail. Train the student to predict the next <a href="/research/architecture/#mechanics">chunk of actions</a> from the frames so far.</p>
+          <p class="limit"><strong>Check</strong> A delayed click can land on a different button. Compare success and premature clicks on fresh tasks. Check that the teacher’s terms permit distillation.</p>
+        </section>
+        <section id="voice" data-chapter>
+          <span class="recipe-number">Recipe 02</span>
+          <h2>Voice and audio enrichment</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 22h68M10 30v-9q0-9 9-9h42q9 0 9 9v9"/></svg>
+              <span><b>Input</b>A silent drag</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M5 21h6l4-8 5 16 6-24 5 31 6-25 4 14 6-8 5 4h23"/></svg>
+              <span><b>Transform</b>Align speech to the drag</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 26h68M11 26V12h32v14M43 5v30m6-15 6 6 12-15"/></svg>
+              <span><b>Output</b>Release on “stop”</span>
+            </li>
+          </ol>
+          <p>Take a silent drag with a known press and release. Use text-to-speech (TTS) to add a natural request, a hesitation or a correction like “a little left, no, the other one.” Run streaming speech-to-text (STT) and save each partial transcript at its actual arrival time.</p>
+          <p>To train voice barge-in, add “stop” halfway through a second copy. At the first actionable cue, cancel queued moves, release the button and replace the remaining drag labels with waits. Replay to capture the changed screen. Keep the uninterrupted copy so silence still means continue.</p>
+          <p class="limit"><strong>Check</strong> Synthetic speech has predictable timing. Test with consenting speakers, including interruptions and background noise. Count false stops and measure cue-to-release latency.</p>
+        </section>
+        <section id="hindsight" data-chapter>
+          <span class="recipe-number">Recipe 03</span>
+          <h2>Hindsight goal relabeling</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M5 10h18v20H5zM31 10h18v20H31zM57 10h18v20H57z"/></svg>
+              <span><b>Input</b>An unlabeled recording</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M5 20h56m-7-7 7 7-7 7M45 8h26v24H45Z"/></svg>
+              <span><b>Transform</b>Infer a visible outcome</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 10h68M6 16h36M7 29h14m6 0h14m6 0h14m-7-6 7 6-7 6"/></svg>
+              <span><b>Output</b>A goal paired with actions</span>
+            </li>
+          </ol>
+          <p>Cut a passive desktop or gameplay recording at a visible state change. Give an offline vision-language model the before and after frames and the intervening events. Ask what changed. “Set brightness to 40%” is useful when the slider value is legible.</p>
+          <p>Verify the change against a state log or a reviewer. Pair the goal with the starting frame and the recorded actions. Withhold future frames from the policy. Keep clips from one session in the same split.</p>
+          <p class="limit"><strong>Check</strong> An outcome can be accidental. Discard ambiguous goals and clips with no recoverable actions. Evaluate the goal from a new starting value.</p>
+        </section>
+        <section id="recovery" data-chapter>
+          <span class="recipe-number">Recipe 04</span>
+          <h2>Closed-loop self-recovery</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 27h47m-6-6 6 6-6 6M51 7h22v13H51z"/></svg>
+              <span><b>Input</b>A miss in live replay</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M65 19a24 14 0 1 0-6 12m-4-7 4 7 9-1M34 15v10m10-10v10"/></svg>
+              <span><b>Transform</b>Label the next safe move</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 27h23q8 0 8-8t8-8h17m-7-6 7 6-7 6M50 21h24"/></svg>
+              <span><b>Output</b>A corrected rollout</span>
+            </li>
+          </ol>
+          <p>Run the current checkpoint on training tasks to collect on-policy examples. Save the rolling history, including its own missed clicks, unchanged screens and loading spinners. An expert sees the same history and labels a corrective action at each failure.</p>
+          <p>During a load, label <code>WAIT</code> until a visible change or a timeout. After a miss, locate the control again before clicking. Add those states to the demonstrations, train the next checkpoint and repeat. This is the data aggregation step in <a href="https://arxiv.org/abs/1011.0686">DAgger</a>.</p>
+          <p class="limit"><strong>Check</strong> A policy that always waits also cuts click counts. Track completion and timeouts alongside repeats. The <a href="/research/#update-2026-12-16">Dec 16 click study</a> illustrates the failure mode in a separate adapter experiment.</p>
+        </section>
+        <section id="targeted" data-chapter>
+          <span class="recipe-number">Recipe 05</span>
+          <h2>Targeted post-training and WiSE-FT</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M6 12h68M6 29h15l8-10 8 14 10-10 8 6h18"/></svg>
+              <span><b>Input</b>A baseline and failures</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M7 9h16q8 0 16 11t16 11h17M7 31h16q8 0 16-11t16-11h17M39 20h33"/></svg>
+              <span><b>Transform</b>Fine-tune, then merge</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M5 20h18l6-4 7 8 7-6 8 2M54 21l6 6 13-15"/></svg>
+              <span><b>Output</b>A checked checkpoint</span>
+            </li>
+          </ol>
+          <p>Isolate one recurring error per slice. The <a href="/research/#v02-release">v0.2 post-training mix</a> pairs CleanDrag holds with releases, teaches <code>[ANNOTATE:]</code> overlays with zero clicks and rewards refusal when a target is absent. Separate mid-drag aborts teach when to stop.</p>
+          <p>Fine-tune from a pinned baseline. For a reproducible 50/50 WiSE-FT merge, match tensor names and shapes, average corresponding floating-point weights in a fixed precision, then cast once. Save both revisions and the coefficient. Our <a href="/research/#v01-release">v0.1 release</a> documents this merge between the LoRA baseline and full fine-tune.</p>
+          <p class="limit"><strong>Check</strong> Check for catastrophic forgetting on unrelated tasks. In v0.2, exact drag rose from 30.8% to 81.7%, tutor boxes reached 92.5% and absent-target refusal reached 98 to 100%. Two-look ScreenSpot-Pro fell from 45.8% to 40.4%. These results measure the full update. They do not isolate the effect of merging.</p>
+        </section>
+      </div>
+    </div>
+    <a class="next" href="/research/">Research map <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture · Research | OpenSkydive</title>
+  <meta name="description" content="Compare interleaved, woven and hybrid models, timed visual control, foveated masking and multi-agent runtimes.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/research/architecture/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Architecture · Research | OpenSkydive">
+  <meta property="og:description" content="Compare interleaved, woven and hybrid models, timed visual control, foveated masking and multi-agent runtimes.">
+  <meta property="og:url" content="https://openskydive.ai/research/architecture/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/research/architecture/">
+  <meta name="twitter:title" content="Architecture · Research | OpenSkydive">
+  <meta name="twitter:description" content="Compare interleaved, woven and hybrid models, timed visual control, foveated masking and multi-agent runtimes.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
+  <script src="/assets/mask-study.js?v=20261219c" defer></script>
+</head>
+<body class="research">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/" aria-current="true">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page atlas methods">
+    <div class="atlas-nav">
+      <nav aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#methods">Architecture &amp; Recipes</a><span class="sr" aria-current="page">Architecture</span></nav>
+      <nav aria-label="Research pages">
+        <a href="/research/data/datasets/">Datasets</a>
+        <a href="/research/data/environments/">Environments</a>
+        <a href="/research/architecture/" aria-current="page">Architecture</a>
+        <a href="/research/recipes/">Recipes</a>
+      </nav>
+    </div>
+    <header class="atlas-title">
+      <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path d="M17 27h62M17 48h62M17 69h62M25 27c19 0 12 42 31 42m-31 0c19 0 12-42 31-42M41 48c20 0 13-21 29-21M41 48c20 0 13 21 29 21"/>
+        <path class="paper" d="M11 21h12v12H11zm0 21h12v12H11zm0 21h12v12H11zm62-42h12v12H73zm0 21h12v12H73zm0 21h12v12H73z"/>
+        <path class="accent" d="M23 69c19 0 15-42 33-42h16"/>
+            <circle cx="41" cy="48" r="5" class="spot"/>
+      </svg>
+      <h1>Architecture</h1>
+      <p>Someone says “stop” mid-drag. How does a model hear the interruption, release the button and cancel the next move?</p>
+    </header>
+    <nav class="chapter-links" aria-label="Architecture layers">
+      <a href="#model">01 Single model <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a href="#mechanics">02 Perception &amp; action <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a href="#systems">03 Orchestration <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </nav>
+    <section class="layer" data-chapter id="model">
+      <div class="layer-title">
+        <span>Layer 01</span>
+        <div><h2>How one model connects its streams</h2>
+        <p>Each design trains as one differentiable model. Gradients can update the connections between frames and actions. The designs differ in when new input can change a decision.</p></div>
+      </div>
+      <div class="streams">
+        <article>
+          <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="One ordered sequence. A frame precedes each action.">
+            <path class="axis" d="M75 68h20m-6 -5 6 5-6 5m57 -5h19m-6 -5 6 5-6 5m57 -5h19m-6 -5 6 5-6 5"/>
+            <rect x="24" y="50" width="50" height="36" rx="3" class="window"/>
+            <path class="signal" d="M24 57h50m-46 -3.5h2m2 0h2"/>
+            <rect x="33" y="64" width="15" height="11" rx="3" class="blue-fill"/>
+            <rect x="98" y="50" width="50" height="36" rx="3" class="move"/>
+            <path class="orange-fill" d="M117 58l15 11-7 1-4 7Z"/>
+            <rect x="172" y="50" width="50" height="36" rx="3" class="window"/>
+            <path class="signal" d="M172 57h50m-46 -3.5h2m2 0h2"/>
+            <rect x="193" y="64" width="15" height="11" rx="3" class="blue-fill"/>
+            <rect x="246" y="50" width="50" height="36" rx="3" class="move"/>
+            <path class="orange-fill" d="M265 58l15 11-7 1-4 7Z"/>
+            <text x="49" y="105" text-anchor="middle">Frame</text>
+            <text x="123" y="105" text-anchor="middle">Action</text>
+            <text x="197" y="105" text-anchor="middle">Frame</text>
+            <text x="271" y="105" text-anchor="middle">Action</text>
+            <path class="axis" d="M26 132H296m-6-5 6 5-6 5"/>
+            <text x="26" y="149" text-anchor="start" class="axis-note">earlier</text>
+            <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
+          </svg>
+          <h3>Interleaved single-stream</h3>
+          <p>One sequence alternates <code>[frame, action, frame, action]</code>. Lumine-2 and OpenSkydive-9B use this pattern, related to the <a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a> approach.</p>
+          <p>A single cache simplifies serving. Speech and video compete for positions in the same sequence.</p>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="Vision, speech and action share context at each time step.">
+            <path class="guide-line" d="M104 20v96"/>
+            <path class="guide-line" d="M164 20v96"/>
+            <path class="guide-line" d="M224 20v96"/>
+            <path class="guide-line" d="M284 20v96"/>
+            <text x="16" y="34" text-anchor="start">Vision</text>
+            <text x="16" y="71" text-anchor="start">Voice</text>
+            <text x="16" y="108" text-anchor="start">Action</text>
+            <rect x="86" y="17" width="36" height="22" rx="3" class="window"/>
+            <rect x="93" y="23" width="22" height="10" rx="3" class="blue-fill"/>
+            <path class="speech-line" d="M82 64.0v4M87 61.0v10M92 55.0v22M97 59.0v14M102 62.5v7M107 57.5v17M112 54.0v24M117 61.5v9M122 64.0v4M127 62.5v7"/>
+            <rect x="86" y="93" width="36" height="20" rx="3" class="move"/>
+            <path class="motor" d="M96 103h16l-4 -4m4 4-4 4"/>
+            <rect x="146" y="17" width="36" height="22" rx="3" class="window"/>
+            <rect x="153" y="23" width="22" height="10" rx="3" class="blue-fill"/>
+            <path class="speech-line" d="M142 64.0v4M147 61.0v10M152 55.0v22M157 59.0v14M162 62.5v7M167 57.5v17M172 54.0v24M177 61.5v9M182 64.0v4M187 62.5v7"/>
+            <rect x="146" y="93" width="36" height="20" rx="3" class="move"/>
+            <path class="motor" d="M156 103h16l-4 -4m4 4-4 4"/>
+            <rect x="206" y="17" width="36" height="22" rx="3" class="window"/>
+            <rect x="213" y="23" width="22" height="10" rx="3" class="blue-fill"/>
+            <path class="speech-line" d="M202 64.0v4M207 61.0v10M212 55.0v22M217 59.0v14M222 62.5v7M227 57.5v17M232 54.0v24M237 61.5v9M242 64.0v4M247 62.5v7"/>
+            <rect x="206" y="93" width="36" height="20" rx="3" class="move"/>
+            <path class="motor" d="M216 103h16l-4 -4m4 4-4 4"/>
+            <rect x="266" y="17" width="36" height="22" rx="3" class="window"/>
+            <rect x="273" y="23" width="22" height="10" rx="3" class="blue-fill"/>
+            <path class="speech-line" d="M262 64.0v4M267 61.0v10M272 55.0v22M277 59.0v14M282 62.5v7M287 57.5v17M292 54.0v24M297 61.5v9M302 64.0v4M307 62.5v7"/>
+            <rect x="266" y="93" width="36" height="20" rx="3" class="move"/>
+            <path class="motor" d="M276 103h16l-4 -4m4 4-4 4"/>
+            <path class="axis" d="M26 132H296m-6-5 6 5-6 5"/>
+            <text x="26" y="149" text-anchor="start" class="axis-note">earlier</text>
+            <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
+          </svg>
+          <h3>Woven duplex</h3>
+          <p>In a multi-stream model, vision, audio and actions advance in parallel. Cross-attention or a shared key-value (KV) cache lets a stream use what the others have received so far.</p>
+          <p>Speech can arrive during a drag. Training and serving must keep timestamps aligned and prevent access to future events.</p>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="A parallel voice stream connects to the alternating vision and action sequence through shared keys and values.">
+            <path class="axis" d="M75 36h20m-6 -5 6 5-6 5m57 -5h19m-6 -5 6 5-6 5m57 -5h19m-6 -5 6 5-6 5"/>
+            <rect x="24" y="18" width="50" height="36" rx="3" class="window"/>
+            <path class="signal" d="M24 25h50m-46 -3.5h2m2 0h2"/>
+            <rect x="33" y="32" width="15" height="11" rx="3" class="blue-fill"/>
+            <rect x="98" y="18" width="50" height="36" rx="3" class="move"/>
+            <path class="orange-fill" d="M117 26l15 11-7 1-4 7Z"/>
+            <rect x="172" y="18" width="50" height="36" rx="3" class="window"/>
+            <path class="signal" d="M172 25h50m-46 -3.5h2m2 0h2"/>
+            <rect x="193" y="32" width="15" height="11" rx="3" class="blue-fill"/>
+            <rect x="246" y="18" width="50" height="36" rx="3" class="move"/>
+            <path class="orange-fill" d="M265 26l15 11-7 1-4 7Z"/>
+            <path class="speech-line" d="M61 101.0v4M66 98.0v10M71 92.0v22M76 96.0v14M81 99.5v7M86 94.5v17M91 91.0v24M96 98.5v9M101 101.0v4M106 99.5v7M111 101.0v4M116 98.0v10M121 92.0v22M126 96.0v14M131 99.5v7M136 94.5v17M141 91.0v24M146 98.5v9M151 101.0v4M156 99.5v7M161 101.0v4M166 98.0v10M171 92.0v22M176 96.0v14M181 99.5v7M186 94.5v17M191 91.0v24M196 98.5v9M201 101.0v4M206 99.5v7M211 101.0v4M216 98.0v10M221 92.0v22M226 96.0v14M231 99.5v7M236 94.5v17M241 91.0v24M246 98.5v9M251 101.0v4M256 99.5v7"/>
+            <path class="speech-line" d="M123 88V58m-5 5 5-5 5 5M271 88V58m-5 5 5-5 5 5"/>
+            <text x="197" y="77" text-anchor="middle">Shared KV</text>
+            <text x="16" y="108" text-anchor="start">Voice</text>
+            <path class="axis" d="M26 132H296m-6-5 6 5-6 5"/>
+            <text x="26" y="149" text-anchor="start" class="axis-note">earlier</text>
+            <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
+          </svg>
+          <h3>Hybrid</h3>
+          <p>Keep the interleaved vision-action backbone. Give live voice or planner updates a separate stream that writes context into a shared KV cache.</p>
+          <p>This proposed design reuses pretrained weights. The model still needs to learn when a new command cancels a queued move.</p>
+        </article>
+      </div>
+    </section>
+    <section class="layer" data-chapter id="mechanics">
+      <div class="layer-title">
+        <span>Layer 02</span>
+        <div><h2>Perception, time &amp; actuation</h2>
+        <p>Moving a slider takes three decisions. How much time has passed? Which pixels matter? Which input stays pressed until the next frame?</p></div>
+      </div>
+      <div class="mechanic">
+        <svg class="diagram" viewBox="0 0 320 160" role="img" aria-label="Frames 200 milliseconds apart contain six equal subframes. Press once, hold for four, then release.">
+            <path class="axis" d="M24 47h272M24 40v14m272-14v14"/>
+            <text x="24" y="28" text-anchor="start">0 ms</text>
+            <text x="160" y="28" text-anchor="middle">5 Hz video</text>
+            <text x="296" y="28" text-anchor="end">200 ms</text>
+            <rect x="24" y="63" width="42" height="25" rx="3" class="move"/>
+            <rect x="70" y="63" width="42" height="25" rx="3" class="orange-fill"/>
+            <rect x="116" y="63" width="42" height="25" rx="3" class="orange-fill"/>
+            <rect x="162" y="63" width="42" height="25" rx="3" class="orange-fill"/>
+            <rect x="208" y="63" width="42" height="25" rx="3" class="orange-fill"/>
+            <rect x="254" y="63" width="42" height="25" rx="3" class="move"/>
+            <text x="45" y="110" text-anchor="middle">Press</text>
+            <text x="160" y="110" text-anchor="middle">Hold × 4</text>
+            <text x="275" y="110" text-anchor="middle">Lift</text>
+            <text x="160" y="142" text-anchor="middle" class="axis-note">30 Hz input</text>
+          </svg>
+        <div><h3>Time between frames</h3>
+        <p>Two frames can be 33 ms or 300 ms apart. The same displacement implies very different speeds. Temporal rotary positions (T-RoPE) or the time axis of multimodal rotary positions (MRoPE) can encode that gap when anchored to elapsed wall-clock time. Frame indices alone lose it.</p>
+        <p>At 5 Hz, the model gets a new frame every 200 ms. It can issue six 30 Hz subframes, roughly 33 ms each, before the next observation.</p></div>
+      </div>
+      <div class="mechanic focus-study">
+        <figure>
+          <svg class="mask-study" viewBox="0 0 320 176" role="img" aria-label="Illustrative selection of visual patches near a cursor on a 40 by 22 grid">
+            <defs><pattern id="patches" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="6.6" height="6.6" fill="currentColor"/></pattern></defs>
+            <rect width="320" height="176" fill="url(#patches)" opacity=".14"/>
+            <path id="mask" fill="url(#patches)" d="M0 0H320V176H0Z"/>
+            <path d="M204 68l6 28 6-9 12-1Z" fill="var(--orange)" stroke="white" stroke-width="2"/>
+          </svg>
+          <figcaption>Illustrative mask. <a href="/research/#sparse-gaze">v0.1 measurements</a>.</figcaption>
+        </figure>
+        <div><h3>Learned foveated rendering</h3>
+        <p>A learned mask keeps detail near a target and compresses the rest of the frame. In <a href="/research/#foveated">Minecraft</a>, 60 detailed patches and four summaries cut the visual token count by 13.75×. On desktop tasks, dynamic visual token masking cost accuracy.</p>
+        <div class="mask-controls" hidden>
+          <div role="group" aria-label="Visual tokens per frame">
+            <button type="button" aria-pressed="true" data-latency="160.3" data-score="33.9">880</button>
+            <button type="button" aria-pressed="false" data-latency="120.0" data-score="19.7">200</button>
+            <button type="button" aria-pressed="false" data-latency="115.7" data-score="16.1">128</button>
+            <button type="button" aria-pressed="false" data-latency="120.8" data-score="9.0">64</button>
+          </div>
+          <p role="status">880 tokens · 160.3 ms median · 33.9% OSWorld-G</p>
+        </div>
+        <p>A two-look model zooms in on a high-resolution crop. See <a href="/research/#v02-release">v0.2 two-look results</a> for the difference on small targets.</p></div>
+      </div>
+      <div class="mechanic">
+        <svg class="diagram" viewBox="0 0 320 160" role="img" aria-label="The cursor drags from the left to the right. A separate ink layer draws a temporary box around the target.">
+            <rect x="21" y="14" width="278" height="132" rx="3" class="window"/>
+            <path class="signal" d="M21 34h278M30 24h5m5 0h5m5 0h5"/>
+            <rect x="217" y="58" width="53" height="28" rx="3" class="blue-fill"/>
+            <text x="243" y="77" text-anchor="middle" class="reverse">Save</text>
+            <path class="motor" d="M213 49q80-6 69 4l1 40q-39 7-78 2l1-46z"/>
+            <path class="guide-line" d="M47 113Q89 58 144 97T216 76"/>
+            <circle cx="47" cy="113" r="4" class="orange-fill"/>
+            <path class="orange-fill" d="M142 92l14 14-8 1-5 6Z"/>
+            <text x="241" y="123" text-anchor="middle">Ink layer</text>
+          </svg>
+        <div><h3>Move, hold or annotate</h3>
+        <p>Relative deltas <code>(dx, dy)</code> steer from the current position. Absolute coordinates on a 0 to 1000 scale point into a specific frame. Map them back through any crop and display scaling. Keep the button down across subframes until release, even if the pointer stops moving.</p>
+        <p>For a visual guide, <code>[ANNOTATE:]</code> can request a box, arrow, circle or label. A stroke interface such as <code>computer.ink</code> draws a temporary overlay. Let clicks pass through and verify that the agent sent no clicks itself.</p></div>
+      </div>
+    </section>
+    <section class="layer" data-chapter id="systems">
+      <div class="layer-title">
+        <span>Layer 03</span>
+        <div><h2>Multi-agent orchestration</h2>
+        <p>At runtime, independent models and apps coordinate through messages, clocks and permissions. The agents can have separate weights without sharing a training gradient.</p></div>
+      </div>
+      <div class="systems">
+        <article>
+          <svg class="diagram" viewBox="0 0 320 126" role="img" aria-label="Observe, wait for one reply, then act. The next observation starts after the action.">
+            <text x="12" y="31" text-anchor="start">Capture</text>
+            <path class="axis" d="M88 26h213"/>
+            <text x="12" y="67" text-anchor="start">Plan</text>
+            <path class="axis" d="M88 62h213"/>
+            <text x="12" y="103" text-anchor="start">Act</text>
+            <path class="axis" d="M88 98h213"/>
+            <rect x="89" y="18" width="19" height="15" rx="3" class="blue-fill"/>
+            <rect x="249" y="18" width="19" height="15" rx="3" class="blue-fill"/>
+            <rect x="110" y="54" width="114" height="15" rx="3" class="window"/>
+            <rect x="226" y="90" width="19" height="15" rx="3" class="orange-fill"/>
+            <path class="guide-line" d="M108 26l2 36m114 0 2 36m19 0 4-72"/>
+            <text x="167" y="67" text-anchor="middle">Wait</text>
+          </svg>
+          <div><h3>Synchronous turns</h3><p>Capture a frame, wait for the model, then act. This works for a form that stays put. A notice may expire before the response arrives.</p></div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 320 126" role="img" aria-label="A barrier after every step keeps all stages aligned.">
+            <text x="12" y="31" text-anchor="start">Voice</text>
+            <path class="axis" d="M88 26h213"/>
+            <text x="12" y="67" text-anchor="start">Plan</text>
+            <path class="axis" d="M88 62h213"/>
+            <text x="12" y="103" text-anchor="start">Act</text>
+            <path class="axis" d="M88 98h213"/>
+            <path class="guide-line" d="M88 9v106"/>
+            <path class="speech-line" d="M97 24.0v4M102 21.0v10M107 15.0v22M112 19.0v14M117 22.5v7M122 17.5v17M127 14.0v24M132 21.5v9M137 24.0v4M142 22.5v7"/>
+            <rect x="93" y="54" width="55" height="15" rx="3" class="blue-fill"/>
+            <rect x="93" y="90" width="29" height="15" rx="3" class="orange-fill"/>
+            <path class="guide-line" d="M158 9v106"/>
+            <path class="speech-line" d="M167 24.0v4M172 21.0v10M177 15.0v22M182 19.0v14M187 22.5v7M192 17.5v17M197 14.0v24M202 21.5v9M207 24.0v4M212 22.5v7"/>
+            <rect x="163" y="54" width="55" height="15" rx="3" class="blue-fill"/>
+            <rect x="163" y="90" width="29" height="15" rx="3" class="orange-fill"/>
+            <path class="guide-line" d="M228 9v106"/>
+            <path class="speech-line" d="M237 24.0v4M242 21.0v10M247 15.0v22M252 19.0v14M257 22.5v7M262 17.5v17M267 14.0v24M272 21.5v9M277 24.0v4M282 22.5v7"/>
+            <rect x="233" y="54" width="55" height="15" rx="3" class="blue-fill"/>
+            <rect x="233" y="90" width="29" height="15" rx="3" class="orange-fill"/>
+            <path class="guide-line" d="M298 9v106"/>
+          </svg>
+          <div><h3>Stepped-together pipeline</h3><p>Speech recognition, vision, planning and input advance on the same tick. That makes the run easy to replay. A slow stage delays the next tick for every stage.</p></div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 320 126" role="img" aria-label="The navigator updates intent twice while the driver acts ten times.">
+            <text x="12" y="31" text-anchor="start">Plan</text>
+            <path class="axis" d="M88 26h213"/>
+            <text x="12" y="67" text-anchor="start">Intent</text>
+            <path class="axis" d="M88 62h213"/>
+            <text x="12" y="103" text-anchor="start">Driver</text>
+            <path class="axis" d="M88 98h213"/>
+            <rect x="89" y="18" width="74" height="15" rx="3" class="window"/>
+            <rect x="201" y="18" width="74" height="15" rx="3" class="window"/>
+            <rect x="89" y="54" width="18" height="15" rx="3" class="blue-fill"/>
+            <rect x="165" y="54" width="18" height="15" rx="3" class="blue-fill"/>
+            <rect x="277" y="54" width="18" height="15" rx="3" class="blue-fill"/>
+            <rect x="90" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="110" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="130" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="150" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="170" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="190" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="210" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="230" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="250" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <rect x="270" y="90" width="14" height="15" rx="3" class="orange-fill"/>
+            <path class="signal" d="M163 34v14m-4-4 4 4 4-4M275 34v14m-4-4 4 4 4-4M174 70v16M286 70v16"/>
+          </svg>
+          <div><h3>Asynchronous loops</h3><p>In “Navigator + Driver”, a slow planner updates the goal while a local controller steers at 5 to 30 Hz. Expire old plans when the screen changes. Compare the <a href="/research/#benchmarks">9B planner experiment</a> with the <a href="/research/#v02-release">Frontier 3-Lane stack</a>.</p></div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 320 126" role="img" aria-label="Two agents and voice events pass through a shared context manager before a single active window receives input.">
+            <rect x="12" y="9" width="80" height="26" rx="3" class="window"/>
+            <text x="52" y="27" text-anchor="middle">Agent A</text>
+            <path class="signal" d="M52 35v14"/>
+            <rect x="120" y="9" width="80" height="26" rx="3" class="window"/>
+            <text x="160" y="27" text-anchor="middle">Agent B</text>
+            <path class="signal" d="M160 35v14"/>
+            <rect x="228" y="9" width="80" height="26" rx="3" class="window"/>
+            <text x="268" y="27" text-anchor="middle">Voice</text>
+            <path class="signal" d="M268 35v14"/>
+            <rect x="12" y="49" width="296" height="28" rx="3" class="blue-fill"/>
+            <text x="160" y="68" text-anchor="middle" class="reverse">Shared state · focus · cancel</text>
+            <path class="motor" d="M160 77v13m-4-4 4 4 4-4"/>
+            <text x="160" y="110" text-anchor="middle">Active window</text>
+          </svg>
+          <div><h3>Affordance-app context managers</h3><p>A live app shares memory across agents and grants one writer control of each window. It checks focus and DPI, rejects stale frames and verifies changes through the OS accessibility (AX) tree. For voice barge-in, the app sends “stop” to the active agent, releases the button and clears queued moves. It yields control on human takeover.</p></div>
+        </article>
+      </div>
+    </section>
+    <a class="next" href="/research/recipes/">Recipes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Environments · Research | OpenSkydive</title>
+  <meta name="description" content="Executable worlds for computer use. Compare runtimes, timing, verifiers and roles in training and evaluation.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/research/data/environments/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Environments · Research | OpenSkydive">
+  <meta property="og:description" content="Executable worlds for computer use. Compare runtimes, timing, verifiers and roles in training and evaluation.">
+  <meta property="og:url" content="https://openskydive.ai/research/data/environments/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/research/data/environments/">
+  <meta name="twitter:title" content="Environments · Research | OpenSkydive">
+  <meta name="twitter:description" content="Executable worlds for computer use. Compare runtimes, timing, verifiers and roles in training and evaluation.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219c">
+  <script src="/assets/registry.js?v=20261219c" defer></script>
+  <link rel="alternate" type="application/json" href="/research/environments.json" title="Environments">
+</head>
+<body class="research">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/" aria-current="true">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page atlas data-branch">
+    <div class="atlas-nav">
+      <nav aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#data">Data</a><span class="sr" aria-current="page">Environments</span></nav>
+      <nav aria-label="Research pages">
+        <a href="/research/data/datasets/">Datasets</a>
+        <a href="/research/data/environments/" aria-current="page">Environments</a>
+        <a href="/research/architecture/">Architecture</a>
+        <a href="/research/recipes/">Recipes</a>
+      </nav>
+    </div>
+    <header class="atlas-title">
+      <svg class="plate" aria-hidden="true" viewBox="0 0 96 96">
+        <path class="paper" d="m12 65 42-19 32 15-42 19Z"/><path d="m12 65 0 5 32 15 42-19v-5M44 80v5M19 61V21l56-9 5 4v40l-5 2V12M80 16l-5 1"/>
+        <path class="paper" d="M19 21l56-9v46l-56 9Z"/><path d="M19 30l56-9M24 25l2-.3m3-.5 2-.3m3-.5 2-.3M26 37l13-2M26 42l9-1.4M26 47l7-1.1"/>
+        <path class="accent" d="m41 45 7 6 16-21"/><path d="m49 75 29-13m-21 13 21-9"/>
+      </svg>
+      <h1>Environments</h1>
+      <p>An environment responds to actions and checks the result. Evals live here because the same world can reward training runs and score held-out tasks.</p>
+    </header>
+    <details class="key">
+      <summary>How to separate training runs from evaluations</summary>
+      <p>Split task families, prompts and starting states before recording. On training tasks, a verifier can reward reinforcement learning (RL) or select successful examples. Freeze the model before you run holdouts. Keep those traces out of replay, relabeling and model selection.</p>
+      <p>A turn-based task advances by steps even if the app keeps running. In real time, a late action can change the score. Report elapsed time alongside success, and keep subjective rubric ratings separate from exact state checks.</p>
+    </details>
+    <section aria-label="Environments registry" class="registry">
+<!-- registry:start -->
+      <form class="registry-filters" hidden>
+          <label>Substrate<select name="substrate"><option value="">All</option><option>Linux VM</option><option>Headless browser</option><option>Physical clock</option><option>macOS VM</option><option>macOS desktop</option><option>Game</option></select></label>
+          <label>Time model<select name="time_model"><option value="">All</option><option>Turn-based</option><option>Real-time wall-clock</option></select></label>
+          <label>Verifier<select name="verifier"><option value="">All</option><option>OS / file state</option><option>DOM / canvas</option><option>Timed hit</option><option>Game score</option><option>Rubric judge</option></select></label>
+          <label>Role<select name="role"><option value="">All</option><option>Eval holdout</option><option>Open eval</option><option>Diagnostic</option><option>Both (split)</option><option>RL / data generation</option></select></label>
+      </form>
+      <div class="registry-tools">
+        <span role="status"><span id="matches">10</span> environments</span>
+        <button type="button" hidden>Reset filters</button>
+        <a href="/research/environments.json" download>environments.json ↓</a>
+      </div>
+      <p class="no-results" hidden>No matches. Change a filter or reset to see all entries.</p>
+      <div class="registry-labels" aria-hidden="true"><b>Environment</b><b>Runtime</b><b>Verifier &amp; cost</b><b>Role</b></div>
+        <article id="osworld" data-substrate="Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Eval holdout">
+          <h2><a href="https://github.com/xlang-ai/OSWorld">OSWorld&nbsp;↗</a><span>361 tasks · sealed 60</span></h2>
+          <div><b>Linux VM</b><span>Turn-based</span></div>
+          <div><b>OS / file state</b><span>Reset a VM per task. The agent steps in turns while apps can keep running.</span></div>
+          <div class="policy caution">Eval holdout</div>
+          <p>Inspect files and app settings after a sequence of actions in Ubuntu. Our Holdout-60 stays sealed.</p>
+        </article>
+        <article id="componentbench" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Eval holdout">
+          <h2><a href="https://componentbench.com/results">ComponentBench&nbsp;↗</a><span>96 widgets</span></h2>
+          <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
+          <div><b>DOM / canvas</b><span>5.46 s median per widget in the v0.2 run.</span></div>
+          <div class="policy caution">Eval holdout</div>
+          <p>Open a dropdown or drag a slider. Check the final value and record elapsed time.</p>
+        </article>
+        <article id="capbench" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Open eval">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">SkydiveCapBench v0.1&nbsp;↗</a><span>17 tasks · 6 capabilities</span></h2>
+          <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
+          <div><b>DOM / canvas</b><span>Local Playwright at 1280 × 720. The v0.2 run averaged 1.75 s on multi-step tasks.</span></div>
+          <div class="policy">Open eval</div>
+          <p>Chromium checks workflows, canvas drags, timed traps, restraint, zero-click guidance and goal changes.</p>
+        </article>
+        <article id="livebench" data-substrate="Physical clock" data-time_model="Real-time wall-clock" data-verifier="Timed hit" data-role="Diagnostic">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">SkydiveLiveBench v0.1&nbsp;↗</a><span>84 trials</span></h2>
+          <div><b>Physical clock</b><span>Real-time wall-clock</span></div>
+          <div><b>Timed hit</b><span>Local synthetic clock. Includes expiring notices and 150 ms layout shifts.</span></div>
+          <div class="policy">Diagnostic</div>
+          <p>Advance the target during inference. Score the click where the target actually is when input arrives.</p>
+        </article>
+        <article id="lume" data-substrate="macOS VM|Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Both (split)">
+          <h2><a href="https://github.com/trycua/cua">Cua / Lume&nbsp;↗</a><span>Custom task sets</span></h2>
+          <div><b>macOS VM · Linux VM</b><span>Turn-based</span></div>
+          <div><b>OS / file state</b><span>Local VM on Apple silicon. Budget for boot and snapshot restore.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Restore a known desktop, run one policy step at a time and attach an app or file check. Reserve separate tasks for evaluation.</p>
+        </article>
+        <article id="driverbench" data-substrate="macOS desktop" data-time_model="Real-time wall-clock" data-verifier="OS / file state" data-role="Open eval">
+          <h2><a href="https://huggingface.co/datasets/earakely-scale/CuaDriverBench-AgentEnv">CuaDriverBench-AgentEnv&nbsp;↗</a><span>10 task types</span></h2>
+          <div><b>macOS desktop</b><span>Real-time wall-clock</span></div>
+          <div><b>OS / file state</b><span>Run in an isolated session. The linked dataset records the trials.</span></div>
+          <div class="policy">Open eval</div>
+          <p>Compare foreground and background control. Verify that the task finished and check whether the driver stole focus.</p>
+        </article>
+        <article id="2048" data-substrate="Game|Headless browser" data-time_model="Turn-based" data-verifier="Game score" data-role="RL / data generation">
+          <h2><a href="/research/#2048">2048&nbsp;→</a><span>Game sandbox</span></h2>
+          <div><b>Game · Headless browser</b><span>Turn-based</span></div>
+          <div><b>Game score</b><span>Local browser. A delayed move costs time but the tiles wait.</span></div>
+          <div class="policy">RL / data generation</div>
+          <p>Each move changes the board. Read the score and largest tile, then replay from a saved seed.</p>
+        </article>
+        <article id="minecraft" data-substrate="Game" data-time_model="Real-time wall-clock" data-verifier="Game score" data-role="RL / data generation">
+          <h2><a href="/research/#foveated">Minecraft&nbsp;→</a><span>720p sandbox</span></h2>
+          <div><b>Game</b><span>Real-time wall-clock</span></div>
+          <div><b>Game score</b><span>Requires a game client and a renderer. Sample at 5 Hz and replay inputs at 30 Hz.</span></div>
+          <div class="policy">RL / data generation</div>
+          <p>The game continues during inference. For a collection task, check the inventory at a fixed deadline.</p>
+        </article>
+        <article id="canvas" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="RL / data generation">
+          <h2><a href="/research/#macos">Excalidraw&nbsp;→</a><span>Canvas sandbox</span></h2>
+          <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
+          <div><b>DOM / canvas</b><span>Use a fresh browser document and save the scene after each attempt.</span></div>
+          <div class="policy">RL / data generation</div>
+          <p>Ask for two boxes and a connector. Inspect shape types and bindings to catch an arrow that only looks attached.</p>
+        </article>
+        <article id="tutor" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="Rubric judge" data-role="Both (split)">
+          <h2><a href="/research/recipes/#targeted">Open-ended tutoring&nbsp;→</a><span>Example protocol</span></h2>
+          <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
+          <div><b>Rubric judge</b><span>One judge pass per recording. Check clicks separately with the event log.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Have a vision-language judge score whether a highlight explains the next step without covering the control. Hold out prompts and calibrate against human ratings.</p>
+        </article>
+<!-- registry:end -->
+    </section>
+    <p class="registry-note">Compare <a href="/benchmarks/">benchmark results</a> or <a href="https://github.com/approximatelabs/OpenSkydive.ai/blob/main/CONTRIBUTING.md#research-registries">propose an environment</a> with a reset procedure and a reproducible check.</p>
+    <a class="next" href="/research/architecture/">Architecture <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>
