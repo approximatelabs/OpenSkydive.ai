@@ -6,14 +6,12 @@
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 62,
-    "skydive_capbench_v01_configs": 15,
-    "skydive_livebench_v01_configs": 67,
+    "skydive_capbench_v01_configs": 17,
+    "skydive_livebench_v01_configs": 68,
     "screenspot_pro_100_configs": 68,
     "deixisbench_en150_configs": 34,
     "research_datasets": 33,
-    "research_environments": 18,
-    "livebench_v01_configs": 68,
-    "capbench_v01_configs": 17
+    "research_environments": 18
   },
   "files": [
     {
