@@ -526,5 +526,21 @@
     "absent_refused": "1/50",
     "click_p50_ms": 181.1,
     "all_p50_ms": 181.1
+  },
+  "NorthCUA-Mini (35B-A3B bf16)": {
+    "model": "NorthCUA-Mini (35B-A3B bf16)",
+    "repo": "beipo-ai/NorthCUA-Mini",
+    "runtime": "PyTorch SDPA bf16 (instant mode)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 70.83,
+    "click_acc_pct": 10.0,
+    "click_hits": "5/50",
+    "false_refusal_pct": 10.0,
+    "drag_acc_pct": 10.0,
+    "drag_hits": "5/50",
+    "absent_refusal_pct": 50.0,
+    "absent_refused": "25/50",
+    "click_p50_ms": 999.5,
+    "all_p50_ms": 999.5
   }
 }

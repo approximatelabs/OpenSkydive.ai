@@ -21,36 +21,12 @@
       "notes": "Next Approximate Labs cut adding labeled visual annotations and natural conversational voice duplex."
     },
     {
-      "model": "UI-TARS-1.5-7B (native pixel-coord adapter)",
-      "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
-      "runtime": "PyTorch SDPA bf16",
-      "suites": "SkydiveCapBench v0.1",
-      "status": "Queued (adapter update)",
-      "notes": "Already live on ScreenSpot-Pro-100, LiveBench and DeixisBench; held back on CapBench until raw 1280x720 pixel-coord adapter lands."
-    },
-    {
-      "model": "Fara-7B (native tool_call adapter)",
-      "repo": "bartowski/microsoft_Fara-7B-GGUF",
-      "runtime": "llama.cpp CUDA Q8_0",
-      "suites": "SkydiveCapBench v0.1",
-      "status": "Queued (adapter update)",
-      "notes": "Already live on ScreenSpot-Pro-100 and LiveBench; needs native tool_call parser and higher token cap for CapBench."
-    },
-    {
       "model": "Dexter-1-0.8B (30 Hz closed-loop adapter)",
       "repo": "SteelmanLabs/Dexter-1-0.8B",
       "runtime": "PyTorch 0-token motor",
       "suites": "SkydiveCapBench v0.1 (paired with planner)",
-      "status": "Queued (adapter update)",
+      "status": "Queued (planner pairing)",
       "notes": "Already live on LiveBench (38.4 ms, 91.7% @ 320 px/s) and 720p (18/19); bare mouse motor requires paired planner for multi-step CapBench."
-    },
-    {
-      "model": "NorthCUA-Mini (35B-A3B bf16)",
-      "repo": "beipo-ai/NorthCUA-Mini",
-      "runtime": "PyTorch SDPA bf16",
-      "suites": "720p, LiveBench, ScreenSpot-Pro-100, DeixisBench",
-      "status": "Queued (re-run with EOS fix)",
-      "notes": "Already scored 15/17 on SkydiveCapBench v0.1 once <|im_end|> EOS stopping was applied."
     },
     {
       "model": "Skysurf (upcoming open weights)",
@@ -64,10 +40,31 @@
   "recently_completed": [
     {
       "date": "2026-12-19",
+      "model": "Fara-7B (Q8_0 GGUF, native tool_call adapter)",
+      "repo": "bartowski/microsoft_Fara-7B-GGUF",
+      "suites": "SkydiveCapBench v0.1 (plus SSP-100 & LiveBench)",
+      "headline": "12/17 (70.6%) CapBench @ 670.0 ms p50 (3.75 s multi-step wall, 10.7 GB VRAM; 3/4 multi-step, 3/3 dynamic, 2/2 pivot)"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "UI-TARS-1.5-7B (bf16, native raw-pixel adapter)",
+      "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "suites": "SkydiveCapBench v0.1 (plus SSP-100, LiveBench & DeixisBench)",
+      "headline": "12/17 (70.6%) CapBench @ 904.8 ms p50 (6.74 s multi-step wall, 16.6 GB VRAM; 2/3 canvas/drag, 2/2 guide, 2/2 pivot)"
+    },
+    {
+      "date": "2026-12-19",
+      "model": "NorthCUA-Mini (35B-A3B bf16, instant mode)",
+      "repo": "beipo-ai/NorthCUA-Mini",
+      "suites": "All 5 suites (fixed <|im_end|> EOS + non-thinking)",
+      "headline": "18/19 (3.9 px) 720p, 38.0% SSP-100 @ 706 ms, 15/17 CapBench @ 798 ms, 50% Deixis absent refusal (70.8 GB VRAM)"
+    },
+    {
+      "date": "2026-12-19",
       "model": "Open-Skydive-Reflex-4B-v3",
       "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
       "suites": "All 5 suites (768x448 reflex + 1920x1088 crisp)",
-      "headline": "19/19 (1.4 px) on 720p, 30.0% SSP-100 @ 275 ms, 11/17 CapBench (3/3 dynamic, 3/3 safety, 2/2 guide)"
+      "headline": "19/19 (1.4 px) 720p, 30.0% SSP-100 @ 275 ms, 11/17 CapBench (3/3 dynamic, 3/3 safety, 2/2 guide)"
     },
     {
       "date": "2026-12-19",
@@ -89,13 +86,6 @@
       "repo": "eschatialabs/Deixis-4B-Games-GGUF",
       "suites": "All 5 suites",
       "headline": "17/17 (100%) CapBench @ 254 ms (5.9 GB VRAM), 78% missing-target refusal"
-    },
-    {
-      "date": "2026-12-19",
-      "model": "Holo2-30B-A3B, NorthCUA-Nano, NorthCUA-Mini, Holo-3.1, Swooplet, GUI-Owl-1.5, MAI-UI, LFM3-VL",
-      "repo": "https://openskydive.ai/benchmarks/#capbench",
-      "suites": "SkydiveCapBench v0.1 (15 configs total)",
-      "headline": "Full 15-model interactive capability scorecard + per-task raw JSON traces live"
     }
   ],
   "out_of_scope": [
@@ -112,7 +102,7 @@
     {
       "model": "Self-Improving Computer Use (computer-use-2b-v1)",
       "repo": "preconquer/computer-use-2b-v1",
-      "reason": "Multiple-choice UI candidate box selector rather than direct pixel coordinate grounding."
+      "reason": "Multiple-choice UI candidate box selector rather than direct pixel coordinate grounding (confirmed degenerate numeric loops under direct coordinate prompts)."
     }
   ]
 }

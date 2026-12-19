@@ -8,10 +8,12 @@
     "ecosystem_projects": 62,
     "skydive_capbench_v01_configs": 15,
     "skydive_livebench_v01_configs": 67,
-    "screenspot_pro_100_configs": 67,
-    "deixisbench_en150_configs": 33,
+    "screenspot_pro_100_configs": 68,
+    "deixisbench_en150_configs": 34,
     "research_datasets": 33,
-    "research_environments": 18
+    "research_environments": 18,
+    "livebench_v01_configs": 68,
+    "capbench_v01_configs": 17
   },
   "files": [
     {
@@ -42,8 +44,8 @@
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/skydive_capbench_v01_raw.json",
       "media_type": "application/json",
-      "bytes": 117965,
-      "sha256": "2d05eeb8350de24b85c737301b65a027c01afddc444ab4bc226ab45ae1291f4a",
+      "bytes": 136332,
+      "sha256": "edb46e0375b5483e91108e6c0b56c8aee587a74d758774909e0ca053c4e3373b",
       "description": "SkydiveCapBench v0.1 raw per-task traces & wall-clock timings across 15 open model configurations on 17 live Playwright Chromium tasks (one RTX PRO 6000)."
     },
     {
@@ -58,8 +60,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 21661,
-      "sha256": "5018f826ebb988f80ca356569e5f6af369f044969309adb517f5d9d30826bac4",
+      "bytes": 21983,
+      "sha256": "aa76fc36ffbf60594bf972686975c2d5fbeda3759f800bc19a950160edb43c25",
       "description": "ScreenSpot-Pro-100 same-GPU results across 67 open model configurations (100 stratified high-res pro desktop controls)."
     },
     {
@@ -74,8 +76,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 16130,
-      "sha256": "29f506970ed7faba67c3e830928d95c868b24e10d04e6b620b0c37260c1367e2",
+      "bytes": 16646,
+      "sha256": "ff2f95c9080a2112d1a0cba1c6892af20f5312ea3239e68db54b308a23e7930a",
       "description": "DeixisBench EN150 same-GPU results across 33 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
     },
     {
@@ -130,8 +132,8 @@
       "path": "/for-ai/benchmarks/queue.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/queue.json",
       "media_type": "application/json",
-      "bytes": 5233,
-      "sha256": "a5276843b907a8fa5c15c464b78c9dc950c772632d18639c3b4f62e78780caf2",
+      "bytes": 4880,
+      "sha256": "bc71aef9ff7028084c6fff1b8c872ff4640023e7bca41b7d07b2bd015e26fa33",
       "description": "Public RTX PRO 6000 benchmark service queue: upcoming runs, recently completed models, and scope-excluded models."
     }
   ]

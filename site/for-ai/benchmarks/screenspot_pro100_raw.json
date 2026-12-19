@@ -797,5 +797,17 @@
     "icon_pct": 13.2,
     "p50_ms": 275.5,
     "vram_gb": 9.58
+  },
+  "NorthCUA-Mini (35B-A3B bf16)": {
+    "model": "NorthCUA-Mini (35B-A3B bf16)",
+    "repo": "beipo-ai/NorthCUA-Mini",
+    "runtime": "PyTorch SDPA bf16 (instant mode)",
+    "n": 100,
+    "overall_pct": 38.0,
+    "hits": "38/100",
+    "text_pct": 46.8,
+    "icon_pct": 23.7,
+    "p50_ms": 706.1,
+    "vram_gb": 70.83
   }
 }

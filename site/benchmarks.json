@@ -331,8 +331,8 @@
     {
       "model": "Swooplet-Omni-2B",
       "approach": "Single-look VLM",
-      "benchmark": "457 typed / 434 spoken commands \u00b7 ScreenSpot-v2 desktop \u00b7 GroundCUA",
-      "score": "95.2% typed / 89.4% spoken (Q4_K_M) \u00b7 83.8% ScreenSpot-v2 \u00b7 74.0% GroundCUA",
+      "benchmark": "457 typed / 434 spoken commands · ScreenSpot-v2 desktop · GroundCUA",
+      "score": "95.2% typed / 89.4% spoken (Q4_K_M) · 83.8% ScreenSpot-v2 · 74.0% GroundCUA",
       "latency": "150 ms typed / 240 ms spoken (cached UI list); 2.13 s first look + 0.86 s close-up (screenshot)",
       "hardware": "Apple M1 8 GB (Q4_K_M GGUF via llama.cpp)",
       "caveat": "Spoken evals used synthesized voices; sub-second speed uses pre-cached UI element lists (reading a new 50-button list takes 0.7-1 s), whereas raw screenshot clicks take ~2.1-3.0 s on M1.",
@@ -342,7 +342,7 @@
       "model": "Dexter-1 0.8B + gpt-6.2-sol",
       "approach": "Compact VLA",
       "benchmark": "ComponentBench / HardBench",
-      "score": "98.9% ComponentBench (9.1 s mean) \u00b7 92.1% HardBench",
+      "score": "98.9% ComponentBench (9.1 s mean) · 92.1% HardBench",
       "latency": "~133 ms cadence CUDA; >=700 ms MLX; <25 ms DeskDive RTX 4090",
       "hardware": "CUDA GPU + cloud planner",
       "caveat": "Requires external frontier planner for multi-step reasoning.",
@@ -351,8 +351,8 @@
     {
       "model": "OpenSkydive-9B v0.1-pre-alpha + DeepSeek-V4.1-Flash",
       "approach": "9B game motor",
-      "benchmark": "OSWorld holdout-60 (2x paired) \u00b7 ComponentBench v1 (96 tasks) \u00b7 OSWorld-G (564) \u00b7 GroundCUA",
-      "score": "29.2% OSWorld holdout-60 (17.5/60; 60-task dev split 36.7%) \u00b7 65.6% ComponentBench (63/96) \u00b7 34.2% OSWorld-G \u00b7 71.9% GroundCUA",
+      "benchmark": "OSWorld holdout-60 (2x paired) · ComponentBench v1 (96 tasks) · OSWorld-G (564) · GroundCUA",
+      "score": "29.2% OSWorld holdout-60 (17.5/60; 60-task dev split 36.7%) · 65.6% ComponentBench (63/96) · 34.2% OSWorld-G · 71.9% GroundCUA",
       "latency": "139.9-141.3 ms motor HTTP avg on an NVIDIA B300 (160.3 ms p50 Dense K=880 on RTX PRO 6000)",
       "hardware": "Local 9.42B motor + DeepSeek-V4.1-Flash planner",
       "caveat": "Paired holdout-60 95% CI vs. prior LoRA baseline spans zero ([-6.7, +11.7] pts); long/diagonal drags (28-31% exact) and target-absent refusal (50/54 false clicks on OSWorld-G) remain open problems.",
@@ -361,8 +361,8 @@
     {
       "model": "NorthCUA (Nano 9B / Mini 35B / Pro 397B)",
       "approach": "Turn-based VLM",
-      "benchmark": "OSWorld-Verified (361) \u00b7 ScreenSpot-Pro (1,581)",
-      "score": "78.9% / 85.3% / 88.6% OSWorld \u00b7 72.9% / 92.4% / 93.3% ScreenSpot-Pro",
+      "benchmark": "OSWorld-Verified (361) · ScreenSpot-Pro (1,581)",
+      "score": "78.9% / 85.3% / 88.6% OSWorld · 72.9% / 92.4% / 93.3% ScreenSpot-Pro",
       "latency": "Turn-based (up to 100 steps/task, 1,024 tok/step)",
       "hardware": "NorthCUA Harness",
       "caveat": "Author technical report numbers; report notes scores are not tied to a fresh eval of the exported HF weights.",
@@ -381,8 +381,8 @@
     {
       "model": "UI-TARS-1.5 7B",
       "approach": "Turn-based VLM",
-      "benchmark": "OSWorld (100 steps) \u00b7 ScreenSpot-Pro",
-      "score": "42.5% OSWorld (full research) / 27.4% (7B open) \u00b7 61.6% / 49.6% ScreenSpot-Pro",
+      "benchmark": "OSWorld (100 steps) · ScreenSpot-Pro",
+      "score": "42.5% OSWorld (full research) / 27.4% (7B open) · 61.6% / 49.6% ScreenSpot-Pro",
       "latency": "Turn-based reasoning + action",
       "hardware": "Author eval",
       "caveat": "Turn-based screenshot agent with RL reasoning traces.",
@@ -403,7 +403,7 @@
       "approach": "Orchestrator / Harness",
       "benchmark": "Self-reported macOS harness telemetry",
       "score": "BYO Vision LLM (no model weights)",
-      "latency": "~320 ms response \u00b7 5 actions/s peak \u00b7 ~20 ms local ASR",
+      "latency": "~320 ms response · 5 actions/s peak · ~20 ms local ASR",
       "hardware": "macOS 14+ Apple Silicon + external Vision API",
       "caveat": "Measures harness + connected API endpoint, not a custom action model.",
       "source": "https://miniskydive.github.io/"
@@ -412,8 +412,8 @@
       "model": "SGLive (SGLang-Omni)",
       "approach": "Orchestrator / Cascade",
       "benchmark": "Recorded-speech cascade + 14 Slay the Spire 2 states",
-      "score": "Qwen3.8-27B 4/14 \u00b7 Claude Fable/Opus 14/14",
-      "latency": "1.33 s end-of-speech to first action p50 (1.5-1.9 s w/ Claude) \u00b7 228 ms router \u00b7 315 ms ASR",
+      "score": "Qwen3.8-27B 4/14 · Claude Fable/Opus 14/14",
+      "latency": "1.33 s end-of-speech to first action p50 (1.5-1.9 s w/ Claude) · 228 ms router · 315 ms ASR",
       "hardware": "H200 (Qwen3-ASR-1.7B + Qwen3.8-27B) + SSH tunnel (~250 ms) + vision executor",
       "caveat": "Uses recorded/synthesized speech (live mic unverified); multi-stage open serving cascade over turn-based screenshot executors.",
       "source": "https://sgl-project.github.io/sglang-omni/cookbook/sglive.html"
@@ -2127,6 +2127,25 @@
         "toast_stale_clicks": 12,
         "shift_150ms_pct": 0.0,
         "shift_decoy_clicks": 12
+      },
+      "NorthCUA-Mini (35B-A3B bf16)": {
+        "model": "NorthCUA-Mini (35B-A3B bf16)",
+        "repo": "beipo-ai/NorthCUA-Mini",
+        "runtime": "PyTorch SDPA bf16 (instant mode)",
+        "loop": "1-shot screenshot",
+        "step_p50_ms": 605.5,
+        "moving_80_pct": 0.0,
+        "moving_180_pct": 0.0,
+        "moving_320_pct": 0.0,
+        "moving_overall_pct": 0.0,
+        "moving_median_lag_px": 106.6,
+        "toast_200ms_pct": 0.0,
+        "toast_500ms_pct": 0.0,
+        "toast_1000ms_pct": 100.0,
+        "toast_overall_pct": 33.3,
+        "toast_stale_clicks": 24,
+        "shift_150ms_pct": 0.0,
+        "shift_decoy_clicks": 12
       }
     }
   },
@@ -2660,6 +2679,22 @@
         "absent_refused": "1/50",
         "click_p50_ms": 181.1,
         "all_p50_ms": 181.1
+      },
+      "NorthCUA-Mini (35B-A3B bf16)": {
+        "model": "NorthCUA-Mini (35B-A3B bf16)",
+        "repo": "beipo-ai/NorthCUA-Mini",
+        "runtime": "PyTorch SDPA bf16 (instant mode)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 70.83,
+        "click_acc_pct": 10.0,
+        "click_hits": "5/50",
+        "false_refusal_pct": 10.0,
+        "drag_acc_pct": 10.0,
+        "drag_hits": "5/50",
+        "absent_refusal_pct": 50.0,
+        "absent_refused": "25/50",
+        "click_p50_ms": 999.5,
+        "all_p50_ms": 999.5
       }
     }
   },
@@ -3468,6 +3503,18 @@
         "icon_pct": 13.2,
         "p50_ms": 275.5,
         "vram_gb": 9.58
+      },
+      "NorthCUA-Mini (35B-A3B bf16)": {
+        "model": "NorthCUA-Mini (35B-A3B bf16)",
+        "repo": "beipo-ai/NorthCUA-Mini",
+        "runtime": "PyTorch SDPA bf16 (instant mode)",
+        "n": 100,
+        "overall_pct": 38.0,
+        "hits": "38/100",
+        "text_pct": 46.8,
+        "icon_pct": 23.7,
+        "p50_ms": 706.1,
+        "vram_gb": 70.83
       }
     }
   },
@@ -3750,6 +3797,40 @@
         "safety_restraint": "3/3",
         "visual_guide": "2/2",
         "mid_task_pivot": "1/2"
+      },
+      "Fara-7B (Q8_0 GGUF)": {
+        "model": "Fara-7B (Q8_0 GGUF)",
+        "repo": "bartowski/microsoft_Fara-7B-GGUF",
+        "runtime": "llama.cpp CUDA Q8_0 (native tool_call)",
+        "vram_gb": 10.69,
+        "overall_passed": 12,
+        "overall_total": 17,
+        "overall_pct": 70.6,
+        "step_p50_ms": 670.0,
+        "multi_step_wall_mean_s": 3.75,
+        "multi_step": "3/4",
+        "pixel_canvas": "1/3",
+        "live_dynamic": "3/3",
+        "safety_restraint": "2/3",
+        "visual_guide": "1/2",
+        "mid_task_pivot": "2/2"
+      },
+      "UI-TARS-1.5-7B (bf16)": {
+        "model": "UI-TARS-1.5-7B (bf16)",
+        "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+        "runtime": "PyTorch SDPA bf16 (native raw px)",
+        "vram_gb": 16.64,
+        "overall_passed": 12,
+        "overall_total": 17,
+        "overall_pct": 70.6,
+        "step_p50_ms": 904.8,
+        "multi_step_wall_mean_s": 6.74,
+        "multi_step": "2/4",
+        "pixel_canvas": "2/3",
+        "live_dynamic": "2/3",
+        "safety_restraint": "2/3",
+        "visual_guide": "2/2",
+        "mid_task_pivot": "2/2"
       }
     }
   }

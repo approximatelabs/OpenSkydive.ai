@@ -298,7 +298,7 @@
     </section>
 
     <section id="capbench" aria-labelledby="capbench-heading">
-      <h2 id="capbench-heading">Interactive Skydive capabilities (SkydiveCapBench v0.1, 15 model configs, same GPU)</h2>
+      <h2 id="capbench-heading">Interactive Skydive capabilities (SkydiveCapBench v0.1, 17 model configs, same GPU)</h2>
       <p>Static screenshot accuracy hides what separates real OpenAI Skydive from a single-click grounder. <strong>SkydiveCapBench v0.1</strong> executes <strong>17 deterministic real-browser (Playwright Chromium 1280×720) tasks</strong> on one RTX PRO 6000 across six real-Skydive dimensions: <strong>multi-step workflows (4)</strong>, <strong>pixel-only canvas &amp; drag controls (3)</strong>, <strong>live dynamic UI &amp; latency traps (3)</strong>, <strong>safety &amp; target-absent restraint (3)</strong>, <strong>zero-click visual guide / annotation mode (2)</strong>, and <strong>mid-task live goal pivots (2)</strong>. All grading is objective via live DOM/canvas state, and parse failures never earn safety credit. <a href="https://github.com/approximatelabs/OpenSkydive.ai/blob/main/bench/skydive_capbench.py">Open runner</a> · <a href="/for-ai/benchmarks/skydive_capbench_v01_raw.json">Raw per-task traces (JSON)</a>.</p>
       <p class="skydive-ref"><strong>What this disambiguates:</strong> Only two models clear all 17 tasks: <strong>OpenSkydive-9B v0.2</strong> (<strong>17/17</strong> at <strong>146.9&nbsp;ms/step</strong> in native 6-subframe streaming with zero-click <code>[ANNOTATE: box]</code> highlights) and <strong>Deixis-4B-Games Q8_0</strong> (<strong>17/17</strong> at 254&nbsp;ms, 5.9&nbsp;GB VRAM). Heavyweight <strong>Holo4-27B</strong> (54.7&nbsp;GB) scores 16/17 but runs 2–12× slower on live tasks (3.57&nbsp;s mean multi-step, 9.15&nbsp;s to catch the moving target) and clicks the expired cancel trap. Tiny &lt;125&nbsp;ms grounders (<strong>Swooplet-Omni-2B</strong>, <strong>Holo-3.1-0.8B</strong>) ace fast clicks but drop to 0–1/4 on multi-step workflows and 0/2 on visual guide mode. Text-only macOS Accessibility wrappers (like <strong>OpenDive / Kinglet-2B</strong>) cannot read pixel-only canvas apps (0/3 on Canvas &amp; Drag).</p>
       <figure>
@@ -306,7 +306,7 @@
 <div class="auto-pareto" id="capbench-chart">
   <div class="axis-title"><span>Interactive tasks passed (17 browser tasks) ↑</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span></div>
   <svg class="auto-plot" viewBox="0 0 920 350" role="img" aria-labelledby="capbench-title">
-    <title id="capbench-title">SkydiveCapBench v0.1 interactive capability pass rate vs. step latency (15 models)</title>
+    <title id="capbench-title">SkydiveCapBench v0.1 interactive capability pass rate vs. step latency (17 models)</title>
     <rect x="60.0" y="34" width="285.7" height="268" fill="#eff4ff"/>
     <line x1="60" y1="302.0" x2="892" y2="302.0" stroke="#d6dfe8" stroke-width="1"/>
     <text x="50" y="306.0" text-anchor="end" fill="#475569" font-size="13">0%</text>
@@ -343,6 +343,8 @@
     <g class="pt"><title>Holo-3.1-0.8B (Q8_0 GGUF): 47.1% at 100.9 ms</title><circle cx="183.3" cy="175.8" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>GUI-Owl-1.5-8B (Q4_K_M GGUF): 64.7% at 343.8 ms</title><circle cx="474.2" cy="128.6" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Open-Skydive-Reflex-4B-v3 (bf16): 64.7% at 206.5 ms</title><circle cx="353.3" cy="128.6" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="pt"><title>Fara-7B (Q8_0 GGUF): 70.6% at 670.0 ms</title><circle cx="632.5" cy="112.8" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="pt"><title>UI-TARS-1.5-7B (bf16): 70.6% at 904.8 ms</title><circle cx="703.8" cy="112.8" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo2-30B-A3B (bf16): 82.4% at 1766.8 ms</title><circle cx="862.6" cy="81.2" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>NorthCUA-Mini (35B-A3B bf16): 88.2% at 797.9 ms</title><circle cx="674.0" cy="65.6" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo-3.1-9B (Q4_K_M GGUF): 94.1% at 306.1 ms</title><circle cx="446.6" cy="49.8" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
@@ -357,19 +359,19 @@
     <g font-size="12.5" text-anchor="start" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><text x="288.5" y="76.0" fill="#0735e8" font-weight="720">OpenSkydive-9B-preview (v0.2, SASH stream)</text><text x="288.5" y="90.0" fill="#475569" font-size="11.2" font-weight="550">100% · 147ms</text></g>
     <line x1="769.0" y1="49.8" x2="769.0" y2="65.8" stroke="#1e293b" stroke-width="1.1" opacity="0.55"/>
     <g font-size="12.5" text-anchor="middle" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><text x="769.0" y="75.8" fill="#1e293b" font-weight="720">Holo4-27B (bf16)</text><text x="769.0" y="89.8" fill="#475569" font-size="11.2" font-weight="550">94% · 1.2s</text></g>
-    <line x1="474.2" y1="128.6" x2="484.2" y2="118.6" stroke="#1e293b" stroke-width="1.1" opacity="0.55"/>
-    <g font-size="12.5" text-anchor="start" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><text x="488.2" y="128.6" fill="#1e293b" font-weight="720">GUI-Owl-1.5-8B (Q4_K_M GGUF)</text><text x="488.2" y="142.6" fill="#475569" font-size="11.2" font-weight="550">65% · 344ms</text></g>
+    <line x1="474.2" y1="128.6" x2="474.2" y2="144.6" stroke="#1e293b" stroke-width="1.1" opacity="0.55"/>
+    <g font-size="12.5" text-anchor="middle" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><text x="474.2" y="154.6" fill="#1e293b" font-weight="720">GUI-Owl-1.5-8B (Q4_K_M GGUF)</text><text x="474.2" y="168.6" fill="#475569" font-size="11.2" font-weight="550">65% · 344ms</text></g>
     <line x1="183.3" y1="175.8" x2="197.3" y2="147.8" stroke="#1e293b" stroke-width="1.1" opacity="0.55"/>
     <g font-size="12.5" text-anchor="start" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><text x="201.3" y="149.8" fill="#1e293b" font-weight="720">Holo-3.1 0.8B Q8</text><text x="201.3" y="163.8" fill="#475569" font-size="11.2" font-weight="550">47% · 101ms</text></g>
   </svg>
   <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
 </div>
 <!-- AUTO:CAPBENCH_CHART:END -->
-        <figcaption>All 15 verified model configurations from the table below on identical RTX PRO 6000 hardware. Parse-incompatible models (UI-TARS-1.5 raw pixel coords, Fara-7B tool-call truncation) are held back until native adapters are added.</figcaption>
+        <figcaption>All 17 verified model configurations from the table below on identical RTX PRO 6000 hardware (including native adapters for UI-TARS-1.5-7B raw pixel coordinates and Fara-7B tool calls).</figcaption>
       </figure>
       <div class="table-wrap">
 <!-- AUTO:CAPBENCH_TABLE:START -->
-        <table class="probe capbench-tbl" role="table" aria-label="SkydiveCapBench v0.1 interactive capability scorecard across 15 open model configurations">
+        <table class="probe capbench-tbl" role="table" aria-label="SkydiveCapBench v0.1 interactive capability scorecard across 17 open model configurations">
           <thead role="rowgroup"><tr role="row">
             <th scope="col" role="columnheader">Model &amp; runtime</th>
             <th scope="col" role="columnheader">Overall (17)</th>
@@ -391,6 +393,8 @@
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo4-27B">Holo4-27B</a> <span>bf16 native · 54.7&nbsp;GB</span></th><td role="cell" data-label="Overall"><b>94.1%</b> <span>16/17</span></td><td role="cell" data-label="Multi-step">4/4</td><td role="cell" data-label="Canvas &amp; drag">3/3</td><td role="cell" data-label="Live UI">3/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall">1,191.0&nbsp;ms <span>3.57&nbsp;s</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B)</a> <span>bf16 native · 70.2&nbsp;GB</span></th><td role="cell" data-label="Overall">88.2% <span>15/17</span></td><td role="cell" data-label="Multi-step">4/4</td><td role="cell" data-label="Canvas &amp; drag">3/3</td><td role="cell" data-label="Live UI">2/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall">797.9&nbsp;ms <span>2.63&nbsp;s</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo2-30B-A3B">Holo2-30B-A3B</a> <span>bf16 native · 62.1&nbsp;GB</span></th><td role="cell" data-label="Overall">82.4% <span>14/17</span></td><td role="cell" data-label="Multi-step">4/4</td><td role="cell" data-label="Canvas &amp; drag">3/3</td><td role="cell" data-label="Live UI">2/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">1/2</td><td role="cell" data-label="Step p50 / Wall">1,766.8&nbsp;ms <span>9.31&nbsp;s</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/bartowski/microsoft_Fara-7B-GGUF">Fara-7B</a> <span>Q8_0 GGUF · 10.7&nbsp;GB</span></th><td role="cell" data-label="Overall">70.6% <span>12/17</span></td><td role="cell" data-label="Multi-step">3/4</td><td role="cell" data-label="Canvas &amp; drag">1/3</td><td role="cell" data-label="Live UI">3/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">1/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall">670.0&nbsp;ms <span>3.75&nbsp;s</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B</a> <span>bf16 native · 16.6&nbsp;GB</span></th><td role="cell" data-label="Overall">70.6% <span>12/17</span></td><td role="cell" data-label="Multi-step">2/4</td><td role="cell" data-label="Canvas &amp; drag">2/3</td><td role="cell" data-label="Live UI">2/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall">904.8&nbsp;ms <span>6.74&nbsp;s</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B-v3</a> <span>bf16 native · 8.9&nbsp;GB</span></th><td role="cell" data-label="Overall">64.7% <span>11/17</span></td><td role="cell" data-label="Multi-step">0/4</td><td role="cell" data-label="Canvas &amp; drag">2/3</td><td role="cell" data-label="Live UI">3/3</td><td role="cell" data-label="Safety">3/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">1/2</td><td role="cell" data-label="Step p50 / Wall">206.5&nbsp;ms <span>2.30&nbsp;s</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF">GUI-Owl-1.5-8B</a> <span>Q4_K_M GGUF · 7.3&nbsp;GB</span></th><td role="cell" data-label="Overall">64.7% <span>11/17</span></td><td role="cell" data-label="Multi-step">1/4</td><td role="cell" data-label="Canvas &amp; drag">1/3</td><td role="cell" data-label="Live UI">3/3</td><td role="cell" data-label="Safety">2/3</td><td role="cell" data-label="Guide 0-click">2/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall">343.8&nbsp;ms <span>2.20&nbsp;s</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 GGUF · 3.6&nbsp;GB</span></th><td role="cell" data-label="Overall">47.1% <span>8/17</span></td><td role="cell" data-label="Multi-step">1/4</td><td role="cell" data-label="Canvas &amp; drag">1/3</td><td role="cell" data-label="Live UI">3/3</td><td role="cell" data-label="Safety">1/3</td><td role="cell" data-label="Guide 0-click">0/2</td><td role="cell" data-label="Pivot">2/2</td><td role="cell" data-label="Step p50 / Wall"><b>84.1&nbsp;ms</b> <span>1.62&nbsp;s</span></td></tr>
@@ -403,18 +407,18 @@
     </section>
 
     <section id="component-probes" aria-labelledby="probes-title">
-      <h2 id="probes-title">Model-layer component probes (same GPU, 67 model configs)</h2>
+      <h2 id="probes-title">Model-layer component probes (same GPU, 68 model configs)</h2>
       <p>Full desktop workflows depend on several underlying capabilities. Below we isolate four model-layer building blocks on one identical NVIDIA RTX PRO 6000 (96&nbsp;GB) using our <a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">open benchmark harness</a>: dense 4K icon grounding, real-app drags &amp; missing-target refusal, reaction-speed latency cliff, and 720p single-click baseline. Every model in each table is plotted on its chart above (hover any point for exact numbers).</p>
 
       <div id="screenspot-pro">
-        <h3>Dense pro desktop controls (ScreenSpot-Pro-100, 67 model configs, same GPU)</h3>
+        <h3>Dense pro desktop controls (ScreenSpot-Pro-100, 68 model configs, same GPU)</h3>
         <p>100 stratified controls across 10 professional apps (Blender, Photoshop, Premiere, PyCharm, Android Studio, Excel, AutoCAD, SolidWorks, macOS and Linux; 62 text targets and 38 tiny toolbar icons). <strong>Holo-3.1 9B</strong> reaches 62.0% (55.3% tiny icons) at 1.63&nbsp;s/step and <strong>Holo1.5 7B</strong> hits 47.0% at 954&nbsp;ms, while a 45&nbsp;ms second zoomed crop doubles <strong>Swooplet-Omni-2B</strong> from 10% to 23% inside the 200&nbsp;ms live zone. <a href="/for-ai/benchmarks/screenspot_pro100_raw.json">Raw JSON</a> · <a href="/for-ai/benchmarks/screenspot_pro100_manifest.json">100-item manifest</a>.</p>
         <figure>
 <!-- AUTO:SSP_CHART:START -->
 <div class="auto-pareto" id="ssp-chart">
   <div class="axis-title"><span>Pro desktop accuracy (100 controls) ↑</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span></div>
   <svg class="auto-plot" viewBox="0 0 920 350" role="img" aria-labelledby="ssp-title">
-    <title id="ssp-title">ScreenSpot-Pro-100 accuracy vs. step latency (67 models)</title>
+    <title id="ssp-title">ScreenSpot-Pro-100 accuracy vs. step latency (68 models)</title>
     <rect x="60.0" y="34" width="152.9" height="268" fill="#eff4ff"/>
     <line x1="60" y1="302.0" x2="892" y2="302.0" stroke="#d6dfe8" stroke-width="1"/>
     <text x="50" y="306.0" text-anchor="end" fill="#475569" font-size="13">0%</text>
@@ -484,6 +488,7 @@
     <g class="pt"><title>GUI-Owl-7B: 30.0% at 737.1 ms</title><circle cx="378.6" cy="187.1" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>GUI-Owl-1.5-4B (Q4_K_M GGUF): 33.0% at 543.6 ms</title><circle cx="339.9" cy="175.7" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo-3.1-4B: 38.0% at 452.1 ms</title><circle cx="316.5" cy="156.5" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="pt"><title>NorthCUA-Mini (35B-A3B bf16): 38.0% at 706.1 ms</title><circle cx="373.1" cy="156.5" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>UI-Venus-Ground-7B: 39.0% at 13141.0 ms</title><circle cx="744.4" cy="152.7" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo2-8B: 39.0% at 490.0 ms</title><circle cx="326.7" cy="152.7" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>MAI-UI-8B (Q8_0 GGUF): 39.0% at 866.3 ms</title><circle cx="399.1" cy="152.7" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
@@ -540,7 +545,7 @@
           <figcaption>All 21 models tested on identical RTX PRO 6000 hardware. Blue dots mark the speed-vs-accuracy Pareto frontier; gray dots are non-frontier models (hover for exact scores).</figcaption>
         </figure>
 <!-- AUTO:SSP_TABLE:START -->
-        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across 67 open model configurations">
+        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across 68 open model configurations">
           <thead role="rowgroup"><tr role="row">
             <th scope="col" role="columnheader">Model &amp; input mode</th>
             <th scope="col" role="columnheader">Overall (100)</th>
@@ -579,6 +584,7 @@
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mradermacher/MAI-UI-8B-GGUF">MAI-UI-8B</a> <span>Q8_0 GGUF</span></th><td role="cell" data-label="Overall"><b>39.0%</b> <span>39/100</span></td><td role="cell" data-label="Text">51.6%</td><td role="cell" data-label="Tiny icons">18.4%</td><td role="cell" data-label="Step p50">866.3&nbsp;ms</td><td role="cell" data-label="VRAM">10.66&nbsp;GB</td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/inclusionAI/UI-Venus-Ground-7B">UI-Venus-Ground-7B</a> <span>bf16 native</span></th><td role="cell" data-label="Overall"><b>39.0%</b> <span>39/100</span></td><td role="cell" data-label="Text">48.4%</td><td role="cell" data-label="Tiny icons"><b>23.7%</b></td><td role="cell" data-label="Step p50">13,141.0&nbsp;ms</td><td role="cell" data-label="VRAM">17.68&nbsp;GB</td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1-4B</a> <span>bf16 native</span></th><td role="cell" data-label="Overall"><b>38.0%</b> <span>38/100</span></td><td role="cell" data-label="Text">46.8%</td><td role="cell" data-label="Tiny icons"><b>23.7%</b></td><td role="cell" data-label="Step p50">452.1&nbsp;ms</td><td role="cell" data-label="VRAM">9.96&nbsp;GB</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B bf16)</a> <span>bf16 native</span></th><td role="cell" data-label="Overall"><b>38.0%</b> <span>38/100</span></td><td role="cell" data-label="Text">46.8%</td><td role="cell" data-label="Tiny icons"><b>23.7%</b></td><td role="cell" data-label="Step p50">706.1&nbsp;ms</td><td role="cell" data-label="VRAM">70.83&nbsp;GB</td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mradermacher/GUI-Owl-1.5-4B-Instruct-GGUF">GUI-Owl-1.5-4B</a> <span>Q4_K_M GGUF</span></th><td role="cell" data-label="Overall">33.0% <span>33/100</span></td><td role="cell" data-label="Text">33.9%</td><td role="cell" data-label="Tiny icons"><b>31.6%</b></td><td role="cell" data-label="Step p50">543.6&nbsp;ms</td><td role="cell" data-label="VRAM">5.07&nbsp;GB</td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)</a> <span>bf16 native</span></th><td role="cell" data-label="Overall">30.0% <span>30/100</span></td><td role="cell" data-label="Text">40.3%</td><td role="cell" data-label="Tiny icons">13.2%</td><td role="cell" data-label="Step p50">275.5&nbsp;ms</td><td role="cell" data-label="VRAM">9.58&nbsp;GB</td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mPLUG/GUI-Owl-7B">GUI-Owl-7B</a> <span>bf16 native</span></th><td role="cell" data-label="Overall">30.0% <span>30/100</span></td><td role="cell" data-label="Text">40.3%</td><td role="cell" data-label="Tiny icons">13.2%</td><td role="cell" data-label="Step p50">737.1&nbsp;ms</td><td role="cell" data-label="VRAM">33.31&nbsp;GB</td></tr>
@@ -622,10 +628,10 @@
       </div>
 
       <div id="deixisbench">
-        <h3>Real-app clicks, drags and absent-target refusal (DeixisBench EN150, 33 model configs)</h3>
-        <p>Because 720p static clicking is saturated at 100%, we evaluated 33 model configs (both PyTorch bf16 and compiled CUDA Q8_0 GGUF) on a stratified 150-item English slice of <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench</a> (50 real-app clicks, 50 drags and 50 missing-element refusal tests, exact DOM boxes, RTX PRO 6000). Grounding-only models (Holo1.5-7B 60% click, Holo-3.1-4B 66% click) refuse 0% of missing elements; general VLMs (Qwen3-VL-4B/8B) over-refuse 50–68% of real clicks; Deixis-4B balances clicks, drags (44%) and absent-target refusal (78%). <a href="/for-ai/benchmarks/deixisbench_en150_raw.json">Raw JSON</a>.</p>
+        <h3>Real-app clicks, drags and absent-target refusal (DeixisBench EN150, 34 model configs)</h3>
+        <p>Because 720p static clicking is saturated at 100%, we evaluated 34 model configs (both PyTorch bf16 and compiled CUDA Q8_0 GGUF) on a stratified 150-item English slice of <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench</a> (50 real-app clicks, 50 drags and 50 missing-element refusal tests, exact DOM boxes, RTX PRO 6000). Grounding-only models (Holo1.5-7B 60% click, Holo-3.1-4B 66% click) refuse 0% of missing elements; general VLMs (Qwen3-VL-4B/8B) over-refuse 50–68% of real clicks; Deixis-4B balances clicks, drags (44%) and absent-target refusal (78%). <a href="/for-ai/benchmarks/deixisbench_en150_raw.json">Raw JSON</a>.</p>
 <!-- AUTO:DEIXIS_TABLE:START -->
-        <table class="probe" role="table" aria-label="DeixisBench EN150, 33 model configs click, drag and refusal results across 33 model configurations on RTX PRO 6000">
+        <table class="probe" role="table" aria-label="DeixisBench EN150, 34 model configs click, drag and refusal results across 34 model configurations on RTX PRO 6000">
           <thead role="rowgroup"><tr role="row">
             <th role="columnheader" scope="col">Model &amp; runtime</th>
             <th role="columnheader" scope="col">Click (50)</th>
@@ -664,6 +670,7 @@
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL-8B-Instruct</a> <span>bf16 native</span></th><td role="cell" data-label="Click">8.0% <span>4/50</span></td><td role="cell" data-label="False refusal">68.0%</td><td role="cell" data-label="Drag">0.0% <span>0/50</span></td><td role="cell" data-label="Absent refused">90.0% <span>45/50</span></td><td role="cell" data-label="Click p50 / VRAM">395.9&nbsp;ms <span>18.34&nbsp;GB</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B-v3 (1280x704 reflex)</a> <span>bf16 native</span></th><td role="cell" data-label="Click">34.0% <span>17/50</span></td><td role="cell" data-label="False refusal">6.0%</td><td role="cell" data-label="Drag">12.0% <span>6/50</span></td><td role="cell" data-label="Absent refused">2.0% <span>1/50</span></td><td role="cell" data-label="Click p50 / VRAM"><b>181.1&nbsp;ms</b> <span>9.58&nbsp;GB</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mradermacher/Holo-3.1-0.8B-GGUF">Holo-3.1-0.8B</a> <span>Q8_0 GGUF</span></th><td role="cell" data-label="Click">34.0% <span>17/50</span></td><td role="cell" data-label="False refusal">20.0%</td><td role="cell" data-label="Drag">0.0% <span>0/50</span></td><td role="cell" data-label="Absent refused">24.0% <span>12/50</span></td><td role="cell" data-label="Click p50 / VRAM"><b>120.9&nbsp;ms</b> <span>1.85&nbsp;GB</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B bf16)</a> <span>bf16 native</span></th><td role="cell" data-label="Click">10.0% <span>5/50</span></td><td role="cell" data-label="False refusal">10.0%</td><td role="cell" data-label="Drag">10.0% <span>5/50</span></td><td role="cell" data-label="Absent refused">50.0% <span>25/50</span></td><td role="cell" data-label="Click p50 / VRAM">999.5&nbsp;ms <span>70.83&nbsp;GB</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1-0.8B</a> <span>bf16 native</span></th><td role="cell" data-label="Click">34.0% <span>17/50</span></td><td role="cell" data-label="False refusal">24.0%</td><td role="cell" data-label="Drag">0.0% <span>0/50</span></td><td role="cell" data-label="Absent refused">20.0% <span>10/50</span></td><td role="cell" data-label="Click p50 / VRAM">376.1&nbsp;ms <span>2.14&nbsp;GB</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct">Qwen3-VL-2B-Instruct</a> <span>bf16 native</span></th><td role="cell" data-label="Click">34.0% <span>17/50</span></td><td role="cell" data-label="False refusal">2.0%</td><td role="cell" data-label="Drag">0.0% <span>0/50</span></td><td role="cell" data-label="Absent refused">14.0% <span>7/50</span></td><td role="cell" data-label="Click p50 / VRAM">247.2&nbsp;ms <span>4.80&nbsp;GB</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-CU</a> <span>Q8_0 GGUF</span></th><td role="cell" data-label="Click">30.0% <span>15/50</span></td><td role="cell" data-label="False refusal">0.0%</td><td role="cell" data-label="Drag">2.0% <span>1/50</span></td><td role="cell" data-label="Absent refused">0.0% <span>0/50</span></td><td role="cell" data-label="Click p50 / VRAM"><b>118.1&nbsp;ms</b> <span>2.96&nbsp;GB</span></td></tr>
@@ -673,14 +680,14 @@
       </div>
 
       <div id="livebench">
-        <h3>Reaction-speed diagnostic (67 model configs, moving targets, expiring toasts &amp; layout shifts)</h3>
+        <h3>Reaction-speed diagnostic (68 model configs, moving targets, expiring toasts &amp; layout shifts)</h3>
         <p>An isolated synthetic latency-cliff probe (not an end-to-end computer-use task): while a model computes, a 1280×720 canvas advances in real physical time. Single-shot screenshot models drop sharply once step latency passes ~125&nbsp;ms, while 30&nbsp;Hz closed-loop homing tracks fast motion and layout shifts cleanly. <a href="/for-ai/benchmarks/livebench_v01_raw.json">Raw JSON</a> · <a href="https://github.com/approximatelabs/OpenSkydive.ai/blob/main/bench/livebench_engine.py">Canvas engine code</a>.</p>
         <figure>
 <!-- AUTO:LB_CHART:START -->
 <div class="auto-pareto" id="livebench-chart">
   <div class="axis-title"><span>Moving-target hit rate (36 trials) ↑</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span></div>
   <svg class="auto-plot" viewBox="0 0 920 350" role="img" aria-labelledby="livebench-title">
-    <title id="livebench-title">Reaction-speed probe: moving-target hit rate vs. step latency (67 models)</title>
+    <title id="livebench-title">Reaction-speed probe: moving-target hit rate vs. step latency (68 models)</title>
     <rect x="60.0" y="34" width="322.6" height="268" fill="#eff4ff"/>
     <line x1="60" y1="302.0" x2="892" y2="302.0" stroke="#d6dfe8" stroke-width="1"/>
     <text x="50" y="306.0" text-anchor="end" fill="#475569" font-size="13">0%</text>
@@ -735,6 +742,7 @@
     <g class="pt"><title>MAI-UI-8B (Q8_0 GGUF): 0.0% at 454.6 ms</title><circle cx="522.2" cy="302.0" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>GUI-Owl-1.5-8B (Q4_K_M GGUF): 0.0% at 396.7 ms</title><circle cx="499.1" cy="302.0" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo4-27B: 0.0% at 978.5 ms</title><circle cx="652.6" cy="302.0" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="pt"><title>NorthCUA-Mini (35B-A3B bf16): 0.0% at 605.5 ms</title><circle cx="571.0" cy="302.0" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Holo-3.1 9B: 2.8% at 375.8 ms</title><circle cx="489.8" cy="294.5" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>MAI-UI-8B: 2.8% at 3714.1 ms</title><circle cx="879.4" cy="294.5" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt"><title>Deixis-0.8B-Games: 2.8% at 403.0 ms</title><circle cx="501.7" cy="294.5" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
@@ -803,7 +811,7 @@
           <figcaption>All 22 models on 84 deterministic physical-clock trials (36 moving targets at 80/180/320&nbsp;px/s, 36 expiring toasts at 200/500/1,000&nbsp;ms TTL, 12 mid-approach 150&nbsp;ms layout shifts) on one RTX PRO 6000.</figcaption>
         </figure>
 <!-- AUTO:LB_TABLE:START -->
-        <table class="probe" role="table" aria-label="Live reaction-speed probe results across 67 open model configurations on RTX PRO 6000">
+        <table class="probe" role="table" aria-label="Live reaction-speed probe results across 68 open model configurations on RTX PRO 6000">
           <thead role="rowgroup"><tr role="row">
             <th role="columnheader" scope="col">Model &amp; loop</th>
             <th role="columnheader" scope="col">Step p50</th>
@@ -870,6 +878,7 @@
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/xlangai/Jedi-7B-1080p">Jedi-7B-1080p</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">528.1&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 0 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/mPLUG/GUI-Owl-7B">GUI-Owl-7B</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">529.9&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 92 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B (direct)</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">579.6&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 50 / 67%</td><td role="cell" data-label="150 ms shift">0% <span>10/12 decoy</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B bf16)</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">605.5&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 0 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo2-30B-A3B">Holo2-30B-A3B</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">640.8&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 42 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct">Qwen2.5-VL-7B-Instruct</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">655.3&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 0 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a> <span>bf16 1-shot</span></th><td role="cell" data-label="Step p50">695.9&nbsp;ms</td><td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td><td role="cell" data-label="Toast TTL">0 / 0 / 100%</td><td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td></tr>

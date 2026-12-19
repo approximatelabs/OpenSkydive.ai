@@ -89,28 +89,10 @@
             <td role="cell" data-label="Notes">Upcoming duplex voice + labeled visual annotations checkpoint.</td>
           </tr>
           <tr role="row">
-            <th scope="row" role="rowheader"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B</a> <span>PyTorch bf16</span></th>
-            <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
-            <td role="cell" data-label="Status">Adapter update</td>
-            <td role="cell" data-label="Notes">Already on ScreenSpot-Pro-100, LiveBench and DeixisBench; adding raw 1280×720 pixel-coord adapter for CapBench.</td>
-          </tr>
-          <tr role="row">
-            <th scope="row" role="rowheader"><a href="https://huggingface.co/bartowski/microsoft_Fara-7B-GGUF">Fara-7B (Q8_0)</a> <span>llama.cpp CUDA</span></th>
-            <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
-            <td role="cell" data-label="Status">Adapter update</td>
-            <td role="cell" data-label="Notes">Already on ScreenSpot-Pro-100 and LiveBench; adding native <code>&lt;tool_call&gt;</code> parser with higher token limit for CapBench.</td>
-          </tr>
-          <tr role="row">
             <th scope="row" role="rowheader"><a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1-0.8B</a> <span>30 Hz motor</span></th>
             <td role="cell" data-label="Target suites">SkydiveCapBench v0.1</td>
             <td role="cell" data-label="Status">Planner pairing</td>
             <td role="cell" data-label="Notes">Already #1 on LiveBench (38.4 ms, 91.7% @ 320 px/s); bare mouse motor needs a paired planner for multi-step CapBench.</td>
-          </tr>
-          <tr role="row">
-            <th scope="row" role="rowheader"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B)</a> <span>PyTorch bf16</span></th>
-            <td role="cell" data-label="Target suites">720p, LiveBench, SSP-100, Deixis</td>
-            <td role="cell" data-label="Status">Queued re-run</td>
-            <td role="cell" data-label="Notes">Scored 15/17 on CapBench after <code>&lt;|im_end|&gt;</code> EOS fix; queued for remaining 4 suites.</td>
           </tr>
           <tr role="row">
             <th scope="row" role="rowheader">Skysurf <span>Upcoming open weights</span></th>
@@ -132,6 +114,24 @@
           <th scope="col" role="columnheader">Headline finding</th>
         </tr></thead>
         <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/bartowski/microsoft_Fara-7B-GGUF">Fara-7B (Q8_0)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">CapBench v0.1 (native tool_call)</td>
+            <td role="cell" data-label="Headline">12/17 (70.6%) CapBench @ 670 ms p50 (3.75 s multi-step wall, 10.7 GB VRAM; 3/4 multi-step, 3/3 dynamic, 2/2 pivot).</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B (bf16)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">CapBench v0.1 (native px)</td>
+            <td role="cell" data-label="Headline">12/17 (70.6%) CapBench @ 905 ms p50 (6.74 s multi-step wall, 16.6 GB VRAM; 2/3 canvas/drag, 2/2 guide, 2/2 pivot).</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/beipo-ai/NorthCUA-Mini">NorthCUA-Mini (35B-A3B)</a></th>
+            <td role="cell" data-label="Date">Dec 19, 2026</td>
+            <td role="cell" data-label="Suites">All 5 suites (instant mode)</td>
+            <td role="cell" data-label="Headline">18/19 (3.9 px) 720p, 38.0% SSP-100 @ 706 ms, 15/17 CapBench @ 798 ms, 50% Deixis absent refusal (70.8 GB VRAM).</td>
+          </tr>
           <tr role="row">
             <th scope="row" role="rowheader"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B-v3</a></th>
             <td role="cell" data-label="Date">Dec 19, 2026</td>
