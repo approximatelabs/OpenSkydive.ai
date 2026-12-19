@@ -1639,6 +1639,114 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based"
+    },
+    {
+      "id": "skydivekit",
+      "name": "SkydiveKit",
+      "layer": "app",
+      "category": "shells",
+      "creator": "weishuyue",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-15",
+      "summary": "Rust + Tauri computer-use shell inspired by OpenAI Skydive with interruptible actions, stale-screen checks, and a zero-key local playground.",
+      "links": {
+        "github": "https://github.com/weishuyue/SkydiveKit"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "line-voice-agent",
+      "name": "Line",
+      "layer": "app",
+      "category": "shells",
+      "creator": "PHANTOMTONYT",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows",
+        "Android"
+      ],
+      "date": "2026-12-15",
+      "summary": "Skydive-style voice computer-use agent for Windows and Android that opens, arranges, and operates apps from spoken commands.",
+      "links": {
+        "github": "https://github.com/PHANTOMTONYT/line"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "nexting-open-skydive",
+      "name": "open-skydive (Nexting-ai)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Nexting-ai",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-15",
+      "summary": "Native Swift macOS Skydive alternative with local OCR, voice control, and interruptible computer use (external agent support planned).",
+      "links": {
+        "github": "https://github.com/Nexting-ai/open-skydive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "skydrift",
+      "name": "Skydrift",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Heman10x-NGU",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-15",
+      "summary": "Python macOS shell pairing on-device Parakeet STT with fast decision models, foreground Drive mode, and Background mode across any subscription or API.",
+      "links": {
+        "github": "https://github.com/Heman10x-NGU/skydrift-openskydive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "piyusinha-open-skydive",
+      "name": "open-skydive-alternative (Piyusinha)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Piyusinha",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-15",
+      "summary": "macOS voice computer-use agent with on-device speech and a Freefall-style overlay that acts while you speak using ChatGPT, Claude, OpenRouter, or custom models.",
+      "links": {
+        "github": "https://github.com/Piyusinha/open-skydive-alternative"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
     }
   ],
   "user_experiences": [
@@ -1679,7 +1787,7 @@
       ],
       "feel": "Predictive speech-to-text triggers native OS accessibility clicks before your sentence finishes.",
       "cursor": "Fast native macOS UI actions.",
-      "hardware_cost": "Apple Silicon Mac; local 29M STT plus action model (Kinglet weights still unreleased).",
+      "hardware_cost": "Apple Silicon Mac; local 29M Earlybird STT plus public Kinglet-2B action model.",
       "works_on": "Native macOS menus, buttons, and accessibility-exposed apps.",
       "breaks_on": "Raw canvases, games, 3D viewports, and apps without accessibility trees."
     },
@@ -1688,13 +1796,13 @@
       "title": "Live gliding cursor (raw pixels)",
       "examples": [
         "Dexter-1 0.8B + planner",
-        "OpenSkydive-9B v0.1-pre-alpha"
+        "OpenSkydive-9B-preview (v0.2)"
       ],
       "feel": "Continuous closed-loop cursor motion at 5 to 30 Hz from raw pixels; can steer or stop mid-motion.",
       "cursor": "Foreground cursor moving continuously while a planner thinks asynchronously.",
       "hardware_cost": "NVIDIA GPU today (2.4 GB VRAM for Dexter-1; ~19.2 GB VRAM for OpenSkydive-9B + planner API). Developer preview, not a consumer app yet.",
-      "works_on": "Raw pixels, games (2048, Minecraft), continuous motion, and voice barge-in stop.",
-      "breaks_on": "Long reasoning without a planner; OpenSkydive-9B v0.1 still struggles on diagonal drags (0/3 live), tiny pro CAD icons, and absent-target refusal (92.6% false clicks)."
+      "works_on": "Raw pixels, continuous drags (v0.2 hit 81.7% CleanDrag and 17/17 CapBench), zero-click [ANNOTATE:] guidance, games (2048, Minecraft), and voice barge-in stop.",
+      "breaks_on": "Long reasoning without a planner; OpenSkydive-9B v0.2 still struggles on tiny high-res CAD icons without two-look cropping and cross-domain absent-target refusal on DeixisBench."
     },
     {
       "id": "background-hands-off",
