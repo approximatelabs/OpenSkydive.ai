@@ -1233,5 +1233,43 @@
     "toast_stale_clicks": 26,
     "shift_150ms_pct": 0.0,
     "shift_decoy_clicks": 12
+  },
+  "Open-Skydive-Reflex-4B-v3 (768x448 reflex)": {
+    "model": "Open-Skydive-Reflex-4B-v3 (768x448 reflex)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+    "runtime": "PyTorch SDPA bf16 (768x448)",
+    "loop": "1-shot screenshot",
+    "step_p50_ms": 146.5,
+    "moving_80_pct": 100.0,
+    "moving_180_pct": 41.7,
+    "moving_320_pct": 0.0,
+    "moving_overall_pct": 47.2,
+    "moving_median_lag_px": 27.4,
+    "toast_200ms_pct": 100.0,
+    "toast_500ms_pct": 100.0,
+    "toast_1000ms_pct": 100.0,
+    "toast_overall_pct": 100.0,
+    "toast_stale_clicks": 0,
+    "shift_150ms_pct": 0.0,
+    "shift_decoy_clicks": 12
+  },
+  "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)": {
+    "model": "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+    "runtime": "PyTorch SDPA bf16 (1920x1088)",
+    "loop": "1-shot screenshot",
+    "step_p50_ms": 274.4,
+    "moving_80_pct": 91.7,
+    "moving_180_pct": 0.0,
+    "moving_320_pct": 0.0,
+    "moving_overall_pct": 30.6,
+    "moving_median_lag_px": 50.7,
+    "toast_200ms_pct": 0.0,
+    "toast_500ms_pct": 100.0,
+    "toast_1000ms_pct": 100.0,
+    "toast_overall_pct": 66.7,
+    "toast_stale_clicks": 12,
+    "shift_150ms_pct": 0.0,
+    "shift_decoy_clicks": 12
   }
 }

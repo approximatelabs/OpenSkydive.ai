@@ -2089,6 +2089,44 @@
         "toast_stale_clicks": 26,
         "shift_150ms_pct": 0.0,
         "shift_decoy_clicks": 12
+      },
+      "Open-Skydive-Reflex-4B-v3 (768x448 reflex)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (768x448 reflex)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (768x448)",
+        "loop": "1-shot screenshot",
+        "step_p50_ms": 146.5,
+        "moving_80_pct": 100.0,
+        "moving_180_pct": 41.7,
+        "moving_320_pct": 0.0,
+        "moving_overall_pct": 47.2,
+        "moving_median_lag_px": 27.4,
+        "toast_200ms_pct": 100.0,
+        "toast_500ms_pct": 100.0,
+        "toast_1000ms_pct": 100.0,
+        "toast_overall_pct": 100.0,
+        "toast_stale_clicks": 0,
+        "shift_150ms_pct": 0.0,
+        "shift_decoy_clicks": 12
+      },
+      "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (1920x1088)",
+        "loop": "1-shot screenshot",
+        "step_p50_ms": 274.4,
+        "moving_80_pct": 91.7,
+        "moving_180_pct": 0.0,
+        "moving_320_pct": 0.0,
+        "moving_overall_pct": 30.6,
+        "moving_median_lag_px": 50.7,
+        "toast_200ms_pct": 0.0,
+        "toast_500ms_pct": 100.0,
+        "toast_1000ms_pct": 100.0,
+        "toast_overall_pct": 66.7,
+        "toast_stale_clicks": 12,
+        "shift_150ms_pct": 0.0,
+        "shift_decoy_clicks": 12
       }
     }
   },
@@ -2606,6 +2644,22 @@
         "absent_refused": "0/50",
         "click_p50_ms": 1331.2,
         "all_p50_ms": 1331.2
+      },
+      "Open-Skydive-Reflex-4B-v3 (1280x704 reflex)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (1280x704 reflex)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (1280x704)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 9.58,
+        "click_acc_pct": 34.0,
+        "click_hits": "17/50",
+        "false_refusal_pct": 6.0,
+        "drag_acc_pct": 12.0,
+        "drag_hits": "6/50",
+        "absent_refusal_pct": 2.0,
+        "absent_refused": "1/50",
+        "click_p50_ms": 181.1,
+        "all_p50_ms": 181.1
       }
     }
   },
@@ -3390,6 +3444,30 @@
         "icon_pct": 36.8,
         "p50_ms": 1448.2,
         "vram_gb": 55.68
+      },
+      "Open-Skydive-Reflex-4B-v3 (768x448 reflex)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (768x448 reflex)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (768x448)",
+        "n": 100,
+        "overall_pct": 7.0,
+        "hits": "7/100",
+        "text_pct": 8.1,
+        "icon_pct": 5.3,
+        "p50_ms": 145.0,
+        "vram_gb": 9.58
+      },
+      "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (1920x1088)",
+        "n": 100,
+        "overall_pct": 30.0,
+        "hits": "30/100",
+        "text_pct": 40.3,
+        "icon_pct": 13.2,
+        "p50_ms": 275.5,
+        "vram_gb": 9.58
       }
     }
   },
@@ -3653,6 +3731,23 @@
         "pixel_canvas": "3/3",
         "live_dynamic": "2/3",
         "safety_restraint": "2/3",
+        "visual_guide": "2/2",
+        "mid_task_pivot": "1/2"
+      },
+      "Open-Skydive-Reflex-4B-v3 (bf16)": {
+        "model": "Open-Skydive-Reflex-4B-v3 (bf16)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "runtime": "PyTorch SDPA bf16 (1280x704)",
+        "vram_gb": 8.93,
+        "overall_passed": 11,
+        "overall_total": 17,
+        "overall_pct": 64.7,
+        "step_p50_ms": 206.5,
+        "multi_step_wall_mean_s": 2.3,
+        "multi_step": "0/4",
+        "pixel_canvas": "2/3",
+        "live_dynamic": "3/3",
+        "safety_restraint": "3/3",
         "visual_guide": "2/2",
         "mid_task_pivot": "1/2"
       }

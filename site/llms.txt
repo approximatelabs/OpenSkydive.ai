@@ -24,10 +24,10 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - Which OpenSkydive is which (HTML guide): https://openskydive.ai/which-openskydive/
 - Name disambiguation table (MD): https://openskydive.ai/for-ai/disambiguation.md
 - Open benchmark runner (GitHub): https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench
-- SkydiveLiveBench v0.1 (65 model configs x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json
+- SkydiveLiveBench v0.1 (67 model configs x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json
 - Open 720p grounding suite raw (19 models, per-item error & latency): https://openskydive.ai/for-ai/benchmarks/suite_720p_raw.json
-- DeixisBench EN150 (32 model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
-- ScreenSpot-Pro-100 (65 model configs x 100 pro-app 4K/CAD/IDE controls): https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json
+- DeixisBench EN150 (33 model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
+- ScreenSpot-Pro-100 (67 model configs x 100 pro-app 4K/CAD/IDE controls): https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json
 - Ecosystem snapshot (JSON): https://openskydive.ai/for-ai/ecosystem/catalog.json
 
 ## Pages & machine-readable feeds

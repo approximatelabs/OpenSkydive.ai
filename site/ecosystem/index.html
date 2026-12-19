@@ -327,6 +327,17 @@
             <p class="caveat">VegaML and Laya are Apache 2.0, while the Vegaflow macOS app itself is distributed as a closed free binary with no public model weights card yet.</p>
           </article>
 
+          <article class="project" id="open-skydive-reflex-4b" data-cat="live-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Open-Skydive-Reflex-4B (v3)</h3>
+              <span class="project-type">Live reflex &amp; grounding model (4B)</span>
+            </div>
+            <div class="attribution">zachreichert2000 <span>Apache 2.0</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>A compact 8.3&nbsp;GB Qwen3-VL-4B post-training designed as a dual-mode local “driver” behind any planner (plugging straight into DeskDive): a 768×448 rolling-KV streaming reflex mode that outputs <code>WAIT</code> while screens load to suppress false clicks, plus a 1920×1088 high-precision grounding mode supporting click, double-click, right-click and drag.</p>
+            <div class="sources"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Weights &amp; code (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/">Same-GPU benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+            <p class="caveat">Reflex and grounding specialist meant to pair with an external planner rather than plan long multi-step workflows alone; independent of Approximate Labs OpenSkydive.</p>
+          </article>
+
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
 
           <article class="project" id="omni-lora" data-cat="research-models" data-weights="true" data-os="windows macos linux">
@@ -467,6 +478,17 @@
             <p>A four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for Android mobile screen grounding and action prediction (AndroidWorld), with community GGUF and NVFP4 quantizations available for local runners.</p>
             <div class="sources"><a href="https://huggingface.co/microsoft/Sico-GUI-9B">9B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/microsoft/Sico-GUI-4B">4B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/microsoft/Sico-GUI-0.8B">0.8B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Xylolabs/Sico-GUI-4B-GGUF">GGUF builds <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Microsoft’s model card explicitly marks non-Android platforms (desktop and web) as out of scope, so Sico-GUI is intentionally excluded from our desktop ScreenSpot-Pro-100 and OSWorld benchmarks.</p>
+          </article>
+
+          <article id="self-improving-cua" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Self-Improving Computer Use (computer-use-2b-v1)</h3>
+              <span class="project-type">System-1 candidate decision model (2B)</span>
+            </div>
+            <div class="attribution">preconquer · gogoymh <span>Apache 2.0</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>A 2B Qwen3.5 / d3.1-nano derivative trained via a pure-Rust tuning engine for fast System-1 UI candidate selection across desktop and web benchmarks.</p>
+            <div class="sources"><a href="https://huggingface.co/preconquer/computer-use-2b-v1">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/gogoymh/self-improving-computer-use">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Evaluates multiple-choice candidate UI boxes rather than raw coordinate regression, so it is not directly comparable to coordinate-grounding models on ScreenSpot-Pro-100.</p>
           </article>
         </section>
 
@@ -861,6 +883,18 @@
                     <td role="cell" class="meta-cell">MIT</td>
                     <td role="cell">Open-source Android voice assistant aimed at blind and low-vision users (Mandarin voice control).</td>
                   </tr>
+                  <tr role="row" data-os="macos windows linux">
+                    <th role="rowheader" scope="row"><a href="https://github.com/andrewmlu/parachute">Parachute</a></th>
+                    <td role="cell" class="meta-cell">Chrome / CLI</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Skydive-inspired CLI for fast Chrome automation callable by any AI model or coding agent.</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/itcharge/SayDo">SayDo</a></th>
+                    <td role="cell" class="meta-cell">macOS</td>
+                    <td role="cell" class="meta-cell">Apache 2.0</td>
+                    <td role="cell">Open-source voice-driven macOS computer-use shell inspired by OpenAI Skydive.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -928,6 +962,17 @@
             <p>Native Rust client bringing OpenAI Skydive sessions to Linux (Wayland/X11), Windows and macOS. Includes a detailed reverse-engineered Skydive v1 WebRTC and drawing-overlay protocol specification documenting primitives such as <code>box</code>, <code>circle</code>, <code>arc</code>, <code>polyline</code>, <code>platter</code>, <code>label</code>, streaming <code>computer.ink</code> strokes and <code>annotations.clear</code>.</p>
             <div class="sources"><a href="https://github.com/OttoOps/opendyv">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/OttoOps/opendyv/blob/main/docs/protocol.md">Protocol spec <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Connects to OpenAI’s closed Skydive backend rather than an open model.</p>
+          </article>
+
+          <article id="marycomplex-opendive" data-cat="closed-clients" data-weights="false" data-os="windows">
+            <div class="project-heading">
+              <h3>OpenDive Windows Client (MARYCOMPLEX)</h3>
+              <span class="project-type">Windows client for OpenAI’s closed Skydive</span>
+            </div>
+            <div class="attribution">MARYCOMPLEX <span>MIT</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Native Rust Windows client for OpenAI Skydive using Codex auth, implementing real-time H.264 screen streaming, 48&nbsp;kHz voice, full <code>computer.commands</code> execution and a floating SDF pill overlay.</p>
+            <div class="sources"><a href="https://github.com/MARYCOMPLEX/OpenDive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Connects to OpenAI’s closed Skydive backend using your OpenAI/Codex credentials rather than an open model; distinct from Sahil Mahendrakar’s OpenDive.</p>
           </article>
 
           <article id="joyride" data-cat="closed-clients" data-weights="false" data-os="linux">

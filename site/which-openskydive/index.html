@@ -118,7 +118,7 @@
             <th role="rowheader" scope="row"><a href="/"><strong>OpenSkydive (openskydive.ai)</strong></a></th>
             <td role="cell" data-label="Repo"><a href="https://github.com/approximatelabs/OpenSkydive">approximatelabs/OpenSkydive</a> (Approximate Labs)</td>
             <td role="cell" data-label="Weights"><strong>Yes</strong>: <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">OpenSkydive-9B-preview (v0.2)</a></td>
-            <td role="cell" data-label="Architecture">Continuous 5-9 Hz local visual motor (30 actions/s) + async planner + local speech + live screen annotations; also runs the 51-project directory and 62-model benchmarks.</td>
+            <td role="cell" data-label="Architecture">Continuous 5-9 Hz local visual motor (30 actions/s) + async planner + local speech + live screen annotations; also runs the 56-project directory and 65+ same-GPU model benchmarks.</td>
             <td role="cell" data-label="OS">Linux, macOS; Apache 2.0</td>
           </tr>
           <tr role="row">
@@ -134,6 +134,13 @@
             <td role="cell" data-label="Weights">Pairs with <a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1 0.8B</a> mouse actuator</td>
             <td role="cell" data-label="Architecture">macOS voice harness combining local ASR, any OpenAI-compatible planner, and Dexter-1 for fast mouse motion.</td>
             <td role="cell" data-label="OS">macOS; Apache 2.0</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Open-Skydive-Reflex-4B (v3)</a></th>
+            <td role="cell" data-label="Repo">zachreichert2000 (Hugging Face)</td>
+            <td role="cell" data-label="Weights"><strong>Yes</strong>: 4B Qwen3-VL reflex &amp; click model</td>
+            <td role="cell" data-label="Architecture">Dual-mode local driver (768×448 streaming reflex with <code>WAIT</code> suppression + 1920×1088 high-precision grounding) designed to plug into DeskDive behind any planner.</td>
+            <td role="cell" data-label="OS">Linux, Windows, macOS; Apache 2.0</td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><a href="https://github.com/Anil-matcha/open-skydive">open-skydive (openskydive.download)</a></th>
@@ -187,8 +194,8 @@
           <tr role="row">
             <th role="rowheader" scope="row"><a href="https://github.com/wr-web/openskydive">openskydive (wr-web)</a></th>
             <td role="cell" data-label="Repo">wr-web/openskydive</td>
-            <td role="cell" data-label="Weights">No (BYO model)</td>
-            <td role="cell" data-label="Architecture">Turn-based real-time voice-and-screen desktop shell.</td>
+            <td role="cell" data-label="Weights">Experimental LoRA adapters (Omni-3B / Holo-4B)</td>
+            <td role="cell" data-label="Architecture">Desktop harness with experimental trained LoRA adapters and grounding head.</td>
             <td role="cell" data-label="OS">Cross-platform; Apache 2.0</td>
           </tr>
         </tbody>

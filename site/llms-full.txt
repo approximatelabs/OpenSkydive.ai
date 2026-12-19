@@ -45,7 +45,7 @@ Full project-by-project table: https://openskydive.ai/for-ai/disambiguation.md
 
 Raw JSON dumps and exact manifests: https://openskydive.ai/for-ai/
 
-### SkydiveLiveBench v0.1 (65 model configs on one RTX PRO 6000)
+### SkydiveLiveBench v0.1 (67 model configs on one RTX PRO 6000)
 - `Dexter-1 0.8B` (30 Hz closed-loop, 38.4 ms): 94.4% moving (92/100/92% at 80/180/320 px/s), 100% toasts, 100% 150 ms shift (0 decoy).
 - `Swooplet-Omni-2B` (Q8_0 1-shot, 77.3 ms): 83.3% moving (100/92/58%), 100% toasts, 100% shift (0 decoy).
 - `Valen-Decision-1.5 0.8B` (bf16 0-token, 100.5 ms): 66.7% moving (100/83/17%), 100% toasts, 100% shift (0 decoy).
@@ -54,7 +54,7 @@ Raw JSON dumps and exact manifests: https://openskydive.ai/for-ai/
 - `Deixis-4B` (Q8_0, 220.0 ms): 33.3% moving (100/0/0%), 0% 200 ms toast, 0% shift (12/12 decoy).
 - `Holo-3.1 0.8B` (226.1 ms), `UI-TARS-1.5 7B` (409.7 ms), `NorthCUA-Nano 9B` (579.6 ms): 8.3% / 0% / 0% moving.
 
-### DeixisBench EN150 (32 model configs on one RTX PRO 6000)
+### DeixisBench EN150 (33 model configs on one RTX PRO 6000)
 - `Deixis-4B` (bf16, 409.0 ms): 62.0% click, 44.0% drag, 78.0% absent refused.
 - `Deixis-4B` (Q8_0, 194.2 ms): 44.0% click, 28.0% drag, 66.0% absent refused.
 - `Deixis-0.8B` (bf16, 376.6 ms): 52.0% click, 22.0% drag, 64.0% absent refused.
@@ -65,7 +65,7 @@ Raw JSON dumps and exact manifests: https://openskydive.ai/for-ai/
 - `Holo-3.1 0.8B` (bf16, 376.1 ms): 34.0% click, 0.0% drag, 20.0% absent refused.
 - `LFM3-VL-2B-CU` (Q8_0, 118.1 ms): 30.0% click, 2.0% drag, 0.0% absent refused.
 
-### ScreenSpot-Pro-100 (65 model configs on one RTX PRO 6000)
+### ScreenSpot-Pro-100 (67 model configs on one RTX PRO 6000)
 - `Deixis-4B` (bf16 native, 499.8 ms): 40.0% overall (48.4% text, 26.3% icons).
 - `Holo-3.1 4B` (bf16 native, 452.1 ms): 38.0% overall (46.8% text, 23.7% icons).
 - `Deixis-0.8B` (bf16 native, 308.0 ms): 26.0% overall (38.7% text, 5.3% icons).

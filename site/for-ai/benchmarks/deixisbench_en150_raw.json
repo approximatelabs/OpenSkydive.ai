@@ -510,5 +510,21 @@
     "absent_refused": "0/50",
     "click_p50_ms": 1331.2,
     "all_p50_ms": 1331.2
+  },
+  "Open-Skydive-Reflex-4B-v3 (1280x704 reflex)": {
+    "model": "Open-Skydive-Reflex-4B-v3 (1280x704 reflex)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v3",
+    "runtime": "PyTorch SDPA bf16 (1280x704)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 9.58,
+    "click_acc_pct": 34.0,
+    "click_hits": "17/50",
+    "false_refusal_pct": 6.0,
+    "drag_acc_pct": 12.0,
+    "drag_hits": "6/50",
+    "absent_refusal_pct": 2.0,
+    "absent_refused": "1/50",
+    "click_p50_ms": 181.1,
+    "all_p50_ms": 181.1
   }
 }

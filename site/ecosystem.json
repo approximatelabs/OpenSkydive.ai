@@ -1502,6 +1502,121 @@
       "open_model": true,
       "downloadable": true,
       "mode": "turn-based"
+    },
+    {
+      "id": "open-skydive-reflex-4b",
+      "name": "Open-Skydive-Reflex-4B (v3)",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "zachreichert2000",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "summary": "Compact 8.3 GB Qwen3-VL-4B dual-mode live reflex and grounding model: 768x448 rolling-KV streaming mode emitting WAIT to cut false clicks by 93%, plus 1920x1088 precision grounding for DeskDive.",
+      "caveat": "Reflex and click-aim specialist meant to pair with an external planner; independent of Approximate Labs OpenSkydive.",
+      "links": {
+        "weights": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "servo"
+    },
+    {
+      "id": "self-improving-cua",
+      "name": "Self-Improving Computer Use (computer-use-2b-v1)",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "preconquer / gogoymh",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-18",
+      "summary": "2B Qwen3.5 / d3.1-nano System-1 UI candidate-selection decision model tuned with a pure-Rust engine.",
+      "caveat": "Multiple-choice UI candidate selector rather than direct pixel coordinate grounder.",
+      "links": {
+        "weights": "https://huggingface.co/preconquer/computer-use-2b-v1",
+        "github": "https://github.com/gogoymh/self-improving-computer-use"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "parachute",
+      "name": "Parachute",
+      "layer": "app",
+      "category": "shells",
+      "creator": "andrewmlu",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-16",
+      "summary": "Skydive-inspired CLI for fast Chrome automation callable by any AI model or coding agent.",
+      "links": {
+        "github": "https://github.com/andrewmlu/parachute"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "saydo",
+      "name": "SayDo",
+      "layer": "app",
+      "category": "shells",
+      "creator": "itcharge",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-15",
+      "summary": "Open-source voice-driven macOS computer-use agent inspired by OpenAI Skydive.",
+      "links": {
+        "github": "https://github.com/itcharge/SayDo"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
+      "id": "marycomplex-opendive",
+      "name": "OpenDive Windows Client (MARYCOMPLEX)",
+      "layer": "closed_client",
+      "category": "closed-clients",
+      "creator": "MARYCOMPLEX",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "summary": "Native Rust Windows client for OpenAI Skydive using Codex auth with real-time H.264 video, 48 kHz voice, full computer.commands execution and a floating pill overlay.",
+      "caveat": "Connects to OpenAI's closed Skydive backend rather than an open model; distinct from Sahil Mahendrakar's OpenDive.",
+      "links": {
+        "github": "https://github.com/MARYCOMPLEX/OpenDive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "closed-client"
     }
   ],
   "user_experiences": [
