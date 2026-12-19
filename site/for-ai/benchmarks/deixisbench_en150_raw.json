@@ -542,5 +542,37 @@
     "absent_refused": "25/50",
     "click_p50_ms": 999.5,
     "all_p50_ms": 999.5
+  },
+  "Open-Skydive-Reflex-4B-v3 (Q4_K_M GGUF)": {
+    "model": "Open-Skydive-Reflex-4B-v3 (Q4_K_M GGUF)",
+    "repo": "mradermacher/Open-Skydive-Reflex-4B-v3-GGUF",
+    "runtime": "llama.cpp CUDA Q4_K_M (1280x704)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 4.94,
+    "click_acc_pct": 42.0,
+    "click_hits": "21/50",
+    "false_refusal_pct": 4.0,
+    "drag_acc_pct": 4.0,
+    "drag_hits": "2/50",
+    "absent_refusal_pct": 20.0,
+    "absent_refused": "10/50",
+    "click_p50_ms": 201.4,
+    "all_p50_ms": 201.4
+  },
+  "Open-Skydive-Reflex-4B-v3 (Q8_0 GGUF)": {
+    "model": "Open-Skydive-Reflex-4B-v3 (Q8_0 GGUF)",
+    "repo": "mradermacher/Open-Skydive-Reflex-4B-v3-GGUF",
+    "runtime": "llama.cpp CUDA Q8_0 (1280x704)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 6.6,
+    "click_acc_pct": 40.0,
+    "click_hits": "20/50",
+    "false_refusal_pct": 2.0,
+    "drag_acc_pct": 8.0,
+    "drag_hits": "4/50",
+    "absent_refusal_pct": 6.0,
+    "absent_refused": "3/50",
+    "click_p50_ms": 212.8,
+    "all_p50_ms": 212.8
   }
 }

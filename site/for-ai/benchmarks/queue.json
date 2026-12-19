@@ -40,6 +40,13 @@
   "recently_completed": [
     {
       "date": "2026-12-19",
+      "model": "Open-Skydive-Reflex-4B-v3 (Q4_K_M & Q8_0 GGUF)",
+      "repo": "mradermacher/Open-Skydive-Reflex-4B-v3-GGUF",
+      "suites": "All 5 suites (Q8_0) + 4 native suites (Q4_K_M)",
+      "headline": "Q4_K_M: 19/19 (2.0 px) 720p @ 194 ms in 4.9 GB VRAM, 91.7% 200 ms toasts, 29.0% SSP-100; Q8_0: 19/19 (1.7 px), 8/17 CapBench @ 177 ms in 6.6 GB"
+    },
+    {
+      "date": "2026-12-19",
       "model": "Fara-7B (Q8_0 GGUF, native tool_call adapter)",
       "repo": "bartowski/microsoft_Fara-7B-GGUF",
       "suites": "SkydiveCapBench v0.1 (plus SSP-100 & LiveBench)",
