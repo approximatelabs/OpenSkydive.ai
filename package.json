@@ -1,0 +1,17 @@
+{
+  "name": "openskydive-desktop",
+  "productName": "OpenSkydive",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node node_modules/electron/cli.js .",
+    "package": "node node_modules/@electron/packager/bin/electron-packager.mjs . --out=dist --asar --ignore=\"^/(bench|functions|scripts|dist)(/|$)\"",
+    "test:desktop": "node node_modules/electron/cli.js scripts/desktop-smoke.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "44.13.1"
+  }
+}

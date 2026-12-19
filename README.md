@@ -51,6 +51,19 @@ To test Cloudflare Pages Functions (`functions/api/waitlist.js` and `functions/a
 npx wrangler pages dev site
 ```
 
+## Desktop app
+
+With Node.js 22.12 or later, install the desktop development dependencies and launch the app:
+
+```bash
+npm ci
+npm start
+```
+
+Run `npm run package` to bundle an app for your current operating system and architecture in `dist/`. Local builds are unsigned. Run `npm run test:desktop` for a desktop smoke test.
+
+The desktop app bundles the full site, including its videos and benchmark data. External links open in your default browser. The waitlist and visitor poll require an internet connection and use the live OpenSkydive site.
+
 ## Validation before opening a PR
 
 Run the same checks that run in GitHub Actions CI:

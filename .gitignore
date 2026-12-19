@@ -7,3 +7,4 @@ wrangler.toml
 __pycache__/
 *.pyc
 scratch/
+/dist/
