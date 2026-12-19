@@ -29,10 +29,10 @@
   <meta name="twitter:image" content="https://openskydive.ai/assets/share/how-it-works-v3.jpg">
   <meta name="twitter:image:alt" content="OpenSkydive: Turn-based vs. live control. Halftone illustration of a classic computer mouse above engraved mountains.">
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
-  <script defer src="/assets/site.js?v=20261218g"></script>
-  <script src="/assets/how-it-works.js?v=20261218g" defer></script>
-  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219a">
+  <script defer src="/assets/site.js?v=20261219a"></script>
+  <script src="/assets/how-it-works.js?v=20261219a" defer></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -316,7 +316,21 @@
       </table>
       <p class="fine">Each step reads one frame and outputs one mouse delta and six 33 ms keyboard slices. Local audio adds under 1 GB.</p>
     </section>
-    <a class="next" href="/ecosystem/">Explore the ecosystem <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <section class="cost-teaser" id="cost" aria-labelledby="cost-title">
+      <h2 id="cost-title">What a step costs</h2>
+      <p>On your own GPU you pay for seconds, not tokens. Here is the GPU time for 1,000 steps on one RTX PRO 6000, and what that costs at an example rate of $2 per hour:</p>
+<!-- AUTO:COSTS_TEASER:START -->
+      <ol class="cost-bars">
+        <li class="other"><span class="name">Dexter-1 0.8B</span><span class="track" aria-hidden="true"><i style="width:1.8%"></i></span><span class="val">39.6&nbsp;s · $0.02</span></li>
+        <li class="own"><span class="name">OpenSkydive-9B v0.1-pre-alpha (Dense K=880)</span><span class="track" aria-hidden="true"><i style="width:7.5%"></i></span><span class="val">2m&nbsp;40s · $0.09</span></li>
+        <li class="other"><span class="name">UI-TARS-1.5 7B</span><span class="track" aria-hidden="true"><i style="width:18.4%"></i></span><span class="val">6m&nbsp;35s · $0.22</span></li>
+        <li class="other"><span class="name">NorthCUA-Nano 9B (thinking)</span><span class="track" aria-hidden="true"><i style="width:100.0%"></i></span><span class="val">35m&nbsp;50s · $1.19</span></li>
+      </ol>
+<!-- AUTO:COSTS_TEASER:END -->
+      <p class="fine">A hosted vision API bills tokens instead. Under the tile method OpenAI documents for GPT-4o-class models, each desktop screenshot is about 1,105 input tokens, before your instructions and the model’s reply.</p>
+      <a class="cost-cta" href="/costs/">Price your own workload <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </section>
+    <a class="next banner" href="/ecosystem/"><span><span class="eyebrow">Next</span>Explore the ecosystem<span class="sub">50+ open models, desktop apps and clients</span></span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </article>
 </main>
 <footer class="wide foot">

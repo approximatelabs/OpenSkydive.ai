@@ -36,6 +36,7 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - How live control works (interactive video-scrubber comparison, OpenSkydive stack, 5 user experiences, hardware tiers): https://openskydive.ai/how-it-works/
 - Open ecosystem directory (continuous vs. pre-Skydive turn-based comparison, trained weights, desktop apps, closed clients): https://openskydive.ai/ecosystem/
 - Benchmarks (SkydiveLiveBench, OSWorld, ComponentBench, DeixisBench, ScreenSpot-Pro-100, and same-GPU 720p X-Y Pareto charts): https://openskydive.ai/benchmarks/
+- Cost & speed (GPU time per step for 13 same-GPU model configs vs. per-token hosted vision API billing, screenshot token math, calculator): https://openskydive.ai/costs/
 - Research notes (OpenSkydive-9B v0.2 preview release, v0.1 baseline, metrics, demos): https://openskydive.ai/research/
 - OpenSkydive-9B preview weights (canonical HF repo, v0.2 latest): https://huggingface.co/approximatelabs/OpenSkydive-9B-preview
 - OpenSkydive code (GitHub): https://github.com/approximatelabs/OpenSkydive

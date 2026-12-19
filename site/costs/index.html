@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost, Speed &amp; Tokens | Local GPU vs. Hosted Vision API for Computer Use | OpenSkydive</title>
+  <meta name="description" content="Compare what computer-use model steps cost: GPU time for 13 open models measured on one RTX PRO 6000, against per-token billing for hosted vision APIs such as OpenAI. Includes screenshot token math and a calculator.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/costs/">
+  <link rel="alternate" type="application/json" title="Benchmark results" href="https://openskydive.ai/benchmarks.json">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Cost, speed &amp; tokens: local GPU vs. hosted vision API">
+  <meta property="og:description" content="What computer-use model steps cost in GPU time and in API tokens, with same-GPU latency for 13 open models.">
+  <meta property="og:url" content="https://openskydive.ai/costs/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cost, speed &amp; tokens: local GPU vs. hosted vision API">
+  <meta name="twitter:description" content="What computer-use model steps cost in GPU time and in API tokens, with same-GPU latency for 13 open models.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261219a">
+  <script defer src="/assets/site.js?v=20261219a"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219a">
+  <script defer src="/assets/costs.js?v=20261219a"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://openskydive.ai/costs/#article",
+    "url": "https://openskydive.ai/costs/",
+    "headline": "Cost, speed and tokens for computer-use models",
+    "description": "GPU time per model step for 13 open models measured on one RTX PRO 6000 Blackwell Max-Q, compared with per-token billing for hosted vision APIs.",
+    "dateModified": "2026-12-19",
+    "author": {
+      "@type": "Organization",
+      "name": "Approximate Labs",
+      "url": "https://approximatelabs.com/"
+    },
+    "isBasedOn": "https://openskydive.ai/benchmarks.json"
+  }
+  </script>
+</head>
+<body class="benchmarks">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page results costs" id="article">
+    <header class="page-title">
+      <img class="chapter" src="/assets/watch.webp" width="400" height="460" alt="">
+      <h1>Cost &amp; speed</h1>
+      <p>A hosted vision API bills you per token. A model on your own GPU bills you per second of GPU time. This page puts both on one scale: what a batch of computer-use steps costs, how long it takes, and how many tokens it moves.</p>
+      <nav class="bench-links" aria-label="Cost sections">
+        <a href="#calculator"><span class="long">Price a workload</span><span class="short">Calculator</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#tokens"><span class="long">Screenshot tokens</span><span class="short">Tokens</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#measured-costs"><span class="long">Measured numbers</span><span class="short">Measured</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#method"><span class="long">How it is calculated</span><span class="short">Method</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+      <nav class="feed-links" aria-label="Machine-readable files">
+        <a href="/benchmarks.json">benchmarks.json</a>
+        <a href="/for-ai/methodology.md">methodology.md</a>
+        <a href="/benchmarks/">Benchmarks</a>
+      </nav>
+    </header>
+
+    <section id="calculator" aria-labelledby="calc-title">
+      <h2 id="calc-title">Price a workload</h2>
+      <p>One <strong>step</strong> is one model call: the model looks at the screen and returns an action. Enter how many steps you need and what you pay. Local models use latency measured on one RTX PRO 6000 Blackwell Max-Q. Add your API's prices to compare it on the same chart.</p>
+      <noscript><p class="skydive-ref">The calculator needs JavaScript. The <a href="#measured-costs">measured numbers</a> below work without it.</p></noscript>
+      <form class="cost-form" id="cost-form" hidden>
+        <fieldset>
+          <legend>Workload &amp; local GPU</legend>
+          <label>Steps <input id="c-steps" type="number" inputmode="numeric" min="1" step="1" value="1000"></label>
+          <label>GPU rate, $ per hour <input id="c-rate" type="number" inputmode="decimal" min="0" step="0.01" value="2.00"></label>
+          <p class="fine">The GPU rate is an example. Use your cloud's hourly price, or your own hardware cost spread over its hours of use.</p>
+        </fieldset>
+        <fieldset class="api">
+          <legend>Hosted API <span>(optional)</span></legend>
+          <label>Input, $ per 1M tokens <input id="c-in" type="number" inputmode="decimal" min="0" step="0.01" placeholder="your price"></label>
+          <label>Output, $ per 1M tokens <input id="c-out" type="number" inputmode="decimal" min="0" step="0.01" placeholder="your price"></label>
+          <label>Image tokens per screenshot
+            <select id="c-detail">
+              <option value="1105" selected>High detail tiles: 1,105</option>
+              <option value="85">Low detail: 85</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label class="custom" hidden>Custom image tokens <input id="c-img" type="number" inputmode="numeric" min="0" step="1" value="1105"></label>
+          <label>Text tokens in per step <input id="c-text" type="number" inputmode="numeric" min="0" step="1" value="300"></label>
+          <label>Tokens out per step <input id="c-outtok" type="number" inputmode="numeric" min="0" step="1" value="40"></label>
+          <label>Seconds per step <input id="c-sec" type="number" inputmode="decimal" min="0" step="0.1" placeholder="optional"></label>
+          <p class="fine">Prices change often, so none are built in. Copy them from your provider's pricing page, for example <a href="https://openai.com/api/pricing/">OpenAI API pricing</a>. Text and output token counts are starting guesses: check your request logs.</p>
+        </fieldset>
+        <div class="dir-tabs cost-metric" role="group" aria-label="Compare by">
+          <button type="button" data-metric="cost" aria-pressed="true">Cost</button>
+          <button type="button" data-metric="time" aria-pressed="false">Time</button>
+          <button type="button" data-metric="tokens" aria-pressed="false">Output tokens</button>
+          <button type="button" data-metric="vram" aria-pressed="false">VRAM</button>
+        </div>
+      </form>
+      <figure class="cost-figure" hidden>
+        <div class="cost-chart" id="cost-chart"></div>
+        <figcaption><p id="cost-readout" aria-live="polite"></p><p id="cost-scale"></p></figcaption>
+      </figure>
+    </section>
+
+    <section id="tokens" aria-labelledby="tokens-title">
+      <h2 id="tokens-title">Where the tokens go in one step</h2>
+      <p>Every step sends a screenshot and some instructions, and gets back a short action. On a hosted API all three are billed. On your own GPU they cost time instead: the model has to read the whole screenshot before it writes its first output token.</p>
+      <div class="token-split" id="token-split" hidden></div>
+      <p>Screenshots cost less than their pixel count suggests, because APIs shrink them first. Under the tile method OpenAI documents for GPT-4o-class models, an image is fit inside 2048&nbsp;×&nbsp;2048, scaled so its short side is 768&nbsp;px, then cut into 512&nbsp;px tiles. Any common desktop screen, from 1280&nbsp;×&nbsp;720 to 4K, ends up near 1365&nbsp;×&nbsp;768: 6 tiles, so <strong>85 + 170&nbsp;×&nbsp;6 = 1,105 input tokens</strong>. Low detail is a flat 85 tokens, but small controls become hard to see. Other models and providers count image tokens differently, so use the custom option for them.</p>
+      <p class="skydive-ref"><strong>Why output tokens matter for speed:</strong> each output token is one more decode step. In the table below, NorthCUA-Nano with thinking turned on writes 113 tokens per step and takes 2,149.8&nbsp;ms; the same model answering directly writes 32 tokens and takes 704.4&nbsp;ms.</p>
+    </section>
+
+    <section id="measured-costs" aria-labelledby="measured-costs-title">
+      <h2 id="measured-costs-title">Measured step latency, tokens and memory (13 model configs, one GPU)</h2>
+      <p>All rows were timed on one NVIDIA RTX PRO 6000 Blackwell Max-Q (96&nbsp;GB) at 1280&nbsp;×&nbsp;720. <b>Bold</b> marks configs that keep up with 5 steps per second. The models were timed doing different jobs, so check the last column before comparing two rows.</p>
+      <div class="table-wrap">
+<!-- AUTO:COSTS_TABLE:START -->
+        <table class="probe cost-tbl" role="table" aria-label="Step latency, output tokens and VRAM for 13 open model configurations on one GPU">
+          <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">Model &amp; runtime</th>
+            <th scope="col" role="columnheader">VRAM</th>
+            <th scope="col" role="columnheader">Output tokens / step</th>
+            <th scope="col" role="columnheader">Step p50 / p95</th>
+            <th scope="col" role="columnheader">Steps / s</th>
+            <th scope="col" role="columnheader">What was timed</th>
+          </tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1 0.8B</a> <span>0.8B · Official PyTorch ModelRunner (bf16)</span></th><td role="cell" data-label="VRAM">2.4&nbsp;GB</td><td role="cell" data-label="Tokens out / step">0 <small>coordinates from a model head</small></td><td role="cell" data-label="Step p50 / p95"><b>39.6&nbsp;ms</b> <span>44.3&nbsp;ms</span></td><td role="cell" data-label="Steps / s"><b>25.3</b></td><td role="cell" data-label="What was timed">Closed-loop homing (3 steps median, 30 Hz chunks)</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B (Q8_0, 1-look)</a> <span>2.2B · llama.cpp b13368 CUDA (Q8_0 GGUF, compiled)</span></th><td role="cell" data-label="VRAM">3.6&nbsp;GB</td><td role="cell" data-label="Tokens out / step">6</td><td role="cell" data-label="Step p50 / p95"><b>74.8&nbsp;ms</b> <span>80.1&nbsp;ms</span></td><td role="cell" data-label="Steps / s"><b>13.4</b></td><td role="cell" data-label="What was timed">Single-shot static screenshot click (600-block LFM3-Omni)</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B">Valen-Decision-1.5 0.8B</a> <span>0.8B · PyTorch SDPA (bf16 backbone, fp32 head)</span></th><td role="cell" data-label="VRAM">1.9&nbsp;GB</td><td role="cell" data-label="Tokens out / step">0 <small>coordinates from a model head</small></td><td role="cell" data-label="Step p50 / p95"><b>103.1&nbsp;ms</b> <span>113.3&nbsp;ms</span></td><td role="cell" data-label="Steps / s"><b>9.7</b></td><td role="cell" data-label="What was timed">Single-shot static bbox grounding</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-ComputerUse (Q8_0 GGUF)</a> <span>1.92B · llama.cpp CUDA Q8_0 (native tool call)</span></th><td role="cell" data-label="VRAM">3.2&nbsp;GB</td><td role="cell" data-label="Tokens out / step">23</td><td role="cell" data-label="Step p50 / p95"><b>125.8&nbsp;ms</b> <span>128.9&nbsp;ms</span></td><td role="cell" data-label="Steps / s"><b>8.0</b></td><td role="cell" data-label="What was timed">1-shot click</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha">OpenSkydive-9B v0.1-pre-alpha (Dense K=880)</a> <span>9.42B · OpenSkydive runtime (Dense K=880 default, paged FP8 KV)</span></th><td role="cell" data-label="VRAM">19.2&nbsp;GB</td><td role="cell" data-label="Tokens out / step">10</td><td role="cell" data-label="Step p50 / p95"><b>160.3&nbsp;ms</b> <span>171.0&nbsp;ms</span></td><td role="cell" data-label="Steps / s"><b>6.2</b></td><td role="cell" data-label="What was timed">Closed-loop homing on exact 19-target 720p suite (2 replicates)</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1 0.8B</a> <span>0.8B · PyTorch SDPA (bf16, GPU EOS on &#x27;}&#x27;)</span></th><td role="cell" data-label="VRAM">1.9&nbsp;GB</td><td role="cell" data-label="Tokens out / step">13</td><td role="cell" data-label="Step p50 / p95">230.1&nbsp;ms <span>249.6&nbsp;ms</span></td><td role="cell" data-label="Steps / s">4.3</td><td role="cell" data-label="What was timed">Single-shot static JSON click (no thinking)</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B">Deixis-0.8B</a> <span>0.8B · PyTorch SDPA bf16</span></th><td role="cell" data-label="VRAM">2.0&nbsp;GB</td><td role="cell" data-label="Tokens out / step">16</td><td role="cell" data-label="Step p50 / p95">256.1&nbsp;ms <span>275.2&nbsp;ms</span></td><td role="cell" data-label="Steps / s">3.9</td><td role="cell" data-label="What was timed">1-shot click + refusal</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/LumineResearch/Lumine2">Lumine-2 9B (eager PyTorch)</a> <span>9B · PyTorch SDPA eager (bf16, uncompiled, no KV stream)</span></th><td role="cell" data-label="VRAM">19.2&nbsp;GB</td><td role="cell" data-label="Tokens out / step">10</td><td role="cell" data-label="Step p50 / p95">316.6&nbsp;ms <span>334.8&nbsp;ms</span></td><td role="cell" data-label="Steps / s">3.2</td><td role="cell" data-label="What was timed">Single-frame 720p -&gt; 10-token action chunk timing</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1-4B</a> <span>4B · PyTorch SDPA bf16</span></th><td role="cell" data-label="VRAM">9.6&nbsp;GB</td><td role="cell" data-label="Tokens out / step">13</td><td role="cell" data-label="Step p50 / p95">321.9&nbsp;ms <span>347.4&nbsp;ms</span></td><td role="cell" data-label="Steps / s">3.1</td><td role="cell" data-label="What was timed">1-shot JSON click</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B">Deixis-4B</a> <span>4B · PyTorch SDPA bf16</span></th><td role="cell" data-label="VRAM">9.6&nbsp;GB</td><td role="cell" data-label="Tokens out / step">16</td><td role="cell" data-label="Step p50 / p95">379.5&nbsp;ms <span>412.4&nbsp;ms</span></td><td role="cell" data-label="Steps / s">2.6</td><td role="cell" data-label="What was timed">1-shot click + refusal</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a> <span>7B · PyTorch SDPA (bf16, direct grounding prompt)</span></th><td role="cell" data-label="VRAM">17.0&nbsp;GB</td><td role="cell" data-label="Tokens out / step">18</td><td role="cell" data-label="Step p50 / p95">394.7&nbsp;ms <span>409.2&nbsp;ms</span></td><td role="cell" data-label="Steps / s">2.5</td><td role="cell" data-label="What was timed">Single-shot static pixel click</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B (direct click)</a> <span>9B · PyTorch SDPA (bf16, enable_thinking=False)</span></th><td role="cell" data-label="VRAM">19.2&nbsp;GB</td><td role="cell" data-label="Tokens out / step">32</td><td role="cell" data-label="Step p50 / p95">704.4&nbsp;ms <span>799.3&nbsp;ms</span></td><td role="cell" data-label="Steps / s">1.4</td><td role="cell" data-label="What was timed">Single-shot static normalized_1000 click</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B (thinking)</a> <span>9B · PyTorch SDPA (bf16, enable_thinking=True)</span></th><td role="cell" data-label="VRAM">19.2&nbsp;GB</td><td role="cell" data-label="Tokens out / step">113</td><td role="cell" data-label="Step p50 / p95">2,149.8&nbsp;ms <span>3,090.3&nbsp;ms</span></td><td role="cell" data-label="Steps / s">0.5</td><td role="cell" data-label="What was timed">8-target reasoning latency probe</td></tr>
+          </tbody></table>
+<!-- AUTO:COSTS_TABLE:END -->
+      </div>
+<!-- AUTO:COSTS_DATA:START -->
+<script type="application/json" id="cost-data">[{"id":"dexter-1-closedloop","model":"Dexter-1 0.8B","params":"0.8B","runtime":"Official PyTorch ModelRunner (bf16)","eval_mode":"Closed-loop homing (3 steps median, 30 Hz chunks)","vram_gb":2.37,"output_tokens":0,"step_p50_ms":39.6,"step_p95_ms":44.3,"cadence_hz":25.3,"meets_5hz":true,"own":false},{"id":"swooplet-omni-2b-q8","model":"Swooplet-Omni-2B (Q8_0, 1-look)","params":"2.2B","runtime":"llama.cpp b13368 CUDA (Q8_0 GGUF, compiled)","eval_mode":"Single-shot static screenshot click (600-block LFM3-Omni)","vram_gb":3.61,"output_tokens":6,"step_p50_ms":74.8,"step_p95_ms":80.1,"cadence_hz":13.37,"meets_5hz":true,"own":false},{"id":"valen-1.5-0.8b","model":"Valen-Decision-1.5 0.8B","params":"0.8B","runtime":"PyTorch SDPA (bf16 backbone, fp32 head)","eval_mode":"Single-shot static bbox grounding","vram_gb":1.93,"output_tokens":0,"step_p50_ms":103.1,"step_p95_ms":113.3,"cadence_hz":9.7,"meets_5hz":true,"own":false},{"id":"lfm3-vl-2b-cu-q8","model":"LFM3-VL-2B-ComputerUse (Q8_0 GGUF)","params":"1.92B","runtime":"llama.cpp CUDA Q8_0 (native tool call)","eval_mode":"1-shot click","vram_gb":3.22,"output_tokens":23,"step_p50_ms":125.8,"step_p95_ms":128.9,"cadence_hz":7.95,"meets_5hz":true,"own":false},{"id":"openskydive-9b-live","model":"OpenSkydive-9B v0.1-pre-alpha (Dense K=880)","params":"9.42B","runtime":"OpenSkydive runtime (Dense K=880 default, paged FP8 KV)","eval_mode":"Closed-loop homing on exact 19-target 720p suite (2 replicates)","vram_gb":19.2,"output_tokens":10,"step_p50_ms":160.3,"step_p95_ms":171.0,"cadence_hz":6.24,"meets_5hz":true,"own":true},{"id":"holo-3.1-0.8b","model":"Holo-3.1 0.8B","params":"0.8B","runtime":"PyTorch SDPA (bf16, GPU EOS on '}')","eval_mode":"Single-shot static JSON click (no thinking)","vram_gb":1.94,"output_tokens":13,"step_p50_ms":230.1,"step_p95_ms":249.6,"cadence_hz":4.3,"meets_5hz":false,"own":false},{"id":"deixis-08b-bf16","model":"Deixis-0.8B","params":"0.8B","runtime":"PyTorch SDPA bf16","eval_mode":"1-shot click + refusal","vram_gb":1.96,"output_tokens":16,"step_p50_ms":256.1,"step_p95_ms":275.2,"cadence_hz":3.9,"meets_5hz":false,"own":false},{"id":"lumine-2-9b-eager","model":"Lumine-2 9B (eager PyTorch)","params":"9B","runtime":"PyTorch SDPA eager (bf16, uncompiled, no KV stream)","eval_mode":"Single-frame 720p -> 10-token action chunk timing","vram_gb":19.24,"output_tokens":10,"step_p50_ms":316.6,"step_p95_ms":334.8,"cadence_hz":3.16,"meets_5hz":false,"own":false},{"id":"holo-31-4b-bf16","model":"Holo-3.1-4B","params":"4B","runtime":"PyTorch SDPA bf16","eval_mode":"1-shot JSON click","vram_gb":9.56,"output_tokens":13,"step_p50_ms":321.9,"step_p95_ms":347.4,"cadence_hz":3.11,"meets_5hz":false,"own":false},{"id":"deixis-4b-bf16","model":"Deixis-4B","params":"4B","runtime":"PyTorch SDPA bf16","eval_mode":"1-shot click + refusal","vram_gb":9.59,"output_tokens":16,"step_p50_ms":379.5,"step_p95_ms":412.4,"cadence_hz":2.64,"meets_5hz":false,"own":false},{"id":"ui-tars-1.5-7b","model":"UI-TARS-1.5 7B","params":"7B","runtime":"PyTorch SDPA (bf16, direct grounding prompt)","eval_mode":"Single-shot static pixel click","vram_gb":17.0,"output_tokens":18,"step_p50_ms":394.7,"step_p95_ms":409.2,"cadence_hz":2.53,"meets_5hz":false,"own":false},{"id":"northcua-nano-direct","model":"NorthCUA-Nano 9B (direct click)","params":"9B","runtime":"PyTorch SDPA (bf16, enable_thinking=False)","eval_mode":"Single-shot static normalized_1000 click","vram_gb":19.23,"output_tokens":32,"step_p50_ms":704.4,"step_p95_ms":799.3,"cadence_hz":1.42,"meets_5hz":false,"own":false},{"id":"northcua-nano-thinking","model":"NorthCUA-Nano 9B (thinking)","params":"9B","runtime":"PyTorch SDPA (bf16, enable_thinking=True)","eval_mode":"8-target reasoning latency probe","vram_gb":19.24,"output_tokens":113,"step_p50_ms":2149.8,"step_p95_ms":3090.3,"cadence_hz":0.47,"meets_5hz":false,"own":false}]</script>
+<!-- AUTO:COSTS_DATA:END -->
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the numbers are calculated</h2>
+      <ul class="cost-method">
+        <li><strong>Local GPU cost</strong> = steps × median step time × your hourly rate ÷ 3,600. This assumes one request at a time and that you pay for the GPU only while it works. Batching several sessions on one GPU lowers the cost per step; an idle rented GPU raises it.</li>
+        <li><strong>Hosted API cost</strong> = steps × (input tokens × input price + output tokens × output price) ÷ 1,000,000, where input tokens = image tokens + text tokens. Cached-input discounts, batch discounts and per-request minimums are not modeled.</li>
+        <li><strong>Time</strong> = steps × median step time, one step after another. It covers the model call only: screen capture, input injection, network round trips and any separate planner model are extra. The <a href="/benchmarks/#anatomy">clock stages</a> on the benchmarks page break these down.</li>
+        <li><strong>Steps are not clicks.</strong> Closed-loop models take several steps to land one click: Dexter-1 needs a median of 3. Turn-based models may also need retries.</li>
+        <li><strong>Electricity and hardware purchase</strong> are only included if you fold them into the hourly rate.</li>
+      </ul>
+      <p>Source data: the <code>measured_same_hardware</code> list in <a href="/benchmarks.json">benchmarks.json</a>. The table and chart data on this page are generated from it by <code>scripts/render_charts.py</code>.</p>
+    </section>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="/costs/">Cost &amp; speed</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>
