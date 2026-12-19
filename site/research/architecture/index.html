@@ -234,9 +234,9 @@
             <path class="orange-fill" d="M142 92l14 14-8 1-5 6Z"/>
             <text x="241" y="123" text-anchor="middle">Ink layer</text>
           </svg>
-        <div><h3>Move, hold or annotate</h3>
-        <p>Relative deltas <code>(dx, dy)</code> steer from the current position. Absolute coordinates on a 0 to 1000 scale point into a specific frame. Map them back through any crop and display scaling. Keep the button down across subframes until release, even if the pointer stops moving.</p>
-        <p>For a visual guide, <code>[ANNOTATE:]</code> can request a box, arrow, circle or label. A stroke interface such as <code>computer.ink</code> draws a temporary overlay. Let clicks pass through and verify that the agent sent no clicks itself.</p></div>
+        <div><h3>Action representation &amp; output heads</h3>
+        <p>Architectures differ sharply in how the model encodes actions in token space. <strong>Continuous motor models</strong> (like Lumine-2 and OpenSkydive-9B) emit relative mouse deltas <code>(dx, dy)</code> and six 33&nbsp;ms subframe button-hold states per 5&nbsp;Hz frame, letting drags and mid-motion corrections happen inside the token stream. <strong>0-token regression heads</strong> (like Dexter-1 and Valen) skip text generation to output coordinates in one forward pass.</p>
+        <p><strong>Discrete command models</strong> instead emit high-level tool calls and normalized 0 to 1000 coordinates. Keep model output representations separate from the client wire protocol: on the runtime side, an open harness can translate any model's actions and visual guide tags onto an OpenAI Skydive-compatible command and overlay protocol (<code>computer.commands</code> and click-through <code>computer.ink</code>), or train the model to target that schema directly.</p></div>
       </div>
     </section>
     <section class="layer" data-chapter id="systems">
