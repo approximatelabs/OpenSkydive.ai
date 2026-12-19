@@ -343,6 +343,88 @@ tr:not(:last-child)>*,thead th{border-bottom:1px solid var(--rule)}
   .guide-links{column-gap:18px;font-size:.9375rem}
   .project-guide h2{margin-bottom:16px}
 }
+/* Hardware fit: a sticky tier header over "Choosing a project". Each row leads with its fit strip, aligned under the header. */
+.fit-bar{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:28% 1fr;gap:10px 5%;align-items:center;background:#fff;padding-block:12px;border-bottom:1px solid var(--ink);transition:box-shadow .2s}
+.fit-bar.stuck{box-shadow:0 10px 18px -14px rgba(11,16,35,.45)}
+.fit-bar.flash{animation:fit-flash 1.1s ease-out}
+@keyframes fit-flash{from{background:var(--mist)}to{background:#fff}}
+.fit-head{display:grid;gap:2px}
+.page .fit-head p{max-width:none}
+.fit-title{font-weight:720;color:var(--ink);line-height:1.25}
+.fit-legend{font-size:var(--small);color:var(--muted);line-height:1.4}
+.fit-legend .mark{margin-right:5px}
+.fit-legend .mark:nth-of-type(2){margin-left:10px}
+.fit-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fit-tiers button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:var(--radius);cursor:pointer}
+.fit-tiers b{font-weight:720;font-size:1rem;line-height:1.2}
+.tier-art{flex:none;width:40px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;color:var(--blue)}
+.fit-tiers button[aria-pressed="true"]{border-color:var(--blue);background:var(--mist);box-shadow:inset 0 0 0 1px var(--blue)}
+.fit-tiers button[aria-pressed="true"] b{color:var(--blue)}
+@media(hover:hover){
+  .fit-tiers button:hover{border-color:var(--blue)}
+}
+.mark{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--blue);vertical-align:-1px}
+.mark[data-fit="yes"],[data-fit="yes"]>.mark{background:var(--blue)}
+.mark[data-fit="some"],[data-fit="some"]>.mark{background:linear-gradient(90deg,var(--blue) 50%,#fff 50%)}
+.guide-name .fit-os{margin-top:10px;font-size:var(--small);font-weight:600;line-height:1.4;color:var(--muted)}
+.guide-row .fit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.page .fit li{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border-top:2px solid var(--rule);font-size:var(--small);line-height:1.4;color:var(--text);transition:opacity .2s,background-color .2s,border-color .2s}
+.fit li .mark{transform:translateY(1px)}
+.fit .fit-tier{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fit [data-fit="some"]{color:var(--ink)}
+#which-to-pick[data-tier] .fit li:not(.on){opacity:.38}
+#which-to-pick[data-tier] .fit li.on{background:var(--mist);border-top-color:var(--blue)}
+.fit-fine{margin-block:18px 14px}
+
+/* Tier details open in a dialog. */
+.tier-modal{width:min(100% - 24px,620px);max-height:min(88dvh,820px);padding:clamp(20px,3vw,32px);border:0;border-radius:8px;color:var(--ink);box-shadow:0 30px 60px -20px rgba(11,16,35,.5)}
+.tier-modal::backdrop{background:rgba(11,16,35,.5)}
+.tier-modal[open]{animation:tier-in .18s ease-out}
+@keyframes tier-in{from{opacity:0;transform:translateY(8px)}}
+.tier-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.tier-close:hover{background:var(--mist);color:var(--blue)}
+#tier-modal-title:focus{outline:none}
+.tier-modal h3{font-size:clamp(1.5rem,1.2rem + .8vw,1.9rem);line-height:1.15;padding-right:48px}
+.tier-detail{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-top:16px}
+.tier-detail .tier-art{width:72px;height:48px;margin-top:4px}
+.tier-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0}
+.tier-detail dt{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tier-detail dd{margin:2px 0 0;font-weight:650;line-height:1.35}
+.tier-detail dd span{display:block;font-weight:400;font-size:var(--small);color:var(--text)}
+.tier-modal .fine{margin-top:16px}
+.tier-modal h4{margin-top:22px;padding-bottom:8px;border-bottom:1px solid var(--ink);font-size:1rem;font-weight:720}
+.tier-projects{margin:0;padding:0;list-style:none}
+.tier-projects li{border-bottom:1px solid var(--rule)}
+.tier-projects button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;width:100%;padding:10px 2px;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tier-projects .mark{grid-row:1/3;margin-top:5px}
+.tier-projects b{font-weight:700;color:var(--blue)}
+.tier-projects b small{font-size:var(--small);font-weight:500;color:var(--muted);margin-left:6px}
+.tier-projects span:not(.mark){font-size:var(--small);line-height:1.45;color:var(--text)}
+@media(hover:hover){.tier-projects button:hover{background:var(--mist)}}
+.tier-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:18px;font-size:var(--small);font-weight:650}
+.tier-clear{padding:0;border:0;background:none;font:inherit;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px) and (max-width:940px){
+  .fit-bar{grid-template-columns:30% 1fr;column-gap:4%}
+  .tier-art{width:32px;height:22px}
+}
+@media(max-width:699px){
+  .fit-bar{grid-template-columns:1fr;padding-block:10px;gap:8px}
+  .fit-legend{font-size:.8rem}
+  .fit-tiers{gap:6px}
+  .fit-tiers button{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px;text-align:center}
+  .fit-tiers b{font-size:.875rem}
+  .fit-bar .tier-art{width:30px;height:20px}
+  .guide-row .fit{grid-template-columns:1fr;gap:0;margin-bottom:14px}
+  .page .fit li{display:grid;grid-template-columns:auto 7.2em 1fr;gap:8px;padding:7px 8px;border-top-width:1px}
+  .fit .fit-tier{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-weight:650;color:var(--ink)}
+  .guide-name .fit-os{margin-top:4px}
+  .tier-detail{grid-template-columns:1fr}
+  .tier-detail dl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .fit-bar,.page .fit li{transition:none}
+  .fit-bar.flash,.tier-modal[open]{animation:none}
+}
 .project-heading{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:6px}
 .entries .project-heading h3{margin:0}
 .project-type{min-height:26px;color:var(--muted);font-size:var(--small);font-weight:510}

@@ -33,8 +33,8 @@
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v=20261218g">
   <script defer src="/assets/site.js?v=20261218g"></script>
-  <script defer src="/assets/ecosystem.js?v=20261218g"></script>
-  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <script defer src="/assets/ecosystem.js?v=20261219a"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261219a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,56 +129,168 @@
     </section>
     <section id="which-to-pick" class="project-guide" aria-labelledby="stack-title">
       <h2 id="stack-title">Choosing a project</h2>
+      <div class="fit-bar" id="hardware-fit">
+        <div class="fit-head">
+          <p class="fit-title">Will it run on my machine?</p>
+          <p class="fit-legend"><span class="mark" data-fit="yes" aria-hidden="true"></span>Runs well <span class="mark" data-fit="some" aria-hidden="true"></span>Runs with a catch</p>
+        </div>
+        <div class="fit-tiers" role="group" aria-label="Hardware tiers. Open one for details.">
+          <button type="button" data-tier="laptop" aria-pressed="false" aria-haspopup="dialog">
+            <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M11 5h26v18H11zM4 28h40l-3-5H7z"/></svg>
+            <b>Laptop</b>
+          </button>
+          <button type="button" data-tier="workstation" aria-pressed="false" aria-haspopup="dialog">
+            <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M3 4h27v18H3zM12 28h10M17 22v6M35 4h10v24H35zM38 9h4M38 13h4"/></svg>
+            <b>Workstation</b>
+          </button>
+          <button type="button" data-tier="frontier" aria-pressed="false" aria-haspopup="dialog">
+            <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M7 3h34v8H7zM7 13h34v8H7zM7 23h34v8H7zM12 7h3M12 17h3M12 27h3M28 7h8M28 17h8M28 27h8"/></svg>
+            <b>Frontier local</b>
+          </button>
+        </div>
+      </div>
+      <dialog class="tier-modal" id="tier-modal" aria-labelledby="tier-modal-title">
+        <form method="dialog"><button class="tier-close" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+        <h3 id="tier-modal-title" tabindex="-1" autofocus></h3>
+        <div class="tier-detail" data-tier="laptop" hidden>
+          <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M11 5h26v18H11zM4 28h40l-3-5H7z"/></svg>
+          <dl>
+            <div><dt>Memory</dt><dd>24–32&nbsp;GB RAM or a 24&nbsp;GB GPU</dd></div>
+            <div><dt>Examples</dt><dd>MacBook Pro (M3/M4 Pro) · RTX 4090</dd></div>
+            <div><dt>Live speed</dt><dd>~3–5 actions/sec<span>Estimated</span></dd></div>
+            <div><dt>Intelligence</dt><dd>Compact local<span>8–14B reasoner and local voice, or a cloud reasoner</span></dd></div>
+          </dl>
+        </div>
+        <div class="tier-detail" data-tier="workstation" hidden>
+          <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M3 4h27v18H3zM12 28h10M17 22v6M35 4h10v24H35zM38 9h4M38 13h4"/></svg>
+          <dl>
+            <div><dt>Memory</dt><dd>48–64&nbsp;GB Mac Studio or 48–96&nbsp;GB GPU</dd></div>
+            <div><dt>Examples</dt><dd>M2/M3/M4 Max · RTX PRO 6000</dd></div>
+            <div><dt>Live speed</dt><dd>5+ actions/sec<span>~130&nbsp;ms/step measured</span></dd></div>
+            <div><dt>Intelligence</dt><dd>Strong local<span>27–32B reasoner with fully local voice and video</span></dd></div>
+          </dl>
+        </div>
+        <div class="tier-detail" data-tier="frontier" hidden>
+          <svg class="tier-art" aria-hidden="true" viewBox="0 0 48 32"><path d="M7 3h34v8H7zM7 13h34v8H7zM7 23h34v8H7zM12 7h3M12 17h3M12 27h3M28 7h8M28 17h8M28 27h8"/></svg>
+          <dl>
+            <div><dt>Memory</dt><dd>96–192&nbsp;GB</dd></div>
+            <div><dt>Examples</dt><dd>96&nbsp;GB Blackwell · Mac Studio Ultra</dd></div>
+            <div><dt>Live speed</dt><dd>5–10 actions/sec<span>Co-trained target</span></dd></div>
+            <div><dt>Intelligence</dt><dd>Local mixture of experts<span>Unified vision, audio and reasoning</span></dd></div>
+          </dl>
+        </div>
+        <p class="fine">More memory makes room for a larger reasoner. The motor still reads the screen at 5&nbsp;Hz.</p>
+        <h4>How each project fits</h4>
+        <ul class="tier-projects"></ul>
+        <p class="tier-foot"><a href="/how-it-works/#hardware">Full tier table</a><button type="button" class="tier-clear">Clear highlight</button></p>
+      </dialog>
       <div id="stack">
         <div class="guide-row">
-          <h3><a href="#freefall-shell">Freefall</a> or <a href="#opensky">Opensky</a></h3>
+          <div class="guide-name">
+            <h3><a href="#freefall-shell">Freefall</a> or <a href="#opensky">Opensky</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>Mac · Windows · Linux</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">Use a cloud key, or an 8–14B model in Ollama.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">Room for a 27–32B local model.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Fits the largest local models. Clicks still wait 1–5&nbsp;s.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want to install an app on Mac, Windows or Linux tonight for everyday chores. Use your Claude, OpenAI or Gemini key, or run a model locally with Ollama.</p>
             <p><strong>The catch?</strong> Neither app comes with its own AI model. By default, both pause 1 to 5 seconds between clicks, so they can’t drag smoothly or follow moving targets.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#miniskydive">MiniSkydive</a> or <a href="#deskdive">DeskDive</a></h3>
+          <div class="guide-name">
+            <h3><a href="#miniskydive">MiniSkydive</a> or <a href="#deskdive">DeskDive</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>MiniSkydive: Mac · DeskDive: Mac, Windows, Linux</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">DeskDive drove Dexter-1 at under 25&nbsp;ms a step on an RTX 4090 (authors).</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">Room for a larger local model.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Speed still depends on the model you connect.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want temporary arrows and circles to show you where to click while you keep your mouse. If you’re building your own app, DeskDive also gives you fast screen capture written in Rust.</p>
             <p><strong>The catch?</strong> Neither project trains its own model to choose the next move. How fast it responds depends on the model you connect.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#swooplet">Swooplet</a></h3>
+          <div class="guide-name">
+            <h3><a href="#swooplet">Swooplet</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>Mac · Linux</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">1.4&nbsp;GB model. The author runs it on an 8&nbsp;GB M1 Mac mini.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">Q8_0 used 3.6&nbsp;GB and 74.8&nbsp;ms per look on our RTX PRO 6000.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Runs, but uses a sliver of the memory.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want a basic Mac to hear you, see the screen and click with one small model. Once installed, it works offline with no usage fees.</p>
             <p><strong>The catch?</strong> This early test app works best for short commands like “click Save.” It struggles with long sequences and smooth drags.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#opendive">OpenDive</a></h3>
+          <div class="guide-name">
+            <h3><a href="#opendive">OpenDive</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>Mac only</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">Small models (29M and 2B). No large GPU needed.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">Runs on a Mac Studio. Extra memory goes unused.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Runs on a Mac Studio Ultra. Extra memory goes unused.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want your Mac to start opening an app before you finish saying its name.</p>
             <p><strong>The catch?</strong> OpenDive relies on the list of buttons macOS provides. It can’t see inside games or drawing canvases, though both Earlybird and Kinglet-2B weights are now downloadable.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#dexter">Dexter-1</a></h3>
+          <div class="guide-name">
+            <h3><a href="#dexter">Dexter-1</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>NVIDIA GPU · Mac via MLX is slow</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">Fits in 2.4&nbsp;GB on an RTX 4090. MLX on a Mac takes 700&nbsp;ms or more a step.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">39.6&nbsp;ms a step on our RTX PRO 6000.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Leaves room for a large local planner.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you’re building an app with an NVIDIA GPU and already use Claude or GPT to plan what to do. Dexter-1 is a small, open model that handles the precise clicks and drags.</p>
             <p><strong>The catch?</strong> It only moves the mouse. You’ll need to build the app and handle voice commands and keyboard input yourself.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#openskydive">OpenSkydive</a> <span>(Approximate Labs)</span></h3>
+          <div class="guide-name">
+            <h3><a href="#openskydive">OpenSkydive</a> <span>(Approximate Labs)</span></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>NVIDIA GPU</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="some"><span class="mark" role="img" aria-label="Runs with a catch"></span><span class="fit-tier">Laptop</span><span class="fit-note">Uses 17.8–19.2&nbsp;GB, so a 24&nbsp;GB GPU just fits. Speed is estimated.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">About 130&nbsp;ms a step, measured on an RTX PRO 6000.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Runs today. 5–10 actions/s is the co-trained target.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want to build or study live control without OpenAI’s closed Mac app. OpenSkydive watches live video and steers the mouse and keyboard. One goal is to let you say “stop” mid-drag.</p>
             <p><strong>The catch?</strong> This early research preview needs an NVIDIA GPU. Diagonal drags are unreliable, it may click when a button is missing, and temporary screen guides are still in development.</p>
           </div>
         </div>
         <div class="guide-row">
-          <h3><a href="#cua">Cua</a> or <a href="#mars-crm-openskydive">Mars-CRM MCP</a></h3>
+          <div class="guide-name">
+            <h3><a href="#cua">Cua</a> or <a href="#mars-crm-openskydive">Mars-CRM MCP</a></h3>
+            <p class="fit-os"><span class="sr">Platform: </span>Cua: Apple silicon Mac · Mars-CRM: Mac, Windows (preview)</p>
+          </div>
           <div>
+            <ul class="fit" aria-label="Hardware fit">
+              <li data-tier="laptop" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Laptop</span><span class="fit-note">The agent plans in the cloud. Your machine runs the app or VM.</span></li>
+              <li data-tier="workstation" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Workstation</span><span class="fit-note">More memory for virtual machines.</span></li>
+              <li data-tier="frontier" data-fit="yes"><span class="mark" role="img" aria-label="Runs well"></span><span class="fit-tier">Frontier local</span><span class="fit-note">Works the same. The agent still plans in the cloud.</span></li>
+            </ul>
             <p><strong>Pick it if</strong> you want Claude Code or Codex to click through an app without moving your cursor. Choose Cua for a virtual machine or Mars-CRM MCP for a window on your own desktop.</p>
           </div>
         </div>
       </div>
+      <p class="fine fit-fine">Marks assume the platform under each project name. Sizes and speeds come from each project’s entry below.</p>
       <p class="client-note"><strong>Using OpenAI’s closed Skydive on Linux or Windows?</strong> <a href="#freefall-protocol">colonelpanic8/<wbr>freefall</a> and <a href="#opendyv">opendyv</a> connect those systems to Skydive. <a href="#skydive-bridges">skydive-mac-cli</a> connects command-line tools on Mac. All three use your ChatGPT account. None includes an open model.</p>
     </section>
     <div id="directory">
