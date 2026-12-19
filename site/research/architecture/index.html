@@ -105,8 +105,8 @@
             <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
           </svg>
           <h3>Interleaved single-stream</h3>
-          <p>One sequence alternates <code>[frame, action, frame, action]</code>. Lumine-2 and OpenSkydive-9B use this pattern, related to the <a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a> approach.</p>
-          <p>A single cache simplifies serving. Speech and video compete for positions in the same sequence.</p>
+          <p>One sequence alternates <code>[frame, action, frame, action]</code>. Lumine-2 and OpenSkydive-9B use this pattern on a hybrid Gated DeltaNet + grouped-query attention backbone, related to the <a href="https://arxiv.org/abs/2106.01345">Decision Transformer</a> approach.</p>
+          <p>Sliding-And-Sawtooth Hybrid (SASH) keeps a bounded 5&nbsp;Hz window plus selected reasoning episodes. Note that speculative multi-token decoding, 30&nbsp;Hz six-subframe replay and 5&nbsp;Hz fresh visual feedback are three separate rates. Speech and video still compete for positions in one sequence.</p>
         </article>
         <article>
           <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="Vision, speech and action share context at each time step.">
@@ -142,8 +142,8 @@
             <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
           </svg>
           <h3>Woven duplex</h3>
-          <p>In a multi-stream model, vision, audio and actions advance in parallel. Cross-attention or a shared key-value (KV) cache lets a stream use what the others have received so far.</p>
-          <p>Speech can arrive during a drag. Training and serving must keep timestamps aligned and prevent access to future events.</p>
+          <p>In a multi-stream model, vision, audio, text, actions and rewards advance in parallel on a causal tick schedule (for example frame at <code>t</code>, action at <code>t + 1/2</code>, feedback at <code>t + 3/4</code>). Cross-attention or a shared key-value (KV) cache lets each stream read only strictly earlier context.</p>
+          <p>Speech can arrive mid-drag, and H-Net-style learned chunking can compress high-rate video and audio while keeping actions at full time resolution. Training and serving must keep clocks aligned with zero future leakage.</p>
         </article>
         <article>
           <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="A parallel voice stream connects to the alternating vision and action sequence through shared keys and values.">
@@ -167,8 +167,8 @@
             <text x="296" y="149" text-anchor="end" class="axis-note">later</text>
           </svg>
           <h3>Hybrid</h3>
-          <p>Keep the interleaved vision-action backbone. Give live voice or planner updates a separate stream that writes context into a shared KV cache.</p>
-          <p>This proposed design reuses pretrained weights. The model still needs to learn when a new command cancels a queued move.</p>
+          <p>Keep the interleaved vision-action backbone while a parallel voice or planner stream writes timestamped states into a shared KV cache. The controller reads only states available by its decision deadline.</p>
+          <p>This reuses pretrained motor weights while letting live voice or intent revisions preempt queued actions cleanly.</p>
         </article>
       </div>
     </section>
@@ -196,8 +196,8 @@
             <text x="160" y="142" text-anchor="middle" class="axis-note">30 Hz input</text>
           </svg>
         <div><h3>Time between frames</h3>
-        <p>Two frames can be 33 ms or 300 ms apart. The same displacement implies very different speeds. Temporal rotary positions (T-RoPE) or the time axis of multimodal rotary positions (MRoPE) can encode that gap when anchored to elapsed wall-clock time. Frame indices alone lose it.</p>
-        <p>At 5 Hz, the model gets a new frame every 200 ms. It can issue six 30 Hz subframes, roughly 33 ms each, before the next observation.</p></div>
+        <p>Two frames can be 33&nbsp;ms or 300&nbsp;ms apart, and the same pixel shift implies very different speeds. Temporal rotary positions (T-RoPE) or the time axis of multimodal RoPE (MRoPE) encode that gap when anchored to elapsed wall-clock time rather than frame indices alone.</p>
+        <p>Separate three timing regimes: frozen virtual simulators, stepped barriers and live desktops where both capture time and actuation time disambiguate stale frames from target motion. At 5&nbsp;Hz, capture, inference and six 33.3&nbsp;ms replay subframes run concurrently so input stays smooth between observations.</p></div>
       </div>
       <div class="mechanic focus-study">
         <figure>
@@ -220,7 +220,7 @@
           </div>
           <p role="status">880 tokens · 160.3 ms median · 33.9% OSWorld-G</p>
         </div>
-        <p>A two-look model zooms in on a high-resolution crop. See <a href="/research/#v02-release">v0.2 two-look results</a> for the difference on small targets.</p></div>
+        <p>A two-look model zooms in on a high-resolution crop (see <a href="/research/#v02-release">v0.2 two-look results</a>). Pre-encoder routing (skipping vision compute via frame differences or goal importance) and bounded episodic KV memory extend these savings across long sessions.</p></div>
       </div>
       <div class="mechanic">
         <svg class="diagram" viewBox="0 0 320 160" role="img" aria-label="The cursor drags from the left to the right. A separate ink layer draws a temporary box around the target.">
@@ -330,7 +330,7 @@
             <path class="motor" d="M160 77v13m-4-4 4 4 4-4"/>
             <text x="160" y="110" text-anchor="middle">Active window</text>
           </svg>
-          <div><h3>Affordance-app context managers</h3><p>A live app shares memory across agents and grants one writer control of each window. It checks focus and DPI, rejects stale frames and verifies changes through the OS accessibility (AX) tree. For voice barge-in, the app sends “stop” to the active agent, releases the button and clears queued moves. It yields control on human takeover.</p></div>
+          <div><h3>Affordance-app context managers</h3><p>An <a href="https://github.com/approximatelabs/affordance">Affordance app</a> is a stateful TSX program that renders each running agent's view (voice, planner, controller) directly to exact token IDs under per-role token budgets, so training and serving share one contract. It enforces one writer per window, rejects stale frames and late replies after goal changes, checks focus and DPI, and on voice barge-in sends “stop”, releases held buttons and clears queued moves immediately.</p></div>
         </article>
       </div>
     </section>

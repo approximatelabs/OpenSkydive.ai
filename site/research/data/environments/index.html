@@ -80,86 +80,142 @@
 <!-- registry:start -->
       <form class="registry-filters" hidden>
           <label>Substrate<select name="substrate"><option value="">All</option><option>Linux VM</option><option>Headless browser</option><option>Physical clock</option><option>macOS VM</option><option>macOS desktop</option><option>Game</option></select></label>
-          <label>Time model<select name="time_model"><option value="">All</option><option>Turn-based</option><option>Real-time wall-clock</option></select></label>
-          <label>Verifier<select name="verifier"><option value="">All</option><option>OS / file state</option><option>DOM / canvas</option><option>Timed hit</option><option>Game score</option><option>Rubric judge</option></select></label>
-          <label>Role<select name="role"><option value="">All</option><option>Eval holdout</option><option>Open eval</option><option>Diagnostic</option><option>Both (split)</option><option>RL / data generation</option></select></label>
+          <label>Time model<select name="time_model"><option value="">All</option><option>Real-time wall-clock</option><option>Turn-based</option></select></label>
+          <label>Verifier<select name="verifier"><option value="">All</option><option>OS / file state</option><option>DOM / canvas</option><option>Timed hit</option><option>Rubric judge</option><option>Game score</option></select></label>
+          <label>Role<select name="role"><option value="">All</option><option>Both (split)</option><option>Eval holdout</option><option>Open eval</option><option>Diagnostic</option><option>RL / data generation</option></select></label>
       </form>
       <div class="registry-tools">
-        <span role="status"><span id="matches">10</span> environments</span>
+        <span role="status"><span id="matches">18</span> environments</span>
         <button type="button" hidden>Reset filters</button>
         <a href="/research/environments.json" download>environments.json ↓</a>
       </div>
       <p class="no-results" hidden>No matches. Change a filter or reset to see all entries.</p>
       <div class="registry-labels" aria-hidden="true"><b>Environment</b><b>Runtime</b><b>Verifier &amp; cost</b><b>Role</b></div>
-        <article id="osworld" data-substrate="Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Eval holdout">
-          <h2><a href="https://github.com/xlang-ai/OSWorld">OSWorld&nbsp;↗</a><span>361 tasks · sealed 60</span></h2>
-          <div><b>Linux VM</b><span>Turn-based</span></div>
-          <div><b>OS / file state</b><span>Reset a VM per task. The agent steps in turns while apps can keep running.</span></div>
-          <div class="policy caution">Eval holdout</div>
-          <p>Inspect files and app settings after a sequence of actions in Ubuntu. Our Holdout-60 stays sealed.</p>
+        <article id="osworld" data-substrate="Linux VM" data-time_model="Real-time wall-clock" data-verifier="OS / file state" data-role="Both (split)">
+          <h2><a href="https://github.com/xlang-ai/OSWorld">OSWorld (Ubuntu VM)&nbsp;↗</a><span>361 tasks · Holdout-60 sealed · 221/80 split</span></h2>
+          <div><b>Linux VM</b><span>Real-time wall-clock</span></div>
+          <div><b>OS / file state</b><span>Reset a fresh Ubuntu VM snapshot per task. v0.2 reached 24/60 with the Frontier planner.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Full Ubuntu desktop apps (Chrome, LibreOffice, GIMP, VS Code, OS). Evaluator inspects resulting files and app state. Our Holdout-60 stays strictly sealed; training rollouts draw only from the disjoint non-holdout split.</p>
         </article>
         <article id="componentbench" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Eval holdout">
-          <h2><a href="https://componentbench.com/results">ComponentBench&nbsp;↗</a><span>96 widgets</span></h2>
+          <h2><a href="https://componentbench.com/results">ComponentBench v1&nbsp;↗</a><span>96 interactive widgets</span></h2>
           <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
-          <div><b>DOM / canvas</b><span>5.46 s median per widget in the v0.2 run.</span></div>
+          <div><b>DOM / canvas</b><span>5.46 s median per widget in the v0.2 run (73/96 completed vs. 63/96 in v0.1).</span></div>
           <div class="policy caution">Eval holdout</div>
-          <p>Open a dropdown or drag a slider. Check the final value and record elapsed time.</p>
+          <p>Dropdowns, sliders, date pickers and drag-and-drop widgets in Chrome. Grades final widget value and records elapsed wall-clock time separately.</p>
         </article>
         <article id="capbench" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Open eval">
           <h2><a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">SkydiveCapBench v0.1&nbsp;↗</a><span>17 tasks · 6 capabilities</span></h2>
           <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
-          <div><b>DOM / canvas</b><span>Local Playwright at 1280 × 720. The v0.2 run averaged 1.75 s on multi-step tasks.</span></div>
+          <div><b>DOM / canvas</b><span>Local Chromium at 1280 × 720. Streaming v0.2 passed 17/17 at 146.9 ms median step.</span></div>
           <div class="policy">Open eval</div>
-          <p>Chromium checks workflows, canvas drags, timed traps, restraint, zero-click guidance and goal changes.</p>
+          <p>Open Playwright suite testing multi-step workflows, pixel-only canvas drags, timed UI traps, absent-target restraint, zero-click annotations and mid-task goal pivots. Parse failures never earn safety credit.</p>
         </article>
         <article id="livebench" data-substrate="Physical clock" data-time_model="Real-time wall-clock" data-verifier="Timed hit" data-role="Diagnostic">
-          <h2><a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">SkydiveLiveBench v0.1&nbsp;↗</a><span>84 trials</span></h2>
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench">SkydiveLiveBench v0.1&nbsp;↗</a><span>84 timed trials</span></h2>
           <div><b>Physical clock</b><span>Real-time wall-clock</span></div>
-          <div><b>Timed hit</b><span>Local synthetic clock. Includes expiring notices and 150 ms layout shifts.</span></div>
+          <div><b>Timed hit</b><span>Local synthetic clock across 67 open model configs on a single GPU.</span></div>
           <div class="policy">Diagnostic</div>
-          <p>Advance the target during inference. Score the click where the target actually is when input arrives.</p>
+          <p>Advances moving targets (80, 180 and 320 px/s), expiring toasts (200, 500 and 1,000 ms) and 150 ms layout shifts during actual model inference. Scores where and when the click lands, including decoy hits.</p>
         </article>
-        <article id="lume" data-substrate="macOS VM|Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Both (split)">
-          <h2><a href="https://github.com/trycua/cua">Cua / Lume&nbsp;↗</a><span>Custom task sets</span></h2>
-          <div><b>macOS VM · Linux VM</b><span>Turn-based</span></div>
-          <div><b>OS / file state</b><span>Local VM on Apple silicon. Budget for boot and snapshot restore.</span></div>
+        <article id="cleandrag" data-substrate="Linux VM" data-time_model="Real-time wall-clock" data-verifier="OS / file state|DOM / canvas" data-role="Eval holdout">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive">CleanDrag &amp; Pointer Probes&nbsp;↗</a><span>240 replay + live 1080p trials</span></h2>
+          <div><b>Linux VM</b><span>Real-time wall-clock</span></div>
+          <div><b>OS / file state · DOM / canvas</b><span>Replay plus live Ubuntu 1080p runs. Exact drag rose from 30.8% (v0.1) to 81.7% (v0.2).</span></div>
+          <div class="policy caution">Eval holdout</div>
+          <p>Scores unbroken press-hold-move-release drags (including diagonals), first-click precision, hover quietness and accidental click-spam suppression.</p>
+        </article>
+        <article id="ink-verifier" data-substrate="Headless browser|Linux VM" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Both (split)">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive">Structured Ink &amp; Annotation Verifier&nbsp;↗</a><span>200 cases · overlay geometry</span></h2>
+          <div><b>Headless browser · Linux VM</b><span>Real-time wall-clock</span></div>
+          <div><b>DOM / canvas</b><span>Event log plus rendered overlay geometry check. v0.2 hit 92.5% targets with 0% accidental clicks.</span></div>
           <div class="policy">Both (split)</div>
-          <p>Restore a known desktop, run one policy step at a time and attach an app or file check. Reserve separate tasks for evaluation.</p>
+          <p>Verifies temporary [ANNOTATE:] and computer.ink boxes, circles, arrows and text placement, erasure, non-occlusion and zero accidental clicks in guide mode.</p>
+        </article>
+        <article id="voice-abort" data-substrate="Linux VM|Physical clock" data-time_model="Real-time wall-clock" data-verifier="Timed hit" data-role="Eval holdout">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive">Voice Barge-in &amp; Mid-Drag Abort&nbsp;↗</a><span>120 speech ablations + live trials</span></h2>
+          <div><b>Linux VM · Physical clock</b><span>Real-time wall-clock</span></div>
+          <div><b>Timed hit</b><span>Audio-only, text-only, combined and muted controls. Release testing scored 88 to 90% mid-drag abort.</span></div>
+          <div class="policy caution">Eval holdout</div>
+          <p>Tests immediate button release, queued-move cancellation and wait compliance when a user interrupts mid-drag or changes goals mid-sentence. Separates speech onset, transcript arrival and OS button release.</p>
+        </article>
+        <article id="fast-ui-rl" data-substrate="Headless browser" data-time_model="Turn-based" data-verifier="DOM / canvas" data-role="RL / data generation">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive">Fast UI Simulator (Synthetic RL)&nbsp;↗</a><span>4 task families</span></h2>
+          <div><b>Headless browser</b><span>Turn-based</span></div>
+          <div><b>DOM / canvas</b><span>Fast deterministic local episodes; verify unseen strings and layouts on holdout replay.</span></div>
+          <div class="policy">RL / data generation</div>
+          <p>Lightweight stateful pointer, typing, focus and overlay simulator used for high-throughput on-policy rollouts and best-of-N verification before spending compute on full VMs.</p>
+        </article>
+        <article id="gimp-canvas" data-substrate="Linux VM|Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="Both (split)">
+          <h2><a href="https://github.com/approximatelabs/OpenSkydive">GIMP &amp; Excalidraw Canvas Sandboxes&nbsp;↗</a><span>Drawing &amp; connector probes</span></h2>
+          <div><b>Linux VM · Headless browser</b><span>Real-time wall-clock</span></div>
+          <div><b>DOM / canvas</b><span>Fresh document per attempt. Catches disconnected arrows and stray clicks invisible to static boxes.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Pixel-only creative and diagramming tasks (brush strokes, color dialogs, boxes and bound arrows) checked by rendered pixels or saved scene bindings.</p>
+        </article>
+        <article id="cua-lume" data-substrate="macOS VM|Linux VM" data-time_model="Real-time wall-clock" data-verifier="OS / file state" data-role="Both (split)">
+          <h2><a href="https://github.com/trycua/cua">Cua / Lume&nbsp;↗</a><span>Custom VM task sets</span></h2>
+          <div><b>macOS VM · Linux VM</b><span>Real-time wall-clock</span></div>
+          <div><b>OS / file state</b><span>Local virtualization on Apple silicon. Budget time for VM snapshot restore between trials.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Isolated Apple Silicon macOS and Linux virtualization with snapshot restore for running desktop agents and attaching custom OS or file-state checks.</p>
         </article>
         <article id="driverbench" data-substrate="macOS desktop" data-time_model="Real-time wall-clock" data-verifier="OS / file state" data-role="Open eval">
-          <h2><a href="https://huggingface.co/datasets/earakely-scale/CuaDriverBench-AgentEnv">CuaDriverBench-AgentEnv&nbsp;↗</a><span>10 task types</span></h2>
+          <h2><a href="https://huggingface.co/datasets/earakely-scale/cua-driver-bench">Cua Driver Bench v2&nbsp;↗</a><span>10 tasks · fg &amp; bg runs</span></h2>
           <div><b>macOS desktop</b><span>Real-time wall-clock</span></div>
-          <div><b>OS / file state</b><span>Run in an isolated session. The linked dataset records the trials.</span></div>
+          <div><b>OS / file state</b><span>Isolated macOS session, 5 runs per applicable condition.</span></div>
           <div class="policy">Open eval</div>
-          <p>Compare foreground and background control. Verify that the task finished and check whether the driver stole focus.</p>
+          <p>Compares foreground and background macOS agent drivers across real desktop apps. Verifies GUI task completion while a focus sentinel checks whether background runs stole the user window.</p>
         </article>
-        <article id="2048" data-substrate="Game|Headless browser" data-time_model="Turn-based" data-verifier="Game score" data-role="RL / data generation">
-          <h2><a href="/research/#2048">2048&nbsp;→</a><span>Game sandbox</span></h2>
-          <div><b>Game · Headless browser</b><span>Turn-based</span></div>
-          <div><b>Game score</b><span>Local browser. A delayed move costs time but the tiles wait.</span></div>
+        <article id="cua-gym" data-substrate="Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="Both (split)">
+          <h2><a href="https://huggingface.co/datasets/xlangai/CUA-Gym">CUA-Gym&nbsp;↗</a><span>~10,900 task packages</span></h2>
+          <div><b>Linux VM</b><span>Turn-based</span></div>
+          <div><b>OS / file state</b><span>VM task packages. Audit setup preconditions and ground-truth checker coverage per task.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Packaged desktop application setups, instructions and programmatic verifiers for scaling desktop rollout collection and evaluation.</p>
+        </article>
+        <article id="scale-cua" data-substrate="Linux VM" data-time_model="Turn-based" data-verifier="OS / file state" data-role="RL / data generation">
+          <h2><a href="https://github.com/THUDM/SCALE-CUA">SCALE-CUA / VeriGen&nbsp;↗</a><span>Task synthesis &amp; online RL</span></h2>
+          <div><b>Linux VM</b><span>Turn-based</span></div>
+          <div><b>OS / file state</b><span>Containerized desktop workers. Review component licenses before training.</span></div>
           <div class="policy">RL / data generation</div>
-          <p>Each move changes the board. Read the score and largest tile, then replay from a saved seed.</p>
+          <p>Programmatic desktop task generators and automated state evaluators built for OSWorld-style synthetic trajectory generation and online reinforcement learning.</p>
+        </article>
+        <article id="agentworldmodel" data-substrate="Headless browser" data-time_model="Turn-based" data-verifier="DOM / canvas|Rubric judge" data-role="Both (split)">
+          <h2><a href="https://huggingface.co/datasets/Snowflake/AgentWorldModel-1K">AgentWorldModel-1K&nbsp;↗</a><span>100 scenarios · 1,000 tasks</span></h2>
+          <div><b>Headless browser</b><span>Turn-based</span></div>
+          <div><b>DOM / canvas · Rubric judge</b><span>Local scenario sandboxes. Validate generated verifiers before counting wins.</span></div>
+          <div class="policy">Both (split)</div>
+          <p>Generated interactive web/app worlds paired with pure-code verification options and language-model judges. Keep deterministic code checks separate from judge scores.</p>
+        </article>
+        <article id="miniwob" data-substrate="Headless browser" data-time_model="Turn-based" data-verifier="DOM / canvas" data-role="RL / data generation">
+          <h2><a href="https://github.com/Farama-Foundation/MiniWoB-plusplus">MiniWoB++&nbsp;↗</a><span>100+ browser microtasks</span></h2>
+          <div><b>Headless browser</b><span>Turn-based</span></div>
+          <div><b>DOM / canvas</b><span>Sub-second local browser episodes with exact DOM reward.</span></div>
+          <div class="policy">RL / data generation</div>
+          <p>Fast deterministic browser microtasks (clicking, dragging, scrolling, forms and date pickers) useful for motor curriculum warmups and rapid ablation checks.</p>
         </article>
         <article id="minecraft" data-substrate="Game" data-time_model="Real-time wall-clock" data-verifier="Game score" data-role="RL / data generation">
-          <h2><a href="/research/#foveated">Minecraft&nbsp;→</a><span>720p sandbox</span></h2>
+          <h2><a href="https://github.com/LumineResearch/Lumine2">Minecraft 720p Real-Time Sandbox&nbsp;↗</a><span>720p · 5 Hz visual / 30 Hz input</span></h2>
           <div><b>Game</b><span>Real-time wall-clock</span></div>
-          <div><b>Game score</b><span>Requires a game client and a renderer. Sample at 5 Hz and replay inputs at 30 Hz.</span></div>
+          <div><b>Game score</b><span>Live game client sampled at 5 Hz with 30 Hz input replay; telemetry grades inventory milestones.</span></div>
           <div class="policy">RL / data generation</div>
-          <p>The game continues during inference. For a collection task, check the inventory at a fixed deadline.</p>
+          <p>Live 3D environment where the world keeps ticking during inference. Used to stress-test Lumine-2 motor policies, mid-run goal switches and learned foveated visual budgets (880 vs. 64 tokens).</p>
         </article>
-        <article id="canvas" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="DOM / canvas" data-role="RL / data generation">
-          <h2><a href="/research/#macos">Excalidraw&nbsp;→</a><span>Canvas sandbox</span></h2>
-          <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
-          <div><b>DOM / canvas</b><span>Use a fresh browser document and save the scene after each attempt.</span></div>
+        <article id="2048" data-substrate="Game|Headless browser" data-time_model="Turn-based" data-verifier="Game score" data-role="RL / data generation">
+          <h2><a href="/research/#2048">2048 Live Board&nbsp;→</a><span>Seed-replayable board</span></h2>
+          <div><b>Game · Headless browser</b><span>Turn-based</span></div>
+          <div><b>Game score</b><span>Local browser. Read score and highest tile directly from DOM state.</span></div>
           <div class="policy">RL / data generation</div>
-          <p>Ask for two boxes and a connector. Inspect shape types and bindings to catch an arrow that only looks attached.</p>
+          <p>Deterministic browser board used to inspect move cadence, key-press pacing and short-horizon planning from matched seeds.</p>
         </article>
         <article id="tutor" data-substrate="Headless browser" data-time_model="Real-time wall-clock" data-verifier="Rubric judge" data-role="Both (split)">
-          <h2><a href="/research/recipes/#targeted">Open-ended tutoring&nbsp;→</a><span>Example protocol</span></h2>
+          <h2><a href="/research/recipes/#targeted">Open-ended visual tutoring&nbsp;→</a><span>Rubric protocol</span></h2>
           <div><b>Headless browser</b><span>Real-time wall-clock</span></div>
-          <div><b>Rubric judge</b><span>One judge pass per recording. Check clicks separately with the event log.</span></div>
+          <div><b>Rubric judge</b><span>One judge pass per recording; hold out evaluation prompts.</span></div>
           <div class="policy">Both (split)</div>
-          <p>Have a vision-language judge score whether a highlight explains the next step without covering the control. Hold out prompts and calibrate against human ratings.</p>
+          <p>Vision-language judge scores whether a temporary highlight clarifies the next step without covering the control. Calibrate against human ratings and check clicks separately via the OS event log.</p>
         </article>
 <!-- registry:end -->
     </section>

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "policy_note": "OpenSkydive training policy is separate from the source license. Use training splits only. All evaluation splits are excluded.",
-  "token_note": "Estimated visual input at 880 tokens per screen, sampling video at 5 Hz. Speech uses an illustrative 25 audio tokens/s. Excludes text, actions and repeated passes. Scope is the listed sample unless marked per frame. Measured values require a tokenizer and log.",
+  "policy_note": "OpenSkydive training policy is separate from the source license. Use training splits only. All evaluation holdouts are excluded, including synthetic derivatives. Rows marked Verify License stay out of permissive releases until upstream rights are cleared.",
+  "token_note": "Estimated visual input at 880 tokens per screen, sampling video at 5 Hz. Speech uses an illustrative 25 audio tokens/s. Storage-derived estimates assume 2 Mb/s video or 1 MB per screenshot when upstream frame counts are unpublished. Excludes text, actions and repeated passes. Measured values require a tokenizer and run log.",
   "datasets": [
     {
       "id": "lumine",
@@ -16,7 +16,7 @@
       "scale": {
         "hours": 8788.6,
         "recordings": 7689,
-        "size_tb": 41.02,
+        "size_tb": 41.14,
         "video_hz": 60
       },
       "tokens": {
@@ -26,7 +26,7 @@
       },
       "license_spdx": "CC-BY-4.0",
       "training_policy": "Training OK",
-      "note": "Mouse and keyboard events accompany video across 134 PC games. CC-BY covers Lumine’s materials. Check publisher rights separately."
+      "note": "Continuous 1080p60 keyboard and mouse gameplay across 134 PC titles. Base motor pretraining lineage for OpenSkydive-9B. CC-BY covers Lumine materials; check game publisher rights separately."
     },
     {
       "id": "videocua",
@@ -35,14 +35,12 @@
       "source": "https://huggingface.co/datasets/ServiceNow/VideoCUA",
       "modalities": [
         "Video",
-        "Mouse / keys",
         "Annotations"
       ],
       "dynamics": "Continuous",
       "scale": {
         "hours": 55,
         "approx_tasks": 10000,
-        "approx_frames": 6000000,
         "size_gb": 26.1,
         "video_hz": 30
       },
@@ -53,53 +51,201 @@
       },
       "license_spdx": "MIT",
       "training_policy": "Training OK",
-      "note": "Millisecond event logs preserve the pauses between moves across 87 desktop apps."
+      "note": "Continuous 30 fps desktop demonstrations across 87 apps. Verify raw input stream availability in your snapshot before using for inverse dynamics."
     },
     {
-      "id": "groundcua",
-      "name": "GroundCUA",
-      "org": "ServiceNow · Fhrozen edition",
-      "source": "https://huggingface.co/datasets/Fhrozen/GroundCUA",
+      "id": "a11y-cua",
+      "name": "A11y-CUA",
+      "org": "Berkeley HCI",
+      "source": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA",
       "modalities": [
-        "Screenshots",
-        "Annotations"
+        "Video",
+        "Audio / voice",
+        "Mouse / keys",
+        "AX tree"
       ],
-      "dynamics": "1-shot",
+      "dynamics": "Continuous",
       "scale": {
-        "images": 50680,
-        "size_gb": 20.7
+        "hours": 40.4,
+        "approx_events": 158000,
+        "tasks": 60,
+        "size_gb": 176.4
       },
       "tokens": {
         "kind": "estimated",
-        "value": 44598400,
-        "calculation": "50,680 images × 880"
+        "value": 639936000,
+        "calculation": "40.4 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Verify License",
+      "note": "Desktop screen video paired with mic and system audio, input events and AX trees. Check per-recording clock offsets (around 2 s drift seen in inspection) and participant consent before alignment."
+    },
+    {
+      "id": "computer-use-data-psai",
+      "name": "PSAI Computer Use",
+      "org": "PSAI",
+      "source": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai",
+      "modalities": [
+        "Video",
+        "Mouse / keys",
+        "Screenshots"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "tasks": 3167,
+        "size_gb": 49.2
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 864864000,
+        "calculation": "49.2 GB @ 2 Mb/s (~54.6 h) × 3,600 s/h × 5 frames/s × 880"
       },
       "license_spdx": "MIT",
       "training_policy": "Training OK",
-      "note": "Each screen has labeled controls. Count the image once even when it contains dozens of boxes."
+      "note": "Permissive desktop video paired with actions and partial DOM snapshots. Useful aligned source for continuous motor modeling and inverse dynamics."
     },
     {
-      "id": "jedi",
-      "name": "Jedi",
-      "org": "XLang NLP Lab",
-      "source": "https://huggingface.co/datasets/xlangai/Jedi",
+      "id": "cad-1000-hours",
+      "name": "CAD-1K",
+      "org": "Markov AI",
+      "source": "https://huggingface.co/datasets/markov-ai/cad-1000-hours",
       "modalities": [
-        "Screenshots",
+        "Video",
+        "Audio / voice",
+        "Mouse / keys",
         "Annotations"
       ],
-      "dynamics": "1-shot",
+      "dynamics": "Continuous",
       "scale": {
-        "approx_examples": 4000000,
-        "size_gb": 99.2
+        "approx_hours": 1018,
+        "tasks": 509,
+        "size_gb": 222.5
       },
       "tokens": {
         "kind": "estimated",
-        "value": 3520000000,
-        "calculation": "~4M examples × 1 image × 880"
+        "value": 16125120000,
+        "calculation": "1,018 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC-BY-NC-4.0",
+      "training_policy": "Research-Only",
+      "note": "Dense high-resolution CAD interaction video with frame-level events, narration and rubrics. Strong candidate for small-icon and continuous-drag research under NC terms."
+    },
+    {
+      "id": "computer-use-large",
+      "name": "Computer Use Large",
+      "org": "Markov AI",
+      "source": "https://huggingface.co/datasets/markov-ai/computer-use-large",
+      "modalities": [
+        "Video"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "approx_hours": 12300,
+        "videos": 48478,
+        "size_gb": 855.7
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 194832000000,
+        "calculation": "12,300 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Verify License",
+      "note": "Large passive desktop video corpus for inverse dynamics and hindsight goal relabeling. Check underlying screen rights and mark inferred actions separately from logged input."
+    },
+    {
+      "id": "agi-cast",
+      "name": "AGI-CAST 0.6k",
+      "org": "p-doom",
+      "source": "https://huggingface.co/datasets/p-doom/AGI-CAST-0.6k",
+      "modalities": [
+        "Video"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "hours": 646,
+        "size_gb": 76.9
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 10232640000,
+        "calculation": "646 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC0-1.0",
+      "training_policy": "Verify License",
+      "note": "Long-horizon software engineering screencasts. Candidate for passive video representation learning once third-party screen content is reviewed."
+    },
+    {
+      "id": "d2e-original",
+      "name": "D2E (Desktop to Embodied)",
+      "org": "Open World Agents",
+      "source": "https://huggingface.co/datasets/open-world-agents/D2E-Original",
+      "modalities": [
+        "Video",
+        "Audio / voice",
+        "Mouse / keys"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "hours": 273.4,
+        "games": 29,
+        "size_tb": 1.83
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 4330656000,
+        "calculation": "273.4 h × 3,600 s/h × 5 frames/s × 880"
+      },
+      "license_spdx": "CC-BY-NC-4.0",
+      "training_policy": "Research-Only",
+      "note": "Full-resolution synchronized screen video, audio, keyboard and mouse trajectories. Counted once here (overlaps the separate D2E 480p release)."
+    },
+    {
+      "id": "vpt-owamcap",
+      "name": "VPT OWAMcap",
+      "org": "Open World Agents",
+      "source": "https://huggingface.co/datasets/open-world-agents/vpt-owamcap",
+      "modalities": [
+        "Video",
+        "Mouse / keys"
+      ],
+      "dynamics": "Continuous",
+      "scale": {
+        "samples": 26322,
+        "size_tb": 5.12
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 90094400000,
+        "calculation": "5,119 GB @ 2 Mb/s × 5 frames/s × 880"
       },
       "license_spdx": "Apache-2.0",
       "training_policy": "Training OK",
-      "note": "Icon, layout, component and refusal examples. Match the image resize to the coordinates before training."
+      "note": "Permissive OWAMcap event-container recordings of Minecraft keyboard and mouse control. Used for timing-skew, foveated routing and continuous-control ablations."
+    },
+    {
+      "id": "procua-sft",
+      "name": "ProCUA-SFT",
+      "org": "NVIDIA",
+      "source": "https://huggingface.co/datasets/nvidia/ProCUA-SFT",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "trajectories": 93566,
+        "size_gb": 916.3
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 806300000,
+        "calculation": "916.3 GB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Large-scale desktop imitation and causal plan-annotated trajectories used in OpenSkydive scaling mixes. Deduplicate against eval suites before training."
     },
     {
       "id": "gui-360",
@@ -109,6 +255,7 @@
       "modalities": [
         "Screenshots",
         "Mouse / keys",
+        "AX tree",
         "Annotations"
       ],
       "dynamics": "Multi-step",
@@ -120,11 +267,109 @@
       "tokens": {
         "kind": "estimated",
         "value": 185447680,
-        "calculation": "210,736 train images × 880"
+        "calculation": "210,736 train images × 880 (1.2M steps total across full release)"
       },
       "license_spdx": "MIT",
       "training_policy": "Training OK",
-      "note": "Word, Excel and PowerPoint workflows include GUI and API steps. Keep GUI-360 Bench separate."
+      "note": "Word, Excel and PowerPoint desktop workflows with both GUI and API steps. Separate privileged API calls from pixel-only prompts and keep GUI-360 Bench sealed."
+    },
+    {
+      "id": "agentnet",
+      "name": "AgentNet",
+      "org": "XLang NLP Lab",
+      "source": "https://huggingface.co/datasets/xlangai/AgentNet",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "approx_tasks": 22600,
+        "size_gb": 199.6
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 175612800,
+        "calculation": "199.6 GB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Human desktop trajectories across Ubuntu, macOS and Windows. Ubuntu steps supported OpenSkydive planning experiments."
+    },
+    {
+      "id": "webchain",
+      "name": "WebChain v2",
+      "org": "WebAgentLab",
+      "source": "https://huggingface.co/datasets/webagentlab/webchain",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "AX tree",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "traces": 31675,
+        "size_gb": 192.6
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 278740000,
+        "calculation": "31,675 traces × ~10 steps × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Browser trajectories pairing screenshots, DOM and AX trees, timed actions and step rationales."
+    },
+    {
+      "id": "figmatrace",
+      "name": "FigmaTrace",
+      "org": "Patronus AI",
+      "source": "https://huggingface.co/datasets/PatronusAI/figmatrace",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "train_segments": 2883,
+        "eval_segments": 586,
+        "size_gb": 22.3
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 19597600,
+        "calculation": "22.3 GB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Design and canvas editing workflows with before/after screens and skill labels. Useful for direct-manipulation and canvas control; hold out the 586 eval segments."
+    },
+    {
+      "id": "pc-agent-e",
+      "name": "PC-Agent-E",
+      "org": "PC-Agent-E authors",
+      "source": "https://huggingface.co/datasets/henryhe0123/PC-Agent-E",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "rows": 4503,
+        "size_gb": 1.58
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 3962640,
+        "calculation": "4,503 views × 880"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Compact permissive desktop action traces with step instructions. Count rows separately from full multi-step tasks."
     },
     {
       "id": "android-control",
@@ -139,16 +384,40 @@
       "dynamics": "Multi-step",
       "scale": {
         "min_episodes": 15000,
-        "apps": 833
+        "apps": 833,
+        "size_gb": 49.9
       },
       "tokens": {
         "kind": "estimated",
         "value": 13200000,
-        "calculation": "15,000 episodes × 1 initial screen × 880"
+        "calculation": "15,000 episodes × 1 initial screen × 880 (lower bound)"
       },
       "license_spdx": "Apache-2.0",
       "training_policy": "Training OK",
-      "note": "Android pairs each screen with an accessibility tree and a touch action. This lower bound counts only the initial screens."
+      "note": "Pairs mobile screens with accessibility trees, high/low-level instructions and touch actions. Respect upstream episode and device splits."
+    },
+    {
+      "id": "gui-odyssey",
+      "name": "GUI-Odyssey",
+      "org": "OpenGVLab",
+      "source": "https://huggingface.co/datasets/OpenGVLab/GUI-Odyssey",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "episodes": 7735,
+        "size_gb": 172.3
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 151588800,
+        "calculation": "172.3 GB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Cross-app navigation sequences across mobile interfaces. Preserve exact resolution transforms when normalizing coordinates."
     },
     {
       "id": "weblinx",
@@ -171,7 +440,245 @@
       },
       "license_spdx": "CC-BY-NC-SA-4.0",
       "training_policy": "Research-Only",
-      "note": "Conversational web navigation. This estimate pairs each turn with a screenshot. Dialogue alone gives no speech timing."
+      "note": "Conversational web navigation pairing dialogue turns with browser actions. Dialogue text gives turn context without acoustic speech timing."
+    },
+    {
+      "id": "scalecua-data",
+      "name": "ScaleCUA-Data",
+      "org": "OpenGVLab",
+      "source": "https://huggingface.co/datasets/OpenGVLab/ScaleCUA-Data",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "platforms": 6,
+        "size_tb": 1.07
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 940720000,
+        "calculation": "1.07 TB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "Unresolved",
+      "training_policy": "Verify License",
+      "note": "Cross-platform grounding boxes and human trajectories across six OSes. Excluded from OpenSkydive training until a clear upstream data license is published."
+    },
+    {
+      "id": "v02-mix",
+      "name": "OpenSkydive v0.2 post-training mix",
+      "org": "Approximate Labs",
+      "source": "/research/#v02-release",
+      "modalities": [
+        "Screenshots",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "task_families": 4,
+        "examples": null
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 880,
+        "calculation": "1 example frame × 880 (per frame only)",
+        "scope": "per frame"
+      },
+      "license_spdx": "CC-BY-4.0 AND MIT",
+      "training_policy": "Training OK",
+      "note": "Targeted mixture covering CleanDrag hold/release, zero-click [ANNOTATE:] tutor overlays, absent-target refusal and mid-drag abort."
+    },
+    {
+      "id": "groundcua",
+      "name": "GroundCUA",
+      "org": "ServiceNow",
+      "source": "https://huggingface.co/datasets/ServiceNow/GroundCUA",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "images": 56000,
+        "approx_boxes": 3560000,
+        "apps": 87,
+        "size_gb": 23.1
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 49280000,
+        "calculation": "56,000 screens × 880 (each image counted once)"
+      },
+      "license_spdx": "MIT",
+      "training_policy": "Training OK",
+      "note": "Core professional desktop grounding corpus used in v0.1/v0.2 fine-tuning and sparse-gaze studies. Hash screens to keep validation images strictly disjoint."
+    },
+    {
+      "id": "jedi",
+      "name": "Jedi",
+      "org": "XLang NLP Lab",
+      "source": "https://huggingface.co/datasets/xlangai/Jedi",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "approx_examples": 4000000,
+        "size_gb": 99.2
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 3520000000,
+        "calculation": "~4M examples × 1 image × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Large-scale icon, layout, component and refusal grounding data. Match image resize transforms strictly to coordinate scaling before training."
+    },
+    {
+      "id": "os-atlas-desktop",
+      "name": "OS-Atlas desktop",
+      "org": "OS-Copilot",
+      "source": "https://huggingface.co/datasets/OS-Copilot/OS-Atlas-data",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "size_gb": 80.4
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 70769600,
+        "calculation": "80.4 GB @ 1 MB/screen × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Linux, macOS and Windows desktop UI element boxes. Strong static coverage without continuous cursor motion timing."
+    },
+    {
+      "id": "screen2ax",
+      "name": "Screen2AX (macOS suite)",
+      "org": "MacPaw Research",
+      "source": "https://huggingface.co/datasets/macpaw-research/Screen2AX-Element",
+      "modalities": [
+        "Screenshots",
+        "AX tree",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "rows": 986,
+        "views": 4,
+        "size_gb": 1.55
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 867680,
+        "calculation": "986 deduplicated macOS screens × 880 (across Element, Group, Task, Tree)"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Native macOS screens paired with AX boxes, control groups, tasks and full AX trees. Deduplicate screens across the four views and keep AX labels out of pixel-only prompts."
+    },
+    {
+      "id": "guirilla-task",
+      "name": "GUIrilla-Task",
+      "org": "MacPaw Research",
+      "source": "https://huggingface.co/datasets/macpaw-research/GUIrilla-Task",
+      "modalities": [
+        "Screenshots",
+        "AX tree",
+        "Mouse / keys",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "rows": 27171,
+        "size_gb": 46.9
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 23910480,
+        "calculation": "27,171 macOS views × 880"
+      },
+      "license_spdx": "CC-BY-NC-4.0",
+      "training_policy": "Research-Only",
+      "note": "macOS desktop app exploration with AX trees and action labels. NC research only; exclude any overlaps with GUIrilla-Gold."
+    },
+    {
+      "id": "otospeech-duplex",
+      "name": "otoSpeech Full-Duplex 280h",
+      "org": "otoearth",
+      "source": "https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-280h",
+      "modalities": [
+        "Audio / voice"
+      ],
+      "dynamics": "Audio duplex",
+      "scale": {
+        "approx_hours": 280,
+        "size_gb": 48.8
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 25200000,
+        "calculation": "280 h × 3,600 s/h × 25 audio tokens/s"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Verify License",
+      "note": "Two-party full-duplex English speech with natural overlap and turn-taking. Gated release; check speaker consent and access terms before training."
+    },
+    {
+      "id": "emilia-duplex",
+      "name": "EmiliaDuplex",
+      "org": "AmphionLive",
+      "source": "https://huggingface.co/datasets/AmphionLive/EmiliaDuplex",
+      "modalities": [
+        "Audio / voice",
+        "Annotations"
+      ],
+      "dynamics": "Audio duplex",
+      "scale": {
+        "languages": 10,
+        "hours": null
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 90000,
+        "calculation": "1 h × 3,600 s/h × 25 audio tokens/s (per audio hour)",
+        "scope": "per audio hour"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Verify License",
+      "note": "Stereo duplex speech paired with text and tool-call timelines across ten languages. Public candidate for voice-steered desktop agents."
+    },
+    {
+      "id": "ami-speech",
+      "name": "AMI Meeting Corpus",
+      "org": "University of Edinburgh",
+      "source": "https://huggingface.co/datasets/edinburghcstr/ami",
+      "modalities": [
+        "Audio / voice",
+        "Annotations"
+      ],
+      "dynamics": "Audio duplex",
+      "scale": {
+        "hours": 100,
+        "size_gb": 29.0
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 9000000,
+        "calculation": "100 h × 3,600 s/h × 25 audio tokens/s"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Training OK",
+      "note": "Close-talking and far-field overlapping multi-party speech with transcripts. Used for interruption timing and noisy microphone robustness."
     },
     {
       "id": "speech-commands",
@@ -193,55 +700,7 @@
       },
       "license_spdx": "CC-BY-4.0",
       "training_policy": "Training OK",
-      "note": "Isolated words such as “stop” can supplement a silent drag. There is no aligned desktop recording."
-    },
-    {
-      "id": "v02-mix",
-      "name": "OpenSkydive v0.2 mix",
-      "org": "Approximate Labs",
-      "source": "/research/#v02-release",
-      "modalities": [
-        "Screenshots",
-        "Mouse / keys",
-        "Annotations"
-      ],
-      "dynamics": "Multi-step",
-      "scale": {
-        "task_families": 4,
-        "examples": null
-      },
-      "tokens": {
-        "kind": "estimated",
-        "value": 880,
-        "calculation": "1 example frame × 880 (per frame only)",
-        "scope": "per frame"
-      },
-      "license_spdx": "CC-BY-4.0 AND MIT",
-      "training_policy": "Training OK",
-      "note": "CleanDrag, zero-click tutor overlays, absent-target refusal and mid-drag abort. The release describes the mix without publishing the underlying traces."
-    },
-    {
-      "id": "deixis",
-      "name": "DeixisBench",
-      "org": "Eschatia Labs",
-      "source": "https://huggingface.co/datasets/eschatialabs/DeixisBench",
-      "modalities": [
-        "Screenshots",
-        "Annotations"
-      ],
-      "dynamics": "1-shot",
-      "scale": {
-        "items": 13980,
-        "size_mb": 124
-      },
-      "tokens": {
-        "kind": "estimated",
-        "value": 12302400,
-        "calculation": "13,980 items × 880"
-      },
-      "license_spdx": "CC-BY-4.0",
-      "training_policy": "Eval-Only Holdout (Do Not Train)",
-      "note": "The EN150 slice has 50 clicks, 50 drags and 50 absent targets. A drag label gives endpoints, without a timed path."
+      "note": "Short isolated spoken cues such as “stop”, “left” and “go” used to augment silent drag trajectories with mid-action interruption signals."
     },
     {
       "id": "screenspot-pro",
@@ -264,7 +723,7 @@
       },
       "license_spdx": "MIT",
       "training_policy": "Eval-Only Holdout (Do Not Train)",
-      "note": "High-resolution professional controls, including tiny CAD icons. Our 100-item slice samples ten apps."
+      "note": "High-resolution professional software controls, including tiny CAD and creative-tool icons. Our stratified 100-item slice samples ten apps for same-GPU comparisons."
     },
     {
       "id": "osworld-g",
@@ -282,11 +741,58 @@
       "tokens": {
         "kind": "estimated",
         "value": 496320,
-        "calculation": "564 items × 880"
+        "calculation": "564 items × 880 (510 grounding + 54 refusal)"
       },
       "license_spdx": "Apache-2.0",
       "training_policy": "Eval-Only Holdout (Do Not Train)",
-      "note": "Static grounding and refusal tests. The separate OSWorld VM checks what actually changed after an action."
+      "note": "Static Ubuntu desktop grounding and absent-target refusal holdout. Report single-look dense accuracy separately from two-look crop refinement."
+    },
+    {
+      "id": "deixis",
+      "name": "DeixisBench",
+      "org": "Eschatia Labs",
+      "source": "https://huggingface.co/datasets/eschatialabs/DeixisBench",
+      "modalities": [
+        "Screenshots",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "items": 13980,
+        "size_mb": 124
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 12302400,
+        "calculation": "13,980 items × 880"
+      },
+      "license_spdx": "CC-BY-4.0",
+      "training_policy": "Eval-Only Holdout (Do Not Train)",
+      "note": "The EN150 slice tests 50 clicks, 50 drags and 50 absent targets. Exposes distribution-sensitive refusal gaps that in-domain probes miss."
+    },
+    {
+      "id": "guirilla-gold",
+      "name": "GUIrilla-Gold",
+      "org": "MacPaw Research",
+      "source": "https://huggingface.co/datasets/macpaw-research/GUIrilla-Gold",
+      "modalities": [
+        "Screenshots",
+        "AX tree",
+        "Annotations"
+      ],
+      "dynamics": "1-shot",
+      "scale": {
+        "rows": 1283,
+        "size_gb": 1.94
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 1129040,
+        "calculation": "1,283 macOS views × 880"
+      },
+      "license_spdx": "CC-BY-NC-4.0",
+      "training_policy": "Eval-Only Holdout (Do Not Train)",
+      "note": "Human-verified native macOS grounding evaluation holdout. Keep strictly excluded from training mixtures."
     }
   ]
 }

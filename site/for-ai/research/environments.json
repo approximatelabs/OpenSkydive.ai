@@ -1,29 +1,29 @@
 {
   "schema_version": "1.0",
-  "role_note": "Roles describe use here. Only training tasks can supply rollouts. Sandbox and example rows describe protocols. Benchmark scores are reported separately.",
-  "time_note": "The time model describes the task protocol. Turn-based tasks accept discrete steps. In real time the delay before an action can change the outcome or score.",
+  "role_note": "Roles describe how OpenSkydive uses each environment. Only training partitions can supply rollouts. Holdout suites remain sealed from fitting and model selection. Benchmark scores are published on /benchmarks/.",
+  "time_note": "The time model describes the task protocol. Turn-based tasks pause between agent steps. In real-time wall-clock tasks, the UI, target or user can evolve while the model is thinking.",
   "environments": [
     {
       "id": "osworld",
-      "name": "OSWorld",
+      "name": "OSWorld (Ubuntu VM)",
       "source": "https://github.com/xlang-ai/OSWorld",
-      "scale": "361 tasks · sealed 60",
+      "scale": "361 tasks · Holdout-60 sealed · 221/80 split",
       "substrate": [
         "Linux VM"
       ],
-      "time_model": "Turn-based",
+      "time_model": "Real-time wall-clock",
       "verifier": [
         "OS / file state"
       ],
-      "role": "Eval holdout",
-      "note": "Inspect files and app settings after a sequence of actions in Ubuntu. Our Holdout-60 stays sealed.",
-      "runtime": "Reset a VM per task. The agent steps in turns while apps can keep running."
+      "role": "Both (split)",
+      "note": "Full Ubuntu desktop apps (Chrome, LibreOffice, GIMP, VS Code, OS). Evaluator inspects resulting files and app state. Our Holdout-60 stays strictly sealed; training rollouts draw only from the disjoint non-holdout split.",
+      "runtime": "Reset a fresh Ubuntu VM snapshot per task. v0.2 reached 24/60 with the Frontier planner."
     },
     {
       "id": "componentbench",
-      "name": "ComponentBench",
+      "name": "ComponentBench v1",
       "source": "https://componentbench.com/results",
-      "scale": "96 widgets",
+      "scale": "96 interactive widgets",
       "substrate": [
         "Headless browser"
       ],
@@ -32,8 +32,8 @@
         "DOM / canvas"
       ],
       "role": "Eval holdout",
-      "note": "Open a dropdown or drag a slider. Check the final value and record elapsed time.",
-      "runtime": "5.46 s median per widget in the v0.2 run."
+      "note": "Dropdowns, sliders, date pickers and drag-and-drop widgets in Chrome. Grades final widget value and records elapsed wall-clock time separately.",
+      "runtime": "5.46 s median per widget in the v0.2 run (73/96 completed vs. 63/96 in v0.1)."
     },
     {
       "id": "capbench",
@@ -48,14 +48,14 @@
         "DOM / canvas"
       ],
       "role": "Open eval",
-      "note": "Chromium checks workflows, canvas drags, timed traps, restraint, zero-click guidance and goal changes.",
-      "runtime": "Local Playwright at 1280 × 720. The v0.2 run averaged 1.75 s on multi-step tasks."
+      "note": "Open Playwright suite testing multi-step workflows, pixel-only canvas drags, timed UI traps, absent-target restraint, zero-click annotations and mid-task goal pivots. Parse failures never earn safety credit.",
+      "runtime": "Local Chromium at 1280 × 720. Streaming v0.2 passed 17/17 at 146.9 ms median step."
     },
     {
       "id": "livebench",
       "name": "SkydiveLiveBench v0.1",
       "source": "https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench",
-      "scale": "84 trials",
+      "scale": "84 timed trials",
       "substrate": [
         "Physical clock"
       ],
@@ -64,31 +64,115 @@
         "Timed hit"
       ],
       "role": "Diagnostic",
-      "note": "Advance the target during inference. Score the click where the target actually is when input arrives.",
-      "runtime": "Local synthetic clock. Includes expiring notices and 150 ms layout shifts."
+      "note": "Advances moving targets (80, 180 and 320 px/s), expiring toasts (200, 500 and 1,000 ms) and 150 ms layout shifts during actual model inference. Scores where and when the click lands, including decoy hits.",
+      "runtime": "Local synthetic clock across 67 open model configs on a single GPU."
     },
     {
-      "id": "lume",
+      "id": "cleandrag",
+      "name": "CleanDrag & Pointer Probes",
+      "source": "https://github.com/approximatelabs/OpenSkydive",
+      "scale": "240 replay + live 1080p trials",
+      "substrate": [
+        "Linux VM"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "OS / file state",
+        "DOM / canvas"
+      ],
+      "role": "Eval holdout",
+      "note": "Scores unbroken press-hold-move-release drags (including diagonals), first-click precision, hover quietness and accidental click-spam suppression.",
+      "runtime": "Replay plus live Ubuntu 1080p runs. Exact drag rose from 30.8% (v0.1) to 81.7% (v0.2)."
+    },
+    {
+      "id": "ink-verifier",
+      "name": "Structured Ink & Annotation Verifier",
+      "source": "https://github.com/approximatelabs/OpenSkydive",
+      "scale": "200 cases · overlay geometry",
+      "substrate": [
+        "Headless browser",
+        "Linux VM"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "Both (split)",
+      "note": "Verifies temporary [ANNOTATE:] and computer.ink boxes, circles, arrows and text placement, erasure, non-occlusion and zero accidental clicks in guide mode.",
+      "runtime": "Event log plus rendered overlay geometry check. v0.2 hit 92.5% targets with 0% accidental clicks."
+    },
+    {
+      "id": "voice-abort",
+      "name": "Voice Barge-in & Mid-Drag Abort",
+      "source": "https://github.com/approximatelabs/OpenSkydive",
+      "scale": "120 speech ablations + live trials",
+      "substrate": [
+        "Linux VM",
+        "Physical clock"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Timed hit"
+      ],
+      "role": "Eval holdout",
+      "note": "Tests immediate button release, queued-move cancellation and wait compliance when a user interrupts mid-drag or changes goals mid-sentence. Separates speech onset, transcript arrival and OS button release.",
+      "runtime": "Audio-only, text-only, combined and muted controls. Release testing scored 88 to 90% mid-drag abort."
+    },
+    {
+      "id": "fast-ui-rl",
+      "name": "Fast UI Simulator (Synthetic RL)",
+      "source": "https://github.com/approximatelabs/OpenSkydive",
+      "scale": "4 task families",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "RL / data generation",
+      "note": "Lightweight stateful pointer, typing, focus and overlay simulator used for high-throughput on-policy rollouts and best-of-N verification before spending compute on full VMs.",
+      "runtime": "Fast deterministic local episodes; verify unseen strings and layouts on holdout replay."
+    },
+    {
+      "id": "gimp-canvas",
+      "name": "GIMP & Excalidraw Canvas Sandboxes",
+      "source": "https://github.com/approximatelabs/OpenSkydive",
+      "scale": "Drawing & connector probes",
+      "substrate": [
+        "Linux VM",
+        "Headless browser"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "Both (split)",
+      "note": "Pixel-only creative and diagramming tasks (brush strokes, color dialogs, boxes and bound arrows) checked by rendered pixels or saved scene bindings.",
+      "runtime": "Fresh document per attempt. Catches disconnected arrows and stray clicks invisible to static boxes."
+    },
+    {
+      "id": "cua-lume",
       "name": "Cua / Lume",
       "source": "https://github.com/trycua/cua",
-      "scale": "Custom task sets",
+      "scale": "Custom VM task sets",
       "substrate": [
         "macOS VM",
         "Linux VM"
       ],
-      "time_model": "Turn-based",
+      "time_model": "Real-time wall-clock",
       "verifier": [
         "OS / file state"
       ],
       "role": "Both (split)",
-      "note": "Restore a known desktop, run one policy step at a time and attach an app or file check. Reserve separate tasks for evaluation.",
-      "runtime": "Local VM on Apple silicon. Budget for boot and snapshot restore."
+      "note": "Isolated Apple Silicon macOS and Linux virtualization with snapshot restore for running desktop agents and attaching custom OS or file-state checks.",
+      "runtime": "Local virtualization on Apple silicon. Budget time for VM snapshot restore between trials."
     },
     {
       "id": "driverbench",
-      "name": "CuaDriverBench-AgentEnv",
-      "source": "https://huggingface.co/datasets/earakely-scale/CuaDriverBench-AgentEnv",
-      "scale": "10 task types",
+      "name": "Cua Driver Bench v2",
+      "source": "https://huggingface.co/datasets/earakely-scale/cua-driver-bench",
+      "scale": "10 tasks · fg & bg runs",
       "substrate": [
         "macOS desktop"
       ],
@@ -97,14 +181,95 @@
         "OS / file state"
       ],
       "role": "Open eval",
-      "note": "Compare foreground and background control. Verify that the task finished and check whether the driver stole focus.",
-      "runtime": "Run in an isolated session. The linked dataset records the trials."
+      "note": "Compares foreground and background macOS agent drivers across real desktop apps. Verifies GUI task completion while a focus sentinel checks whether background runs stole the user window.",
+      "runtime": "Isolated macOS session, 5 runs per applicable condition."
+    },
+    {
+      "id": "cua-gym",
+      "name": "CUA-Gym",
+      "source": "https://huggingface.co/datasets/xlangai/CUA-Gym",
+      "scale": "~10,900 task packages",
+      "substrate": [
+        "Linux VM"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "OS / file state"
+      ],
+      "role": "Both (split)",
+      "note": "Packaged desktop application setups, instructions and programmatic verifiers for scaling desktop rollout collection and evaluation.",
+      "runtime": "VM task packages. Audit setup preconditions and ground-truth checker coverage per task."
+    },
+    {
+      "id": "scale-cua",
+      "name": "SCALE-CUA / VeriGen",
+      "source": "https://github.com/THUDM/SCALE-CUA",
+      "scale": "Task synthesis & online RL",
+      "substrate": [
+        "Linux VM"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "OS / file state"
+      ],
+      "role": "RL / data generation",
+      "note": "Programmatic desktop task generators and automated state evaluators built for OSWorld-style synthetic trajectory generation and online reinforcement learning.",
+      "runtime": "Containerized desktop workers. Review component licenses before training."
+    },
+    {
+      "id": "agentworldmodel",
+      "name": "AgentWorldModel-1K",
+      "source": "https://huggingface.co/datasets/Snowflake/AgentWorldModel-1K",
+      "scale": "100 scenarios · 1,000 tasks",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "DOM / canvas",
+        "Rubric judge"
+      ],
+      "role": "Both (split)",
+      "note": "Generated interactive web/app worlds paired with pure-code verification options and language-model judges. Keep deterministic code checks separate from judge scores.",
+      "runtime": "Local scenario sandboxes. Validate generated verifiers before counting wins."
+    },
+    {
+      "id": "miniwob",
+      "name": "MiniWoB++",
+      "source": "https://github.com/Farama-Foundation/MiniWoB-plusplus",
+      "scale": "100+ browser microtasks",
+      "substrate": [
+        "Headless browser"
+      ],
+      "time_model": "Turn-based",
+      "verifier": [
+        "DOM / canvas"
+      ],
+      "role": "RL / data generation",
+      "note": "Fast deterministic browser microtasks (clicking, dragging, scrolling, forms and date pickers) useful for motor curriculum warmups and rapid ablation checks.",
+      "runtime": "Sub-second local browser episodes with exact DOM reward."
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft 720p Real-Time Sandbox",
+      "source": "https://github.com/LumineResearch/Lumine2",
+      "scale": "720p · 5 Hz visual / 30 Hz input",
+      "substrate": [
+        "Game"
+      ],
+      "time_model": "Real-time wall-clock",
+      "verifier": [
+        "Game score"
+      ],
+      "role": "RL / data generation",
+      "note": "Live 3D environment where the world keeps ticking during inference. Used to stress-test Lumine-2 motor policies, mid-run goal switches and learned foveated visual budgets (880 vs. 64 tokens).",
+      "runtime": "Live game client sampled at 5 Hz with 30 Hz input replay; telemetry grades inventory milestones."
     },
     {
       "id": "2048",
-      "name": "2048",
+      "name": "2048 Live Board",
       "source": "/research/#2048",
-      "scale": "Game sandbox",
+      "scale": "Seed-replayable board",
       "substrate": [
         "Game",
         "Headless browser"
@@ -114,46 +279,14 @@
         "Game score"
       ],
       "role": "RL / data generation",
-      "note": "Each move changes the board. Read the score and largest tile, then replay from a saved seed.",
-      "runtime": "Local browser. A delayed move costs time but the tiles wait."
-    },
-    {
-      "id": "minecraft",
-      "name": "Minecraft",
-      "source": "/research/#foveated",
-      "scale": "720p sandbox",
-      "substrate": [
-        "Game"
-      ],
-      "time_model": "Real-time wall-clock",
-      "verifier": [
-        "Game score"
-      ],
-      "role": "RL / data generation",
-      "note": "The game continues during inference. For a collection task, check the inventory at a fixed deadline.",
-      "runtime": "Requires a game client and a renderer. Sample at 5 Hz and replay inputs at 30 Hz."
-    },
-    {
-      "id": "canvas",
-      "name": "Excalidraw",
-      "source": "/research/#macos",
-      "scale": "Canvas sandbox",
-      "substrate": [
-        "Headless browser"
-      ],
-      "time_model": "Real-time wall-clock",
-      "verifier": [
-        "DOM / canvas"
-      ],
-      "role": "RL / data generation",
-      "note": "Ask for two boxes and a connector. Inspect shape types and bindings to catch an arrow that only looks attached.",
-      "runtime": "Use a fresh browser document and save the scene after each attempt."
+      "note": "Deterministic browser board used to inspect move cadence, key-press pacing and short-horizon planning from matched seeds.",
+      "runtime": "Local browser. Read score and highest tile directly from DOM state."
     },
     {
       "id": "tutor",
-      "name": "Open-ended tutoring",
+      "name": "Open-ended visual tutoring",
       "source": "/research/recipes/#targeted",
-      "scale": "Example protocol",
+      "scale": "Rubric protocol",
       "substrate": [
         "Headless browser"
       ],
@@ -162,8 +295,8 @@
         "Rubric judge"
       ],
       "role": "Both (split)",
-      "note": "Have a vision-language judge score whether a highlight explains the next step without covering the control. Hold out prompts and calibrate against human ratings.",
-      "runtime": "One judge pass per recording. Check clicks separately with the event log."
+      "note": "Vision-language judge scores whether a temporary highlight clarifies the next step without covering the control. Calibrate against human ratings and check clicks separately via the OS event log.",
+      "runtime": "One judge pass per recording; hold out evaluation prompts."
     }
   ]
 }

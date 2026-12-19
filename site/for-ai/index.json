@@ -10,8 +10,8 @@
     "skydive_livebench_v01_configs": 67,
     "screenspot_pro_100_configs": 67,
     "deixisbench_en150_configs": 33,
-    "research_datasets": 12,
-    "research_environments": 10
+    "research_datasets": 33,
+    "research_environments": 18
   },
   "files": [
     {
@@ -114,16 +114,16 @@
       "path": "/for-ai/research/datasets.json",
       "url": "https://openskydive.ai/for-ai/research/datasets.json",
       "media_type": "application/json",
-      "bytes": 9116,
-      "sha256": "d327dc67ad5fe77b0636b24867b77b8f787368ac62e78199fa3de1f092793f2e",
+      "bytes": 26012,
+      "sha256": "3b903894afa7f31c5cc542b592e148dc0bc9485681e145eaacfd2a3a37c0f4c2",
       "description": "Static sources with modalities, scale, token calculations, SPDX licenses and training policy."
     },
     {
       "path": "/for-ai/research/environments.json",
       "url": "https://openskydive.ai/for-ai/research/environments.json",
       "media_type": "application/json",
-      "bytes": 5967,
-      "sha256": "265de15503d0b36a286faba813c21079b67c0620a7a366455c0268a0ac8494e6",
+      "bytes": 12375,
+      "sha256": "f3e03379746b8c6935fae5789947d4643c8ac79efa06e8759bc51fcdf9f71896",
       "description": "Runnable tasks with substrates, clocks, verifiers and train or evaluation roles."
     },
     {

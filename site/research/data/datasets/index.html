@@ -72,19 +72,20 @@
       <p>A dataset records what happened. A video can show how long a drag took. To try a different drag, you need an <a href="/research/data/environments/">environment</a>.</p>
     </header>
     <details class="key">
-      <summary>How to read token counts and training policy</summary>
-      <p>We estimate visual input at <a href="/research/#sparse-gaze">880 tokens per frame</a>, sampling video at 5 Hz. A 30 Hz action stream can still carry six moves per frame. Speech uses an illustrative 25 tokens per second. We exclude text, actions and repeated passes. A measured count requires a tokenizer and a run log.</p>
-      <p>SPDX identifiers describe the source licenses. The policy describes our use. Train only on permitted training splits, check third-party rights and keep all holdouts out of training, including synthetic derivatives.</p>
+      <summary>Scope, token counts and training policy</summary>
+      <p>This registry focuses on sources we use, intend to use, or evaluate against for OpenSkydive and computer-use agents: continuous desktop and motor video, multi-step CUA traces, static UI grounding, duplex speech for barge-in, and sealed evaluation holdouts.</p>
+      <p>We estimate visual input at <a href="/research/#sparse-gaze">880 tokens per frame</a>, sampling video at 5&nbsp;Hz (a 30&nbsp;Hz action stream carries six subframes per frame). Speech uses an illustrative 25 tokens per second. Where upstream frame counts are unpublished, storage scenarios assume 2&nbsp;Mb/s video or 1&nbsp;MB per screen. We exclude text, actions and repeated passes; measured counts require a tokenizer and run log.</p>
+      <p>SPDX identifiers describe source licenses while the policy describes OpenSkydive use. Train only on permitted training splits, keep Verify License rows out of permissive releases until cleared, and keep all Eval-Only Holdouts strictly out of training.</p>
     </details>
     <section aria-label="Datasets registry" class="registry">
 <!-- registry:start -->
       <form class="registry-filters" hidden>
-          <label>Modality<select name="modalities"><option value="">All</option><option>Video</option><option>Mouse / keys</option><option>Annotations</option><option>Screenshots</option><option>AX tree</option><option>Audio / voice</option></select></label>
-          <label>Dynamics<select name="dynamics"><option value="">All</option><option>Continuous</option><option>1-shot</option><option>Multi-step</option></select></label>
-          <label>Training policy<select name="training_policy"><option value="">All</option><option>Training OK</option><option>Research-Only</option><option>Eval-Only Holdout (Do Not Train)</option></select></label>
+          <label>Modality<select name="modalities"><option value="">All</option><option>Video</option><option>Mouse / keys</option><option>Annotations</option><option>Audio / voice</option><option>AX tree</option><option>Screenshots</option></select></label>
+          <label>Dynamics<select name="dynamics"><option value="">All</option><option>Continuous</option><option>Multi-step</option><option>1-shot</option><option>Audio duplex</option></select></label>
+          <label>Training policy<select name="training_policy"><option value="">All</option><option>Training OK</option><option>Verify License</option><option>Research-Only</option><option>Eval-Only Holdout (Do Not Train)</option></select></label>
       </form>
       <div class="registry-tools">
-        <span role="status"><span id="matches">12</span> datasets</span>
+        <span role="status"><span id="matches">33</span> datasets</span>
         <button type="button" hidden>Reset filters</button>
         <a href="/research/datasets.json" download>datasets.json ↓</a>
       </div>
@@ -93,86 +94,233 @@
         <article id="lumine" data-modalities="Video|Mouse / keys" data-dynamics="Continuous" data-training_policy="Training OK">
           <h2><a href="https://huggingface.co/datasets/LumineResearch/Lumine2-data">Lumine-2 gameplay&nbsp;↗</a><span>Lumine Research</span></h2>
           <div><b>Continuous</b><span>Video · Mouse / keys</span></div>
-          <div><b>8,788.6 h · 7,689 recordings · 41.02 TB · 60 fps</b><span>139,211,424,000 tokens (estimated)</span><span class="calculation">8,788.6 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div><b>8,788.6 h · 7,689 recordings · 41.14 TB · 60 fps</b><span>139,211,424,000 tokens (estimated)</span><span class="calculation">8,788.6 h × 3,600 s/h × 5 frames/s × 880</span></div>
           <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
-          <p>Mouse and keyboard events accompany video across 134 PC games. CC-BY covers Lumine’s materials. Check publisher rights separately.</p>
+          <p>Continuous 1080p60 keyboard and mouse gameplay across 134 PC titles. Base motor pretraining lineage for OpenSkydive-9B. CC-BY covers Lumine materials; check game publisher rights separately.</p>
         </article>
-        <article id="videocua" data-modalities="Video|Mouse / keys|Annotations" data-dynamics="Continuous" data-training_policy="Training OK">
+        <article id="videocua" data-modalities="Video|Annotations" data-dynamics="Continuous" data-training_policy="Training OK">
           <h2><a href="https://huggingface.co/datasets/ServiceNow/VideoCUA">VideoCUA&nbsp;↗</a><span>ServiceNow</span></h2>
-          <div><b>Continuous</b><span>Video · Mouse / keys · Annotations</span></div>
-          <div><b>55 h · ~10,000 tasks · ~6,000,000 frames · 26.1 GB · 30 fps</b><span>871,200,000 tokens (estimated)</span><span class="calculation">55 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div><b>Continuous</b><span>Video · Annotations</span></div>
+          <div><b>55 h · ~10,000 tasks · 26.1 GB · 30 fps</b><span>871,200,000 tokens (estimated)</span><span class="calculation">55 h × 3,600 s/h × 5 frames/s × 880</span></div>
           <div class="policy"><b>Training OK</b><span>MIT</span></div>
-          <p>Millisecond event logs preserve the pauses between moves across 87 desktop apps.</p>
+          <p>Continuous 30 fps desktop demonstrations across 87 apps. Verify raw input stream availability in your snapshot before using for inverse dynamics.</p>
         </article>
-        <article id="groundcua" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
-          <h2><a href="https://huggingface.co/datasets/Fhrozen/GroundCUA">GroundCUA&nbsp;↗</a><span>ServiceNow · Fhrozen edition</span></h2>
-          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
-          <div><b>50,680 images · 20.7 GB</b><span>44,598,400 tokens (estimated)</span><span class="calculation">50,680 images × 880</span></div>
+        <article id="a11y-cua" data-modalities="Video|Audio / voice|Mouse / keys|AX tree" data-dynamics="Continuous" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/berkeley-hci/A11y-CUA">A11y-CUA&nbsp;↗</a><span>Berkeley HCI</span></h2>
+          <div><b>Continuous</b><span>Video · Audio / voice · Mouse / keys · AX tree</span></div>
+          <div><b>40.4 h · ~158,000 events · 60 tasks · 176.4 GB</b><span>639,936,000 tokens (estimated)</span><span class="calculation">40.4 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy caution"><b>Verify License</b><span>CC-BY-4.0</span></div>
+          <p>Desktop screen video paired with mic and system audio, input events and AX trees. Check per-recording clock offsets (around 2 s drift seen in inspection) and participant consent before alignment.</p>
+        </article>
+        <article id="computer-use-data-psai" data-modalities="Video|Mouse / keys|Screenshots" data-dynamics="Continuous" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/anaisleila/computer-use-data-psai">PSAI Computer Use&nbsp;↗</a><span>PSAI</span></h2>
+          <div><b>Continuous</b><span>Video · Mouse / keys · Screenshots</span></div>
+          <div><b>3,167 tasks · 49.2 GB</b><span>864,864,000 tokens (estimated)</span><span class="calculation">49.2 GB @ 2 Mb/s (~54.6 h) × 3,600 s/h × 5 frames/s × 880</span></div>
           <div class="policy"><b>Training OK</b><span>MIT</span></div>
-          <p>Each screen has labeled controls. Count the image once even when it contains dozens of boxes.</p>
+          <p>Permissive desktop video paired with actions and partial DOM snapshots. Useful aligned source for continuous motor modeling and inverse dynamics.</p>
         </article>
-        <article id="jedi" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
-          <h2><a href="https://huggingface.co/datasets/xlangai/Jedi">Jedi&nbsp;↗</a><span>XLang NLP Lab</span></h2>
-          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
-          <div><b>~4,000,000 examples · 99.2 GB</b><span>3,520,000,000 tokens (estimated)</span><span class="calculation">~4M examples × 1 image × 880</span></div>
+        <article id="cad-1000-hours" data-modalities="Video|Audio / voice|Mouse / keys|Annotations" data-dynamics="Continuous" data-training_policy="Research-Only">
+          <h2><a href="https://huggingface.co/datasets/markov-ai/cad-1000-hours">CAD-1K&nbsp;↗</a><span>Markov AI</span></h2>
+          <div><b>Continuous</b><span>Video · Audio / voice · Mouse / keys · Annotations</span></div>
+          <div><b>~1,018 hours · 509 tasks · 222.5 GB</b><span>16,125,120,000 tokens (estimated)</span><span class="calculation">1,018 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy caution"><b>Research-Only</b><span>CC-BY-NC-4.0</span></div>
+          <p>Dense high-resolution CAD interaction video with frame-level events, narration and rubrics. Strong candidate for small-icon and continuous-drag research under NC terms.</p>
+        </article>
+        <article id="computer-use-large" data-modalities="Video" data-dynamics="Continuous" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/markov-ai/computer-use-large">Computer Use Large&nbsp;↗</a><span>Markov AI</span></h2>
+          <div><b>Continuous</b><span>Video</span></div>
+          <div><b>~12,300 hours · 48,478 videos · 855.7 GB</b><span>194,832,000,000 tokens (estimated)</span><span class="calculation">12,300 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy caution"><b>Verify License</b><span>CC-BY-4.0</span></div>
+          <p>Large passive desktop video corpus for inverse dynamics and hindsight goal relabeling. Check underlying screen rights and mark inferred actions separately from logged input.</p>
+        </article>
+        <article id="agi-cast" data-modalities="Video" data-dynamics="Continuous" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/p-doom/AGI-CAST-0.6k">AGI-CAST 0.6k&nbsp;↗</a><span>p-doom</span></h2>
+          <div><b>Continuous</b><span>Video</span></div>
+          <div><b>646 h · 76.9 GB</b><span>10,232,640,000 tokens (estimated)</span><span class="calculation">646 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy caution"><b>Verify License</b><span>CC0-1.0</span></div>
+          <p>Long-horizon software engineering screencasts. Candidate for passive video representation learning once third-party screen content is reviewed.</p>
+        </article>
+        <article id="d2e-original" data-modalities="Video|Audio / voice|Mouse / keys" data-dynamics="Continuous" data-training_policy="Research-Only">
+          <h2><a href="https://huggingface.co/datasets/open-world-agents/D2E-Original">D2E (Desktop to Embodied)&nbsp;↗</a><span>Open World Agents</span></h2>
+          <div><b>Continuous</b><span>Video · Audio / voice · Mouse / keys</span></div>
+          <div><b>273.4 h · 29 games · 1.83 TB</b><span>4,330,656,000 tokens (estimated)</span><span class="calculation">273.4 h × 3,600 s/h × 5 frames/s × 880</span></div>
+          <div class="policy caution"><b>Research-Only</b><span>CC-BY-NC-4.0</span></div>
+          <p>Full-resolution synchronized screen video, audio, keyboard and mouse trajectories. Counted once here (overlaps the separate D2E 480p release).</p>
+        </article>
+        <article id="vpt-owamcap" data-modalities="Video|Mouse / keys" data-dynamics="Continuous" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/open-world-agents/vpt-owamcap">VPT OWAMcap&nbsp;↗</a><span>Open World Agents</span></h2>
+          <div><b>Continuous</b><span>Video · Mouse / keys</span></div>
+          <div><b>26,322 samples · 5.12 TB</b><span>90,094,400,000 tokens (estimated)</span><span class="calculation">5,119 GB @ 2 Mb/s × 5 frames/s × 880</span></div>
           <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
-          <p>Icon, layout, component and refusal examples. Match the image resize to the coordinates before training.</p>
+          <p>Permissive OWAMcap event-container recordings of Minecraft keyboard and mouse control. Used for timing-skew, foveated routing and continuous-control ablations.</p>
         </article>
-        <article id="gui-360" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
-          <h2><a href="https://huggingface.co/datasets/vyokky/GUI-360">GUI-360&nbsp;↗</a><span>GUI-360 team</span></h2>
+        <article id="procua-sft" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/nvidia/ProCUA-SFT">ProCUA-SFT&nbsp;↗</a><span>NVIDIA</span></h2>
           <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
-          <div><b>13,750 successful train episodes · 210,736 train images · 574 GB full release</b><span>185,447,680 tokens (estimated)</span><span class="calculation">210,736 train images × 880</span></div>
+          <div><b>93,566 trajectories · 916.3 GB</b><span>806,300,000 tokens (estimated)</span><span class="calculation">916.3 GB @ 1 MB/screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Large-scale desktop imitation and causal plan-annotated trajectories used in OpenSkydive scaling mixes. Deduplicate against eval suites before training.</p>
+        </article>
+        <article id="gui-360" data-modalities="Screenshots|Mouse / keys|AX tree|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/vyokky/GUI-360">GUI-360&nbsp;↗</a><span>GUI-360 team</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · AX tree · Annotations</span></div>
+          <div><b>13,750 successful train episodes · 210,736 train images · 574 GB full release</b><span>185,447,680 tokens (estimated)</span><span class="calculation">210,736 train images × 880 (1.2M steps total across full release)</span></div>
           <div class="policy"><b>Training OK</b><span>MIT</span></div>
-          <p>Word, Excel and PowerPoint workflows include GUI and API steps. Keep GUI-360 Bench separate.</p>
+          <p>Word, Excel and PowerPoint desktop workflows with both GUI and API steps. Separate privileged API calls from pixel-only prompts and keep GUI-360 Bench sealed.</p>
+        </article>
+        <article id="agentnet" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/xlangai/AgentNet">AgentNet&nbsp;↗</a><span>XLang NLP Lab</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>~22,600 tasks · 199.6 GB</b><span>175,612,800 tokens (estimated)</span><span class="calculation">199.6 GB @ 1 MB/screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Human desktop trajectories across Ubuntu, macOS and Windows. Ubuntu steps supported OpenSkydive planning experiments.</p>
+        </article>
+        <article id="webchain" data-modalities="Screenshots|Mouse / keys|AX tree|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/webagentlab/webchain">WebChain v2&nbsp;↗</a><span>WebAgentLab</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · AX tree · Annotations</span></div>
+          <div><b>31,675 traces · 192.6 GB</b><span>278,740,000 tokens (estimated)</span><span class="calculation">31,675 traces × ~10 steps × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Browser trajectories pairing screenshots, DOM and AX trees, timed actions and step rationales.</p>
+        </article>
+        <article id="figmatrace" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/PatronusAI/figmatrace">FigmaTrace&nbsp;↗</a><span>Patronus AI</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>2,883 train segments · 586 eval segments · 22.3 GB</b><span>19,597,600 tokens (estimated)</span><span class="calculation">22.3 GB @ 1 MB/screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Design and canvas editing workflows with before/after screens and skill labels. Useful for direct-manipulation and canvas control; hold out the 586 eval segments.</p>
+        </article>
+        <article id="pc-agent-e" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/henryhe0123/PC-Agent-E">PC-Agent-E&nbsp;↗</a><span>PC-Agent-E authors</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>4,503 rows · 1.58 GB</b><span>3,962,640 tokens (estimated)</span><span class="calculation">4,503 views × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Compact permissive desktop action traces with step instructions. Count rows separately from full multi-step tasks.</p>
         </article>
         <article id="android-control" data-modalities="Screenshots|AX tree|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
           <h2><a href="https://github.com/google-research/google-research/tree/master/android_control">AndroidControl&nbsp;↗</a><span>Google Research</span></h2>
           <div><b>Multi-step</b><span>Screenshots · AX tree · Annotations</span></div>
-          <div><b>≥15,000 episodes · 833 apps</b><span>13,200,000 tokens (estimated)</span><span class="calculation">15,000 episodes × 1 initial screen × 880</span></div>
+          <div><b>≥15,000 episodes · 833 apps · 49.9 GB</b><span>13,200,000 tokens (estimated)</span><span class="calculation">15,000 episodes × 1 initial screen × 880 (lower bound)</span></div>
           <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
-          <p>Android pairs each screen with an accessibility tree and a touch action. This lower bound counts only the initial screens.</p>
+          <p>Pairs mobile screens with accessibility trees, high/low-level instructions and touch actions. Respect upstream episode and device splits.</p>
+        </article>
+        <article id="gui-odyssey" data-modalities="Screenshots|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/OpenGVLab/GUI-Odyssey">GUI-Odyssey&nbsp;↗</a><span>OpenGVLab</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Annotations</span></div>
+          <div><b>7,735 episodes · 172.3 GB</b><span>151,588,800 tokens (estimated)</span><span class="calculation">172.3 GB @ 1 MB/screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Cross-app navigation sequences across mobile interfaces. Preserve exact resolution transforms when normalizing coordinates.</p>
         </article>
         <article id="weblinx" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Research-Only">
           <h2><a href="https://huggingface.co/datasets/McGill-NLP/WebLINX">WebLINX&nbsp;↗</a><span>McGill NLP</span></h2>
           <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
           <div><b>~24,400 chat train rows</b><span>21,472,000 tokens (estimated)</span><span class="calculation">~24,400 turns × 1 screen × 880</span></div>
           <div class="policy caution"><b>Research-Only</b><span>CC-BY-NC-SA-4.0</span></div>
-          <p>Conversational web navigation. This estimate pairs each turn with a screenshot. Dialogue alone gives no speech timing.</p>
+          <p>Conversational web navigation pairing dialogue turns with browser actions. Dialogue text gives turn context without acoustic speech timing.</p>
+        </article>
+        <article id="scalecua-data" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/OpenGVLab/ScaleCUA-Data">ScaleCUA-Data&nbsp;↗</a><span>OpenGVLab</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>6 platforms · 1.07 TB</b><span>940,720,000 tokens (estimated)</span><span class="calculation">1.07 TB @ 1 MB/screen × 880</span></div>
+          <div class="policy caution"><b>Verify License</b><span>Unresolved</span></div>
+          <p>Cross-platform grounding boxes and human trajectories across six OSes. Excluded from OpenSkydive training until a clear upstream data license is published.</p>
+        </article>
+        <article id="v02-mix" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="/research/#v02-release">OpenSkydive v0.2 post-training mix&nbsp;→</a><span>Approximate Labs</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
+          <div><b>4 task families · examples unpublished</b><span>880 tokens per frame (estimated)</span><span class="calculation">1 example frame × 880 (per frame only)</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0 AND MIT</span></div>
+          <p>Targeted mixture covering CleanDrag hold/release, zero-click [ANNOTATE:] tutor overlays, absent-target refusal and mid-drag abort.</p>
+        </article>
+        <article id="groundcua" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/ServiceNow/GroundCUA">GroundCUA&nbsp;↗</a><span>ServiceNow</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>56,000 images · ~3,560,000 boxes · 87 apps · 23.1 GB</b><span>49,280,000 tokens (estimated)</span><span class="calculation">56,000 screens × 880 (each image counted once)</span></div>
+          <div class="policy"><b>Training OK</b><span>MIT</span></div>
+          <p>Core professional desktop grounding corpus used in v0.1/v0.2 fine-tuning and sparse-gaze studies. Hash screens to keep validation images strictly disjoint.</p>
+        </article>
+        <article id="jedi" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/xlangai/Jedi">Jedi&nbsp;↗</a><span>XLang NLP Lab</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>~4,000,000 examples · 99.2 GB</b><span>3,520,000,000 tokens (estimated)</span><span class="calculation">~4M examples × 1 image × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Large-scale icon, layout, component and refusal grounding data. Match image resize transforms strictly to coordinate scaling before training.</p>
+        </article>
+        <article id="os-atlas-desktop" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/OS-Copilot/OS-Atlas-data">OS-Atlas desktop&nbsp;↗</a><span>OS-Copilot</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>80.4 GB</b><span>70,769,600 tokens (estimated)</span><span class="calculation">80.4 GB @ 1 MB/screen × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Linux, macOS and Windows desktop UI element boxes. Strong static coverage without continuous cursor motion timing.</p>
+        </article>
+        <article id="screen2ax" data-modalities="Screenshots|AX tree|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/macpaw-research/Screen2AX-Element">Screen2AX (macOS suite)&nbsp;↗</a><span>MacPaw Research</span></h2>
+          <div><b>1-shot</b><span>Screenshots · AX tree · Annotations</span></div>
+          <div><b>986 rows · 4 views · 1.55 GB</b><span>867,680 tokens (estimated)</span><span class="calculation">986 deduplicated macOS screens × 880 (across Element, Group, Task, Tree)</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Native macOS screens paired with AX boxes, control groups, tasks and full AX trees. Deduplicate screens across the four views and keep AX labels out of pixel-only prompts.</p>
+        </article>
+        <article id="guirilla-task" data-modalities="Screenshots|AX tree|Mouse / keys|Annotations" data-dynamics="1-shot" data-training_policy="Research-Only">
+          <h2><a href="https://huggingface.co/datasets/macpaw-research/GUIrilla-Task">GUIrilla-Task&nbsp;↗</a><span>MacPaw Research</span></h2>
+          <div><b>1-shot</b><span>Screenshots · AX tree · Mouse / keys · Annotations</span></div>
+          <div><b>27,171 rows · 46.9 GB</b><span>23,910,480 tokens (estimated)</span><span class="calculation">27,171 macOS views × 880</span></div>
+          <div class="policy caution"><b>Research-Only</b><span>CC-BY-NC-4.0</span></div>
+          <p>macOS desktop app exploration with AX trees and action labels. NC research only; exclude any overlaps with GUIrilla-Gold.</p>
+        </article>
+        <article id="otospeech-duplex" data-modalities="Audio / voice" data-dynamics="Audio duplex" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-280h">otoSpeech Full-Duplex 280h&nbsp;↗</a><span>otoearth</span></h2>
+          <div><b>Audio duplex</b><span>Audio / voice</span></div>
+          <div><b>~280 hours · 48.8 GB</b><span>25,200,000 tokens (estimated)</span><span class="calculation">280 h × 3,600 s/h × 25 audio tokens/s</span></div>
+          <div class="policy caution"><b>Verify License</b><span>CC-BY-4.0</span></div>
+          <p>Two-party full-duplex English speech with natural overlap and turn-taking. Gated release; check speaker consent and access terms before training.</p>
+        </article>
+        <article id="emilia-duplex" data-modalities="Audio / voice|Annotations" data-dynamics="Audio duplex" data-training_policy="Verify License">
+          <h2><a href="https://huggingface.co/datasets/AmphionLive/EmiliaDuplex">EmiliaDuplex&nbsp;↗</a><span>AmphionLive</span></h2>
+          <div><b>Audio duplex</b><span>Audio / voice · Annotations</span></div>
+          <div><b>10 languages · h unpublished</b><span>90,000 tokens per audio hour (estimated)</span><span class="calculation">1 h × 3,600 s/h × 25 audio tokens/s (per audio hour)</span></div>
+          <div class="policy caution"><b>Verify License</b><span>Apache-2.0</span></div>
+          <p>Stereo duplex speech paired with text and tool-call timelines across ten languages. Public candidate for voice-steered desktop agents.</p>
+        </article>
+        <article id="ami-speech" data-modalities="Audio / voice|Annotations" data-dynamics="Audio duplex" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/edinburghcstr/ami">AMI Meeting Corpus&nbsp;↗</a><span>University of Edinburgh</span></h2>
+          <div><b>Audio duplex</b><span>Audio / voice · Annotations</span></div>
+          <div><b>100 h · 29.0 GB</b><span>9,000,000 tokens (estimated)</span><span class="calculation">100 h × 3,600 s/h × 25 audio tokens/s</span></div>
+          <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
+          <p>Close-talking and far-field overlapping multi-party speech with transcripts. Used for interruption timing and noisy microphone robustness.</p>
         </article>
         <article id="speech-commands" data-modalities="Audio / voice|Annotations" data-dynamics="1-shot" data-training_policy="Training OK">
           <h2><a href="https://huggingface.co/datasets/google/speech_commands">Speech Commands v0.02&nbsp;↗</a><span>Google</span></h2>
           <div><b>1-shot</b><span>Audio / voice · Annotations</span></div>
           <div><b>105,829 clips</b><span>2,645,725 tokens (estimated)</span><span class="calculation">105,829 clips × 1 padded second × 25 audio tokens/s</span></div>
           <div class="policy"><b>Training OK</b><span>CC-BY-4.0</span></div>
-          <p>Isolated words such as “stop” can supplement a silent drag. There is no aligned desktop recording.</p>
-        </article>
-        <article id="v02-mix" data-modalities="Screenshots|Mouse / keys|Annotations" data-dynamics="Multi-step" data-training_policy="Training OK">
-          <h2><a href="/research/#v02-release">OpenSkydive v0.2 mix&nbsp;→</a><span>Approximate Labs</span></h2>
-          <div><b>Multi-step</b><span>Screenshots · Mouse / keys · Annotations</span></div>
-          <div><b>4 task families · examples unpublished</b><span>880 tokens per frame (estimated)</span><span class="calculation">1 example frame × 880 (per frame only)</span></div>
-          <div class="policy"><b>Training OK</b><span>CC-BY-4.0 AND MIT</span></div>
-          <p>CleanDrag, zero-click tutor overlays, absent-target refusal and mid-drag abort. The release describes the mix without publishing the underlying traces.</p>
-        </article>
-        <article id="deixis" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
-          <h2><a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench&nbsp;↗</a><span>Eschatia Labs</span></h2>
-          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
-          <div><b>13,980 items · 124 MB</b><span>12,302,400 tokens (estimated)</span><span class="calculation">13,980 items × 880</span></div>
-          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>CC-BY-4.0</span></div>
-          <p>The EN150 slice has 50 clicks, 50 drags and 50 absent targets. A drag label gives endpoints, without a timed path.</p>
+          <p>Short isolated spoken cues such as “stop”, “left” and “go” used to augment silent drag trajectories with mid-action interruption signals.</p>
         </article>
         <article id="screenspot-pro" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
           <h2><a href="https://huggingface.co/datasets/likaixin/ScreenSpot-Pro">ScreenSpot-Pro&nbsp;↗</a><span>ScreenSpot team</span></h2>
           <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
           <div><b>1,581 items · 3.38 GB</b><span>1,391,280 tokens (estimated)</span><span class="calculation">1,581 items × 880</span></div>
           <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>MIT</span></div>
-          <p>High-resolution professional controls, including tiny CAD icons. Our 100-item slice samples ten apps.</p>
+          <p>High-resolution professional software controls, including tiny CAD and creative-tool icons. Our stratified 100-item slice samples ten apps for same-GPU comparisons.</p>
         </article>
         <article id="osworld-g" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
           <h2><a href="https://github.com/xlang-ai/OSWorld-G">OSWorld-G&nbsp;↗</a><span>XLang NLP Lab</span></h2>
           <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
-          <div><b>564 items</b><span>496,320 tokens (estimated)</span><span class="calculation">564 items × 880</span></div>
+          <div><b>564 items</b><span>496,320 tokens (estimated)</span><span class="calculation">564 items × 880 (510 grounding + 54 refusal)</span></div>
           <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>Apache-2.0</span></div>
-          <p>Static grounding and refusal tests. The separate OSWorld VM checks what actually changed after an action.</p>
+          <p>Static Ubuntu desktop grounding and absent-target refusal holdout. Report single-look dense accuracy separately from two-look crop refinement.</p>
+        </article>
+        <article id="deixis" data-modalities="Screenshots|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
+          <h2><a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench&nbsp;↗</a><span>Eschatia Labs</span></h2>
+          <div><b>1-shot</b><span>Screenshots · Annotations</span></div>
+          <div><b>13,980 items · 124 MB</b><span>12,302,400 tokens (estimated)</span><span class="calculation">13,980 items × 880</span></div>
+          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>CC-BY-4.0</span></div>
+          <p>The EN150 slice tests 50 clicks, 50 drags and 50 absent targets. Exposes distribution-sensitive refusal gaps that in-domain probes miss.</p>
+        </article>
+        <article id="guirilla-gold" data-modalities="Screenshots|AX tree|Annotations" data-dynamics="1-shot" data-training_policy="Eval-Only Holdout (Do Not Train)">
+          <h2><a href="https://huggingface.co/datasets/macpaw-research/GUIrilla-Gold">GUIrilla-Gold&nbsp;↗</a><span>MacPaw Research</span></h2>
+          <div><b>1-shot</b><span>Screenshots · AX tree · Annotations</span></div>
+          <div><b>1,283 rows · 1.94 GB</b><span>1,129,040 tokens (estimated)</span><span class="calculation">1,283 macOS views × 880</span></div>
+          <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>CC-BY-NC-4.0</span></div>
+          <p>Human-verified native macOS grounding evaluation holdout. Keep strictly excluded from training mixtures.</p>
         </article>
 <!-- registry:end -->
     </section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recipes · Research | OpenSkydive</title>
-  <meta name="description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta name="description" content="Six data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery, WiSE-FT merging and Affordance context parity.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://openskydive.ai/research/recipes/">
   <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:title" content="Recipes · Research | OpenSkydive">
-  <meta property="og:description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta property="og:description" content="Six data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery, WiSE-FT merging and Affordance context parity.">
   <meta property="og:url" content="https://openskydive.ai/research/recipes/">
   <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://openskydive.ai/research/recipes/">
   <meta name="twitter:title" content="Recipes · Research | OpenSkydive">
-  <meta name="twitter:description" content="Five data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery and WiSE-FT merging.">
+  <meta name="twitter:description" content="Six data and training recipes covering teacher distillation, voice, hindsight goals, DAgger recovery, WiSE-FT merging and Affordance context parity.">
   <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
@@ -76,6 +76,7 @@
         <a href="#hindsight"><span>03</span>Hindsight goals</a>
         <a href="#recovery"><span>04</span>Self-recovery</a>
         <a href="#targeted"><span>05</span>Targeted training</a>
+        <a href="#parity"><span>06</span>Affordance &amp; splits</a>
       </nav>
       <div>
         <section id="distillation" data-chapter>
@@ -96,7 +97,7 @@
             </li>
           </ol>
           <p>Reset a training task in a <a href="/research/data/environments/">verifiable environment</a>. Run a teacher agent with a planner such as DeepSeek-V4.1-Flash. Log frames, input events and timestamps. Keep runs that pass the state check.</p>
-          <p>Sample delays from real interaction logs. Jitter the gaps, insert <code>WAIT</code> while a page loads and resample drag paths at 30 Hz. Replay each variant and discard any that fail. Train the student to predict the next <a href="/research/architecture/#mechanics">chunk of actions</a> from the frames so far.</p>
+          <p>In our timing-fuzzing protocol, 60% of intervals stay at the nominal 200&nbsp;ms cadence while 40% skew across 150 to 350&nbsp;ms (shifting temporal positions while preserving spatial coordinates and never moving a button release ahead of its press). Insert <code>WAIT</code> while pages load, resample drags at 30&nbsp;Hz, replay to discard broken variants and train the student on the next <a href="/research/architecture/#mechanics">chunk of actions</a>.</p>
           <p class="limit"><strong>Check</strong> A delayed click can land on a different button. Compare success and premature clicks on fresh tasks. Check that the teacher’s terms permit distillation.</p>
         </section>
         <section id="voice" data-chapter>
@@ -159,7 +160,7 @@
             </li>
           </ol>
           <p>Run the current checkpoint on training tasks to collect on-policy examples. Save the rolling history, including its own missed clicks, unchanged screens and loading spinners. An expert sees the same history and labels a corrective action at each failure.</p>
-          <p>During a load, label <code>WAIT</code> until a visible change or a timeout. After a miss, locate the control again before clicking. Add those states to the demonstrations, train the next checkpoint and repeat. This is the data aggregation step in <a href="https://arxiv.org/abs/1011.0686">DAgger</a>.</p>
+          <p>During a load, label <code>WAIT</code> until a visible change or a timeout. After a miss, locate the control again before clicking. Add those expert-labeled learner failure states to the mixture, train the next checkpoint and repeat. Keep terminology strict: filtering successful rollouts alone is rejection sampling; true <a href="https://arxiv.org/abs/1011.0686">DAgger</a> labels the failure states the learner actually visited.</p>
           <p class="limit"><strong>Check</strong> A policy that always waits also cuts click counts. Track completion and timeouts alongside repeats. The <a href="/research/#update-2026-12-16">Dec 16 click study</a> illustrates the failure mode in a separate adapter experiment.</p>
         </section>
         <section id="targeted" data-chapter>
@@ -180,8 +181,29 @@
             </li>
           </ol>
           <p>Isolate one recurring error per slice. The <a href="/research/#v02-release">v0.2 post-training mix</a> pairs CleanDrag holds with releases, teaches <code>[ANNOTATE:]</code> overlays with zero clicks and rewards refusal when a target is absent. Separate mid-drag aborts teach when to stop.</p>
-          <p>Fine-tune from a pinned baseline. For a reproducible 50/50 WiSE-FT merge, match tensor names and shapes, average corresponding floating-point weights in a fixed precision, then cast once. Save both revisions and the coefficient. Our <a href="/research/#v01-release">v0.1 release</a> documents this merge between the LoRA baseline and full fine-tune.</p>
-          <p class="limit"><strong>Check</strong> Check for catastrophic forgetting on unrelated tasks. In v0.2, exact drag rose from 30.8% to 81.7%, tutor boxes reached 92.5% and absent-target refusal reached 98 to 100%. Two-look ScreenSpot-Pro fell from 45.8% to 40.4%. These results measure the full update. They do not isolate the effect of merging.</p>
+          <p>Fine-tune from a pinned baseline. For a reproducible 50/50 WiSE-FT merge, match tensor names and shapes, average corresponding floating-point weights in a fixed precision, then cast once. Our <a href="/research/#v01-release">v0.1 release</a> (448,000 examples, 3,500 steps) publishes the exact <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha/blob/main/reproduce_wiseft50.py">merge script</a> used to combine the LoRA baseline and full fine-tune.</p>
+          <p class="limit"><strong>Check</strong> Check for catastrophic forgetting and distribution shift. In v0.2, exact drag rose from 30.8% to 81.7%, tutor boxes reached 92.5% and in-domain refusal reached 98 to 100%, while two-look ScreenSpot-Pro fell from 45.8% to 40.4% and cross-domain DeixisBench refusal stayed fragile. Publish positive and negative controls together.</p>
+        </section>
+        <section id="parity" data-chapter>
+          <span class="recipe-number">Recipe 06</span>
+          <h2>Affordance serialization &amp; verified rollouts</h2>
+          <ol class="pipeline" aria-label="Recipe flow">
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 9h28v22H8zM44 9h28v22H44zM14 16h16M14 22h10M50 16h16M50 22h10"/></svg>
+              <span><b>Input</b>One TSX context view</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 20h18m0 0-5-5m5 5-5 5M34 9h38v22H34zM42 20l6 6 14-12"/></svg>
+              <span><b>Transform</b>Token parity &amp; best-of-N</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </li>
+            <li>
+              <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 12h64M8 20h44M8 28h56M62 20l4 4 8-8"/></svg>
+              <span><b>Output</b>Leak-free packed shards</span>
+            </li>
+          </ol>
+          <p>Render training examples through the exact same <a href="https://github.com/approximatelabs/affordance">Affordance</a> TSX application, chat template and tokenizer used at inference time. Cache initial-goal, in-stream update and null-conditioning prefixes, strip trailing generation stubs once, and assert token-ID equality against live serving requests after goal changes and history roll-ups.</p>
+          <p>Partition splits by episode and screen hash before cropping, retiming or relabeling so no holdout leaks into replay. In cheap synthetic sandboxes (such as the Fast UI simulator or ink verifier), run best-of-N rollouts and keep only the shortest trajectories that pass deterministic state and event-log checks before graduating to Ubuntu VMs.</p>
+          <p class="limit"><strong>Check</strong> Recompute cached KV or recurrent state after weight updates instead of mixing old and new policies, and never treat a verifier-filtered best-of-N set as a one-shot pass rate.</p>
         </section>
       </div>
     </div>
