@@ -13,15 +13,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check Cloudflare Pages Functions syntax
+
+      - name: Check JS syntax (Functions and site assets)
         run: |
           node --check functions/api/waitlist.js
           node --check functions/api/interest.js
+          for f in site/assets/*.js; do
+            node --check "$f"
+          done
+
       - name: Validate site assets, JSON, XML, and privacy scan
         run: python3 scripts/validate.py
+
+      - name: Verify generated benchmark/cost blocks stay synced
+        run: |
+          python3 scripts/render_charts.py
+          git diff --exit-code site/benchmarks/index.html site/costs/index.html
+
+      - name: Headless Playwright QA (1440px desktop and 390px mobile)
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install chromium --with-deps
+          python3 scripts/qa_playwright.py

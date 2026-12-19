@@ -58,7 +58,8 @@ jobs:
           test "$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS https://openskydive.ai/api/waitlist)" = "204"
           test "$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS https://openskydive.ai/api/interest)" = "204"
           test "$(curl -sS -o /dev/null -w '%{http_code}' https://openskydive.ai/which-openskydive/)" = "200"
-          echo "Live deploy verified: / (200), /which-openskydive/ (200), /api/waitlist (204), /api/interest (204)."
+          test "$(curl -sS -o /dev/null -w '%{http_code}' https://openskydive.ai/costs/)" = "200"
+          echo "Live deploy verified: / (200), /which-openskydive/ (200), /costs/ (200), /api/waitlist (204), /api/interest (204)."
 
       - name: Notify IndexNow (Bing, Perplexity, ChatGPT Search)
         run: |
@@ -72,6 +73,7 @@ jobs:
                 "https://openskydive.ai/",
                 "https://openskydive.ai/ecosystem/",
                 "https://openskydive.ai/benchmarks/",
+                "https://openskydive.ai/costs/",
                 "https://openskydive.ai/which-openskydive/",
                 "https://openskydive.ai/research/",
                 "https://openskydive.ai/how-it-works/",

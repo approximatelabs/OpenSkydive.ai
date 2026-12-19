@@ -1,0 +1,119 @@
+name: PR Preview (Cloudflare Pages)
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Pull request number to deploy as a static preview"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    # Security gate: only deploy previews for repo maintainers/collaborators,
+    # manual dispatch, or external fork PRs explicitly approved with the `preview` label.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) ||
+      contains(github.event.pull_request.labels.*.name, 'preview')
+    steps:
+      - name: Resolve PR metadata
+        id: pr
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = context.payload.pull_request
+              ? context.payload.pull_request.number
+              : Number('${{ inputs.pr_number }}');
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+            });
+            core.setOutput('number', String(pr.number));
+            core.setOutput('sha', pr.head.sha);
+            core.setOutput('branch', `pr-${pr.number}`);
+
+      # Checkout ONLY static site/ files from the PR commit (never execute untrusted fork scripts with secrets).
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          sparse-checkout: |
+            site
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy static site/ preview to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          OUT=$(npx --yes wrangler@latest pages deploy site \
+            --project-name=openskydive \
+            --branch="${{ steps.pr.outputs.branch }}" \
+            --commit-dirty=true 2>&1)
+          echo "$OUT"
+          URL=$(echo "$OUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.openskydive\.pages\.dev' | tail -n 1 || true)
+          if [ -z "$URL" ]; then
+            URL="https://${{ steps.pr.outputs.branch }}.openskydive.pages.dev"
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Post or update PR preview comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = Number('${{ steps.pr.outputs.number }}');
+            const sha = '${{ steps.pr.outputs.sha }}'.slice(0, 7);
+            const url = '${{ steps.deploy.outputs.url }}';
+            const alias = 'https://${{ steps.pr.outputs.branch }}.openskydive.pages.dev';
+            const marker = '<!-- openskydive-pr-preview -->';
+            const body = [
+              marker,
+              `### Live Preview Ready (\`${sha}\`)`,
+              '',
+              `- **Branch preview:** ${alias}/`,
+              `- **Immutable deploy:** ${url}/`,
+              `- Quick links: [Home](${alias}/) · [Ecosystem](${alias}/ecosystem/) · [Benchmarks](${alias}/benchmarks/) · [Costs](${alias}/costs/) · [How it works](${alias}/how-it-works/) · [Which OpenSkydive?](${alias}/which-openskydive/)`,
+              '',
+              `_Static \`site/\` preview deployed via Cloudflare Pages. External fork PRs deploy once a maintainer adds the \`preview\` label._`,
+            ].join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              per_page: 50,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
