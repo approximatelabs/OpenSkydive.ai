@@ -2064,6 +2064,28 @@
       "open_model": false,
       "downloadable": false,
       "mode": "research-framework"
+    },
+    {
+      "id": "openskydiver",
+      "name": "OpenSkyDiver",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "jakemoshel",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Local-first macOS 14+ (Apple Silicon) voice assistant built on Skydrift with STT + Local Gate routing, optional Kinglet 2B local vision or cloud BYOK backup, screen markup, and double-Esc stop.",
+      "caveat": "macOS Apple Silicon source/DMG build (ad-hoc signed); local 2B vision is experimental and cloud backup handles harder multi-step tasks.",
+      "links": {
+        "github": "https://github.com/jakemoshel/openskydiver"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [
