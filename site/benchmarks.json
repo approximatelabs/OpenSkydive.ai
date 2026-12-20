@@ -5636,12 +5636,30 @@
       },
       {
         "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B (Q8_0 GGUF)",
+        "diff_pts": 3.7,
+        "a_only": 23,
+        "b_only": 12,
+        "mcnemar_p": 0.089531,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-0.8B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "diff_pts": 2.0,
+        "a_only": 19,
+        "b_only": 13,
+        "mcnemar_p": 0.377086,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
         "model_b": "Swooplet-Omni-2B (Q8_0 GGUF)",
-        "diff_pts": 9.3,
-        "a_only": 39,
-        "b_only": 11,
-        "mcnemar_p": 9e-05,
-        "significant_p05": true
+        "diff_pts": 3.6,
+        "a_only": 28,
+        "b_only": 17,
+        "mcnemar_p": 0.135156,
+        "significant_p05": false
       }
     ],
     "results": {
@@ -6044,6 +6062,56 @@
         "datepickers": "4/21",
         "other": "65/132",
         "parse_errors": 42
+      },
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.95,
+        "passed": 106,
+        "total": 300,
+        "pass_pct": 35.3,
+        "ci95": [
+          30.1,
+          40.9
+        ],
+        "median_wall_s": 3.57,
+        "mean_wall_s": 2.97,
+        "median_passed_wall_s": 0.33,
+        "step_p50_ms": 92.1,
+        "text_inputs": "5/47",
+        "dropdowns": "17/44",
+        "sliders": "1/12",
+        "drag_and_drop": "2/19",
+        "toggles": "13/25",
+        "datepickers": "5/21",
+        "other": "63/132",
+        "parse_errors": 6
+      },
+      "Deixis-0.8B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.86,
+        "passed": 100,
+        "total": 300,
+        "pass_pct": 33.3,
+        "ci95": [
+          28.2,
+          38.8
+        ],
+        "median_wall_s": 3.54,
+        "mean_wall_s": 2.94,
+        "median_passed_wall_s": 0.33,
+        "step_p50_ms": 91.6,
+        "text_inputs": "10/47",
+        "dropdowns": "13/44",
+        "sliders": "2/12",
+        "drag_and_drop": "1/19",
+        "toggles": "14/25",
+        "datepickers": "4/21",
+        "other": "56/132",
+        "parse_errors": 40
       },
       "Swooplet-Omni-2B (Q8_0 GGUF)": {
         "model": "Swooplet-Omni-2B (Q8_0 GGUF)",
