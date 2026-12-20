@@ -1163,38 +1163,46 @@ def main() -> int:
     page = BENCH_HTML.read_text(encoding="utf-8")
     if cbench_pts and "<!-- AUTO:COMPONENTBENCH_CHART:START -->" in page:
         page = replace_block(page, "COMPONENTBENCH_CHART", cbench_svg)
-        page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench, n_tasks=96))
+        if "<!-- AUTO:COMPONENTBENCH_TABLE:START -->" in page:
+            page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench, n_tasks=96))
         page = re.sub(r"ComponentBench v1_96, \d+ model configs", f"ComponentBench v1_96, {len(cbench)} model configs", page)
-    if cbench300 and "<!-- AUTO:COMPONENTBENCH300_TABLE:START -->" in page:
-        if "<!-- AUTO:COMPONENTBENCH300_CHART:START -->" in page:
-            page = replace_block(page, "COMPONENTBENCH300_CHART", cbench300_svg)
-        page = replace_block(page, "COMPONENTBENCH300_TABLE", build_componentbench_table(cbench300, n_tasks=300))
-        page = re.sub(r"High-confidence ComponentBench v1_300 \(300 live widgets, \d+ Pareto configs", f"High-confidence ComponentBench v1_300 (300 live widgets, {len(cbench300)} Pareto configs", page)
+    if cbench300 and "<!-- AUTO:COMPONENTBENCH300_CHART:START -->" in page:
+        page = replace_block(page, "COMPONENTBENCH300_CHART", cbench300_svg)
+        if "<!-- AUTO:COMPONENTBENCH300_TABLE:START -->" in page:
+            page = replace_block(page, "COMPONENTBENCH300_TABLE", build_componentbench_table(cbench300, n_tasks=300))
+        page = re.sub(r"ComponentBench v1_300 \(300 live widgets, \d+ Pareto configs", f"ComponentBench v1_300 (300 live widgets, {len(cbench300)} Pareto configs", page)
+        page = re.sub(r"All \d+ same-GPU open CUA configs across 300", f"All {len(cbench300)} same-GPU open CUA configs across 300", page)
     if cb_pts and "<!-- AUTO:CAPBENCH_CHART:START -->" in page:
         page = replace_block(page, "CAPBENCH_CHART", cb_svg)
-        page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
+        if "<!-- AUTO:CAPBENCH_TABLE:START -->" in page:
+            page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
         page = re.sub(r"SkydiveCapBench v0\.1, \d+ model configs", f"SkydiveCapBench v0.1, {len(cb)} model configs", page)
-        page = re.sub(r"All \d+ verified model configurations from the table below", f"All {len(cb)} verified model configurations from the table below", page)
+        page = re.sub(r"All \d+ verified model configurations", f"All {len(cb)} verified model configurations", page)
     if ssp_full_pts and "<!-- AUTO:SSP1581_CHART:START -->" in page:
         page = replace_block(page, "SSP1581_CHART", ssp_full_svg)
-        page = replace_block(page, "SSP1581_TABLE", build_ssp1581_table(ssp_full))
-        page = re.sub(r"Full ScreenSpot-Pro \(1,581 controls, \d+ Pareto configs", f"Full ScreenSpot-Pro (1,581 controls, {len(ssp_full)} Pareto configs", page)
-    page = replace_block(page, "SSP_CHART", ssp_svg)
-    page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
+        if "<!-- AUTO:SSP1581_TABLE:START -->" in page:
+            page = replace_block(page, "SSP1581_TABLE", build_ssp1581_table(ssp_full))
+        page = re.sub(r"[Ff]ull ScreenSpot-Pro \(1,581 controls, \d+ Pareto configs", f"full ScreenSpot-Pro (1,581 controls, {len(ssp_full)} Pareto configs", page)
+        page = re.sub(r"All \d+ promoted Pareto configs across all 1,581", f"All {len(ssp_full)} promoted Pareto configs across all 1,581", page)
+    if "<!-- AUTO:SSP_CHART:START -->" in page:
+        page = replace_block(page, "SSP_CHART", ssp_svg)
+    if "<!-- AUTO:SSP_TABLE:START -->" in page:
+        page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
     if "<!-- AUTO:DEIXIS_CHART:START -->" in page:
         page = replace_block(page, "DEIXIS_CHART", db_svg)
         page = re.sub(r"All \d+ model configs on DeixisBench EN150", f"All {len(db)} model configs on DeixisBench EN150", page)
-    page = replace_block(page, "DEIXIS_TABLE", build_deixis_table(db))
-    page = replace_block(page, "LB_CHART", lb_svg)
-    page = replace_block(page, "LB_TABLE", build_livebench_table(lb))
+    if "<!-- AUTO:DEIXIS_TABLE:START -->" in page:
+        page = replace_block(page, "DEIXIS_TABLE", build_deixis_table(db))
+    if "<!-- AUTO:LB_CHART:START -->" in page:
+        page = replace_block(page, "LB_CHART", lb_svg)
+    if "<!-- AUTO:LB_TABLE:START -->" in page:
+        page = replace_block(page, "LB_TABLE", build_livebench_table(lb))
     page = re.sub(r"ScreenSpot-Pro-100, \d+ (?:models|model configs)", f"ScreenSpot-Pro-100, {len(ssp)} model configs", page)
-    page = re.sub(r"DeixisBench EN150(?:, \d+ (?:models|model configs))?", f"DeixisBench EN150, {len(db)} model configs", page)
+    page = re.sub(r"\(DeixisBench EN150, \d+ (?:models|model configs)\)", f"(DeixisBench EN150, {len(db)} model configs)", page)
     page = re.sub(r"we evaluated \d+ (?:models|model configs) \(both PyTorch bf16", f"we evaluated {len(db)} model configs (both PyTorch bf16", page)
     page = re.sub(r"Reaction-speed diagnostic \(\d+ (?:models|model configs)", f"Reaction-speed diagnostic ({len(lb)} model configs", page)
     page = re.sub(r"All \d+ (?:models|model configs) tested on identical RTX PRO 6000 hardware", f"All {len(ssp)} model configs tested on identical RTX PRO 6000 hardware", page)
     page = re.sub(r"All \d+ (?:models|model configs) on 84 deterministic physical-clock trials", f"All {len(lb)} model configs on 84 deterministic physical-clock trials", page)
-    page = re.sub(r"All \d+ (?:models|model configs) from the table below are plotted above", f"All {len(ssp)} model configs from the table below are plotted above", page, count=1)
-    page = re.sub(r"All \d+ (?:models|model configs) from the LiveBench table below", f"All {len(lb)} model configs from the LiveBench table below", page)
     BENCH_HTML.write_text(page, encoding="utf-8")
 
     ms = data["measured_same_hardware"]
