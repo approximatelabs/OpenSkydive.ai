@@ -19,8 +19,23 @@ GUIDE_HTML = SITE / "how-it-works/index.html"
 
 def short_label(name: str) -> str:
     repl = {
+        "OpenSkydive-9B-preview (v0.2, SASH stream)": "OpenSkydive-9B v0.2",
+        "OpenSkydive-9B-preview (v0.2, action_only)": "OpenSkydive-9B v0.2",
+        "OpenSkydive-9B-preview (v0.2, reasoning)": "OpenSkydive-9B v0.2 (r)",
+        "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)": "Reflex-4B v5 zoom",
+        "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)": "Reflex-4B v5 1-stage",
+        "Open-Skydive-Reflex-4B-v5.0 (1920x1088 crisp)": "Reflex-4B v5 crisp",
+        "Open-Skydive-Reflex-4B-v5.0 (768x448 reflex)": "Reflex-4B v5 reflex",
+        "Open-Skydive-Reflex-4B-v5.0 (bf16)": "Reflex-4B v5",
+        "Open-Skydive-Reflex-4B-v5.0": "Reflex-4B v5",
+        "Open-Skydive-Reflex-4B-v3 (1920x1088 crisp)": "Reflex-4B v3 crisp",
+        "Open-Skydive-Reflex-4B-v3 (768x448 reflex)": "Reflex-4B v3 reflex",
+        "Open-Skydive-Reflex-4B-v3 (bf16)": "Reflex-4B v3",
+        "Open-Skydive-Reflex-4B-v3 (Q8_0 GGUF)": "Reflex-4B v3 Q8",
+        "Open-Skydive-Reflex-4B-v3 (Q4_K_M GGUF)": "Reflex-4B v3 Q4",
         "Swooplet-Omni-2B (Q8_0, 2-look)": "Swooplet 2-look",
         "Swooplet-Omni-2B (Q8_0, 1-look)": "Swooplet 1-look",
+        "Swooplet-Omni-2B (Q8_0 GGUF)": "Swooplet Q8",
         "Swooplet-Omni-2B (Q8_0)": "Swooplet Q8",
         "Valen-Decision-1.5-0.8B": "Valen 0.8B",
         "Valen-Decision-1.5 0.8B": "Valen 0.8B",
@@ -32,16 +47,29 @@ def short_label(name: str) -> str:
         "Deixis-4B (Q8_0)": "Deixis-4B Q8",
         "Deixis-0.8B (bf16)": "Deixis-0.8B",
         "Deixis-4B (bf16)": "Deixis-4B",
+        "Deixis-0.8B-Games (Q8_0 GGUF)": "Deixis-0.8B-G Q8",
+        "Deixis-4B-Games (Q8_0 GGUF)": "Deixis-4B-G Q8",
+        "Deixis-4B-Games (Q4_K_M GGUF)": "Deixis-4B-G Q4",
+        "Deixis-4B-Games": "Deixis-4B-Games",
         "LFM3-VL-2B-CU (Q8_0 GGUF)": "LFM3-VL 2B",
         "LFM3-VL-2B-CU (Q8_0)": "LFM3-VL 2B",
         "Dexter-1 0.8B (30 Hz closed-loop)": "Dexter-1 30 Hz",
         "NorthCUA-Nano 9B (direct)": "NorthCUA 9B",
+        "NorthCUA-Nano (9B bf16)": "NorthCUA 9B",
         "NorthCUA-Nano-9B": "NorthCUA 9B",
+        "NorthCUA-Mini (35B-A3B bf16)": "NorthCUA-Mini 35B",
         "UI-Venus-Ground-7B": "UI-Venus 7B",
         "Qwen3-VL-4B-Instruct": "Qwen3-VL 4B",
         "Qwen3-VL-8B-Instruct": "Qwen3-VL 8B",
+        "Qwen3-VL-30B-A3B-Instruct": "Qwen3-VL 30B",
+        "UI-TARS-1.5-7B (bf16)": "UI-TARS 7B",
         "UI-TARS-1.5-7B": "UI-TARS 7B",
         "UI-TARS-1.5 7B": "UI-TARS 7B",
+        "Fara-7B (Q8_0 GGUF)": "Fara-7B Q8",
+        "Holo4-27B (bf16)": "Holo4-27B",
+        "Holo4-27B": "Holo4-27B",
+        "Holo2-30B-A3B (bf16)": "Holo2-30B",
+        "Holo2-30B-A3B": "Holo2-30B",
         "Holo-3.1-9B": "Holo-3.1 9B",
         "Holo-3.1-9B (Q8_0 GGUF)": "Holo-3.1 9B Q8",
         "Holo-3.1-9B (Q4_K_M GGUF)": "Holo-3.1 9B Q4",
@@ -50,15 +78,22 @@ def short_label(name: str) -> str:
         "Holo-3.1-4B (Q4_K_M GGUF)": "Holo-3.1 4B Q4",
         "Holo-3.1-0.8B": "Holo-3.1 0.8B",
         "Holo-3.1-0.8B (Q8_0 GGUF)": "Holo-3.1 0.8B Q8",
+        "Holo-3.1-0.8B (Q4_K_M GGUF)": "Holo-3.1 0.8B Q4",
         "Holo2-4B (Q8_0 GGUF)": "Holo2-4B Q8",
         "Holo2-4B (Q4_K_M GGUF)": "Holo2-4B Q4",
-        "Deixis-0.8B-Games (Q8_0 GGUF)": "Deixis-0.8B-G Q8",
-        "Deixis-4B-Games (Q8_0 GGUF)": "Deixis-4B-G Q8",
-        "Deixis-4B-Games (Q4_K_M GGUF)": "Deixis-4B-G Q4",
         "Holo1.5-7B": "Holo1.5 7B",
         "Holo1.5-3B": "Holo1.5 3B",
+        "GUI-Owl-1.5-8B (Q4_K_M GGUF)": "GUI-Owl-1.5 8B Q4",
+        "GUI-Owl-1.5-8B (Q8_0 GGUF)": "GUI-Owl-1.5 8B Q8",
+        "GUI-Owl-1.5-32B": "GUI-Owl-1.5 32B",
+        "MAI-UI-8B (Q8_0 GGUF)": "MAI-UI-8B Q8",
     }
-    return repl.get(name, name)
+    if name in repl:
+        return repl[name]
+    s = name
+    s = s.replace(" (Q8_0 GGUF)", " Q8").replace(" (Q4_K_M GGUF)", " Q4").replace(" (bf16)", "")
+    s = s.replace("Open-Skydive-Reflex-", "Reflex-").replace("OpenSkydive-9B-preview", "OpenSkydive-9B")
+    return s
 
 
 def repo_url(repo: str) -> str:
@@ -90,10 +125,15 @@ def build_svg_scatter(
     x_ticks: list[int],
     y_max: float,
     y_ticks: list[int],
+    x_label: str = "Step latency (ms, log scale)",
+    x_unit: str = "ms",
+    cutoff_x: float | None = 200.0,
+    cutoff_label: str = "200 ms · 5 Hz live",
     always_label: set[str] | None = None,
+    max_labels: int = 16,
 ) -> str:
-    W, H = 920, 350
-    ml, mr, mt, mb = 60, 28, 34, 48
+    W, H = 920, 390
+    ml, mr, mt, mb = 62, 32, 46, 50
     pw, ph = W - ml - mr, H - mt - mb
 
     def sx(t: float) -> float:
@@ -106,7 +146,8 @@ def build_svg_scatter(
 
     front = pareto_frontier(points)
     front_pts = sorted([p for p in points if p["name"] in front], key=lambda p: p["time"])
-    x200 = sx(200.0)
+    has_own = any("OpenSkydive" in p["name"] for p in points)
+    x_cut = sx(cutoff_x) if cutoff_x is not None else None
 
     parts: list[str] = []
     parts.append(f'<div class="auto-pareto" id="{chart_id}-chart">')
@@ -114,14 +155,20 @@ def build_svg_scatter(
         f'  <div class="axis-title"><span>{html.escape(y_label)}</span>'
         '<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span></div>'
     )
+    legend_items = []
+    if has_own:
+        legend_items.append('<span class="lg-item"><i class="lg-dot own"></i>OpenSkydive</span>')
+    legend_items.append('<span class="lg-item"><i class="lg-dot front"></i>Pareto frontier</span>')
+    legend_items.append(f'<span class="lg-item"><i class="lg-dot other"></i>Other configs ({len(points)} total, hover or tap any dot)</span>')
+    parts.append(f'  <div class="chart-legend" aria-hidden="true">{"".join(legend_items)}</div>')
     parts.append(
         f'  <svg class="auto-plot" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{chart_id}-title">'
     )
-    parts.append(f'    <title id="{chart_id}-title">{html.escape(title)} ({len(points)} models)</title>')
+    parts.append(f'    <title id="{chart_id}-title">{html.escape(title)} ({len(points)} model configs)</title>')
 
-    # Live zone (<= 200 ms)
-    if x200 > ml:
-        parts.append(f'    <rect x="{ml:.1f}" y="{mt}" width="{x200 - ml:.1f}" height="{ph}" fill="#eff4ff"/>')
+    # Live zone (<= cutoff_x)
+    if x_cut is not None and x_cut > ml:
+        parts.append(f'    <rect x="{ml:.1f}" y="{mt}" width="{x_cut - ml:.1f}" height="{ph}" fill="#eff4ff"/>')
 
     # Y grid & labels
     for yt in y_ticks:
@@ -139,10 +186,10 @@ def build_svg_scatter(
     # Axes border
     parts.append(f'    <path d="M{ml} {mt}V{mt + ph}H{W - mr}" fill="none" stroke="#0b1023" stroke-width="1.2"/>')
 
-    # 200 ms cutoff line
-    if ml < x200 < W - mr:
-        parts.append(f'    <line x1="{x200:.1f}" y1="{mt}" x2="{x200:.1f}" y2="{mt + ph}" stroke="#ff4c0b" stroke-width="1.6" stroke-dasharray="6 5"/>')
-        parts.append(f'    <text x="{x200 + 8:.1f}" y="{mt - 10}" fill="#bd3100" font-size="13" font-weight="650">200 ms · 5 Hz live</text>')
+    # Cutoff line
+    if x_cut is not None and ml < x_cut < W - mr:
+        parts.append(f'    <line x1="{x_cut:.1f}" y1="{mt}" x2="{x_cut:.1f}" y2="{mt + ph}" stroke="#ff4c0b" stroke-width="1.6" stroke-dasharray="6 5"/>')
+        parts.append(f'    <text x="{x_cut + 8:.1f}" y="{mt - 14}" fill="#bd3100" font-size="13" font-weight="650">{html.escape(cutoff_label)}</text>')
 
     # Pareto frontier dashed line
     if len(front_pts) >= 2:
@@ -152,73 +199,158 @@ def build_svg_scatter(
         )
         parts.append(f'    <path d="{d_str}" fill="none" stroke="#0735e8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>')
 
-    # Draw all points (non-frontier first, frontier on top)
-    ordered = sorted(points, key=lambda p: (p["name"] in front, p["rate"]))
+    # Draw all points (other gray first, Pareto blue next, OpenSkydive orange on top)
+    ordered = sorted(
+        points,
+        key=lambda p: (2 if "OpenSkydive" in p["name"] else (1 if p["name"] in front else 0), p["rate"]),
+    )
     for p in ordered:
         px, py = sx(p["time"]), sy(p["rate"])
+        is_own = "OpenSkydive" in p["name"]
         is_f = p["name"] in front
-        is_hi = "Dexter" in p["name"] or "OpenSkydive" in p["name"]
-        fill = "#ff4c0b" if "OpenSkydive" in p["name"] else ("#0735e8" if is_f else "#64748b")
-        r = 6.5 if is_f or is_hi else 5.0
-        tip = f'{p["name"]}: {p["rate"]:.1f}% at {p["time"]:.1f} ms'
-        parts.append(f'    <g class="pt"><title>{html.escape(tip)}</title><circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{fill}" stroke="#ffffff" stroke-width="1.8"/></g>')
+        is_hi = is_own or "Dexter" in p["name"]
+        fill = "#ff4c0b" if is_own else ("#0735e8" if is_f else "#64748b")
+        r = 7.0 if is_own else (6.3 if is_f or is_hi else 4.8)
+        tip = p.get("tip") or f'{p["name"]}: {p["rate"]:.1f}% at {p["time"]:.1f} {x_unit}'
+        esc_tip = html.escape(tip, quote=True)
+        parts.append(
+            f'    <g class="pt" tabindex="0" data-tip="{esc_tip}"><title>{esc_tip}</title>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{fill}" stroke="#ffffff" stroke-width="1.8"/></g>'
+        )
 
-    # Collision-free label placement for Pareto frontier + always_label
-    to_label = [p for p in points if p["name"] in front or (always_label and p["name"] in always_label)]
-    # Prioritize frontier + highest rates first
-    to_label.sort(key=lambda p: (-(p["name"] in front), -p["rate"], p["time"]))
+    # Collision-free label placement: OpenSkydive first, Pareto frontier second, always_label third
+    always_set = always_label or set()
+    # Deduplicate OpenSkydive variants sitting within 12 px of an already-selected higher-rate OpenSkydive dot
+    own_selected: list[tuple[float, float]] = []
+    skip_own: set[str] = set()
+    for p in sorted([q for q in points if "OpenSkydive" in q["name"]], key=lambda q: (-q["rate"], q["time"])):
+        qx, qy = sx(p["time"]), sy(p["rate"])
+        if any(math.hypot(qx - ox, qy - oy) < 12.0 for ox, oy in own_selected):
+            skip_own.add(p["name"])
+        else:
+            own_selected.append((qx, qy))
+    to_label = [
+        p for p in points
+        if ("OpenSkydive" in p["name"] and p["name"] not in skip_own) or p["name"] in front or p["name"] in always_set
+    ]
+    # Keep only the fastest OpenSkydive variant if two sit nearly on top of each other (<20 px apart)
+    to_label.sort(
+        key=lambda p: (
+            0 if "OpenSkydive" in p["name"] else (1 if p["name"] in front else 2),
+            -p["rate"],
+            p["time"],
+        )
+    )
+
     placed: list[tuple[float, float, float, float]] = []
-    # Also forbid labels from covering any plotted circle
-    dot_boxes: list[tuple[float, float, float, float]] = [
-        (sx(p["time"]) - 9.0, sy(p["rate"]) - 9.0, sx(p["time"]) + 9.0, sy(p["rate"]) + 9.0)
+    # Reserve the cutoff label header box so no label sits on top of "200 ms · 5 Hz live"
+    if x_cut is not None and ml < x_cut < W - mr:
+        placed.append((x_cut + 2, mt - 30, x_cut + 150, mt - 6))
+
+    dot_meta: list[tuple[str, float, float, bool]] = [
+        (p["name"], sx(p["time"]), sy(p["rate"]), ("OpenSkydive" in p["name"] or p["name"] in front))
         for p in points
     ]
 
-    def overlaps(box):
+    def inside_bounds(box: tuple[float, float, float, float]) -> bool:
         x1, y1, x2, y2 = box
-        if x1 < ml + 4 or x2 > W - 6 or y1 < mt - 4 or y2 > mt + ph - 2:
-            return True
+        return x1 >= ml + 4 and x2 <= W - 6 and y1 >= 12 and y2 <= mt + ph - 2
+
+    def hits_placed(box: tuple[float, float, float, float]) -> bool:
+        x1, y1, x2, y2 = box
         for ox1, oy1, ox2, oy2 in placed:
             if not (x2 < ox1 or x1 > ox2 or y2 < oy1 or y1 > oy2):
                 return True
-        for dx1, dy1, dx2, dy2 in dot_boxes:
-            if not (x2 < dx1 or x1 > dx2 or y2 < dy1 or y1 > dy2):
-                return True
         return False
 
+    def dot_collisions(box: tuple[float, float, float, float], self_name: str) -> tuple[int, int]:
+        """Return (key_dot_hits, gray_dot_hits)."""
+        x1, y1, x2, y2 = box
+        key_hits = 0
+        gray_hits = 0
+        for dname, dx, dy, is_key in dot_meta:
+            pad = 10.5 if (is_key or dname == self_name) else 7.5
+            if not (x2 < dx - pad or x1 > dx + pad or y2 < dy - pad or y1 > dy + pad):
+                if is_key or dname == self_name:
+                    key_hits += 1
+                else:
+                    gray_hits += 1
+        return key_hits, gray_hits
+
+    # Ringed candidate offsets: close -> medium -> extended leader lines
     candidates_offsets = [
-        (14, 0, "start"),
-        (-14, 0, "end"),
-        (12, -10, "start"),
-        (12, 16, "start"),
-        (-12, -10, "end"),
-        (-12, 16, "end"),
+        # Tight ring
+        (13, 2, "start"),
+        (-13, 2, "end"),
+        (12, -12, "start"),
+        (-12, -12, "end"),
+        (12, 18, "start"),
+        (-12, 18, "end"),
         (0, -24, "middle"),
         (0, 26, "middle"),
-        (18, -26, "start"),
-        (-18, -26, "end"),
-        (18, 28, "start"),
-        (-18, 28, "end"),
-        (28, -14, "start"),
-        (-28, -14, "end"),
-        (28, 18, "start"),
-        (-28, 18, "end"),
-        (16, -42, "start"),
-        (-16, -42, "end"),
-        (16, 42, "start"),
-        (-16, 42, "end"),
-        (44, -28, "start"),
-        (-44, -28, "end"),
+        # Medium ring
+        (22, -22, "start"),
+        (-22, -22, "end"),
+        (22, 26, "start"),
+        (-22, 26, "end"),
+        (30, -8, "start"),
+        (-30, -8, "end"),
+        (30, 16, "start"),
+        (-30, 16, "end"),
+        (0, -38, "middle"),
+        (0, 40, "middle"),
+        (18, -40, "start"),
+        (-18, -40, "end"),
+        (18, 42, "start"),
+        (-18, 42, "end"),
+        # Extended leader lines
+        (46, -26, "start"),
+        (-46, -26, "end"),
+        (46, 30, "start"),
+        (-46, 30, "end"),
+        (54, -4, "start"),
+        (-54, -4, "end"),
+        (32, -52, "start"),
+        (-32, -52, "end"),
+        (32, 54, "start"),
+        (-32, 54, "end"),
+        (68, -36, "start"),
+        (-68, -36, "end"),
+        (68, 40, "start"),
+        (-68, 40, "end"),
+        (0, -56, "middle"),
+        (0, 58, "middle"),
+        (82, -18, "start"),
+        (-82, -18, "end"),
+        (82, 22, "start"),
+        (-82, 22, "end"),
+        (52, -64, "start"),
+        (-52, -64, "end"),
+        (52, 66, "start"),
+        (-52, 66, "end"),
+        (100, -44, "start"),
+        (-100, -44, "end"),
+        (100, 46, "start"),
+        (-100, 46, "end"),
     ]
 
+    labeled_count = 0
     for p in to_label:
+        is_own = "OpenSkydive" in p["name"]
+        is_front = p["name"] in front
+        must_place = is_own or is_front
+        if labeled_count >= max_labels and not must_place:
+            continue
         px, py = sx(p["time"]), sy(p["rate"])
         lbl = short_label(p["name"])
-        sub = f'{p["rate"]:.0f}% · {p["time"]:.0f}ms' if p["time"] < 1000 else f'{p["rate"]:.0f}% · {p["time"]/1000:.1f}s'
-        w_est = max(len(lbl), len(sub)) * 7.6 + 10
-        h_est = 30
-        chosen = None
-        for dx, dy, anchor in candidates_offsets:
+        if x_unit == "s":
+            sub = f'{p["rate"]:.0f}% · {p["time"]:.1f}s'
+        else:
+            sub = f'{p["rate"]:.0f}% · {p["time"]:.0f}ms' if p["time"] < 999.5 else f'{p["rate"]:.0f}% · {p["time"]/1000:.1f}s'
+        w_est = max(len(lbl), len(sub)) * 6.9 + 10
+        h_est = 28
+
+        def box_for(dx: float, dy: float, anchor: str):
             lx, ly = px + dx, py + dy
             if anchor == "start":
                 bx1, bx2 = lx, lx + w_est
@@ -226,27 +358,68 @@ def build_svg_scatter(
                 bx1, bx2 = lx - w_est, lx
             else:
                 bx1, bx2 = lx - w_est / 2, lx + w_est / 2
-            by1, by2 = ly - 13, ly + h_est - 13
-            if not overlaps((bx1 - 4, by1 - 3, bx2 + 4, by2 + 3)):
-                chosen = (lx, ly, anchor, (bx1 - 2, by1 - 2, bx2 + 2, by2 + 2))
+            by1, by2 = ly - 12, ly + h_est - 12
+            return lx, ly, (bx1 - 3, by1 - 2, bx2 + 3, by2 + 2)
+
+        chosen = None
+        # Pass 1: completely clean (zero label hits, zero dot hits)
+        for dx, dy, anchor in candidates_offsets:
+            lx, ly, box = box_for(dx, dy, anchor)
+            if not inside_bounds(box) or hits_placed(box):
+                continue
+            kh, gh = dot_collisions(box, p["name"])
+            if kh == 0 and gh == 0:
+                chosen = (lx, ly, anchor, box)
                 break
+
+        # Pass 2: for must_place (OpenSkydive / frontier) or sparse charts, allow crossing gray dots (halo keeps text crisp)
+        if not chosen and (must_place or len(points) <= 25):
+            best_score = None
+            for idx, (dx, dy, anchor) in enumerate(candidates_offsets):
+                lx, ly, box = box_for(dx, dy, anchor)
+                if not inside_bounds(box) or hits_placed(box):
+                    continue
+                kh, gh = dot_collisions(box, p["name"])
+                if kh > 0:
+                    continue
+                score = (gh, idx)
+                if best_score is None or score < best_score:
+                    best_score = score
+                    chosen = (lx, ly, anchor, box)
+
+        # Pass 3: guarantee placement ONLY for OpenSkydive (skip crowded low-score frontier dots rather than covering neighbor dots)
+        if not chosen and is_own:
+            best_score = None
+            for idx, (dx, dy, anchor) in enumerate(candidates_offsets):
+                lx, ly, box = box_for(dx, dy, anchor)
+                if not inside_bounds(box) or hits_placed(box):
+                    continue
+                kh, gh = dot_collisions(box, p["name"])
+                score = (kh, gh, idx)
+                if best_score is None or score < best_score:
+                    best_score = score
+                    chosen = (lx, ly, anchor, box)
+
         if not chosen:
             continue
         lx, ly, anchor, box = chosen
         placed.append(box)
-        col = "#0735e8" if p["name"] in front else "#1e293b"
+        labeled_count += 1
+        col = "#bd3100" if is_own else ("#0735e8" if is_front else "#1e293b")
         if abs(lx - px) > 13 or abs(ly - py) > 16:
             tx = lx - 4 if anchor == "start" else (lx + 4 if anchor == "end" else lx)
             ty = ly - 2 if ly < py else ly - 10
-            parts.append(f'    <line x1="{px:.1f}" y1="{py:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{col}" stroke-width="1.1" opacity="0.55"/>')
+            parts.append(
+                f'    <line pointer-events="none" x1="{px:.1f}" y1="{py:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{col}" stroke-width="1.15" opacity="0.6"/>'
+            )
         parts.append(
-            f'    <g font-size="12.5" text-anchor="{anchor}" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">'
+            f'    <g pointer-events="none" font-size="12.2" text-anchor="{anchor}" style="paint-order:stroke fill" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round">'
             f'<text x="{lx:.1f}" y="{ly:.1f}" fill="{col}" font-weight="720">{html.escape(lbl)}</text>'
-            f'<text x="{lx:.1f}" y="{ly + 14:.1f}" fill="#475569" font-size="11.2" font-weight="550">{html.escape(sub)}</text></g>'
+            f'<text x="{lx:.1f}" y="{ly + 14:.1f}" fill="#475569" font-size="11" font-weight="550">{html.escape(sub)}</text></g>'
         )
 
     parts.append('  </svg>')
-    parts.append('  <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>')
+    parts.append(f'  <div class="time-title"><span>← Faster</span>{html.escape(x_label)}<span>Slower →</span></div>')
     parts.append('</div>')
     return "\n".join(parts)
 
@@ -358,10 +531,14 @@ def build_livebench_table(lb: dict) -> str:
     return "\n".join(out)
 
 
+def deixis_composite(r: dict) -> float:
+    return round(r["drag_acc_pct"] * 0.4 + r["click_acc_pct"] * 0.4 + r["absent_refusal_pct"] * 0.2, 1)
+
+
 def build_deixis_table(db: dict) -> str:
     rows = sorted(
         db.values(),
-        key=lambda r: (-(r["drag_acc_pct"] * 0.4 + r["click_acc_pct"] * 0.4 + r["absent_refusal_pct"] * 0.2), r["click_p50_ms"]),
+        key=lambda r: (-deixis_composite(r), r["click_p50_ms"]),
     )
     out = [
         f'        <table class="probe" role="table" aria-label="DeixisBench EN150 click, drag and refusal results across {len(rows)} model configurations on RTX PRO 6000">',
@@ -549,9 +726,42 @@ def main() -> int:
     db = data["deixisbench_en150"]["results"]
     cb = data.get("skydive_capbench_v01", {}).get("results", {})
 
-    ssp_pts = [{"name": v["model"], "time": float(v["p50_ms"]), "rate": float(v["overall_pct"])} for v in ssp.values()]
-    lb_pts = [{"name": v["model"], "time": float(v["step_p50_ms"]), "rate": float(v["moving_overall_pct"])} for v in lb.values()]
-    cb_pts = [{"name": v["model"], "time": float(v["step_p50_ms"]), "rate": float(v["overall_pct"])} for v in cb.values()]
+    ssp_pts = [
+        {
+            "name": v["model"],
+            "time": float(v["p50_ms"]),
+            "rate": float(v["overall_pct"]),
+            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["hits"]}, icons {v["icon_pct"]:.1f}%) · {v["p50_ms"]:.1f} ms · {v["vram_gb"]:.1f} GB',
+        }
+        for v in ssp.values()
+    ]
+    lb_pts = [
+        {
+            "name": v["model"],
+            "time": float(v["step_p50_ms"]),
+            "rate": float(v["moving_overall_pct"]),
+            "tip": f'{v["model"]}: {v["moving_overall_pct"]:.1f}% moving ({v["moving_80_pct"]:.0f}/{v["moving_180_pct"]:.0f}/{v["moving_320_pct"]:.0f}%) · {v["step_p50_ms"]:.1f} ms',
+        }
+        for v in lb.values()
+    ]
+    db_pts = [
+        {
+            "name": v["model"],
+            "time": float(v["click_p50_ms"]),
+            "rate": float(deixis_composite(v)),
+            "tip": f'{v["model"]}: composite {deixis_composite(v):.1f}% (click {v["click_acc_pct"]:.0f}%, drag {v["drag_acc_pct"]:.0f}%, refused {v["absent_refusal_pct"]:.0f}%) · {v["click_p50_ms"]:.1f} ms',
+        }
+        for v in db.values()
+    ]
+    cb_pts = [
+        {
+            "name": v["model"],
+            "time": float(v["step_p50_ms"]),
+            "rate": float(v["overall_pct"]),
+            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["overall_passed"]}/{v["overall_total"]}) · {v["step_p50_ms"]:.1f} ms/step · {v["multi_step_wall_mean_s"]:.2f}s wall · {v["vram_gb"]:.1f} GB',
+        }
+        for v in cb.values()
+    ]
 
     cb_svg = build_svg_scatter(
         chart_id="capbench",
@@ -559,20 +769,28 @@ def main() -> int:
         y_label="Interactive tasks passed (17 browser tasks) ↑",
         points=cb_pts,
         x_min=60.0,
-        x_max=2000.0,
+        x_max=2200.0,
         x_ticks=[80, 120, 200, 350, 500, 1000, 1500],
         y_max=100.0,
         y_ticks=[0, 20, 40, 60, 80, 100],
         always_label={
             "OpenSkydive-9B-preview (v0.2, SASH stream)",
             "Deixis-4B-Games (Q8_0 GGUF)",
+            "Holo-3.1-4B (Q4_K_M GGUF)",
             "Holo-3.1-9B (Q4_K_M GGUF)",
-            "Holo4-27B (bf16)",
             "NorthCUA-Nano (9B bf16)",
+            "NorthCUA-Mini (35B-A3B bf16)",
+            "Holo4-27B (bf16)",
+            "Holo2-30B-A3B (bf16)",
+            "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+            "Fara-7B (Q8_0 GGUF)",
+            "UI-TARS-1.5-7B (bf16)",
             "Swooplet-Omni-2B (Q8_0 GGUF)",
             "Holo-3.1-0.8B (Q8_0 GGUF)",
-            "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+            "MAI-UI-8B (Q8_0 GGUF)",
+            "LFM3-VL-2B-CU (Q8_0 GGUF)",
         },
+        max_labels=16,
     ) if cb_pts else ""
 
     ssp_svg = build_svg_scatter(
@@ -585,29 +803,78 @@ def main() -> int:
         x_ticks=[100, 200, 500, 1000, 2000, 5000, 10000, 30000],
         y_max=70.0,
         y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
-        always_label={"MAI-UI-8B", "MAI-UI-2B", "GTA1-7B", "Holo4-27B", "OpenSkydive-9B-preview (v0.2, reasoning)", "GUI-Owl-7B", "Fara-7B", "UI-TARS-1.5-7B", "Valen-Decision-1.5-0.8B"},
+        always_label={
+            "Holo-3.1-9B",
+            "Holo-3.1-9B (Q4_K_M GGUF)",
+            "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)",
+            "Holo-3.1-4B (Q4_K_M GGUF)",
+            "Holo2-4B",
+            "Holo-3.1-0.8B (Q8_0 GGUF)",
+            "Swooplet-Omni-2B (Q8_0, 2-look)",
+            "Valen-Decision-1.5-0.8B",
+            "Deixis-0.8B (Q8_0 GGUF)",
+            "OpenSkydive-9B-preview (v0.2, reasoning)",
+            "MAI-UI-8B",
+            "Holo4-27B",
+            "NorthCUA-Mini (35B-A3B bf16)",
+            "UI-TARS-1.5-7B",
+            "Fara-7B",
+        },
+        max_labels=18,
     )
+
+    db_svg = build_svg_scatter(
+        chart_id="deixis",
+        title="DeixisBench EN150 composite click, drag & refusal score vs. step latency",
+        y_label="Composite score (40% click + 40% drag + 20% refusal) ↑",
+        points=db_pts,
+        x_min=60.0,
+        x_max=2000.0,
+        x_ticks=[80, 120, 200, 350, 500, 1000, 1500],
+        y_max=70.0,
+        y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
+        always_label={
+            "Deixis-4B-Games",
+            "Deixis-4B-Games (Q8_0 GGUF)",
+            "Deixis-4B",
+            "Deixis-4B (Q8_0 GGUF)",
+            "Deixis-0.8B (Q8_0 GGUF)",
+            "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+            "Holo-3.1-9B (Q4_K_M GGUF)",
+            "Holo4-27B",
+            "Swooplet-Omni-2B (Q8_0 GGUF)",
+            "OpenSkydive-9B-preview (v0.2, reasoning)",
+            "NorthCUA-Mini (35B-A3B bf16)",
+        },
+        max_labels=14,
+    )
+
     lb_svg = build_svg_scatter(
         chart_id="livebench",
         title="Reaction-speed probe: moving-target hit rate vs. step latency",
         y_label="Moving-target hit rate (36 trials) ↑",
         points=lb_pts,
         x_min=30.0,
-        x_max=4000.0,
+        x_max=4200.0,
         x_ticks=[30, 50, 100, 200, 500, 1000, 2000, 4000],
         y_max=100.0,
         y_ticks=[0, 20, 40, 60, 80, 100],
         always_label={
+            "Dexter-1 0.8B (30 Hz closed-loop)",
             "Swooplet-Omni-2B (Q8_0)",
+            "Deixis-0.8B-Games (Q8_0 GGUF)",
             "Valen-Decision-1.5 0.8B",
             "LFM3-VL-2B-CU (Q8_0)",
             "Deixis-0.8B (Q8_0)",
+            "Open-Skydive-Reflex-4B-v3 (768x448 reflex)",
+            "Open-Skydive-Reflex-4B-v5.0 (768x448 reflex)",
             "OpenSkydive-9B-preview (v0.2, action_only)",
-            "Holo4-27B",
             "Holo-3.1 9B",
+            "Holo4-27B",
             "Fara-7B",
             "UI-Venus-Ground-7B",
         },
+        max_labels=14,
     )
 
     page = BENCH_HTML.read_text(encoding="utf-8")
@@ -615,8 +882,12 @@ def main() -> int:
         page = replace_block(page, "CAPBENCH_CHART", cb_svg)
         page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
         page = re.sub(r"SkydiveCapBench v0\.1, \d+ model configs", f"SkydiveCapBench v0.1, {len(cb)} model configs", page)
+        page = re.sub(r"All \d+ verified model configurations from the table below", f"All {len(cb)} verified model configurations from the table below", page)
     page = replace_block(page, "SSP_CHART", ssp_svg)
     page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
+    if "<!-- AUTO:DEIXIS_CHART:START -->" in page:
+        page = replace_block(page, "DEIXIS_CHART", db_svg)
+        page = re.sub(r"All \d+ model configs on DeixisBench EN150", f"All {len(db)} model configs on DeixisBench EN150", page)
     page = replace_block(page, "DEIXIS_TABLE", build_deixis_table(db))
     page = replace_block(page, "LB_CHART", lb_svg)
     page = replace_block(page, "LB_TABLE", build_livebench_table(lb))
@@ -624,6 +895,8 @@ def main() -> int:
     page = re.sub(r"DeixisBench EN150(?:, \d+ (?:models|model configs))?", f"DeixisBench EN150, {len(db)} model configs", page)
     page = re.sub(r"we evaluated \d+ (?:models|model configs) \(both PyTorch bf16", f"we evaluated {len(db)} model configs (both PyTorch bf16", page)
     page = re.sub(r"Reaction-speed diagnostic \(\d+ (?:models|model configs)", f"Reaction-speed diagnostic ({len(lb)} model configs", page)
+    page = re.sub(r"All \d+ (?:models|model configs) tested on identical RTX PRO 6000 hardware", f"All {len(ssp)} model configs tested on identical RTX PRO 6000 hardware", page)
+    page = re.sub(r"All \d+ (?:models|model configs) on 84 deterministic physical-clock trials", f"All {len(lb)} model configs on 84 deterministic physical-clock trials", page)
     page = re.sub(r"All \d+ (?:models|model configs) from the table below are plotted above", f"All {len(ssp)} model configs from the table below are plotted above", page, count=1)
     page = re.sub(r"All \d+ (?:models|model configs) from the LiveBench table below", f"All {len(lb)} model configs from the LiveBench table below", page)
     BENCH_HTML.write_text(page, encoding="utf-8")

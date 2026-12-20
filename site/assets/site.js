@@ -144,3 +144,44 @@ if (signup) {
     }
   });
 }
+
+// Instant hover/focus tooltip for SVG scatter plots
+const chartPts = document.querySelectorAll('.auto-plot .pt[data-tip], .plot .sample');
+if (chartPts.length) {
+  const tip = document.createElement('div');
+  tip.className = 'chart-tip';
+  tip.setAttribute('role', 'tooltip');
+  document.body.append(tip);
+  let active = null;
+  function showTip(el, cx, cy) {
+    const text = el.getAttribute('data-tip') || el.querySelector('title')?.textContent?.trim();
+    if (!text) return;
+    active = el;
+    tip.textContent = text;
+    tip.classList.add('show');
+    const r = el.getBoundingClientRect();
+    const x0 = typeof cx === 'number' ? cx : (r.left + r.width / 2);
+    const y0 = typeof cy === 'number' ? cy : r.top;
+    const tw = tip.offsetWidth || 240;
+    const th = tip.offsetHeight || 40;
+    const left = Math.max(12, Math.min(window.innerWidth - tw - 12, x0 - tw / 2));
+    const top = y0 - th - 14 >= 12 ? y0 - th - 14 : Math.min(window.innerHeight - th - 12, y0 + 18);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hideTip() {
+    active = null;
+    tip.classList.remove('show');
+  }
+  for (const el of chartPts) {
+    el.addEventListener('pointerenter', e => showTip(el, e.clientX, e.clientY));
+    el.addEventListener('pointermove', e => { if (active === el) showTip(el, e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hideTip);
+    el.addEventListener('focusin', () => showTip(el));
+    el.addEventListener('focusout', hideTip);
+    el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+  }
+  document.addEventListener('click', e => { if (active && !active.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+}

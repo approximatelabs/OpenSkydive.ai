@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/benchmarks/",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "maintainer": "Approximate Labs",
   "hardware_profile": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
@@ -657,11 +657,11 @@
         "source": "ComponentBench leaderboard"
       },
       {
-        "name": "OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash",
-        "success_pct": 65.6,
-        "mean_time_s": 8.29,
+        "name": "OpenSkydive-9B v0.2 + DeepSeek-V4.1-Flash",
+        "success_pct": 76.0,
+        "mean_time_s": 5.46,
         "mode": "live-motor",
-        "source": "Approximate Labs measured (v1_96, 63/96)"
+        "source": "Approximate Labs measured (v1_96, 73/96, 5.46 s median; v0.1 was 65.6%)"
       },
       {
         "name": "Dexter-1 0.8B + gpt-6.2-sol",
@@ -680,12 +680,12 @@
     ],
     "osworld": [
       {
-        "name": "OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash",
-        "success_pct": 29.2,
-        "step_ms": 160.3,
-        "split": "paired holdout-60 (17.5/60)",
+        "name": "OpenSkydive-9B v0.2 (Frontier 3-Lane)",
+        "success_pct": 40.0,
+        "step_ms": 125.4,
+        "split": "sealed holdout-60 (24/60; plain 33.3% at 149.5 ms; v0.1 was 29.2%)",
         "mode": "live-motor",
-        "source": "Approximate Labs measured (same-GPU p50; 140-141 ms NVIDIA B300 HTTP avg)"
+        "source": "Approximate Labs measured (Frontier 3-Lane Stack, 0 infra errors)"
       },
       {
         "name": "UI-TARS-1.5 7B",
