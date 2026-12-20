@@ -5501,21 +5501,39 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Holo4-27B (bf16)",
-        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
-        "diff_pts": 9.0,
-        "a_only": 37,
-        "b_only": 10,
-        "mcnemar_p": 9.8e-05,
+        "model_b": "GUI-Owl-1.5-32B (bf16)",
+        "diff_pts": 7.3,
+        "a_only": 36,
+        "b_only": 14,
+        "mcnemar_p": 0.002602,
         "significant_p05": true
       },
       {
+        "model_a": "GUI-Owl-1.5-32B (bf16)",
+        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
+        "diff_pts": 1.7,
+        "a_only": 26,
+        "b_only": 21,
+        "mcnemar_p": 0.560065,
+        "significant_p05": false
+      },
+      {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
+        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
+        "diff_pts": 4.0,
+        "a_only": 26,
+        "b_only": 14,
+        "mcnemar_p": 0.08069,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-4B (Q8_0 GGUF)",
         "model_b": "Holo-3.1-9B (Q8_0 GGUF)",
-        "diff_pts": 5.0,
-        "a_only": 27,
-        "b_only": 12,
-        "mcnemar_p": 0.023703,
-        "significant_p05": true
+        "diff_pts": 1.0,
+        "a_only": 19,
+        "b_only": 16,
+        "mcnemar_p": 0.735879,
+        "significant_p05": false
       },
       {
         "model_a": "Holo-3.1-9B (Q8_0 GGUF)",
@@ -5688,6 +5706,31 @@
         "other": "112/132",
         "parse_errors": 0
       },
+      "GUI-Owl-1.5-32B (bf16)": {
+        "model": "GUI-Owl-1.5-32B (bf16)",
+        "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 62.72,
+        "passed": 225,
+        "total": 300,
+        "pass_pct": 75.0,
+        "ci95": [
+          69.8,
+          79.6
+        ],
+        "median_wall_s": 4.03,
+        "mean_wall_s": 9.99,
+        "median_passed_wall_s": 3.43,
+        "step_p50_ms": 1639.4,
+        "text_inputs": "36/47",
+        "dropdowns": "31/44",
+        "sliders": "6/12",
+        "drag_and_drop": "11/19",
+        "toggles": "23/25",
+        "datepickers": "13/21",
+        "other": "105/132",
+        "parse_errors": 100
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
@@ -5712,6 +5755,31 @@
         "datepickers": "11/21",
         "other": "103/132",
         "parse_errors": 119
+      },
+      "Holo-3.1-4B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-4B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 5.87,
+        "passed": 208,
+        "total": 300,
+        "pass_pct": 69.3,
+        "ci95": [
+          63.9,
+          74.3
+        ],
+        "median_wall_s": 1.25,
+        "mean_wall_s": 2.78,
+        "median_passed_wall_s": 1.01,
+        "step_p50_ms": 261.4,
+        "text_inputs": "27/47",
+        "dropdowns": "32/44",
+        "sliders": "5/12",
+        "drag_and_drop": "12/19",
+        "toggles": "22/25",
+        "datepickers": "11/21",
+        "other": "99/132",
+        "parse_errors": 1
       },
       "Holo-3.1-9B (Q8_0 GGUF)": {
         "model": "Holo-3.1-9B (Q8_0 GGUF)",

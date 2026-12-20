@@ -1004,6 +1004,7 @@ def main() -> int:
             "NorthCUA-Mini (35B-A3B bf16)",
             "NorthCUA-Nano (9B bf16)",
             "Holo-3.1-9B (Q4_K_M GGUF)",
+            "Holo-3.1-4B (Q8_0 GGUF)",
             "Holo-3.1-4B (Q4_K_M GGUF)",
             "Deixis-4B-Games (Q8_0 GGUF)",
             "GUI-Owl-1.5-32B (bf16)",
