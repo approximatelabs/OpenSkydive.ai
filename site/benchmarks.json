@@ -4463,6 +4463,15 @@
     "raw_per_item_url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
     "paired_mcnemar_adjacent": [
       {
+        "model_a": "NorthCUA-Mini (35B-A3B bf16)",
+        "model_b": "Holo4-27B (bf16)",
+        "diff_pts": 0.44,
+        "a_only": 196,
+        "b_only": 189,
+        "mcnemar_p": 0.759812,
+        "significant_p05": false
+      },
+      {
         "model_a": "Holo4-27B (bf16)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)",
         "diff_pts": 0.19,
@@ -4581,11 +4590,20 @@
       },
       {
         "model_a": "Deixis-4B-Games (Q8_0 GGUF)",
+        "model_b": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "diff_pts": 1.33,
+        "a_only": 187,
+        "b_only": 166,
+        "mcnemar_p": 0.287091,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
-        "diff_pts": 5.7,
-        "a_only": 219,
-        "b_only": 129,
-        "mcnemar_p": 2e-06,
+        "diff_pts": 4.37,
+        "a_only": 203,
+        "b_only": 134,
+        "mcnemar_p": 0.000202,
         "significant_p05": true
       },
       {
@@ -4635,6 +4653,58 @@
       }
     ],
     "results": {
+      "NorthCUA-Mini (35B-A3B bf16)": {
+        "model": "NorthCUA-Mini (35B-A3B bf16)",
+        "repo": "beipo-ai/NorthCUA-Mini",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 65.98,
+        "n_total": 1581,
+        "hits": 916,
+        "overall_pct": 57.94,
+        "ci95": [
+          55.49,
+          60.35
+        ],
+        "text_hits": "669/977",
+        "text_pct": 68.47,
+        "icon_hits": "247/604",
+        "icon_pct": 40.89,
+        "p50_ms": 847.5,
+        "p95_ms": 911.3,
+        "parse_errors": 16,
+        "by_group": {
+          "Dev": {
+            "hits": 184,
+            "total": 299,
+            "pct": 61.5
+          },
+          "CAD": {
+            "hits": 88,
+            "total": 261,
+            "pct": 33.7
+          },
+          "Creative": {
+            "hits": 185,
+            "total": 341,
+            "pct": 54.3
+          },
+          "Scientific": {
+            "hits": 174,
+            "total": 254,
+            "pct": 68.5
+          },
+          "Office": {
+            "hits": 174,
+            "total": 230,
+            "pct": 75.7
+          },
+          "OS": {
+            "hits": 111,
+            "total": 196,
+            "pct": 56.6
+          }
+        }
+      },
       "Holo4-27B (bf16)": {
         "model": "Holo4-27B (bf16)",
         "repo": "Hcompany/Holo4-27B",
@@ -5360,6 +5430,58 @@
             "hits": 76,
             "total": 196,
             "pct": 38.8
+          }
+        }
+      },
+      "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-4B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.6,
+        "n_total": 1581,
+        "hits": 725,
+        "overall_pct": 45.86,
+        "ci95": [
+          43.41,
+          48.32
+        ],
+        "text_hits": "552/977",
+        "text_pct": 56.5,
+        "icon_hits": "173/604",
+        "icon_pct": 28.64,
+        "p50_ms": 542.1,
+        "p95_ms": 591.5,
+        "parse_errors": 46,
+        "by_group": {
+          "Dev": {
+            "hits": 145,
+            "total": 299,
+            "pct": 48.5
+          },
+          "CAD": {
+            "hits": 71,
+            "total": 261,
+            "pct": 27.2
+          },
+          "Creative": {
+            "hits": 150,
+            "total": 341,
+            "pct": 44.0
+          },
+          "Scientific": {
+            "hits": 143,
+            "total": 254,
+            "pct": 56.3
+          },
+          "Office": {
+            "hits": 137,
+            "total": 230,
+            "pct": 59.6
+          },
+          "OS": {
+            "hits": 79,
+            "total": 196,
+            "pct": 40.3
           }
         }
       },

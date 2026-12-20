@@ -5,7 +5,7 @@
   "updated_utc": "2026-12-19T14:24:43Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
-    "ecosystem_projects": 71,
+    "ecosystem_projects": 76,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
@@ -13,7 +13,7 @@
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 20,
+    "screenspot_pro_full1581_configs": 22,
     "componentbench_v1_300_configs": 22
   },
   "files": [
@@ -145,7 +145,7 @@
     {
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
-      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 20 Pareto-frontier open configs."
+      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 22 Pareto-frontier open configs."
     },
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",

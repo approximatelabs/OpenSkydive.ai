@@ -10,7 +10,7 @@
       "name": "OpenDive (Kinglet + Earlybird)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Sahil Mahendrakar · Cerebellum Labs",
+      "creator": "Sahil Mahendrakar \u00b7 Cerebellum Labs",
       "license": "MIT code / LFM-1.0 weights",
       "open_weights": true,
       "platforms": [
@@ -46,7 +46,7 @@
       "name": "Skysurf 4B (Upcoming Teaser)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Jian Liao · Singular Intelligence",
+      "creator": "Jian Liao \u00b7 Singular Intelligence",
       "license": "Unreleased (research preview)",
       "open_weights": false,
       "platforms": [
@@ -161,7 +161,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "servo",
-      "type": "All 5 layers · Live 9B stack",
+      "type": "All 5 layers \u00b7 Live 9B stack",
       "control_loop": "Live continuous: 5 Hz video -> 30 Hz mouse/keys + async planner",
       "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
@@ -198,7 +198,7 @@
       "name": "VegaML and Vegaflow",
       "layer": "model",
       "category": "research-models",
-      "creator": "Nandakishor M · Embedding Space",
+      "creator": "Nandakishor M \u00b7 Embedding Space",
       "license": "Apache-2.0 engine / Closed free app",
       "open_weights": "partial",
       "platforms": [
@@ -275,7 +275,7 @@
       "name": "MOSS-VL-Realtime",
       "layer": "model",
       "category": "research-models",
-      "creator": "OpenMOSS Team · Shanghai Innovation Institute",
+      "creator": "OpenMOSS Team \u00b7 Shanghai Innovation Institute",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -514,7 +514,7 @@
       "name": "Steelman and Valen open-skydive clients",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Steelman Labs · Valen Team",
+      "creator": "Steelman Labs \u00b7 Valen Team",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -539,7 +539,7 @@
       "name": "MiniSkydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Chaoyou Fu · MiG Lab, Nanjing University",
+      "creator": "Chaoyou Fu \u00b7 MiG Lab, Nanjing University",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -596,7 +596,7 @@
       "name": "Doppio",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Zilong Zheng · BIGAI NLCo",
+      "creator": "Zilong Zheng \u00b7 BIGAI NLCo",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -907,7 +907,7 @@
       "name": "skydive-mac-cli and Skydive MCP",
       "layer": "harness",
       "category": "closed-clients",
-      "creator": "Pallav Agarwal · nullarch",
+      "creator": "Pallav Agarwal \u00b7 nullarch",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1192,7 +1192,7 @@
       "name": "SkyBridge",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Quyu Kong · OpenGCUA",
+      "creator": "Quyu Kong \u00b7 OpenGCUA",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1288,7 +1288,7 @@
       "name": "Deixis (0.8B & 4B)",
       "layer": "model",
       "category": "gui-models",
-      "creator": "Mert Kaya · Eschatia Labs",
+      "creator": "Mert Kaya \u00b7 Eschatia Labs",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -1317,7 +1317,7 @@
       "name": "Linger-Skydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "SimplexAI Labs · Linger",
+      "creator": "SimplexAI Labs \u00b7 Linger",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1954,6 +1954,116 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "musedive-iphone",
+      "name": "MuseDive (iPhone)",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "notef-neighbor",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "iOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Open-source Swift iOS voice computer-use client (145 GitHub stars, free on the App Store) for hands-free iPhone control.",
+      "caveat": "Mobile iOS client shell; relies on connected model backends rather than shipping local weights.",
+      "links": {
+        "github": "https://github.com/notef-neighbor/musedive-iphone"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "stardive",
+      "name": "StarDive",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "starixs",
+      "license": "Source-available (non-commercial additions)",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Mandarin voice assistant for macOS built on Freefall with Doubao Seed 2.2 Turbo for screen reading, guidance, preview, clicking and typing (46 stars).",
+      "caveat": "Source-available with non-commercial terms on added code; uses cloud Doubao Seed models.",
+      "links": {
+        "github": "https://github.com/starixs/StarDive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "blueski",
+      "name": "BlueSki",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "gvbytes",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Native Swift and Rust macOS Skydive alternative supporting Ollama, Apple Intelligence, Gemini Live, Codex and Claude Code.",
+      "caveat": "macOS-only native shell; delegates vision and planning to external or local model backends.",
+      "links": {
+        "github": "https://github.com/gvbytes/BlueSki"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "deepfall",
+      "name": "DeepFall",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "kingcharleslzy-ai",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Native Swift macOS Skydive client tuned specifically for DeepSeek Flash with Option+Space voice activation across apps.",
+      "caveat": "macOS-only client tuned for DeepSeek API models rather than local weights.",
+      "links": {
+        "github": "https://github.com/kingcharleslzy-ai/deepfall"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "opendive-duplex-framework",
+      "name": "OpenDive (Full-Duplex Framework)",
+      "layer": "training-framework",
+      "category": "frameworks",
+      "creator": "wenfengwang",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "summary": "Open-source framework for native full-duplex computer-use models covering data collection, training, real-time inference and end-to-end evaluation.",
+      "caveat": "Early-stage research framework; public weights and full training recipes are still rolling out.",
+      "links": {
+        "github": "https://github.com/wenfengwang/opendive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": false,
+      "mode": "research-framework"
     }
   ],
   "user_experiences": [
