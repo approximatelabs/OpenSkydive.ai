@@ -2086,6 +2086,28 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "fluidcursor",
+      "name": "FluidCursor",
+      "layer": "overlay",
+      "category": "shells",
+      "creator": "lyfiiu",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-20",
+      "summary": "Lightweight Windows C++20/D3D11/DirectComposition cursor overlay that smoothly morphs a Skydive-style pointer into a comet trail during fast moves.",
+      "caveat": "Cursor visual overlay component only; pairs with a separate computer-use agent or shell.",
+      "links": {
+        "github": "https://github.com/lyfiiu/FluidCursor"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "cursor-overlay"
     }
   ],
   "user_experiences": [

@@ -6842,12 +6842,21 @@
       },
       {
         "model_a": "Holo4-27B (bf16)",
+        "model_b": "GUI-Owl-1.5-32B (bf16)",
+        "diff_pts": 6.7,
+        "a_only": 8,
+        "b_only": 4,
+        "mcnemar_p": 0.387695,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-32B (bf16)",
         "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
-        "diff_pts": 13.4,
-        "a_only": 9,
-        "b_only": 1,
-        "mcnemar_p": 0.021484,
-        "significant_p05": true
+        "diff_pts": 6.7,
+        "a_only": 8,
+        "b_only": 4,
+        "mcnemar_p": 0.387695,
+        "significant_p05": false
       },
       {
         "model_a": "Holo-3.1-4B (Q8_0 GGUF)",
@@ -6984,6 +6993,39 @@
           "thunderbird": "3/6",
           "vlc": "2/6",
           "vs_code": "3/6"
+        }
+      },
+      "GUI-Owl-1.5-32B (bf16)": {
+        "model": "GUI-Owl-1.5-32B (bf16)",
+        "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 62.72,
+        "n_tasks": 60,
+        "passed": 9,
+        "pass_pct": 15.0,
+        "ci95": [
+          8.1,
+          26.1
+        ],
+        "median_wall_s": 122.9,
+        "mean_wall_s": 129.8,
+        "median_win_wall_s": 119.8,
+        "step_p50_ms": 2556.8,
+        "parse_errors": 12,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "1/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "2/6",
+          "thunderbird": "3/6",
+          "vlc": "1/6",
+          "vs_code": "0/6"
         }
       },
       "Holo-3.1-4B (Q8_0 GGUF)": {
