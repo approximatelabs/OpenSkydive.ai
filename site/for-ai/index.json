@@ -11,7 +11,8 @@
     "screenspot_pro_100_configs": 72,
     "deixisbench_en150_configs": 37,
     "research_datasets": 33,
-    "research_environments": 19
+    "research_environments": 19,
+    "componentbench_v1_96_configs": 15
   },
   "files": [
     {
@@ -133,6 +134,12 @@
       "bytes": 5718,
       "sha256": "30ae5a905ba140e6949583b53b3e46bd9974255c2ec1a7fccce7e8725ae88579",
       "description": "Public RTX PRO 6000 benchmark service queue: upcoming runs, recently completed models, and scope-excluded models."
+    },
+    {
+      "path": "/for-ai/benchmarks/componentbench_v1_96_raw.json",
+      "format": "application/json",
+      "description": "Per-task ComponentBench v1_96 results (96 live widgets) across 14 same-GPU open CUA configs with 95% Wilson CIs and wall-clock timings."
     }
-  ]
+  ],
+  "updated": "2026-12-20"
 }

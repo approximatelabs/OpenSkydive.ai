@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate data-driven SVG Pareto charts and synced HTML tables from site/benchmarks.json."""
+"""Generate data-driven SVG Pareto charts (with 95% Wilson CIs) and synced HTML tables from site/benchmarks.json."""
 
 from __future__ import annotations
 
@@ -17,11 +17,25 @@ COSTS_HTML = SITE / "costs/index.html"
 GUIDE_HTML = SITE / "how-it-works/index.html"
 
 
+def wilson_95(k: float, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+    if n <= 0:
+        return (0.0, 0.0)
+    p = max(0.0, min(1.0, k / n))
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
+    return (round(max(0.0, center - half) * 100.0, 1), round(min(1.0, center + half) * 100.0, 1))
+
+
 def short_label(name: str) -> str:
     repl = {
         "OpenSkydive-9B-preview (v0.2, SASH stream)": "OpenSkydive-9B v0.2",
+        "OpenSkydive-9B-preview (v0.2 + DeepSeek)": "OpenSkydive-9B v0.2",
         "OpenSkydive-9B-preview (v0.2, action_only)": "OpenSkydive-9B v0.2",
         "OpenSkydive-9B-preview (v0.2, reasoning)": "OpenSkydive-9B v0.2 (r)",
+        "Human baseline": "Human (ref)",
+        "Dexter-1 + gpt-6.2-sol": "Dexter-1 + gpt-6.2 (ext)",
+        "Browser-Use (gemini-3-flash)": "Browser-Use (ext)",
         "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)": "Reflex-4B v5 zoom",
         "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)": "Reflex-4B v5 1-stage",
         "Open-Skydive-Reflex-4B-v5.0 (1920x1088 crisp)": "Reflex-4B v5 crisp",
@@ -103,8 +117,9 @@ def repo_url(repo: str) -> str:
 
 
 def pareto_frontier(points: list[dict]) -> set[str]:
-    """Points non-dominated in (lower time, higher rate)."""
-    ordered = sorted(points, key=lambda p: (p["time"], -p["rate"]))
+    """Points non-dominated in (lower time, higher rate), excluding external reference baselines."""
+    measured = [p for p in points if not p.get("external")]
+    ordered = sorted(measured, key=lambda p: (p["time"], -p["rate"]))
     best = -1.0
     front: set[str] = set()
     for p in ordered:
@@ -122,7 +137,7 @@ def build_svg_scatter(
     points: list[dict],
     x_min: float,
     x_max: float,
-    x_ticks: list[int],
+    x_ticks: list[float],
     y_max: float,
     y_ticks: list[int],
     x_label: str = "Step latency (ms, log scale)",
@@ -132,7 +147,7 @@ def build_svg_scatter(
     always_label: set[str] | None = None,
     max_labels: int = 16,
 ) -> str:
-    W, H = 920, 390
+    W, H = 920, 395
     ml, mr, mt, mb = 62, 32, 46, 50
     pw, ph = W - ml - mr, H - mt - mb
 
@@ -147,6 +162,8 @@ def build_svg_scatter(
     front = pareto_frontier(points)
     front_pts = sorted([p for p in points if p["name"] in front], key=lambda p: p["time"])
     has_own = any("OpenSkydive" in p["name"] for p in points)
+    has_ext = any(p.get("external") for p in points)
+    has_ci = any("ci_lo" in p and "ci_hi" in p for p in points)
     x_cut = sx(cutoff_x) if cutoff_x is not None else None
 
     parts: list[str] = []
@@ -158,8 +175,12 @@ def build_svg_scatter(
     legend_items = []
     if has_own:
         legend_items.append('<span class="lg-item"><i class="lg-dot own"></i>OpenSkydive</span>')
-    legend_items.append('<span class="lg-item"><i class="lg-dot front"></i>Pareto frontier</span>')
-    legend_items.append(f'<span class="lg-item"><i class="lg-dot other"></i>Other configs ({len(points)} total, hover or tap any dot)</span>')
+    legend_items.append('<span class="lg-item"><i class="lg-dot front"></i>Same-GPU Pareto frontier</span>')
+    if has_ext:
+        legend_items.append('<span class="lg-item"><i class="lg-dot ext"></i>External leaderboard ref</span>')
+    legend_items.append(f'<span class="lg-item"><i class="lg-dot other"></i>Other configs ({len(points)} total)</span>')
+    if has_ci:
+        legend_items.append('<span class="lg-item"><i class="lg-ci"></i>95% Wilson CI whiskers (hover any dot)</span>')
     parts.append(f'  <div class="chart-legend" aria-hidden="true">{"".join(legend_items)}</div>')
     parts.append(
         f'  <svg class="auto-plot" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{chart_id}-title">'
@@ -180,7 +201,10 @@ def build_svg_scatter(
     for xt in x_ticks:
         xx = sx(xt)
         parts.append(f'    <line x1="{xx:.1f}" y1="{mt}" x2="{xx:.1f}" y2="{mt + ph}" stroke="#e7ecf1" stroke-width="1"/>')
-        lbl = f"{xt:,}" if xt < 10000 else f"{xt // 1000}k"
+        if x_unit == "s":
+            lbl = f"{xt:g}s"
+        else:
+            lbl = f"{int(xt):,}" if xt < 10000 else f"{int(xt) // 1000}k"
         parts.append(f'    <text x="{xx:.1f}" y="{mt + ph + 22}" text-anchor="middle" fill="#475569" font-size="13">{lbl}</text>')
 
     # Axes border
@@ -199,28 +223,57 @@ def build_svg_scatter(
         )
         parts.append(f'    <path d="{d_str}" fill="none" stroke="#0735e8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>')
 
-    # Draw all points (other gray first, Pareto blue next, OpenSkydive orange on top)
+    # Subtle vertical 95% Wilson CI whiskers for OpenSkydive & Pareto frontier points
+    for p in points:
+        if "ci_lo" not in p or "ci_hi" not in p:
+            continue
+        is_own = "OpenSkydive" in p["name"]
+        is_f = p["name"] in front
+        if not (is_own or is_f):
+            continue
+        px = sx(p["time"])
+        y_lo = sy(p["ci_lo"])
+        y_hi = sy(p["ci_hi"])
+        col = "#ff4c0b" if is_own else "#0735e8"
+        parts.append(
+            f'    <g pointer-events="none" stroke="{col}" stroke-width="1.5" opacity="0.34">'
+            f'<line x1="{px:.1f}" y1="{y_hi:.1f}" x2="{px:.1f}" y2="{y_lo:.1f}"/>'
+            f'<line x1="{px - 3.5:.1f}" y1="{y_hi:.1f}" x2="{px + 3.5:.1f}" y2="{y_hi:.1f}"/>'
+            f'<line x1="{px - 3.5:.1f}" y1="{y_lo:.1f}" x2="{px + 3.5:.1f}" y2="{y_lo:.1f}"/></g>'
+        )
+
+    # Draw all points (other gray first, external next, Pareto blue next, OpenSkydive orange on top)
     ordered = sorted(
         points,
-        key=lambda p: (2 if "OpenSkydive" in p["name"] else (1 if p["name"] in front else 0), p["rate"]),
+        key=lambda p: (
+            3 if "OpenSkydive" in p["name"] else (2 if p["name"] in front else (1 if p.get("external") else 0)),
+            p["rate"],
+        ),
     )
     for p in ordered:
         px, py = sx(p["time"]), sy(p["rate"])
         is_own = "OpenSkydive" in p["name"]
+        is_ext = bool(p.get("external"))
         is_f = p["name"] in front
-        is_hi = is_own or "Dexter" in p["name"]
-        fill = "#ff4c0b" if is_own else ("#0735e8" if is_f else "#64748b")
-        r = 7.0 if is_own else (6.3 if is_f or is_hi else 4.8)
+        is_hi = is_own or is_ext or "Dexter" in p["name"]
         tip = p.get("tip") or f'{p["name"]}: {p["rate"]:.1f}% at {p["time"]:.1f} {x_unit}'
         esc_tip = html.escape(tip, quote=True)
-        parts.append(
-            f'    <g class="pt" tabindex="0" data-tip="{esc_tip}"><title>{esc_tip}</title>'
-            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{fill}" stroke="#ffffff" stroke-width="1.8"/></g>'
-        )
+        if is_ext:
+            # Hollow teal-bordered ring for external leaderboard references
+            parts.append(
+                f'    <g class="pt" tabindex="0" data-tip="{esc_tip}"><title>{esc_tip}</title>'
+                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6.2" fill="#ffffff" stroke="#0f766e" stroke-width="2.6"/></g>'
+            )
+        else:
+            fill = "#ff4c0b" if is_own else ("#0735e8" if is_f else "#64748b")
+            r = 7.0 if is_own else (6.3 if is_f or is_hi else 4.8)
+            parts.append(
+                f'    <g class="pt" tabindex="0" data-tip="{esc_tip}"><title>{esc_tip}</title>'
+                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{fill}" stroke="#ffffff" stroke-width="1.8"/></g>'
+            )
 
-    # Collision-free label placement: OpenSkydive first, Pareto frontier second, always_label third
+    # Collision-free label placement: OpenSkydive first, external refs & Pareto frontier next, always_label last
     always_set = always_label or set()
-    # Deduplicate OpenSkydive variants sitting within 12 px of an already-selected higher-rate OpenSkydive dot
     own_selected: list[tuple[float, float]] = []
     skip_own: set[str] = set()
     for p in sorted([q for q in points if "OpenSkydive" in q["name"]], key=lambda q: (-q["rate"], q["time"])):
@@ -231,24 +284,25 @@ def build_svg_scatter(
             own_selected.append((qx, qy))
     to_label = [
         p for p in points
-        if ("OpenSkydive" in p["name"] and p["name"] not in skip_own) or p["name"] in front or p["name"] in always_set
+        if ("OpenSkydive" in p["name"] and p["name"] not in skip_own)
+        or p.get("external")
+        or p["name"] in front
+        or p["name"] in always_set
     ]
-    # Keep only the fastest OpenSkydive variant if two sit nearly on top of each other (<20 px apart)
     to_label.sort(
         key=lambda p: (
-            0 if "OpenSkydive" in p["name"] else (1 if p["name"] in front else 2),
+            0 if "OpenSkydive" in p["name"] else (1 if p.get("external") else (2 if p["name"] in front else 3)),
             -p["rate"],
             p["time"],
         )
     )
 
     placed: list[tuple[float, float, float, float]] = []
-    # Reserve the cutoff label header box so no label sits on top of "200 ms · 5 Hz live"
     if x_cut is not None and ml < x_cut < W - mr:
         placed.append((x_cut + 2, mt - 30, x_cut + 150, mt - 6))
 
     dot_meta: list[tuple[str, float, float, bool]] = [
-        (p["name"], sx(p["time"]), sy(p["rate"]), ("OpenSkydive" in p["name"] or p["name"] in front))
+        (p["name"], sx(p["time"]), sy(p["rate"]), ("OpenSkydive" in p["name"] or p["name"] in front or bool(p.get("external"))))
         for p in points
     ]
 
@@ -264,7 +318,6 @@ def build_svg_scatter(
         return False
 
     def dot_collisions(box: tuple[float, float, float, float], self_name: str) -> tuple[int, int]:
-        """Return (key_dot_hits, gray_dot_hits)."""
         x1, y1, x2, y2 = box
         key_hits = 0
         gray_hits = 0
@@ -277,9 +330,7 @@ def build_svg_scatter(
                     gray_hits += 1
         return key_hits, gray_hits
 
-    # Ringed candidate offsets: close -> medium -> extended leader lines
     candidates_offsets = [
-        # Tight ring
         (13, 2, "start"),
         (-13, 2, "end"),
         (12, -12, "start"),
@@ -288,7 +339,6 @@ def build_svg_scatter(
         (-12, 18, "end"),
         (0, -24, "middle"),
         (0, 26, "middle"),
-        # Medium ring
         (22, -22, "start"),
         (-22, -22, "end"),
         (22, 26, "start"),
@@ -303,7 +353,6 @@ def build_svg_scatter(
         (-18, -40, "end"),
         (18, 42, "start"),
         (-18, 42, "end"),
-        # Extended leader lines
         (46, -26, "start"),
         (-46, -26, "end"),
         (46, 30, "start"),
@@ -337,14 +386,15 @@ def build_svg_scatter(
     labeled_count = 0
     for p in to_label:
         is_own = "OpenSkydive" in p["name"]
+        is_ext = bool(p.get("external"))
         is_front = p["name"] in front
-        must_place = is_own or is_front
+        must_place = is_own or is_ext or is_front
         if labeled_count >= max_labels and not must_place:
             continue
         px, py = sx(p["time"]), sy(p["rate"])
         lbl = short_label(p["name"])
         if x_unit == "s":
-            sub = f'{p["rate"]:.0f}% · {p["time"]:.1f}s'
+            sub = f'{p["rate"]:.1f}% · {p["time"]:.2f}s' if p["time"] < 10 else f'{p["rate"]:.1f}% · {p["time"]:.1f}s'
         else:
             sub = f'{p["rate"]:.0f}% · {p["time"]:.0f}ms' if p["time"] < 999.5 else f'{p["rate"]:.0f}% · {p["time"]/1000:.1f}s'
         w_est = max(len(lbl), len(sub)) * 6.9 + 10
@@ -362,7 +412,6 @@ def build_svg_scatter(
             return lx, ly, (bx1 - 3, by1 - 2, bx2 + 3, by2 + 2)
 
         chosen = None
-        # Pass 1: completely clean (zero label hits, zero dot hits)
         for dx, dy, anchor in candidates_offsets:
             lx, ly, box = box_for(dx, dy, anchor)
             if not inside_bounds(box) or hits_placed(box):
@@ -372,7 +421,6 @@ def build_svg_scatter(
                 chosen = (lx, ly, anchor, box)
                 break
 
-        # Pass 2: for must_place (OpenSkydive / frontier) or sparse charts, allow crossing gray dots (halo keeps text crisp)
         if not chosen and (must_place or len(points) <= 25):
             best_score = None
             for idx, (dx, dy, anchor) in enumerate(candidates_offsets):
@@ -387,8 +435,7 @@ def build_svg_scatter(
                     best_score = score
                     chosen = (lx, ly, anchor, box)
 
-        # Pass 3: guarantee placement ONLY for OpenSkydive (skip crowded low-score frontier dots rather than covering neighbor dots)
-        if not chosen and is_own:
+        if not chosen and (is_own or is_ext):
             best_score = None
             for idx, (dx, dy, anchor) in enumerate(candidates_offsets):
                 lx, ly, box = box_for(dx, dy, anchor)
@@ -405,7 +452,7 @@ def build_svg_scatter(
         lx, ly, anchor, box = chosen
         placed.append(box)
         labeled_count += 1
-        col = "#bd3100" if is_own else ("#0735e8" if is_front else "#1e293b")
+        col = "#bd3100" if is_own else ("#0f766e" if is_ext else ("#0735e8" if is_front else "#1e293b"))
         if abs(lx - px) > 13 or abs(ly - py) > 16:
             tx = lx - 4 if anchor == "start" else (lx + 4 if anchor == "end" else lx)
             ty = ly - 2 if ly < py else ly - 10
@@ -427,6 +474,8 @@ def build_svg_scatter(
 def detect_precision(name: str, runtime: str = "") -> str:
     combo = f"{name} {runtime}"
     if "SASH" in combo or "fp8" in combo.lower():
+        if "DeepSeek" in combo:
+            return "SASH 5 Hz VM + DeepSeek"
         if "action_only" in combo:
             return "SASH fp8 KV (action-only)"
         if "reasoning" in combo:
@@ -443,13 +492,56 @@ def detect_precision(name: str, runtime: str = "") -> str:
     return "bf16 native"
 
 
+def build_componentbench_table(cbench: dict) -> str:
+    rows = sorted(cbench.values(), key=lambda r: (-r["pass_pct"], r["median_wall_s"]))
+    out = [
+        f'        <table class="probe capbench-tbl" role="table" aria-label="ComponentBench v1_96 live web widget results across {len(rows)} model configurations">',
+        '          <thead role="rowgroup"><tr role="row">',
+        '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
+        '            <th scope="col" role="columnheader">Pass (96) &amp; 95% CI</th>',
+        '            <th scope="col" role="columnheader">Text (17)</th>',
+        '            <th scope="col" role="columnheader">Dropdowns (19)</th>',
+        '            <th scope="col" role="columnheader">Sliders (4)</th>',
+        '            <th scope="col" role="columnheader">Drag (4)</th>',
+        '            <th scope="col" role="columnheader">Toggles (5)</th>',
+        '            <th scope="col" role="columnheader">Date (5)</th>',
+        '            <th scope="col" role="columnheader">Med wall / Step p50</th>',
+        '          </tr></thead>',
+        '          <tbody role="rowgroup">',
+    ]
+    for r in rows:
+        name = r["model"]
+        rt = detect_precision(name, r.get("runtime", ""))
+        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (bf16)", "").replace(" (9B bf16)", " (9B)").replace(" (35B-A3B bf16)", " (35B-A3B)")
+        lo, hi = r.get("ci95") or wilson_95(r["passed"], r["total"])
+        ov = f'<b>{r["pass_pct"]:.1f}%</b>' if r["pass_pct"] >= 65.0 else f'{r["pass_pct"]:.1f}%'
+        wall = f'{r["median_wall_s"]:.2f}&nbsp;s'
+        wall_b = f'<b>{wall}</b>' if r["median_wall_s"] <= 2.0 else wall
+        p50 = f'{r["step_p50_ms"]:,.0f}&nbsp;ms'
+        out.append(
+            f'            <tr role="row">'
+            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(rt)} · {r["vram_gb"]:.1f}&nbsp;GB</span></th>'
+            f'<td role="cell" data-label="Pass (96)">{ov} <span>{r["passed"]}/{r["total"]} [{lo:.0f}-{hi:.0f}%]</span></td>'
+            f'<td role="cell" data-label="Text">{html.escape(r["text_inputs"])}</td>'
+            f'<td role="cell" data-label="Dropdowns">{html.escape(r["dropdowns"])}</td>'
+            f'<td role="cell" data-label="Sliders">{html.escape(r["sliders"])}</td>'
+            f'<td role="cell" data-label="Drag">{html.escape(r["drag_and_drop"])}</td>'
+            f'<td role="cell" data-label="Toggles">{html.escape(r["toggles"])}</td>'
+            f'<td role="cell" data-label="Date">{html.escape(r["datepickers"])}</td>'
+            f'<td role="cell" data-label="Wall / Step">{wall_b} <span>{p50}</span></td>'
+            f'</tr>'
+        )
+    out.append('          </tbody></table>')
+    return "\n".join(out)
+
+
 def build_ssp_table(ssp: dict) -> str:
     rows = sorted(ssp.values(), key=lambda r: (-r["overall_pct"], r["p50_ms"]))
     out = [
         f'        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across {len(rows)} open model configurations">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th scope="col" role="columnheader">Model &amp; input mode</th>',
-        '            <th scope="col" role="columnheader">Overall (100)</th>',
+        '            <th scope="col" role="columnheader">Overall (100) &amp; 95% CI</th>',
         '            <th scope="col" role="columnheader">Text (62)</th>',
         '            <th scope="col" role="columnheader">Tiny icons (38)</th>',
         '            <th scope="col" role="columnheader">Step p50</th>',
@@ -461,6 +553,7 @@ def build_ssp_table(ssp: dict) -> str:
         name = r["model"]
         mode = detect_precision(name, r.get("runtime", ""))
         disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (Q8_0, ", " (").replace(" (Q4_K_M, ", " (")
+        lo, hi = wilson_95(r["overall_pct"], 100)
         p50 = f'{r["p50_ms"]:,.1f}&nbsp;ms'
         ov_b = f'<b>{r["overall_pct"]:.1f}%</b>' if r["overall_pct"] >= 38.0 else f'{r["overall_pct"]:.1f}%'
         ico_b = f'<b>{r["icon_pct"]:.1f}%</b>' if r["icon_pct"] >= 23.0 else f'{r["icon_pct"]:.1f}%'
@@ -468,7 +561,7 @@ def build_ssp_table(ssp: dict) -> str:
         out.append(
             f'            <tr role="row">'
             f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(mode)}</span></th>'
-            f'<td role="cell" data-label="Overall">{ov_b} <span>{r["hits"]}</span></td>'
+            f'<td role="cell" data-label="Overall">{ov_b} <span>{r["hits"]} [{lo:.0f}-{hi:.0f}%]</span></td>'
             f'<td role="cell" data-label="Text">{r["text_pct"]:.1f}%</td>'
             f'<td role="cell" data-label="Tiny icons">{ico_b}</td>'
             f'<td role="cell" data-label="Step p50">{p50_b}</td>'
@@ -582,7 +675,7 @@ def build_capbench_table(cb: dict) -> str:
         f'        <table class="probe capbench-tbl" role="table" aria-label="SkydiveCapBench v0.1 interactive capability scorecard across {len(rows)} open model configurations">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
-        '            <th scope="col" role="columnheader">Overall (17)</th>',
+        '            <th scope="col" role="columnheader">Overall (17) &amp; 95% CI</th>',
         '            <th scope="col" role="columnheader">Multi-step (4)</th>',
         '            <th scope="col" role="columnheader">Canvas &amp; drag (3)</th>',
         '            <th scope="col" role="columnheader">Live UI (3)</th>',
@@ -597,13 +690,14 @@ def build_capbench_table(cb: dict) -> str:
         name = r["model"]
         rt = detect_precision(name, r.get("runtime", ""))
         disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (bf16)", "").replace(" (9B bf16)", " (9B)").replace(" (35B-A3B bf16)", " (35B-A3B)")
+        lo, hi = wilson_95(r["overall_passed"], r["overall_total"])
         ov = f'<b>{r["overall_pct"]:.1f}%</b>' if r["overall_pct"] >= 90.0 else f'{r["overall_pct"]:.1f}%'
         p50 = f'{r["step_p50_ms"]:,.1f}&nbsp;ms'
         p50_b = f'<b>{p50}</b>' if r["step_p50_ms"] <= 200.0 else p50
         out.append(
             f'            <tr role="row">'
             f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(rt)} · {r["vram_gb"]:.1f}&nbsp;GB</span></th>'
-            f'<td role="cell" data-label="Overall">{ov} <span>{r["overall_passed"]}/{r["overall_total"]}</span></td>'
+            f'<td role="cell" data-label="Overall">{ov} <span>{r["overall_passed"]}/{r["overall_total"]} [{lo:.0f}-{hi:.0f}%]</span></td>'
             f'<td role="cell" data-label="Multi-step">{html.escape(r["multi_step"])}</td>'
             f'<td role="cell" data-label="Canvas &amp; drag">{html.escape(r["pixel_canvas"])}</td>'
             f'<td role="cell" data-label="Live UI">{html.escape(r["live_dynamic"])}</td>'
@@ -618,7 +712,6 @@ def build_capbench_table(cb: dict) -> str:
 
 
 def cost_rows(ms: list[dict]) -> list[dict]:
-    """Same-GPU step measurements used by /costs/, fastest first."""
     return sorted(ms, key=lambda r: r["step_p50_ms"])
 
 
@@ -679,11 +772,10 @@ def fmt_money(v: float) -> str:
 
 
 TEASER_STEPS = 1000
-TEASER_RATE = 2.00  # example $/GPU-hour, stated in the page copy
+TEASER_RATE = 2.00
 
 
 def build_costs_teaser(ms: list[dict]) -> str:
-    """Compact time/cost bars for /how-it-works/: fastest, OpenSkydive, a mid turn-based model, slowest."""
     rows = cost_rows(ms)
     turn = [r for r in rows if r.get("approach") == "turn-based"]
     pick = [rows[0], *[r for r in rows if r["id"].startswith("openskydive")]]
@@ -725,43 +817,108 @@ def main() -> int:
     lb = data["skydive_livebench_v01"]["results"]
     db = data["deixisbench_en150"]["results"]
     cb = data.get("skydive_capbench_v01", {}).get("results", {})
+    cbench_obj = data.get("componentbench_v1_96", {})
+    cbench = cbench_obj.get("results", {})
 
-    ssp_pts = [
-        {
+    # ComponentBench v1_96 points (15 measured + 3 external references)
+    cbench_pts = []
+    for v in cbench.values():
+        lo, hi = v.get("ci95") or wilson_95(v["passed"], v["total"])
+        cbench_pts.append({
+            "name": v["model"],
+            "time": float(v["median_wall_s"]),
+            "rate": float(v["pass_pct"]),
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["pass_pct"]:.1f}% ({v["passed"]}/{v["total"]}, 95% CI [{lo:.1f}-{hi:.1f}%]) · {v["median_wall_s"]:.2f}s med wall · {v["step_p50_ms"]:.0f}ms/step · {v["vram_gb"]:.1f} GB',
+        })
+    for ref in cbench_obj.get("external_references", []):
+        cbench_pts.append({
+            "name": ref["name"],
+            "time": float(ref["wall_s"]),
+            "rate": float(ref["pass_pct"]),
+            "external": True,
+            "tip": f'{ref["name"]}: {ref["pass_pct"]:.1f}% at {ref["wall_s"]:.1f}s ({ref["note"]})',
+        })
+
+    ssp_pts = []
+    for v in ssp.values():
+        lo, hi = wilson_95(float(v["overall_pct"]), 100)
+        ssp_pts.append({
             "name": v["model"],
             "time": float(v["p50_ms"]),
             "rate": float(v["overall_pct"]),
-            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["hits"]}, icons {v["icon_pct"]:.1f}%) · {v["p50_ms"]:.1f} ms · {v["vram_gb"]:.1f} GB',
-        }
-        for v in ssp.values()
-    ]
-    lb_pts = [
-        {
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["hits"]}, 95% CI [{lo:.1f}-{hi:.1f}%], icons {v["icon_pct"]:.1f}%) · {v["p50_ms"]:.1f} ms · {v["vram_gb"]:.1f} GB',
+        })
+
+    lb_pts = []
+    for v in lb.values():
+        k_est = round(float(v["moving_overall_pct"]) * 36.0 / 100.0)
+        lo, hi = wilson_95(k_est, 36)
+        lb_pts.append({
             "name": v["model"],
             "time": float(v["step_p50_ms"]),
             "rate": float(v["moving_overall_pct"]),
-            "tip": f'{v["model"]}: {v["moving_overall_pct"]:.1f}% moving ({v["moving_80_pct"]:.0f}/{v["moving_180_pct"]:.0f}/{v["moving_320_pct"]:.0f}%) · {v["step_p50_ms"]:.1f} ms',
-        }
-        for v in lb.values()
-    ]
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["moving_overall_pct"]:.1f}% moving (95% CI [{lo:.1f}-{hi:.1f}%], {v["moving_80_pct"]:.0f}/{v["moving_180_pct"]:.0f}/{v["moving_320_pct"]:.0f}%) · {v["step_p50_ms"]:.1f} ms',
+        })
+
     db_pts = [
         {
             "name": v["model"],
             "time": float(v["click_p50_ms"]),
             "rate": float(deixis_composite(v)),
-            "tip": f'{v["model"]}: composite {deixis_composite(v):.1f}% (click {v["click_acc_pct"]:.0f}%, drag {v["drag_acc_pct"]:.0f}%, refused {v["absent_refusal_pct"]:.0f}%) · {v["click_p50_ms"]:.1f} ms',
+            "tip": f'{v["model"]}: composite {deixis_composite(v):.1f}% (click {v["click_acc_pct"]:.0f}%, drag {v["drag_acc_pct"]:.0f}%, refused {v["absent_refusal_pct"]:.0f}%, N=50/split) · {v["click_p50_ms"]:.1f} ms',
         }
         for v in db.values()
     ]
-    cb_pts = [
-        {
+
+    cb_pts = []
+    for v in cb.values():
+        lo, hi = wilson_95(v["overall_passed"], v["overall_total"])
+        cb_pts.append({
             "name": v["model"],
             "time": float(v["step_p50_ms"]),
             "rate": float(v["overall_pct"]),
-            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["overall_passed"]}/{v["overall_total"]}) · {v["step_p50_ms"]:.1f} ms/step · {v["multi_step_wall_mean_s"]:.2f}s wall · {v["vram_gb"]:.1f} GB',
-        }
-        for v in cb.values()
-    ]
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["overall_passed"]}/{v["overall_total"]}, 95% CI [{lo:.1f}-{hi:.1f}%]) · {v["step_p50_ms"]:.1f} ms/step · {v["multi_step_wall_mean_s"]:.2f}s wall · {v["vram_gb"]:.1f} GB',
+        })
+
+    cbench_svg = build_svg_scatter(
+        chart_id="componentbench",
+        title="ComponentBench v1_96 live web widget success vs. wall-clock time",
+        y_label="Widgets solved (96 live tasks) ↑",
+        points=cbench_pts,
+        x_min=1.0,
+        x_max=60.0,
+        x_ticks=[1, 2, 4, 8, 15, 30, 50],
+        y_max=100.0,
+        y_ticks=[0, 20, 40, 60, 80, 100],
+        x_label="Wall-clock time per widget (seconds, log scale; median for v1_96, mean for external refs)",
+        x_unit="s",
+        cutoff_x=4.8,
+        cutoff_label="4.8 s · Human ref",
+        always_label={
+            "Holo4-27B (bf16)",
+            "OpenSkydive-9B-preview (v0.2 + DeepSeek)",
+            "NorthCUA-Mini (35B-A3B bf16)",
+            "NorthCUA-Nano (9B bf16)",
+            "Holo-3.1-9B (Q4_K_M GGUF)",
+            "Holo-3.1-4B (Q4_K_M GGUF)",
+            "Deixis-4B-Games (Q8_0 GGUF)",
+            "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+            "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+            "Fara-7B (Q8_0 GGUF)",
+            "Holo-3.1-0.8B (Q8_0 GGUF)",
+            "Swooplet-Omni-2B (Q8_0 GGUF)",
+            "UI-TARS-1.5-7B (bf16)",
+        },
+        max_labels=16,
+    ) if cbench_pts else ""
 
     cb_svg = build_svg_scatter(
         chart_id="capbench",
@@ -878,6 +1035,10 @@ def main() -> int:
     )
 
     page = BENCH_HTML.read_text(encoding="utf-8")
+    if cbench_pts and "<!-- AUTO:COMPONENTBENCH_CHART:START -->" in page:
+        page = replace_block(page, "COMPONENTBENCH_CHART", cbench_svg)
+        page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench))
+        page = re.sub(r"ComponentBench v1_96, \d+ model configs", f"ComponentBench v1_96, {len(cbench)} model configs", page)
     if cb_pts and "<!-- AUTO:CAPBENCH_CHART:START -->" in page:
         page = replace_block(page, "CAPBENCH_CHART", cb_svg)
         page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
@@ -909,7 +1070,7 @@ def main() -> int:
     COSTS_HTML.write_text(costs, encoding="utf-8")
     guide = GUIDE_HTML.read_text(encoding="utf-8")
     GUIDE_HTML.write_text(replace_block(guide, "COSTS_TEASER", build_costs_teaser(ms)), encoding="utf-8")
-    print(f"Rendered synced SVG charts & tables: CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}), Costs ({len(ms)}).")
+    print(f"Rendered synced SVG charts & tables: ComponentBench ({len(cbench)}), CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}), Costs ({len(ms)}).")
     return 0
 
 

@@ -884,7 +884,9 @@ tr:not(:last-child)>*,thead th{border-bottom:1px solid var(--rule)}
 .chart-legend .lg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 .chart-legend .lg-dot.own{background:#ff4c0b}
 .chart-legend .lg-dot.front{background:#0735e8}
+.chart-legend .lg-dot.ext{background:#fff;border:2.2px solid #0f766e}
 .chart-legend .lg-dot.other{background:#64748b}
+.chart-legend .lg-ci{display:inline-block;width:7px;height:12px;border-left:1.5px solid #0735e8;border-top:1.5px solid #0735e8;border-bottom:1.5px solid #0735e8;opacity:.55;margin-right:-2px}
 .chart-tip{position:fixed;z-index:80;pointer-events:none;max-width:min(340px,calc(100vw - 24px));padding:8px 11px;border-radius:6px;background:var(--ink);color:#fff;font:520 .84rem/1.38 var(--sans);box-shadow:0 8px 24px rgba(11,16,35,.22);opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
 .chart-tip.show{opacity:1;transform:none}
 @media(max-width:700px){.auto-pareto .time-title{margin-inline:0}}
