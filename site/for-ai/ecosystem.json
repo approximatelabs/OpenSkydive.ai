@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -1079,8 +1079,8 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 426,
-      "summary": "Fully local duplex-voice desktop agent (local STT + VLM + TTS, zero cloud APIs) now paired with the author's Deixis 0.8B & 4B pointing, dragging, and refusal models.",
+      "github_stars": 522,
+      "summary": "Fully local, free and open-source duplex-voice desktop agent with local STT, VLM and TTS and no cloud APIs; default profiles use the author's Deixis 0.8B and 4B models for pointing, dragging and refusal.",
       "caveat": "Local model cascade harness; end-to-end speed and click precision depend on the local VLM you load.",
       "links": {
         "github": "https://github.com/EschatiaLabs/localdive"
@@ -1517,12 +1517,14 @@
         "Windows"
       ],
       "date": "2026-12-20",
-      "summary": "Compact 8.9 GB Qwen3-VL-4B local reflex and grounding model for DeskDive. v5.0 adds explicit NOT_VISIBLE/AMBIGUOUS/BLOCKED refusal (jumping from 2% to 72% absent-target refusal on our DeixisBench EN150 run), 2-stage 768x768 native-pixel zoom (jumping from 29% to 48% on our ScreenSpot-Pro-100 run in 441 ms), and 90 ms 2-frame post-action verification.",
+      "summary": "Open-weight 4B Qwen3-VL streaming reflex and grounding model (v5.0 released Dec 20 with official GGUF and FP8 quants) featuring dual-resolution inference (768x448 reflex + 1920x1088 crisp) and native 2-stage 768x768 zoom crops. On full 1,581-item ScreenSpot-Pro, 2-stage zoom jumps from 41.49% (281 ms) to 57.24% at 448 ms (8.9 GB VRAM), statistically tying 27B Holo4-27B (57.50%, p=0.883) at 3.1x lower latency.",
       "caveat": "Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench run showed higher false refusal (30%) and weaker drag than v3. Independent of Approximate Labs OpenSkydive.",
       "links": {
         "weights_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
         "weights_v3": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3",
-        "gguf_v3": "https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF"
+        "gguf_v3": "https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF",
+        "gguf_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "fp8_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0-FP8"
       },
       "ships_weights": true,
       "open_model": true,
@@ -1862,6 +1864,250 @@
       "open_model": true,
       "downloadable": true,
       "mode": "real-time-eval"
+    },
+    {
+      "id": "skydive-ios",
+      "name": "skydive-ios",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "JuanQuenga",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "iOS"
+      ],
+      "date": "2026-12-19",
+      "summary": "Voice control client for iPhone built with SwiftUI, Metal and WebRTC (80 GitHub stars).",
+      "caveat": "Unofficial iOS client built around SwiftUI, Metal and WebRTC rather than an open motor model.",
+      "links": {
+        "github": "https://github.com/JuanQuenga/skydive-ios"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "skydive-fold",
+      "name": "skydive-fold",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "dafaaifiando",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "summary": "Non-root real-time Android OS agent with multi-cursor, pinch-zoom, split-screen, Sherpa-ONNX wake word and Gemini Live.",
+      "caveat": "Android shell relying on Gemini Live for cloud vision and planning.",
+      "links": {
+        "github": "https://github.com/dafaaifiando/skydive-fold"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "mitra",
+      "name": "Mitra",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "VishalRaut2106",
+      "license": "Source-available",
+      "open_weights": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "summary": "Cross-platform open-source voice computer-use app supporting English, Hindi and Hinglish with local models, Gemini Live or OpenAI.",
+      "caveat": "No standard SPDX license file detected in the repository yet.",
+      "links": {
+        "github": "https://github.com/VishalRaut2106/mitra"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "zerodrag",
+      "name": "ZeroDrag",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "GeekLuffy",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "summary": "Pure Rust Windows Skydive alternative (12.9 MB binary) with pre-JPEG password redaction, MCP server, BYOK and local model support.",
+      "caveat": "Windows-only Rust voice shell; relies on user-supplied local or API vision models.",
+      "links": {
+        "github": "https://github.com/GeekLuffy/ZeroDrag"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "musedive-iphone",
+      "name": "MuseDive (iPhone)",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "notef-neighbor",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "iOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Open-source Swift iOS voice computer-use client (145 GitHub stars, free on the App Store) for hands-free iPhone control.",
+      "caveat": "Mobile iOS client shell; relies on connected model backends rather than shipping local weights.",
+      "links": {
+        "github": "https://github.com/notef-neighbor/musedive-iphone"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "stardive",
+      "name": "StarDive",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "starixs",
+      "license": "Source-available (non-commercial additions)",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Mandarin voice assistant for macOS built on Freefall with Doubao Seed 2.2 Turbo for screen reading, guidance, preview, clicking and typing (46 stars).",
+      "caveat": "Source-available with non-commercial terms on added code; uses cloud Doubao Seed models.",
+      "links": {
+        "github": "https://github.com/starixs/StarDive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "blueski",
+      "name": "BlueSki",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "gvbytes",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Native Swift and Rust macOS Skydive alternative supporting Ollama, Apple Intelligence, Gemini Live, Codex and Claude Code.",
+      "caveat": "macOS-only native shell; delegates vision and planning to external or local model backends.",
+      "links": {
+        "github": "https://github.com/gvbytes/BlueSki"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "deepfall",
+      "name": "DeepFall",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "kingcharleslzy-ai",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Native Swift macOS Skydive client tuned specifically for DeepSeek Flash with Option+Space voice activation across apps.",
+      "caveat": "macOS-only client tuned for DeepSeek API models rather than local weights.",
+      "links": {
+        "github": "https://github.com/kingcharleslzy-ai/deepfall"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "opendive-duplex-framework",
+      "name": "OpenDive (Full-Duplex Framework)",
+      "layer": "training-framework",
+      "category": "frameworks",
+      "creator": "wenfengwang",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "summary": "Open-source framework for native full-duplex computer-use models covering data collection, training, real-time inference and end-to-end evaluation.",
+      "caveat": "Early-stage research framework; public weights and full training recipes are still rolling out.",
+      "links": {
+        "github": "https://github.com/wenfengwang/opendive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": false,
+      "mode": "research-framework"
+    },
+    {
+      "id": "openskydiver",
+      "name": "OpenSkyDiver",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "jakemoshel",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Local-first macOS 14+ (Apple Silicon) voice assistant built on Skydrift with STT + Local Gate routing, optional Kinglet 2B local vision or cloud BYOK backup, screen markup, and double-Esc stop.",
+      "caveat": "macOS Apple Silicon source/DMG build (ad-hoc signed); local 2B vision is experimental and cloud backup handles harder multi-step tasks.",
+      "links": {
+        "github": "https://github.com/jakemoshel/openskydiver"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "fluidcursor",
+      "name": "FluidCursor",
+      "layer": "overlay",
+      "category": "shells",
+      "creator": "lyfiiu",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-20",
+      "summary": "Lightweight Windows C++20/D3D11/DirectComposition cursor overlay that smoothly morphs a Skydive-style pointer into a comet trail during fast moves.",
+      "caveat": "Cursor visual overlay component only; pairs with a separate computer-use agent or shell.",
+      "links": {
+        "github": "https://github.com/lyfiiu/FluidCursor"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "cursor-overlay"
     }
   ],
   "user_experiences": [

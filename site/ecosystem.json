@@ -1079,8 +1079,8 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 426,
-      "summary": "Fully local duplex-voice desktop agent (local STT + VLM + TTS, zero cloud APIs) now paired with the author's Deixis 0.8B & 4B pointing, dragging, and refusal models.",
+      "github_stars": 522,
+      "summary": "Fully local, free and open-source duplex-voice desktop agent with local STT, VLM and TTS and no cloud APIs; default profiles use the author's Deixis 0.8B and 4B models for pointing, dragging and refusal.",
       "caveat": "Local model cascade harness; end-to-end speed and click precision depend on the local VLM you load.",
       "links": {
         "github": "https://github.com/EschatiaLabs/localdive"
