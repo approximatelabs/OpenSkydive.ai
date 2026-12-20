@@ -493,19 +493,29 @@ def detect_precision(name: str, runtime: str = "") -> str:
     return "bf16 native"
 
 
-def build_componentbench_table(cbench: dict) -> str:
+def build_componentbench_table(cbench: dict, *, n_tasks: int = 96) -> str:
     rows = sorted(cbench.values(), key=lambda r: (-r["pass_pct"], r["median_wall_s"]))
+    sample = rows[0] if rows else {}
+    def col_tot(key: str, fallback: int) -> int:
+        val = str(sample.get(key) or "")
+        return int(val.split("/")[1]) if "/" in val else fallback
+    t_txt = col_tot("text_inputs", 17)
+    t_dd = col_tot("dropdowns", 19)
+    t_sl = col_tot("sliders", 4)
+    t_dr = col_tot("drag_and_drop", 4)
+    t_tg = col_tot("toggles", 5)
+    t_dt = col_tot("datepickers", 5)
     out = [
-        f'        <table class="probe capbench-tbl" role="table" aria-label="ComponentBench v1_96 live web widget results across {len(rows)} model configurations">',
+        f'        <table class="probe capbench-tbl" role="table" aria-label="ComponentBench v1_{n_tasks} live web widget results across {len(rows)} model configurations">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
-        '            <th scope="col" role="columnheader">Pass (96) &amp; 95% CI</th>',
-        '            <th scope="col" role="columnheader">Text (17)</th>',
-        '            <th scope="col" role="columnheader">Dropdowns (19)</th>',
-        '            <th scope="col" role="columnheader">Sliders (4)</th>',
-        '            <th scope="col" role="columnheader">Drag (4)</th>',
-        '            <th scope="col" role="columnheader">Toggles (5)</th>',
-        '            <th scope="col" role="columnheader">Date (5)</th>',
+        f'            <th scope="col" role="columnheader">Pass ({n_tasks}) &amp; 95% CI</th>',
+        f'            <th scope="col" role="columnheader">Text ({t_txt})</th>',
+        f'            <th scope="col" role="columnheader">Dropdowns ({t_dd})</th>',
+        f'            <th scope="col" role="columnheader">Sliders ({t_sl})</th>',
+        f'            <th scope="col" role="columnheader">Drag ({t_dr})</th>',
+        f'            <th scope="col" role="columnheader">Toggles ({t_tg})</th>',
+        f'            <th scope="col" role="columnheader">Date ({t_dt})</th>',
         '            <th scope="col" role="columnheader">Med wall / Step p50</th>',
         '          </tr></thead>',
         '          <tbody role="rowgroup">',
@@ -863,6 +873,7 @@ def main() -> int:
     cb = data.get("skydive_capbench_v01", {}).get("results", {})
     cbench_obj = data.get("componentbench_v1_96", {})
     cbench = cbench_obj.get("results", {})
+    cbench300 = data.get("componentbench_v1_300", {}).get("results", {})
     ssp_full = data.get("screenspot_pro_full1581", {}).get("results", {})
 
     # ComponentBench v1_96 points (15 measured + 3 external references)
@@ -1108,8 +1119,11 @@ def main() -> int:
     page = BENCH_HTML.read_text(encoding="utf-8")
     if cbench_pts and "<!-- AUTO:COMPONENTBENCH_CHART:START -->" in page:
         page = replace_block(page, "COMPONENTBENCH_CHART", cbench_svg)
-        page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench))
+        page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench, n_tasks=96))
         page = re.sub(r"ComponentBench v1_96, \d+ model configs", f"ComponentBench v1_96, {len(cbench)} model configs", page)
+    if cbench300 and "<!-- AUTO:COMPONENTBENCH300_TABLE:START -->" in page:
+        page = replace_block(page, "COMPONENTBENCH300_TABLE", build_componentbench_table(cbench300, n_tasks=300))
+        page = re.sub(r"High-confidence ComponentBench v1_300 \(300 live widgets, \d+ Pareto configs", f"High-confidence ComponentBench v1_300 (300 live widgets, {len(cbench300)} Pareto configs", page)
     if cb_pts and "<!-- AUTO:CAPBENCH_CHART:START -->" in page:
         page = replace_block(page, "CAPBENCH_CHART", cb_svg)
         page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
