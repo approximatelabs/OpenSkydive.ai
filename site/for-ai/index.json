@@ -13,8 +13,8 @@
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 22,
-    "componentbench_v1_300_configs": 22
+    "screenspot_pro_full1581_configs": 26,
+    "componentbench_v1_300_configs": 23
   },
   "files": [
     {
@@ -145,12 +145,12 @@
     {
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
-      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 22 Pareto-frontier open configs."
+      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 26 Pareto-frontier open configs."
     },
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
-      "description": "High-confidence ComponentBench v1_300 (300 live web widgets, +/-5.1 pt 95% Wilson CI, per-task logs and paired McNemar p-values) across 22 same-GPU open CUA configs."
+      "description": "High-confidence ComponentBench v1_300 (300 live web widgets, +/-5.1 pt 95% Wilson CI, per-task logs and paired McNemar p-values) across 23 same-GPU open CUA configs."
     }
   ],
   "updated": "2026-12-20"

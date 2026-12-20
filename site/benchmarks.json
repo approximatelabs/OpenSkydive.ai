@@ -4563,11 +4563,20 @@
       },
       {
         "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "model_b": "NorthCUA-Nano (9B bf16)",
+        "diff_pts": 1.83,
+        "a_only": 221,
+        "b_only": 192,
+        "mcnemar_p": 0.168191,
+        "significant_p05": false
+      },
+      {
+        "model_a": "NorthCUA-Nano (9B bf16)",
         "model_b": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
-        "diff_pts": 2.21,
-        "a_only": 208,
-        "b_only": 173,
-        "mcnemar_p": 0.081395,
+        "diff_pts": 0.38,
+        "a_only": 221,
+        "b_only": 215,
+        "mcnemar_p": 0.810785,
         "significant_p05": false
       },
       {
@@ -4608,11 +4617,20 @@
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
+        "model_b": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 191,
+        "b_only": 191,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
         "diff_pts": 1.07,
-        "a_only": 71,
-        "b_only": 54,
-        "mcnemar_p": 0.152121,
+        "a_only": 200,
+        "b_only": 183,
+        "mcnemar_p": 0.413642,
         "significant_p05": false
       },
       {
@@ -4644,10 +4662,28 @@
       },
       {
         "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B (Q8_0 GGUF)",
+        "diff_pts": 2.78,
+        "a_only": 109,
+        "b_only": 65,
+        "mcnemar_p": 0.001056,
+        "significant_p05": true
+      },
+      {
+        "model_a": "Deixis-0.8B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "diff_pts": 1.9,
+        "a_only": 83,
+        "b_only": 53,
+        "mcnemar_p": 0.012605,
+        "significant_p05": true
+      },
+      {
+        "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
         "model_b": "Swooplet-Omni-2B (Q8_0, 1-look)",
-        "diff_pts": 12.9,
-        "a_only": 284,
-        "b_only": 80,
+        "diff_pts": 8.22,
+        "a_only": 239,
+        "b_only": 109,
         "mcnemar_p": 0.0,
         "significant_p05": true
       }
@@ -5277,6 +5313,58 @@
           }
         }
       },
+      "NorthCUA-Nano (9B bf16)": {
+        "model": "NorthCUA-Nano (9B bf16)",
+        "repo": "beipo-ai/NorthCUA-Nano",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 18.13,
+        "n_total": 1581,
+        "hits": 766,
+        "overall_pct": 48.45,
+        "ci95": [
+          45.99,
+          50.91
+        ],
+        "text_hits": "563/977",
+        "text_pct": 57.63,
+        "icon_hits": "203/604",
+        "icon_pct": 33.61,
+        "p50_ms": 905.2,
+        "p95_ms": 1087.7,
+        "parse_errors": 24,
+        "by_group": {
+          "Dev": {
+            "hits": 150,
+            "total": 299,
+            "pct": 50.2
+          },
+          "CAD": {
+            "hits": 74,
+            "total": 261,
+            "pct": 28.4
+          },
+          "Creative": {
+            "hits": 162,
+            "total": 341,
+            "pct": 47.5
+          },
+          "Scientific": {
+            "hits": 142,
+            "total": 254,
+            "pct": 55.9
+          },
+          "Office": {
+            "hits": 152,
+            "total": 230,
+            "pct": 66.1
+          },
+          "OS": {
+            "hits": 86,
+            "total": 196,
+            "pct": 43.9
+          }
+        }
+      },
       "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
         "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
         "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
@@ -5537,6 +5625,58 @@
           }
         }
       },
+      "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 4.02,
+        "n_total": 1581,
+        "hits": 656,
+        "overall_pct": 41.49,
+        "ci95": [
+          39.09,
+          43.94
+        ],
+        "text_hits": "519/977",
+        "text_pct": 53.12,
+        "icon_hits": "137/604",
+        "icon_pct": 22.68,
+        "p50_ms": 417.5,
+        "p95_ms": 452.3,
+        "parse_errors": 1,
+        "by_group": {
+          "Dev": {
+            "hits": 129,
+            "total": 299,
+            "pct": 43.1
+          },
+          "CAD": {
+            "hits": 60,
+            "total": 261,
+            "pct": 23.0
+          },
+          "Creative": {
+            "hits": 124,
+            "total": 341,
+            "pct": 36.4
+          },
+          "Scientific": {
+            "hits": 136,
+            "total": 254,
+            "pct": 53.5
+          },
+          "Office": {
+            "hits": 136,
+            "total": 230,
+            "pct": 59.1
+          },
+          "OS": {
+            "hits": 71,
+            "total": 196,
+            "pct": 36.2
+          }
+        }
+      },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
@@ -5745,6 +5885,110 @@
           }
         }
       },
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.95,
+        "n_total": 1581,
+        "hits": 517,
+        "overall_pct": 32.7,
+        "ci95": [
+          30.43,
+          35.05
+        ],
+        "text_hits": "429/977",
+        "text_pct": 43.91,
+        "icon_hits": "88/604",
+        "icon_pct": 14.57,
+        "p50_ms": 169.5,
+        "p95_ms": 192.9,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 83,
+            "total": 299,
+            "pct": 27.8
+          },
+          "CAD": {
+            "hits": 52,
+            "total": 261,
+            "pct": 19.9
+          },
+          "Creative": {
+            "hits": 97,
+            "total": 341,
+            "pct": 28.4
+          },
+          "Scientific": {
+            "hits": 103,
+            "total": 254,
+            "pct": 40.6
+          },
+          "Office": {
+            "hits": 129,
+            "total": 230,
+            "pct": 56.1
+          },
+          "OS": {
+            "hits": 53,
+            "total": 196,
+            "pct": 27.0
+          }
+        }
+      },
+      "Deixis-0.8B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.86,
+        "n_total": 1581,
+        "hits": 487,
+        "overall_pct": 30.8,
+        "ci95": [
+          28.58,
+          33.12
+        ],
+        "text_hits": "403/977",
+        "text_pct": 41.25,
+        "icon_hits": "84/604",
+        "icon_pct": 13.91,
+        "p50_ms": 171.0,
+        "p95_ms": 192.9,
+        "parse_errors": 1,
+        "by_group": {
+          "Dev": {
+            "hits": 79,
+            "total": 299,
+            "pct": 26.4
+          },
+          "CAD": {
+            "hits": 53,
+            "total": 261,
+            "pct": 20.3
+          },
+          "Creative": {
+            "hits": 86,
+            "total": 341,
+            "pct": 25.2
+          },
+          "Scientific": {
+            "hits": 104,
+            "total": 254,
+            "pct": 40.9
+          },
+          "Office": {
+            "hits": 120,
+            "total": 230,
+            "pct": 52.2
+          },
+          "OS": {
+            "hits": 45,
+            "total": 196,
+            "pct": 23.0
+          }
+        }
+      },
       "Swooplet-Omni-2B (Q8_0, 1-look)": {
         "model": "Swooplet-Omni-2B (Q8_0, 1-look)",
         "repo": "kareemgameel/Swooplet-Omni-2B",
@@ -5950,11 +6194,20 @@
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
-        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
         "diff_pts": 4.7,
-        "a_only": 41,
-        "b_only": 27,
-        "mcnemar_p": 0.114254,
+        "a_only": 43,
+        "b_only": 29,
+        "mcnemar_p": 0.124918,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 37,
+        "b_only": 37,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -6419,6 +6672,31 @@
         "datepickers": "5/21",
         "other": "86/132",
         "parse_errors": 99
+      },
+      "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 4.02,
+        "passed": 151,
+        "total": 300,
+        "pass_pct": 50.3,
+        "ci95": [
+          44.7,
+          56.0
+        ],
+        "median_wall_s": 3.08,
+        "mean_wall_s": 2.92,
+        "median_passed_wall_s": 0.68,
+        "step_p50_ms": 113.8,
+        "text_inputs": "20/47",
+        "dropdowns": "17/44",
+        "sliders": "4/12",
+        "drag_and_drop": "7/19",
+        "toggles": "18/25",
+        "datepickers": "9/21",
+        "other": "76/132",
+        "parse_errors": 132
       },
       "Fara-7B (Q8_0 GGUF)": {
         "model": "Fara-7B (Q8_0 GGUF)",
