@@ -4464,11 +4464,20 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Holo4-27B (bf16)",
-        "model_b": "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)",
-        "diff_pts": 0.26,
-        "a_only": 210,
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)",
+        "diff_pts": 0.19,
+        "a_only": 209,
         "b_only": 206,
-        "mcnemar_p": 0.883063,
+        "mcnemar_p": 0.921792,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)",
+        "diff_pts": 0.07,
+        "a_only": 92,
+        "b_only": 91,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -4500,11 +4509,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 2-stage zoom)",
+        "diff_pts": 0.0,
+        "a_only": 178,
+        "b_only": 178,
+        "mcnemar_p": 0.957732,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 2-stage zoom)",
         "model_b": "Holo-3.1-4B (Q4_K_M GGUF)",
         "diff_pts": 4.31,
-        "a_only": 180,
-        "b_only": 112,
-        "mcnemar_p": 8.8e-05,
+        "a_only": 233,
+        "b_only": 165,
+        "mcnemar_p": 0.000784,
         "significant_p05": true
       },
       {
@@ -4545,12 +4563,30 @@
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
+        "diff_pts": 1.07,
+        "a_only": 71,
+        "b_only": 54,
+        "mcnemar_p": 0.152406,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 1-stage)",
+        "diff_pts": 1.33,
+        "a_only": 70,
+        "b_only": 49,
+        "mcnemar_p": 0.066744,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 1-stage)",
         "model_b": "Holo2-4B (bf16)",
-        "diff_pts": 3.29,
-        "a_only": 210,
-        "b_only": 158,
-        "mcnemar_p": 0.007848,
-        "significant_p05": true
+        "diff_pts": 0.89,
+        "a_only": 194,
+        "b_only": 180,
+        "mcnemar_p": 0.501447,
+        "significant_p05": false
       },
       {
         "model_a": "Holo2-4B (bf16)",
@@ -4985,6 +5021,214 @@
             "hits": 38,
             "total": 196,
             "pct": 19.4
+          }
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 1-stage)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 1-stage)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA Q4_K_M GGUF",
+        "vram_gb": 5.72,
+        "n_total": 1581,
+        "hits": 618,
+        "overall_pct": 39.09,
+        "ci95": [
+          36.71,
+          41.52
+        ],
+        "text_hits": "503/977",
+        "text_pct": 51.48,
+        "icon_hits": "115/604",
+        "icon_pct": 19.04,
+        "p50_ms": 441.3,
+        "p95_ms": 464.2,
+        "parse_errors": 4,
+        "by_group": {
+          "Dev": {
+            "hits": 108,
+            "total": 299,
+            "pct": 36.1
+          },
+          "CAD": {
+            "hits": 53,
+            "total": 261,
+            "pct": 20.3
+          },
+          "Creative": {
+            "hits": 124,
+            "total": 341,
+            "pct": 36.4
+          },
+          "Scientific": {
+            "hits": 128,
+            "total": 254,
+            "pct": 50.4
+          },
+          "Office": {
+            "hits": 141,
+            "total": 230,
+            "pct": 61.3
+          },
+          "OS": {
+            "hits": 64,
+            "total": 196,
+            "pct": 32.7
+          }
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 2-stage zoom)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 2-stage zoom)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA Q4_K_M GGUF",
+        "vram_gb": 5.72,
+        "n_total": 1581,
+        "hits": 863,
+        "overall_pct": 54.59,
+        "ci95": [
+          52.12,
+          57.03
+        ],
+        "text_hits": "667/977",
+        "text_pct": 68.27,
+        "icon_hits": "196/604",
+        "icon_pct": 32.45,
+        "p50_ms": 668.1,
+        "p95_ms": 704.8,
+        "parse_errors": 137,
+        "by_group": {
+          "Dev": {
+            "hits": 160,
+            "total": 299,
+            "pct": 53.5
+          },
+          "CAD": {
+            "hits": 97,
+            "total": 261,
+            "pct": 37.2
+          },
+          "Creative": {
+            "hits": 173,
+            "total": 341,
+            "pct": 50.7
+          },
+          "Scientific": {
+            "hits": 148,
+            "total": 254,
+            "pct": 58.3
+          },
+          "Office": {
+            "hits": 178,
+            "total": 230,
+            "pct": 77.4
+          },
+          "OS": {
+            "hits": 107,
+            "total": 196,
+            "pct": 54.6
+          }
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA Q5_K_M GGUF",
+        "vram_gb": 6.09,
+        "n_total": 1581,
+        "hits": 639,
+        "overall_pct": 40.42,
+        "ci95": [
+          38.02,
+          42.86
+        ],
+        "text_hits": "521/977",
+        "text_pct": 53.33,
+        "icon_hits": "118/604",
+        "icon_pct": 19.54,
+        "p50_ms": 439.6,
+        "p95_ms": 461.2,
+        "parse_errors": 1,
+        "by_group": {
+          "Dev": {
+            "hits": 116,
+            "total": 299,
+            "pct": 38.8
+          },
+          "CAD": {
+            "hits": 55,
+            "total": 261,
+            "pct": 21.1
+          },
+          "Creative": {
+            "hits": 116,
+            "total": 341,
+            "pct": 34.0
+          },
+          "Scientific": {
+            "hits": 135,
+            "total": 254,
+            "pct": 53.1
+          },
+          "Office": {
+            "hits": 149,
+            "total": 230,
+            "pct": 64.8
+          },
+          "OS": {
+            "hits": 68,
+            "total": 196,
+            "pct": 34.7
+          }
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA Q5_K_M GGUF",
+        "vram_gb": 6.09,
+        "n_total": 1581,
+        "hits": 906,
+        "overall_pct": 57.31,
+        "ci95": [
+          54.85,
+          59.72
+        ],
+        "text_hits": "691/977",
+        "text_pct": 70.73,
+        "icon_hits": "215/604",
+        "icon_pct": 35.6,
+        "p50_ms": 666.6,
+        "p95_ms": 699.9,
+        "parse_errors": 172,
+        "by_group": {
+          "Dev": {
+            "hits": 166,
+            "total": 299,
+            "pct": 55.5
+          },
+          "CAD": {
+            "hits": 107,
+            "total": 261,
+            "pct": 41.0
+          },
+          "Creative": {
+            "hits": 182,
+            "total": 341,
+            "pct": 53.4
+          },
+          "Scientific": {
+            "hits": 159,
+            "total": 254,
+            "pct": 62.6
+          },
+          "Office": {
+            "hits": 178,
+            "total": 230,
+            "pct": 77.4
+          },
+          "OS": {
+            "hits": 114,
+            "total": 196,
+            "pct": 58.2
           }
         }
       },

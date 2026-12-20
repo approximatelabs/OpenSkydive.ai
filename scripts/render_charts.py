@@ -36,6 +36,10 @@ def short_label(name: str) -> str:
         "Human baseline": "Human (ref)",
         "Dexter-1 + gpt-6.2-sol": "Dexter-1 + gpt-6.2 (ext)",
         "Browser-Use (gemini-3-flash)": "Browser-Use (ext)",
+        "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 2-stage zoom)": "Reflex-4B v5 Q5 zoom",
+        "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 2-stage zoom)": "Reflex-4B v5 Q4 zoom",
+        "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)": "Reflex-4B v5 Q5 1-stg",
+        "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF, 1-stage)": "Reflex-4B v5 Q4 1-stg",
         "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)": "Reflex-4B v5 1-stage",
         "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)": "Reflex-4B v5 zoom",
         "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)": "Reflex-4B v5 1-stage",
@@ -482,6 +486,8 @@ def detect_precision(name: str, runtime: str = "") -> str:
         if "reasoning" in combo:
             return "SASH fp8 KV (reasoning)"
         return "SASH fp8 KV"
+    if "Q5_K_M" in combo:
+        return "Q5_K_M GGUF"
     if "Q4_K_M" in combo:
         return "Q4_K_M GGUF"
     if "Q8_0" in combo:
