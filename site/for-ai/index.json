@@ -110,8 +110,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 73696,
-      "sha256": "7889ada843e885114e6566e3ff8651fa1b238acf58b7ebe8c7614b0ea2acb638",
+      "bytes": 82290,
+      "sha256": "792eb368e58568ff895fee25c73ccb6b283f16f0512c898b2f20f4b8d26ec45f",
       "description": "Structured catalog of 57 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
