@@ -36,6 +36,7 @@ def short_label(name: str) -> str:
         "Human baseline": "Human (ref)",
         "Dexter-1 + gpt-6.2-sol": "Dexter-1 + gpt-6.2 (ext)",
         "Browser-Use (gemini-3-flash)": "Browser-Use (ext)",
+        "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)": "Reflex-4B v5 1-stage",
         "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)": "Reflex-4B v5 zoom",
         "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)": "Reflex-4B v5 1-stage",
         "Open-Skydive-Reflex-4B-v5.0 (1920x1088 crisp)": "Reflex-4B v5 crisp",
@@ -535,6 +536,49 @@ def build_componentbench_table(cbench: dict) -> str:
     return "\n".join(out)
 
 
+def build_ssp1581_table(ssp_full: dict) -> str:
+    rows = sorted(ssp_full.values(), key=lambda r: (-r["overall_pct"], r["p50_ms"]))
+    out = [
+        f'        <table class="probe capbench-tbl" role="table" aria-label="Full ScreenSpot-Pro (N=1,581) high-confidence same-GPU results across {len(rows)} Pareto-frontier configurations">',
+        '          <thead role="rowgroup"><tr role="row">',
+        '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
+        '            <th scope="col" role="columnheader">Overall (1,581) &amp; 95% CI</th>',
+        '            <th scope="col" role="columnheader">Text (977)</th>',
+        '            <th scope="col" role="columnheader">Tiny icons (604)</th>',
+        '            <th scope="col" role="columnheader">Dev / CAD / Creative</th>',
+        '            <th scope="col" role="columnheader">Step p50</th>',
+        '            <th scope="col" role="columnheader">VRAM</th>',
+        '          </tr></thead>',
+        '          <tbody role="rowgroup">',
+    ]
+    for r in rows:
+        name = r["model"]
+        rt = detect_precision(name, r.get("runtime", ""))
+        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (bf16)", "").replace(" (Q8_0, ", " (")
+        lo, hi = r["ci95"]
+        ov = f'<b>{r["overall_pct"]:.2f}%</b>' if r["overall_pct"] >= 54.0 else f'{r["overall_pct"]:.2f}%'
+        ico = f'<b>{r["icon_pct"]:.1f}%</b>' if r["icon_pct"] >= 35.0 else f'{r["icon_pct"]:.1f}%'
+        bg = r.get("by_group") or {}
+        dev = bg.get("Dev", {}).get("pct", 0.0)
+        cad = bg.get("CAD", {}).get("pct", 0.0)
+        cre = bg.get("Creative", {}).get("pct", 0.0)
+        p50 = f'{r["p50_ms"]:,.1f}&nbsp;ms'
+        p50_b = f'<b>{p50}</b>' if r["p50_ms"] <= 200.0 else p50
+        out.append(
+            f'            <tr role="row">'
+            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(rt)}</span></th>'
+            f'<td role="cell" data-label="Overall">{ov} <span>{r["hits"]}/1581 [{lo:.1f}-{hi:.1f}%]</span></td>'
+            f'<td role="cell" data-label="Text">{r["text_pct"]:.1f}%</td>'
+            f'<td role="cell" data-label="Tiny icons">{ico}</td>'
+            f'<td role="cell" data-label="Dev / CAD / Creative">{dev:.0f} / {cad:.0f} / {cre:.0f}%</td>'
+            f'<td role="cell" data-label="Step p50">{p50_b}</td>'
+            f'<td role="cell" data-label="VRAM">{r["vram_gb"]:.2f}&nbsp;GB</td>'
+            f'</tr>'
+        )
+    out.append('          </tbody></table>')
+    return "\n".join(out)
+
+
 def build_ssp_table(ssp: dict) -> str:
     rows = sorted(ssp.values(), key=lambda r: (-r["overall_pct"], r["p50_ms"]))
     out = [
@@ -819,6 +863,7 @@ def main() -> int:
     cb = data.get("skydive_capbench_v01", {}).get("results", {})
     cbench_obj = data.get("componentbench_v1_96", {})
     cbench = cbench_obj.get("results", {})
+    ssp_full = data.get("screenspot_pro_full1581", {}).get("results", {})
 
     # ComponentBench v1_96 points (15 measured + 3 external references)
     cbench_pts = []
@@ -950,6 +995,32 @@ def main() -> int:
         max_labels=16,
     ) if cb_pts else ""
 
+    ssp_full_pts = []
+    for v in ssp_full.values():
+        lo, hi = v["ci95"]
+        ssp_full_pts.append({
+            "name": v["model"],
+            "time": float(v["p50_ms"]),
+            "rate": float(v["overall_pct"]),
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["overall_pct"]:.2f}% ({v["hits"]}/1581, 95% CI [{lo:.1f}-{hi:.1f}%], text {v["text_pct"]:.1f}%, icons {v["icon_pct"]:.1f}%) · {v["p50_ms"]:.1f} ms · {v["vram_gb"]:.1f} GB',
+        })
+
+    ssp_full_svg = build_svg_scatter(
+        chart_id="ssp1581",
+        title="Full ScreenSpot-Pro (N=1,581) accuracy vs. step latency",
+        y_label="Full ScreenSpot-Pro accuracy (1,581 controls) ↑",
+        points=ssp_full_pts,
+        x_min=65.0,
+        x_max=2000.0,
+        x_ticks=[80, 120, 200, 350, 500, 1000, 1500],
+        y_max=70.0,
+        y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
+        always_label=set(ssp_full.keys()),
+        max_labels=14,
+    ) if ssp_full_pts else ""
+
     ssp_svg = build_svg_scatter(
         chart_id="ssp",
         title="ScreenSpot-Pro-100 accuracy vs. step latency",
@@ -1044,6 +1115,10 @@ def main() -> int:
         page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
         page = re.sub(r"SkydiveCapBench v0\.1, \d+ model configs", f"SkydiveCapBench v0.1, {len(cb)} model configs", page)
         page = re.sub(r"All \d+ verified model configurations from the table below", f"All {len(cb)} verified model configurations from the table below", page)
+    if ssp_full_pts and "<!-- AUTO:SSP1581_CHART:START -->" in page:
+        page = replace_block(page, "SSP1581_CHART", ssp_full_svg)
+        page = replace_block(page, "SSP1581_TABLE", build_ssp1581_table(ssp_full))
+        page = re.sub(r"Full ScreenSpot-Pro \(1,581 controls, \d+ Pareto configs", f"Full ScreenSpot-Pro (1,581 controls, {len(ssp_full)} Pareto configs", page)
     page = replace_block(page, "SSP_CHART", ssp_svg)
     page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
     if "<!-- AUTO:DEIXIS_CHART:START -->" in page:

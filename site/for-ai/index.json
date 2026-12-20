@@ -12,7 +12,8 @@
     "deixisbench_en150_configs": 37,
     "research_datasets": 33,
     "research_environments": 19,
-    "componentbench_v1_96_configs": 15
+    "componentbench_v1_96_configs": 15,
+    "screenspot_pro_full1581_configs": 13
   },
   "files": [
     {
@@ -139,6 +140,11 @@
       "path": "/for-ai/benchmarks/componentbench_v1_96_raw.json",
       "format": "application/json",
       "description": "Per-task ComponentBench v1_96 results (96 live widgets) across 14 same-GPU open CUA configs with 95% Wilson CIs and wall-clock timings."
+    },
+    {
+      "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
+      "format": "application/json",
+      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 13 Pareto-frontier open configs."
     }
   ],
   "updated": "2026-12-20"
