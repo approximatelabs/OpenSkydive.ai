@@ -6,10 +6,10 @@
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 67,
-    "skydive_capbench_v01_configs": 18,
-    "skydive_livebench_v01_configs": 70,
-    "screenspot_pro_100_configs": 70,
-    "deixisbench_en150_configs": 36,
+    "skydive_capbench_v01_configs": 19,
+    "skydive_livebench_v01_configs": 72,
+    "screenspot_pro_100_configs": 72,
+    "deixisbench_en150_configs": 37,
     "research_datasets": 33,
     "research_environments": 19
   },
@@ -42,8 +42,8 @@
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/skydive_capbench_v01_raw.json",
       "media_type": "application/json",
-      "bytes": 144918,
-      "sha256": "02e03365ddea71e0f5fce4aa3539eb8fb1be43da65e93c30e5aec4b53befbdc0",
+      "bytes": 151350,
+      "sha256": "fa5e8ab98504f0828576aa4c25d0ca576170b8e7a4c9d636fa2282584c186c91",
       "description": "SkydiveCapBench v0.1 raw per-task traces & wall-clock timings across 15 open model configurations on 17 live Playwright Chromium tasks (one RTX PRO 6000)."
     },
     {
@@ -58,8 +58,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 22706,
-      "sha256": "1455f727fbcc7e4bc656ef830dacd1533c5172d9743fa75538d9fb29ef727c1a",
+      "bytes": 23477,
+      "sha256": "f7dea5f1c15618f6c292014bbbeeed69575f56d090bb3e8e1f9528319bb6dbc5",
       "description": "ScreenSpot-Pro-100 same-GPU results across 67 open model configurations (100 stratified high-res pro desktop controls)."
     },
     {
@@ -74,8 +74,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 17751,
-      "sha256": "d90b630a4ff2c16135f99815c238c7d437c4538c80ae11ddd6f1b0c8fe524d15",
+      "bytes": 18322,
+      "sha256": "a4efe836b01b916501bbbf0e3aa70a2dc422e3f9b9ce6a077c58acf40b1af7e3",
       "description": "DeixisBench EN150 same-GPU results across 33 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
     },
     {
@@ -106,8 +106,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 73260,
-      "sha256": "4bc2d9bf54f460896b2c04c789c872589d995b0ebd875a11e9e0f52d2bfa98e8",
+      "bytes": 73696,
+      "sha256": "7889ada843e885114e6566e3ff8651fa1b238acf58b7ebe8c7614b0ea2acb638",
       "description": "Structured catalog of 57 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -130,8 +130,8 @@
       "path": "/for-ai/benchmarks/queue.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/queue.json",
       "media_type": "application/json",
-      "bytes": 5277,
-      "sha256": "6af243c30542d5633ad576d00edfb6404f699257e9d2686d1acc085823599a5b",
+      "bytes": 5718,
+      "sha256": "30ae5a905ba140e6949583b53b3e46bd9974255c2ec1a7fccce7e8725ae88579",
       "description": "Public RTX PRO 6000 benchmark service queue: upcoming runs, recently completed models, and scope-excluded models."
     }
   ]

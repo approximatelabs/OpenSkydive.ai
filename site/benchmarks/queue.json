@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "request_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml",
   "submit_results_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=submit-results.yml",
@@ -38,6 +38,13 @@
     }
   ],
   "recently_completed": [
+    {
+      "date": "2026-12-20",
+      "model": "Open-Skydive-Reflex-4B-v5.0 (bf16 + 2-stage zoom)",
+      "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+      "suites": "All 5 suites (dual-res + 768px native zoom)",
+      "headline": "48.0% SSP-100 (+19 pts with 768px zoom @ 441 ms, 8.9 GB VRAM), 72.0% Deixis absent refusal (vs. 2% in v3; 30% false refusal), 19/19 720p, 13/17 CapBench @ 209 ms (1.38 s multi-step wall)"
+    },
     {
       "date": "2026-12-19",
       "model": "Open-Skydive-Reflex-4B-v3 (Q4_K_M & Q8_0 GGUF)",

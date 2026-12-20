@@ -574,5 +574,21 @@
     "absent_refused": "3/50",
     "click_p50_ms": 212.8,
     "all_p50_ms": 212.8
+  },
+  "Open-Skydive-Reflex-4B-v5.0 (bf16 safe)": {
+    "model": "Open-Skydive-Reflex-4B-v5.0 (bf16 safe)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+    "runtime": "PyTorch SDPA bf16 (1280x704, V4 safe prompt)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 9.58,
+    "click_acc_pct": 32.0,
+    "click_hits": "16/50",
+    "false_refusal_pct": 30.0,
+    "drag_acc_pct": 0.0,
+    "drag_hits": "0/50",
+    "absent_refusal_pct": 72.0,
+    "absent_refused": "36/50",
+    "click_p50_ms": 179.8,
+    "all_p50_ms": 179.8
   }
 }

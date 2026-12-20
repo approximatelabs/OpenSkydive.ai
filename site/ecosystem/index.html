@@ -441,13 +441,13 @@
 
           <article class="project" id="open-skydive-reflex-4b" data-cat="live-models" data-weights="true" data-os="linux macos windows">
             <div class="project-heading">
-              <h3>Open-Skydive-Reflex-4B (v3)</h3>
+              <h3>Open-Skydive-Reflex-4B (v5.0)</h3>
               <span class="project-type">Live reflex &amp; grounding model (4B)</span>
             </div>
-            <div class="attribution">zachreichert2000 <span>Apache 2.0</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
-            <p>A compact 8.3&nbsp;GB Qwen3-VL-4B post-training designed as a dual-mode local “driver” behind any planner (plugging straight into DeskDive): a 768×448 rolling-KV streaming reflex mode that outputs <code>WAIT</code> while screens load to suppress false clicks, plus a 1920×1088 high-precision grounding mode supporting click, double-click, right-click and drag.</p>
-            <div class="sources"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3">Weights &amp; code (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/">Same-GPU benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-            <p class="caveat">Reflex and grounding specialist meant to pair with an external planner rather than plan long multi-step workflows alone; independent of Approximate Labs OpenSkydive.</p>
+            <div class="attribution">zachreichert2000 <span>Apache 2.0</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>A compact 8.9&nbsp;GB Qwen3-VL-4B local driver built for DeskDive. <strong>v5.0</strong> adds explicit <code>NOT_VISIBLE</code>/<code>AMBIGUOUS</code>/<code>BLOCKED</code> refusal (jumping from 2% to <strong>72%</strong> absent-target refusal on our DeixisBench EN150 run), 2-stage 768×768 native-pixel zoom (jumping from 29% to <strong>48%</strong> on ScreenSpot-Pro-100 in 441&nbsp;ms, 34.2% tiny icons), and 90&nbsp;ms 2-frame post-action verification alongside 768×448 reflex mode (150&nbsp;ms p50, 100% 200&nbsp;ms toasts).</p>
+            <div class="sources"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0">Weights v5.0 (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF">v3 GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/">Same-GPU benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+            <p class="caveat">Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench test noted 30% false refusal on valid clicks and 0% drag under the v5.0 refusal prompt. Independent of Approximate Labs OpenSkydive.</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>

@@ -1505,7 +1505,7 @@
     },
     {
       "id": "open-skydive-reflex-4b",
-      "name": "Open-Skydive-Reflex-4B (v3)",
+      "name": "Open-Skydive-Reflex-4B (v5.0)",
       "layer": "model",
       "category": "live-models",
       "creator": "zachreichert2000",
@@ -1516,11 +1516,13 @@
         "macOS",
         "Windows"
       ],
-      "date": "2026-12-19",
-      "summary": "Compact 8.3 GB Qwen3-VL-4B dual-mode live reflex and grounding model: 768x448 rolling-KV streaming mode emitting WAIT to cut false clicks by 93%, plus 1920x1088 precision grounding for DeskDive.",
-      "caveat": "Reflex and click-aim specialist meant to pair with an external planner; independent of Approximate Labs OpenSkydive.",
+      "date": "2026-12-20",
+      "summary": "Compact 8.9 GB Qwen3-VL-4B local reflex and grounding model for DeskDive. v5.0 adds explicit NOT_VISIBLE/AMBIGUOUS/BLOCKED refusal (jumping from 2% to 72% absent-target refusal on our DeixisBench EN150 run), 2-stage 768x768 native-pixel zoom (jumping from 29% to 48% on our ScreenSpot-Pro-100 run in 441 ms), and 90 ms 2-frame post-action verification.",
+      "caveat": "Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench run showed higher false refusal (30%) and weaker drag than v3. Independent of Approximate Labs OpenSkydive.",
       "links": {
-        "weights": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3"
+        "weights_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+        "weights_v3": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3",
+        "gguf_v3": "https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF"
       },
       "ships_weights": true,
       "open_model": true,

@@ -833,5 +833,29 @@
     "icon_pct": 13.2,
     "p50_ms": 489.3,
     "vram_gb": 6.6
+  },
+  "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)": {
+    "model": "Open-Skydive-Reflex-4B-v5.0 (1920x1088 Stage 1)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+    "runtime": "PyTorch SDPA bf16 (1920x1088)",
+    "n": 100,
+    "overall_pct": 29.0,
+    "hits": "29/100",
+    "text_pct": 40.3,
+    "icon_pct": 10.5,
+    "p50_ms": 276.6,
+    "vram_gb": 9.58
+  },
+  "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)": {
+    "model": "Open-Skydive-Reflex-4B-v5.0 (2-stage 768px zoom)",
+    "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+    "runtime": "PyTorch SDPA bf16 (1920x1088 + 768px zoom)",
+    "n": 100,
+    "overall_pct": 48.0,
+    "hits": "48/100",
+    "text_pct": 56.5,
+    "icon_pct": 34.2,
+    "p50_ms": 441.1,
+    "vram_gb": 9.58
   }
 }
