@@ -53,7 +53,7 @@ if (pulse) {
   const replies = {
     'use-local-app': ['Noted. Start with ', 'choosing a local project', '/ecosystem/#which-to-pick'],
     'follow-models': ['Noted. Check ', 'OpenSkydive-9B v0.2 preview weights & release notes', '/research/#v02-release'],
-    'compare-benchmarks': ['Noted. Jump to ', 'SkydiveLiveBench & same-GPU results', '/benchmarks/#livebench'],
+    'compare-benchmarks': ['Noted. Jump to ', 'Same-GPU CUA benchmarks', '/benchmarks/#componentbench'],
     'research-collab': ['Noted. Join builders and researchers in ', 'OpenSkydive Discord', 'https://discord.gg/c8BhwSZxCK'],
   };
   let voted = false;
