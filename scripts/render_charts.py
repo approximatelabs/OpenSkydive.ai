@@ -29,6 +29,11 @@ def wilson_95(k: float, n: int, z: float = 1.959963984540054) -> tuple[float, fl
 
 def short_label(name: str) -> str:
     repl = {
+        "OpenSkydive-9B-preview (v0.2, 3-Lane)": "OpenSkydive-9B v0.2",
+        "OpenSkydive-9B-preview (v0.2, plain)": "OpenSkydive-9B (plain)",
+        "Holo-3.1 agent (published)": "Holo-3.1 agent (ext)",
+        "OpenCUA-72B (published)": "OpenCUA-72B (ext)",
+        "UI-TARS-1.5 7B (published)": "UI-TARS-1.5 7B (ext)",
         "OpenSkydive-9B-preview (v0.2, SASH stream)": "OpenSkydive-9B v0.2",
         "OpenSkydive-9B-preview (v0.2 + DeepSeek)": "OpenSkydive-9B v0.2",
         "OpenSkydive-9B-preview (v0.2, action_only)": "OpenSkydive-9B v0.2",
@@ -885,6 +890,29 @@ def main() -> int:
     cbench = cbench_obj.get("results", {})
     cbench300 = data.get("componentbench_v1_300", {}).get("results", {})
     ssp_full = data.get("screenspot_pro_full1581", {}).get("results", {})
+    osw_obj = data.get("osworld_holdout60", {})
+    osw = osw_obj.get("results", {})
+
+    osw_pts = []
+    for v in osw.values():
+        lo, hi = v.get("ci95") or wilson_95(v["passed"], v["n_tasks"])
+        wall_bit = f' · {v["median_win_wall_s"]:.1f}s med win ({v["median_wall_s"]:.1f}s all)' if v.get("median_win_wall_s") else ""
+        osw_pts.append({
+            "name": v["model"],
+            "time": float(v["step_p50_ms"]),
+            "rate": float(v["pass_pct"]),
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["pass_pct"]:.1f}% ({v["passed"]}/{v["n_tasks"]}, 95% CI [{lo:.1f}-{hi:.1f}%]) · {v["step_p50_ms"]:.0f} ms/step{wall_bit} · {v["vram_gb"]:.1f} GB',
+        })
+    for ref in osw_obj.get("external_references", []):
+        osw_pts.append({
+            "name": ref["model"],
+            "time": float(ref["step_p50_ms"]),
+            "rate": float(ref["pass_pct"]),
+            "external": True,
+            "tip": f'{ref["model"]}: {ref["pass_pct"]:.1f}% at ~{ref["step_p50_ms"]:.0f} ms/step ({ref["note"]})',
+        })
 
     # ComponentBench v1_96 points (15 measured + 3 external references)
     cbench_pts = []
@@ -1160,7 +1188,25 @@ def main() -> int:
         max_labels=14,
     )
 
+    osw_svg = build_svg_scatter(
+        chart_id="osworld",
+        title="OSWorld Holdout-60 success vs. step latency",
+        y_label="OSWorld desktop tasks solved (60 sealed tasks) ↑",
+        points=osw_pts,
+        x_min=95.0,
+        x_max=3600.0,
+        x_ticks=[100, 200, 500, 1000, 2000, 3000],
+        y_max=85.0,
+        y_ticks=[0, 20, 40, 60, 80],
+        always_label=set(osw.keys()) | {r["model"] for r in osw_obj.get("external_references", [])},
+        max_labels=14,
+    ) if osw_pts else ""
+
     page = BENCH_HTML.read_text(encoding="utf-8")
+    if osw_pts and "<!-- AUTO:OSWORLD_CHART:START -->" in page:
+        page = replace_block(page, "OSWORLD_CHART", osw_svg)
+        n_uni = sum(1 for v in osw.values() if v.get("same_gpu_unified_harness"))
+        page = re.sub(r"\d+ unified same-GPU open agents", f"{n_uni} unified same-GPU open agents", page)
     if cbench_pts and "<!-- AUTO:COMPONENTBENCH_CHART:START -->" in page:
         page = replace_block(page, "COMPONENTBENCH_CHART", cbench_svg)
         if "<!-- AUTO:COMPONENTBENCH_TABLE:START -->" in page:
