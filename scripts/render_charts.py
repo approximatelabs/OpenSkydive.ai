@@ -950,6 +950,36 @@ def main() -> int:
             "tip": f'{v["model"]}: {v["overall_pct"]:.1f}% ({v["overall_passed"]}/{v["overall_total"]}, 95% CI [{lo:.1f}-{hi:.1f}%]) · {v["step_p50_ms"]:.1f} ms/step · {v["multi_step_wall_mean_s"]:.2f}s wall · {v["vram_gb"]:.1f} GB',
         })
 
+    cbench300_pts = []
+    for v in cbench300.values():
+        lo, hi = v.get("ci95") or wilson_95(v["passed"], v["total"])
+        cbench300_pts.append({
+            "name": v["model"],
+            "time": float(v["median_wall_s"]),
+            "rate": float(v["pass_pct"]),
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "tip": f'{v["model"]}: {v["pass_pct"]:.1f}% ({v["passed"]}/300, 95% CI [{lo:.1f}-{hi:.1f}%]) · {v["median_wall_s"]:.2f}s med wall · {v["step_p50_ms"]:.0f}ms/step · {v["vram_gb"]:.1f} GB',
+        })
+
+    cbench300_svg = build_svg_scatter(
+        chart_id="componentbench300",
+        title="High-confidence ComponentBench v1_300 (300 live widgets) success vs. wall-clock time",
+        y_label="Widgets solved (300 live tasks) ↑",
+        points=cbench300_pts,
+        x_min=0.9,
+        x_max=8.0,
+        x_ticks=[1, 1.5, 2, 3, 4, 6, 8],
+        y_max=100.0,
+        y_ticks=[0, 20, 40, 60, 80, 100],
+        x_label="Median wall-clock time per widget across all 300 tasks (seconds, log scale)",
+        x_unit="s",
+        cutoff_x=2.0,
+        cutoff_label="2.0 s · Snappy UI",
+        always_label=set(cbench300.keys()),
+        max_labels=15,
+    ) if cbench300_pts else ""
+
     cbench_svg = build_svg_scatter(
         chart_id="componentbench",
         title="ComponentBench v1_96 live web widget success vs. wall-clock time",
@@ -1128,6 +1158,8 @@ def main() -> int:
         page = replace_block(page, "COMPONENTBENCH_TABLE", build_componentbench_table(cbench, n_tasks=96))
         page = re.sub(r"ComponentBench v1_96, \d+ model configs", f"ComponentBench v1_96, {len(cbench)} model configs", page)
     if cbench300 and "<!-- AUTO:COMPONENTBENCH300_TABLE:START -->" in page:
+        if "<!-- AUTO:COMPONENTBENCH300_CHART:START -->" in page:
+            page = replace_block(page, "COMPONENTBENCH300_CHART", cbench300_svg)
         page = replace_block(page, "COMPONENTBENCH300_TABLE", build_componentbench_table(cbench300, n_tasks=300))
         page = re.sub(r"High-confidence ComponentBench v1_300 \(300 live widgets, \d+ Pareto configs", f"High-confidence ComponentBench v1_300 (300 live widgets, {len(cbench300)} Pareto configs", page)
     if cb_pts and "<!-- AUTO:CAPBENCH_CHART:START -->" in page:

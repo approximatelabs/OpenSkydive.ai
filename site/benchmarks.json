@@ -5537,11 +5537,29 @@
       },
       {
         "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "model_b": "Deixis-4B (Q8_0 GGUF)",
+        "diff_pts": 0.3,
+        "a_only": 19,
+        "b_only": 18,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-4B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-9B (bf16)",
+        "diff_pts": 0.4,
+        "a_only": 24,
+        "b_only": 23,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-9B (bf16)",
         "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
-        "diff_pts": 1.7,
-        "a_only": 13,
-        "b_only": 8,
-        "mcnemar_p": 0.382733,
+        "diff_pts": 1.0,
+        "a_only": 23,
+        "b_only": 20,
+        "mcnemar_p": 0.760368,
         "significant_p05": false
       },
       {
@@ -5561,6 +5579,42 @@
         "b_only": 27,
         "mcnemar_p": 0.602537,
         "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "diff_pts": 6.7,
+        "a_only": 43,
+        "b_only": 23,
+        "mcnemar_p": 0.019349,
+        "significant_p05": true
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "diff_pts": 7.0,
+        "a_only": 47,
+        "b_only": 26,
+        "mcnemar_p": 0.019241,
+        "significant_p05": true
+      },
+      {
+        "model_a": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "diff_pts": 11.3,
+        "a_only": 52,
+        "b_only": 18,
+        "mcnemar_p": 8e-05,
+        "significant_p05": true
+      },
+      {
+        "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "model_b": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "diff_pts": 9.3,
+        "a_only": 39,
+        "b_only": 11,
+        "mcnemar_p": 0.000134,
+        "significant_p05": true
       }
     ],
     "results": {
@@ -5689,6 +5743,106 @@
         "other": "87/132",
         "parse_errors": 175
       },
+      "Deixis-4B (Q8_0 GGUF)": {
+        "model": "Deixis-4B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.16,
+        "passed": 203,
+        "total": 300,
+        "pass_pct": 67.7,
+        "ci95": [
+          62.2,
+          72.7
+        ],
+        "median_wall_s": 1.24,
+        "mean_wall_s": 2.73,
+        "median_passed_wall_s": 0.96,
+        "step_p50_ms": 264.1,
+        "text_inputs": "31/47",
+        "dropdowns": "27/44",
+        "sliders": "4/12",
+        "drag_and_drop": "10/19",
+        "toggles": "22/25",
+        "datepickers": "10/21",
+        "other": "99/132",
+        "parse_errors": 1
+      },
+      "Fara-7B (Q8_0 GGUF)": {
+        "model": "Fara-7B (Q8_0 GGUF)",
+        "repo": "bartowski/microsoft_Fara-7B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 10.05,
+        "passed": 151,
+        "total": 300,
+        "pass_pct": 50.3,
+        "ci95": [
+          44.7,
+          56.0
+        ],
+        "median_wall_s": 5.35,
+        "mean_wall_s": 5.23,
+        "median_passed_wall_s": 1.86,
+        "step_p50_ms": 474.4,
+        "text_inputs": "16/47",
+        "dropdowns": "22/44",
+        "sliders": "3/12",
+        "drag_and_drop": "6/19",
+        "toggles": "22/25",
+        "datepickers": "8/21",
+        "other": "74/132",
+        "parse_errors": 311
+      },
+      "Holo-3.1-0.8B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.85,
+        "passed": 117,
+        "total": 300,
+        "pass_pct": 39.0,
+        "ci95": [
+          33.7,
+          44.6
+        ],
+        "median_wall_s": 3.59,
+        "mean_wall_s": 2.68,
+        "median_passed_wall_s": 0.34,
+        "step_p50_ms": 94.3,
+        "text_inputs": "8/47",
+        "dropdowns": "15/44",
+        "sliders": "3/12",
+        "drag_and_drop": "6/19",
+        "toggles": "16/25",
+        "datepickers": "4/21",
+        "other": "65/132",
+        "parse_errors": 42
+      },
+      "Swooplet-Omni-2B (Q8_0 GGUF)": {
+        "model": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "repo": "kareemgameel/Swooplet-Omni-2B",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 3.56,
+        "passed": 89,
+        "total": 300,
+        "pass_pct": 29.7,
+        "ci95": [
+          24.8,
+          35.1
+        ],
+        "median_wall_s": 3.4,
+        "mean_wall_s": 2.45,
+        "median_passed_wall_s": 0.31,
+        "step_p50_ms": 79.9,
+        "text_inputs": "6/47",
+        "dropdowns": "13/44",
+        "sliders": "2/12",
+        "drag_and_drop": "4/19",
+        "toggles": "11/25",
+        "datepickers": "2/21",
+        "other": "51/132",
+        "parse_errors": 369
+      },
       "Holo4-27B (bf16)": {
         "model": "Holo4-27B (bf16)",
         "repo": "Hcompany/Holo4-27B",
@@ -5763,6 +5917,56 @@
         "datepickers": "11/21",
         "other": "103/132",
         "parse_errors": 119
+      },
+      "Holo-3.1-9B (bf16)": {
+        "model": "Holo-3.1-9B (bf16)",
+        "repo": "Hcompany/Holo-3.1-9B",
+        "runtime": "PyTorch SDPA bf16",
+        "vram_gb": 18.13,
+        "passed": 202,
+        "total": 300,
+        "pass_pct": 67.3,
+        "ci95": [
+          61.8,
+          72.4
+        ],
+        "median_wall_s": 1.5,
+        "mean_wall_s": 3.81,
+        "median_passed_wall_s": 1.3,
+        "step_p50_ms": 445.6,
+        "text_inputs": "25/47",
+        "dropdowns": "31/44",
+        "sliders": "4/12",
+        "drag_and_drop": "12/19",
+        "toggles": "24/25",
+        "datepickers": "7/21",
+        "other": "99/132",
+        "parse_errors": 10
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (bf16)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+        "runtime": "PyTorch SDPA bf16",
+        "vram_gb": 8.9,
+        "passed": 172,
+        "total": 300,
+        "pass_pct": 57.3,
+        "ci95": [
+          51.7,
+          62.8
+        ],
+        "median_wall_s": 2.01,
+        "mean_wall_s": 3.29,
+        "median_passed_wall_s": 1.0,
+        "step_p50_ms": 271.1,
+        "text_inputs": "23/47",
+        "dropdowns": "24/44",
+        "sliders": "4/12",
+        "drag_and_drop": "8/19",
+        "toggles": "21/25",
+        "datepickers": "7/21",
+        "other": "85/132",
+        "parse_errors": 166
       }
     }
   }
