@@ -445,8 +445,8 @@
               <span class="project-type">Live reflex &amp; grounding model (4B)</span>
             </div>
             <div class="attribution">zachreichert2000 <span>Apache 2.0</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
-            <p>A compact 8.9&nbsp;GB Qwen3-VL-4B local driver built for DeskDive. <strong>v5.0</strong> adds explicit <code>NOT_VISIBLE</code>/<code>AMBIGUOUS</code>/<code>BLOCKED</code> refusal (jumping from 2% to <strong>72%</strong> absent-target refusal on our DeixisBench EN150 run), 2-stage 768×768 native-pixel zoom (jumping from 29% to <strong>48%</strong> on ScreenSpot-Pro-100 in 441&nbsp;ms, 34.2% tiny icons), and 90&nbsp;ms 2-frame post-action verification alongside 768×448 reflex mode (150&nbsp;ms p50, 100% 200&nbsp;ms toasts).</p>
-            <div class="sources"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0">Weights v5.0 (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF">v3 GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/">Same-GPU benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+            <p>A compact 8.9&nbsp;GB Qwen3-VL-4B local driver built for DeskDive (official <strong>v5.0 GGUF and FP8</strong> quants released Dec 20). <strong>v5.0</strong> adds explicit <code>NOT_VISIBLE</code>/<code>AMBIGUOUS</code>/<code>BLOCKED</code> refusal (<strong>72%</strong> absent-target refusal on DeixisBench EN150), 2-stage 768×768 native-pixel zoom (jumping from 41.49% to <strong>57.24%</strong> across all 1,581 ScreenSpot-Pro controls in 448&nbsp;ms, statistically tying 27B Holo4-27B at 3.1× lower latency), and 768×448 reflex mode (150&nbsp;ms p50, 100% 200&nbsp;ms toasts).</p>
+            <div class="sources"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0">Weights v5.0 (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF">v5.0 GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/#screenspot-pro">Full N=1,581 benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
             <p class="caveat">Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench test noted 30% false refusal on valid clicks and 0% drag under the v5.0 refusal prompt. Independent of Approximate Labs OpenSkydive.</p>
           </article>
 
@@ -1048,6 +1048,30 @@
                     <td role="cell" class="meta-cell">macOS</td>
                     <td role="cell" class="meta-cell">Apache 2.0</td>
                     <td role="cell">macOS voice shell pairing a Claude or Qwen planner with Dexter-1 visual grounding and Skydive-style on-screen captions.</td>
+                  </tr>
+                  <tr role="row" data-os="ios">
+                    <th role="rowheader" scope="row"><a href="https://github.com/JuanQuenga/skydive-ios">skydive-ios</a></th>
+                    <td role="cell" class="meta-cell">iOS</td>
+                    <td role="cell" class="meta-cell">Apache 2.0</td>
+                    <td role="cell">Voice control client for iPhone built with SwiftUI, Metal and WebRTC (80 GitHub stars).</td>
+                  </tr>
+                  <tr role="row" data-os="android">
+                    <th role="rowheader" scope="row"><a href="https://github.com/dafaaifiando/skydive-fold">skydive-fold</a></th>
+                    <td role="cell" class="meta-cell">Android</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Non-root real-time Android OS agent with multi-cursor, pinch-zoom, split-screen, Sherpa-ONNX wake word and Gemini Live.</td>
+                  </tr>
+                  <tr role="row" data-os="windows macos linux">
+                    <th role="rowheader" scope="row"><a href="https://github.com/VishalRaut2106/mitra">Mitra</a></th>
+                    <td role="cell" class="meta-cell">Windows / macOS / Linux</td>
+                    <td role="cell" class="meta-cell">Source-available</td>
+                    <td role="cell">Cross-platform open-source voice computer-use app supporting English, Hindi and Hinglish with local models, Gemini Live or OpenAI.</td>
+                  </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/GeekLuffy/ZeroDrag">ZeroDrag</a></th>
+                    <td role="cell" class="meta-cell">Windows</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Pure Rust Windows Skydive alternative (12.9&nbsp;MB binary) with pre-JPEG password redaction, MCP server, BYOK and local model support.</td>
                   </tr>
                 </tbody>
               </table>

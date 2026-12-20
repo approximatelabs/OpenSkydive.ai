@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -10,7 +10,7 @@
       "name": "OpenDive (Kinglet + Earlybird)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Sahil Mahendrakar \u00b7 Cerebellum Labs",
+      "creator": "Sahil Mahendrakar · Cerebellum Labs",
       "license": "MIT code / LFM-1.0 weights",
       "open_weights": true,
       "platforms": [
@@ -46,7 +46,7 @@
       "name": "Skysurf 4B (Upcoming Teaser)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Jian Liao \u00b7 Singular Intelligence",
+      "creator": "Jian Liao · Singular Intelligence",
       "license": "Unreleased (research preview)",
       "open_weights": false,
       "platforms": [
@@ -161,7 +161,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "servo",
-      "type": "All 5 layers \u00b7 Live 9B stack",
+      "type": "All 5 layers · Live 9B stack",
       "control_loop": "Live continuous: 5 Hz video -> 30 Hz mouse/keys + async planner",
       "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
@@ -198,7 +198,7 @@
       "name": "VegaML and Vegaflow",
       "layer": "model",
       "category": "research-models",
-      "creator": "Nandakishor M \u00b7 Embedding Space",
+      "creator": "Nandakishor M · Embedding Space",
       "license": "Apache-2.0 engine / Closed free app",
       "open_weights": "partial",
       "platforms": [
@@ -275,7 +275,7 @@
       "name": "MOSS-VL-Realtime",
       "layer": "model",
       "category": "research-models",
-      "creator": "OpenMOSS Team \u00b7 Shanghai Innovation Institute",
+      "creator": "OpenMOSS Team · Shanghai Innovation Institute",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -514,7 +514,7 @@
       "name": "Steelman and Valen open-skydive clients",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Steelman Labs \u00b7 Valen Team",
+      "creator": "Steelman Labs · Valen Team",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -539,7 +539,7 @@
       "name": "MiniSkydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Chaoyou Fu \u00b7 MiG Lab, Nanjing University",
+      "creator": "Chaoyou Fu · MiG Lab, Nanjing University",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -596,7 +596,7 @@
       "name": "Doppio",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Zilong Zheng \u00b7 BIGAI NLCo",
+      "creator": "Zilong Zheng · BIGAI NLCo",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -907,7 +907,7 @@
       "name": "skydive-mac-cli and Skydive MCP",
       "layer": "harness",
       "category": "closed-clients",
-      "creator": "Pallav Agarwal \u00b7 nullarch",
+      "creator": "Pallav Agarwal · nullarch",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1192,7 +1192,7 @@
       "name": "SkyBridge",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Quyu Kong \u00b7 OpenGCUA",
+      "creator": "Quyu Kong · OpenGCUA",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1288,7 +1288,7 @@
       "name": "Deixis (0.8B & 4B)",
       "layer": "model",
       "category": "gui-models",
-      "creator": "Mert Kaya \u00b7 Eschatia Labs",
+      "creator": "Mert Kaya · Eschatia Labs",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -1317,7 +1317,7 @@
       "name": "Linger-Skydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "SimplexAI Labs \u00b7 Linger",
+      "creator": "SimplexAI Labs · Linger",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1517,12 +1517,14 @@
         "Windows"
       ],
       "date": "2026-12-20",
-      "summary": "Compact 8.9 GB Qwen3-VL-4B local reflex and grounding model for DeskDive. v5.0 adds explicit NOT_VISIBLE/AMBIGUOUS/BLOCKED refusal (jumping from 2% to 72% absent-target refusal on our DeixisBench EN150 run), 2-stage 768x768 native-pixel zoom (jumping from 29% to 48% on our ScreenSpot-Pro-100 run in 441 ms), and 90 ms 2-frame post-action verification.",
+      "summary": "Open-weight 4B Qwen3-VL streaming reflex and grounding model (v5.0 released Dec 20 with official GGUF and FP8 quants) featuring dual-resolution inference (768x448 reflex + 1920x1088 crisp) and native 2-stage 768x768 zoom crops. On full 1,581-item ScreenSpot-Pro, 2-stage zoom jumps from 41.49% (281 ms) to 57.24% at 448 ms (8.9 GB VRAM), statistically tying 27B Holo4-27B (57.50%, p=0.883) at 3.1x lower latency.",
       "caveat": "Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench run showed higher false refusal (30%) and weaker drag than v3. Independent of Approximate Labs OpenSkydive.",
       "links": {
         "weights_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
         "weights_v3": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v3",
-        "gguf_v3": "https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF"
+        "gguf_v3": "https://huggingface.co/mradermacher/Open-Skydive-Reflex-4B-v3-GGUF",
+        "gguf_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "fp8_v5": "https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0-FP8"
       },
       "ships_weights": true,
       "open_model": true,
@@ -1862,6 +1864,96 @@
       "open_model": true,
       "downloadable": true,
       "mode": "real-time-eval"
+    },
+    {
+      "id": "skydive-ios",
+      "name": "skydive-ios",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "JuanQuenga",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "iOS"
+      ],
+      "date": "2026-12-19",
+      "summary": "Voice control client for iPhone built with SwiftUI, Metal and WebRTC (80 GitHub stars).",
+      "caveat": "Unofficial iOS client built around SwiftUI, Metal and WebRTC rather than an open motor model.",
+      "links": {
+        "github": "https://github.com/JuanQuenga/skydive-ios"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "skydive-fold",
+      "name": "skydive-fold",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "dafaaifiando",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "summary": "Non-root real-time Android OS agent with multi-cursor, pinch-zoom, split-screen, Sherpa-ONNX wake word and Gemini Live.",
+      "caveat": "Android shell relying on Gemini Live for cloud vision and planning.",
+      "links": {
+        "github": "https://github.com/dafaaifiando/skydive-fold"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "mitra",
+      "name": "Mitra",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "VishalRaut2106",
+      "license": "Source-available",
+      "open_weights": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "summary": "Cross-platform open-source voice computer-use app supporting English, Hindi and Hinglish with local models, Gemini Live or OpenAI.",
+      "caveat": "No standard SPDX license file detected in the repository yet.",
+      "links": {
+        "github": "https://github.com/VishalRaut2106/mitra"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "zerodrag",
+      "name": "ZeroDrag",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "GeekLuffy",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "summary": "Pure Rust Windows Skydive alternative (12.9 MB binary) with pre-JPEG password redaction, MCP server, BYOK and local model support.",
+      "caveat": "Windows-only Rust voice shell; relies on user-supplied local or API vision models.",
+      "links": {
+        "github": "https://github.com/GeekLuffy/ZeroDrag"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [
