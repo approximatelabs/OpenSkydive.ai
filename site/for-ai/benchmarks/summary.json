@@ -7749,5 +7749,78 @@
         }
       }
     }
+  },
+  "playerbench_realtime": {
+    "description": "Unpaused real-time PlayerBench (Game2Player, 50 live HTML5/Unity web games, 287 tasks, inference: realtime, pause_count=0, temp=0.0) on one RTX PRO 6000.",
+    "n_tasks": 287,
+    "n_games": 50,
+    "raw_url": "/for-ai/benchmarks/playerbench_realtime_raw.json",
+    "external_references": [
+      {
+        "model": "OpenAI Skydive (unpaused realtime)",
+        "pass_pct": 59.2,
+        "median_win_s": 64.0,
+        "note": "Official PlayerBench real-time unpaused score (50 games / 287 tasks, pause_count=0; median 64s on shared wins)."
+      },
+      {
+        "model": "Human baseline (16 players, unpaused)",
+        "pass_pct": 51.9,
+        "median_win_s": 97.0,
+        "note": "Official PlayerBench 16-human unpaused baseline (median 97s on shared wins)."
+      },
+      {
+        "model": "Top paused turn-based model (published)",
+        "pass_pct": 41.1,
+        "median_win_s": null,
+        "note": "Published PlayerBench paused turn-based frontier reference (game pauses while model thinks)."
+      }
+    ],
+    "results": {
+      "Holo-3.1-4B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-4B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 13,
+        "total": 287,
+        "pass_pct": 4.53,
+        "ci95": [
+          2.67,
+          7.59
+        ],
+        "median_win_s": 37.8,
+        "median_all_s": 300.7,
+        "games_count": 50
+      },
+      "Deixis-4B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-4B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 13,
+        "total": 287,
+        "pass_pct": 4.53,
+        "ci95": [
+          2.67,
+          7.59
+        ],
+        "median_win_s": 42.6,
+        "median_all_s": 283.9,
+        "games_count": 50
+      },
+      "Holo-3.1-9B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-9B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-9B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 11,
+        "total": 287,
+        "pass_pct": 3.83,
+        "ci95": [
+          2.15,
+          6.73
+        ],
+        "median_win_s": 35.8,
+        "median_all_s": 427.1,
+        "games_count": 50
+      }
+    }
   }
 }

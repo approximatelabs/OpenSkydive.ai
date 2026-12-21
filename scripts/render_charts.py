@@ -880,6 +880,103 @@ def replace_block(text: str, marker: str, content: str) -> str:
     return text[:m.start(1)] + m.group(1) + "\n" + content + "\n" + m.group(2) + text[m.end(2):]
 
 
+def build_playerbench_svg(pb_obj: dict) -> str:
+    refs = pb_obj.get("external_references") or []
+    res = pb_obj.get("results") or {}
+    local_rows = sorted(res.values(), key=lambda x: (-float(x.get("pass_pct", 0.0)), float(x.get("median_win_s") or 99999)))
+    if not local_rows:
+        return ""
+
+    W = 920.0
+    left = 258.0
+    right = 842.0
+    bar_h = 26.0
+    row_gap = 12.0
+    top = 42.0
+    divider_h = 28.0
+    n_refs = len(refs)
+    n_loc = len(local_rows)
+    H = top + n_refs * (bar_h + row_gap) + divider_h + n_loc * (bar_h + row_gap) + 44.0
+    x_max = 70.0
+
+    def x_px(val: float) -> float:
+        return left + (max(0.0, min(x_max, val)) / x_max) * (right - left)
+
+    lines = [
+        '<div class="auto-pareto" id="playerbench-chart">',
+        '  <div class="axis-title"><span>PlayerBench unpaused real-time completion (50 games / 287 tasks, pause_count = 0) →</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Higher is better</span></div>',
+        f'  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenAI Skydive (ref)</span><span class="lg-item"><i class="lg-dot ext"></i>Human / paused refs</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU unpaused open models ({n_loc} complete)</span><span class="lg-item"><i class="lg-ci"></i>95% Wilson CI (N=287)</span></div>',
+        f'  <svg class="auto-plot" viewBox="0 0 {int(W)} {int(H)}" role="img" aria-labelledby="playerbench-title">',
+        f'    <title id="playerbench-title">PlayerBench unpaused real-time completion across {n_loc} same-GPU open models vs. Skydive and human baselines</title>',
+    ]
+    # Vertical gridlines
+    y_bot = H - 30.0
+    for tick in (0, 10, 20, 30, 40, 50, 60, 70):
+        tx = x_px(tick)
+        lines.append(f'    <line x1="{tx:.1f}" y1="{top - 10:.1f}" x2="{tx:.1f}" y2="{y_bot:.1f}" stroke="{"#0b1023" if tick == 0 else "#e7ecf1"}" stroke-width="{"1.2" if tick == 0 else "1"}"/>')
+        lines.append(f'    <text x="{tx:.1f}" y="{y_bot + 19:.1f}" text-anchor="middle" fill="#475569" font-size="12.5">{tick}%</text>')
+
+    y = top
+    for r in refs:
+        lbl = r["model"]
+        val = float(r["pass_pct"])
+        if "Skydive" in lbl:
+            fill = "#ff4c0b"
+            txt_fill = "#bd3100"
+            short = "OpenAI Skydive (unpaused)"
+        elif "Human" in lbl:
+            fill = "#0f766e"
+            txt_fill = "#0f766e"
+            short = "Human (16 players, unpaused)"
+        else:
+            fill = "#94a3b8"
+            txt_fill = "#475569"
+            short = "Top paused turn-based (ext)"
+        bw = max(2.0, x_px(val) - left)
+        tip = f"{lbl}: {val:.1f}% · {r.get('note', '')}"
+        lines.append(f'    <g class="pt" tabindex="0" data-tip="{html.escape(tip, quote=True)}"><title>{html.escape(tip)}</title>')
+        lines.append(f'      <text x="{left - 12:.1f}" y="{y + bar_h * 0.67:.1f}" text-anchor="end" fill="{txt_fill}" font-size="12.8" font-weight="680">{html.escape(short)}</text>')
+        lines.append(f'      <rect x="{left:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="4" fill="{fill}" opacity="0.9"/>')
+        lines.append(f'      <text x="{left + bw + 8:.1f}" y="{y + bar_h * 0.67:.1f}" fill="{txt_fill}" font-size="12.5" font-weight="700">{val:.1f}%</text>')
+        lines.append('    </g>')
+        y += bar_h + row_gap
+
+    # Divider
+    div_y = y + 8.0
+    lines.append(f'    <line x1="{left:.1f}" y1="{div_y:.1f}" x2="{right:.1f}" y2="{div_y:.1f}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>')
+    lines.append(f'    <text x="{left + 4:.1f}" y="{div_y - 4:.1f}" fill="#475569" font-size="11.2" font-weight="600">Same-GPU RTX PRO 6000 open local runs (unpaused real-time, 287 tasks)</text>')
+    y += divider_h
+
+    for m in local_rows:
+        name = m["model"]
+        short = short_label(name)
+        val = float(m["pass_pct"])
+        ci = m.get("ci95") or list(wilson_95(m["passed"], m["total"]))
+        mw = m.get("median_win_s")
+        mw_txt = f" · {mw:.1f}s med win" if mw is not None else ""
+        tip = f"{name}: {val:.2f}% ({m['passed']}/{m['total']}, 95% CI [{ci[0]:.1f}-{ci[1]:.1f}%]){mw_txt} · {m.get('runtime', '')}"
+        bw = max(2.0, x_px(val) - left)
+        x_lo = x_px(ci[0])
+        x_hi = x_px(ci[1])
+        cy = y + bar_h * 0.5
+        lines.append(f'    <g class="pt" tabindex="0" data-tip="{html.escape(tip, quote=True)}"><title>{html.escape(tip)}</title>')
+        lines.append(f'      <text x="{left - 12:.1f}" y="{y + bar_h * 0.67:.1f}" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">{html.escape(short)}</text>')
+        lines.append(f'      <rect x="{left:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="4" fill="#0735e8"/>')
+        lines.append(f'      <line x1="{x_lo:.1f}" y1="{cy:.1f}" x2="{x_hi:.1f}" y2="{cy:.1f}" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>')
+        lines.append(f'      <line x1="{x_lo:.1f}" y1="{cy - 4:.1f}" x2="{x_lo:.1f}" y2="{cy + 4:.1f}" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>')
+        lines.append(f'      <line x1="{x_hi:.1f}" y1="{cy - 4:.1f}" x2="{x_hi:.1f}" y2="{cy + 4:.1f}" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>')
+        lines.append(f'      <text x="{max(left + bw, x_hi) + 9:.1f}" y="{y + bar_h * 0.67:.1f}" fill="#0735e8" font-size="12.5" font-weight="700">{val:.1f}% ({m["passed"]}/{m["total"]})</text>')
+        lines.append('    </g>')
+        y += bar_h + row_gap
+
+    lines += [
+        '  </svg>',
+        '  <div class="time-title"><span>0%</span>Tasks completed across 50 live unpaused web games (287 tasks, pause_count = 0)<span>70%</span></div>',
+        '</div>',
+    ]
+    return "\n".join(lines)
+
+
 def main() -> int:
     data = json.loads(BENCH_JSON.read_text(encoding="utf-8"))
     ssp = data["screenspot_pro_100"]["results"]
@@ -1202,7 +1299,14 @@ def main() -> int:
         max_labels=14,
     ) if osw_pts else ""
 
+    pb_obj = data.get("playerbench_realtime") or {}
+    pb_svg = build_playerbench_svg(pb_obj)
+
     page = BENCH_HTML.read_text(encoding="utf-8")
+    if pb_svg and "<!-- AUTO:PLAYERBENCH_CHART:START -->" in page:
+        page = replace_block(page, "PLAYERBENCH_CHART", pb_svg)
+        n_pb = len(pb_obj.get("results") or {})
+        page = re.sub(r"Unpaused real-time control \(PlayerBench, 287 tasks, \d+ local models\)", f"Unpaused real-time control (PlayerBench, 287 tasks, {n_pb} local models)", page)
     if osw_pts and "<!-- AUTO:OSWORLD_CHART:START -->" in page:
         page = replace_block(page, "OSWORLD_CHART", osw_svg)
         n_uni = sum(1 for v in osw.values() if v.get("same_gpu_unified_harness"))

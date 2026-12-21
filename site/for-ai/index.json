@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-21T09:10:46Z",
+  "updated_utc": "2026-12-21T14:19:38Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 86,
@@ -15,7 +15,8 @@
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 30,
     "componentbench_v1_300_configs": 23,
-    "osworld_holdout60_configs": 16
+    "osworld_holdout60_configs": 16,
+    "playerbench_realtime_configs": 3
   },
   "files": [
     {
@@ -38,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 240455,
-      "sha256": "c6b0557b07f0b34698e6bab7da855e482e63af3cdb92de7ec875dc2de56062a1",
+      "bytes": 242815,
+      "sha256": "bbc38bedbd7ea55b83bad138f252fa20b385e8b2b56a16a1c6da85a0c2f3142c",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -165,6 +166,14 @@
       "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM desktop tasks across 10 apps, real wall-clock seconds, step latency, 95% Wilson CIs and paired McNemar p-values) across unified same-GPU open CUA agents.",
       "bytes": 254299,
       "sha256": "9c5afd165606485ffe0bfd7d0c3fed8928a52a17d935e1ade6126fc8f9ea1f2e"
+    },
+    {
+      "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json",
+      "media_type": "application/json",
+      "bytes": 15239,
+      "sha256": "b0ed87eb7cb63b8a103bec068cd46571b07bf8c41b0da8e890cebeb7d4d7f6d6",
+      "description": "Same-GPU unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) results with 95% Wilson CIs and per-game breakdowns."
     }
   ],
   "updated": "2026-12-20"
