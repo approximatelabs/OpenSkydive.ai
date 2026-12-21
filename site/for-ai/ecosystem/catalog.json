@@ -2204,6 +2204,99 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client"
+    },
+    {
+      "id": "skyphone",
+      "name": "skyphone",
+      "layer": "harness",
+      "category": "closed-clients",
+      "creator": "qybaihe",
+      "license": "MIT / Apache 2.0",
+      "open_weights": false,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Single-binary Rust CLI streaming Android phone, emulator, or iPhone screens over zero-transcode H.264 WebRTC to ChatGPT Skydive with voice, text, and 10 MCP tools.",
+      "caveat": "Unofficial mobile client for OpenAI Skydive requiring ChatGPT Skydive access rather than an open-weight model.",
+      "links": {
+        "github": "https://github.com/qybaihe/skyphone",
+        "site": "https://skyphone.timoz.me"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "closed-client"
+    },
+    {
+      "id": "mindsurf",
+      "name": "Mindsurf",
+      "layer": "app",
+      "category": "shells",
+      "creator": "luizsdev",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Native Swift 6.2 macOS Skydive alternative with ~100 ms local routing, on-device speech recognition, numbered overlays, pre-click checks, and local or cloud AI backends.",
+      "caveat": "macOS 14+ Apple Silicon shell; brings your own local or cloud vision/planning models.",
+      "links": {
+        "github": "https://github.com/luizsdev/mindsurf"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "nanodive",
+      "name": "Nanodive",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Nanodiveapp",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "summary": "Lightweight 6 MB Rust + Tauri 2 cross-platform desktop voice/text agent working with Ollama, local LLMs, OpenAI, Claude, and Gemini.",
+      "caveat": "BYO model harness; latency and continuous control depend on the connected model backend.",
+      "links": {
+        "github": "https://github.com/Nanodiveapp/nanodive",
+        "site": "https://nanodive.app"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "skytaps",
+      "name": "Skytaps",
+      "layer": "app",
+      "category": "shells",
+      "creator": "himanshujain112",
+      "license": "AGPL-3.0",
+      "open_weights": false,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "summary": "Non-root Kotlin Android voice/text agent designed for hands-free accessibility with Gemini Live, GPT Realtime, local controls, and unofficial ChatGPT Skydive WebRTC integration.",
+      "caveat": "Android mobile client; pairs with Gemini Live, GPT Realtime, local controls, or unofficial ChatGPT Skydive WebRTC.",
+      "links": {
+        "github": "https://github.com/himanshujain112/skytaps"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [
