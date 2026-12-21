@@ -7776,6 +7776,21 @@
       }
     ],
     "results": {
+      "NorthCUA-Mini (35B-A3B bf16)": {
+        "model": "NorthCUA-Mini (35B-A3B bf16)",
+        "repo": "beipo-ai/NorthCUA-Mini",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 30,
+        "total": 287,
+        "pass_pct": 10.45,
+        "ci95": [
+          7.42,
+          14.53
+        ],
+        "median_win_s": 47.5,
+        "median_all_s": 669.4,
+        "games_count": 50
+      },
       "Holo-3.1-4B (Q8_0 GGUF)": {
         "model": "Holo-3.1-4B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-4B-GGUF",
