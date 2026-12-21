@@ -6842,24 +6842,60 @@
       },
       {
         "model_a": "Holo4-27B (bf16)",
-        "model_b": "GUI-Owl-1.5-32B (bf16)",
-        "diff_pts": 6.7,
-        "a_only": 8,
+        "model_b": "NorthCUA-Nano (9B bf16)",
+        "diff_pts": 1.7,
+        "a_only": 5,
         "b_only": 4,
-        "mcnemar_p": 0.387695,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "NorthCUA-Nano (9B bf16)",
+        "model_b": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "diff_pts": 5.0,
+        "a_only": 6,
+        "b_only": 3,
+        "mcnemar_p": 0.507812,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "model_b": "GUI-Owl-1.5-32B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 5,
+        "b_only": 5,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
         "model_a": "GUI-Owl-1.5-32B (bf16)",
-        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
+        "model_b": "Deixis-4B (Q8_0 GGUF)",
         "diff_pts": 6.7,
-        "a_only": 8,
-        "b_only": 4,
-        "mcnemar_p": 0.387695,
+        "a_only": 6,
+        "b_only": 2,
+        "mcnemar_p": 0.289062,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-4B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 2,
+        "b_only": 2,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
         "model_a": "Holo-3.1-4B (Q8_0 GGUF)",
+        "model_b": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 1,
+        "b_only": 1,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
         "model_b": "Holo-3.1-9B (Q8_0 GGUF)",
         "diff_pts": 1.6,
         "a_only": 2,
@@ -6995,6 +7031,72 @@
           "vs_code": "3/6"
         }
       },
+      "NorthCUA-Nano (9B bf16)": {
+        "model": "NorthCUA-Nano (9B bf16)",
+        "repo": "beipo-ai/NorthCUA-Nano",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 18.13,
+        "n_tasks": 60,
+        "passed": 12,
+        "pass_pct": 20.0,
+        "ci95": [
+          11.8,
+          31.8
+        ],
+        "median_wall_s": 72.3,
+        "mean_wall_s": 83.6,
+        "median_win_wall_s": 68.9,
+        "step_p50_ms": 687.3,
+        "parse_errors": 19,
+        "total_steps": 1348,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "1/6",
+          "multi_apps": "2/6",
+          "os": "3/6",
+          "thunderbird": "3/6",
+          "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
+      "GUI-Owl-1.5-8B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 12.72,
+        "n_tasks": 60,
+        "passed": 9,
+        "pass_pct": 15.0,
+        "ci95": [
+          8.1,
+          26.1
+        ],
+        "median_wall_s": 79.9,
+        "mean_wall_s": 89.9,
+        "median_win_wall_s": 74.0,
+        "step_p50_ms": 995.5,
+        "parse_errors": 130,
+        "total_steps": 1450,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "2/6",
+          "thunderbird": "1/6",
+          "vlc": "1/6",
+          "vs_code": "1/6"
+        }
+      },
       "GUI-Owl-1.5-32B (bf16)": {
         "model": "GUI-Owl-1.5-32B (bf16)",
         "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
@@ -7028,6 +7130,39 @@
           "vs_code": "0/6"
         }
       },
+      "Deixis-4B (Q8_0 GGUF)": {
+        "model": "Deixis-4B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.61,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 65.8,
+        "mean_wall_s": 79.5,
+        "median_win_wall_s": 66.3,
+        "step_p50_ms": 533.1,
+        "parse_errors": 9,
+        "total_steps": 1479,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
       "Holo-3.1-4B (Q8_0 GGUF)": {
         "model": "Holo-3.1-4B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-4B-GGUF",
@@ -7057,6 +7192,39 @@
           "multi_apps": "1/6",
           "os": "0/6",
           "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-4B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 8.85,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 79.1,
+        "mean_wall_s": 83.9,
+        "median_win_wall_s": 63.5,
+        "step_p50_ms": 714.3,
+        "parse_errors": 28,
+        "total_steps": 1456,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
         }
