@@ -1,8 +1,8 @@
 {
   "suite": "osworld_holdout60",
   "n_tasks": 60,
-  "n_measured_configs": 13,
-  "n_unified_harness_configs": 11,
+  "n_measured_configs": 16,
+  "n_unified_harness_configs": 14,
   "manifest_sha256": "ad596cc6e35c75b01269ea8452f992a24b3684dec6861d58a60330f058c05ca2",
   "description": "Same-GPU OSWorld Holdout-60 per-task scores, real wall-clock completion times, step latencies, 95% Wilson CIs, and paired McNemar tests.",
   "paired_mcnemar_adjacent": [
@@ -53,19 +53,46 @@
     },
     {
       "model_a": "GUI-Owl-1.5-32B (bf16)",
-      "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
-      "diff_pts": 6.7,
+      "model_b": "Holo-3.1-4B (Q4_K_M GGUF)",
+      "diff_pts": 5.0,
       "a_only": 7,
+      "b_only": 4,
+      "mcnemar_p": 0.548828,
+      "significant_p05": false
+    },
+    {
+      "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+      "model_b": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+      "diff_pts": 1.7,
+      "a_only": 5,
+      "b_only": 4,
+      "mcnemar_p": 1.0,
+      "significant_p05": false
+    },
+    {
+      "model_a": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+      "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+      "diff_pts": 0.0,
+      "a_only": 3,
       "b_only": 3,
-      "mcnemar_p": 0.34375,
+      "mcnemar_p": 1.0,
       "significant_p05": false
     },
     {
       "model_a": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
-      "model_b": "Deixis-4B (Q8_0 GGUF)",
+      "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
       "diff_pts": 0.0,
       "a_only": 1,
       "b_only": 1,
+      "mcnemar_p": 1.0,
+      "significant_p05": false
+    },
+    {
+      "model_a": "Deixis-4B-Games (Q8_0 GGUF)",
+      "model_b": "Deixis-4B (Q8_0 GGUF)",
+      "diff_pts": 0.0,
+      "a_only": 0,
+      "b_only": 0,
       "mcnemar_p": 1.0,
       "significant_p05": false
     },
@@ -7122,6 +7149,1917 @@
           "steps": 25,
           "step_p50_ms": 403.0,
           "parse_errors": 0
+        }
+      ]
+    },
+    "Deixis-4B-Games (Q8_0 GGUF)": {
+      "summary": {
+        "model": "Deixis-4B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.32,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 67.9,
+        "mean_wall_s": 80.0,
+        "median_win_wall_s": 11.1,
+        "step_p50_ms": 522.8,
+        "parse_errors": 0,
+        "total_steps": 1395,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "tasks": [
+        {
+          "domain": "chrome",
+          "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 9.43,
+          "steps": 5,
+          "step_p50_ms": 391.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "2888b4e6-5b47-4b57-8bf5-c73827890774",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 58.05,
+          "steps": 25,
+          "step_p50_ms": 519.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "7f52cab9-535c-4835-ac8c-391ee64dc930",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 68.53,
+          "steps": 24,
+          "step_p50_ms": 546.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "93eabf48-6a27-4cb6-b963-7d5fe1e0d3a9",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 36.09,
+          "steps": 15,
+          "step_p50_ms": 567.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "a728a36e-8bf1-4bb6-9a03-ef039a5233f0",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 7.17,
+          "steps": 4,
+          "step_p50_ms": 389.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "f3b19d1e-2d48-44e9-b4e1-defcae1a0197",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 58.76,
+          "steps": 25,
+          "step_p50_ms": 516.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 85.75,
+          "steps": 25,
+          "step_p50_ms": 520.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "62f7fd55-0687-4a43-b6e1-3eda16fc6252",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 73.74,
+          "steps": 24,
+          "step_p50_ms": 525.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "8ea73f6f-9689-42ad-8c60-195bbf06a7ba",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 83.69,
+          "steps": 25,
+          "step_p50_ms": 521.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 80.03,
+          "steps": 24,
+          "step_p50_ms": 599.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "dbbf4b99-2253-4b10-9274-45f246af2466",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 76.24,
+          "steps": 24,
+          "step_p50_ms": 514.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 87.07,
+          "steps": 25,
+          "step_p50_ms": 722.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 83.48,
+          "steps": 25,
+          "step_p50_ms": 813.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 87.09,
+          "steps": 25,
+          "step_p50_ms": 962.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 91.37,
+          "steps": 25,
+          "step_p50_ms": 652.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 81.91,
+          "steps": 25,
+          "step_p50_ms": 566.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 86.32,
+          "steps": 25,
+          "step_p50_ms": 875.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 75.24,
+          "steps": 24,
+          "step_p50_ms": 536.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "2cd43775-7085-45d8-89fa-9e35c0a915cf",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 71.05,
+          "steps": 25,
+          "step_p50_ms": 564.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 69.61,
+          "steps": 25,
+          "step_p50_ms": 513.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "70bca0cc-c117-427e-b0be-4df7299ebeb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 69.51,
+          "steps": 25,
+          "step_p50_ms": 561.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "a434992a-89df-4577-925c-0c58b747f0f4",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.04,
+          "steps": 25,
+          "step_p50_ms": 308.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "ac1b39ff-ee4d-4483-abce-c117e98942f0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 76.6,
+          "steps": 25,
+          "step_p50_ms": 597.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "bf4e9888-f10f-47af-8dba-76413038b73c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 67.59,
+          "steps": 25,
+          "step_p50_ms": 615.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0810415c-bde4-4443-9047-d5f70165a697",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 68.27,
+          "steps": 25,
+          "step_p50_ms": 609.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0b17a146-2934-46c7-8727-73ff6b6483e8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 68.88,
+          "steps": 25,
+          "step_p50_ms": 662.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 67.46,
+          "steps": 25,
+          "step_p50_ms": 534.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 71.58,
+          "steps": 25,
+          "step_p50_ms": 581.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "adf5e2c3-64c7-4644-b7b6-d2f0167927e7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 65.08,
+          "steps": 25,
+          "step_p50_ms": 529.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 67.08,
+          "steps": 25,
+          "step_p50_ms": 597.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 11.07,
+          "steps": 5,
+          "step_p50_ms": 502.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "7e287123-70ca-47b9-8521-47db09b69b14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 76.22,
+          "steps": 25,
+          "step_p50_ms": 529.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 83.06,
+          "steps": 25,
+          "step_p50_ms": 776.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "da52d699-e8d2-4dc5-9191-a2199e0b6a9b",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.22,
+          "steps": 25,
+          "step_p50_ms": 744.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "ee9a3c83-f437-4879-8918-be5efbb9fac7",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 911.18,
+          "steps": 25,
+          "step_p50_ms": 254.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "f8cfa149-d1c1-4215-8dac-4a0932bad3c2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 148.59,
+          "steps": 25,
+          "step_p50_ms": 527.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "28cc3b7e-b194-4bc9-8353-d04c0f4d56d2",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 64.14,
+          "steps": 25,
+          "step_p50_ms": 365.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.75,
+          "steps": 25,
+          "step_p50_ms": 506.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 68.31,
+          "steps": 25,
+          "step_p50_ms": 493.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.5,
+          "steps": 25,
+          "step_p50_ms": 481.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.7,
+          "steps": 25,
+          "step_p50_ms": 342.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.52,
+          "steps": 25,
+          "step_p50_ms": 403.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "10a730d5-d414-4b40-b479-684bed1ae522",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 71.92,
+          "steps": 24,
+          "step_p50_ms": 492.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "15c3b339-88f7-4a86-ab16-e71c58dcb01e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.0,
+          "steps": 25,
+          "step_p50_ms": 523.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 56.23,
+          "steps": 25,
+          "step_p50_ms": 511.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f49d2cc-f400-4e7d-90cc-9b18e401cc31",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 54.48,
+          "steps": 24,
+          "step_p50_ms": 518.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "7b1e1ff9-bb85-49be-b01d-d6424be18cd0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 57.84,
+          "steps": 25,
+          "step_p50_ms": 510.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "f201fbc3-44e6-46fc-bcaa-432f9815454c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.63,
+          "steps": 25,
+          "step_p50_ms": 530.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 44.59,
+          "steps": 23,
+          "step_p50_ms": 379.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 83.92,
+          "steps": 24,
+          "step_p50_ms": 474.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 7.89,
+          "steps": 4,
+          "step_p50_ms": 432.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 69.33,
+          "steps": 25,
+          "step_p50_ms": 536.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "d06f0d4d-2cd5-4ede-8de9-598629438c6e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 63.72,
+          "steps": 25,
+          "step_p50_ms": 300.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "f3977615-2b45-4ac5-8bba-80c17dbe2a37",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 65.88,
+          "steps": 25,
+          "step_p50_ms": 522.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "4e60007a-f5be-4bfc-9723-c39affa0a6d3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 58.53,
+          "steps": 25,
+          "step_p50_ms": 513.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7aeae0e2-70ee-4705-821d-1bba5d5b2ddd",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 54.78,
+          "steps": 25,
+          "step_p50_ms": 506.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7c4cc09e-7a92-40dd-8338-b2286535c4ed",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.16,
+          "steps": 24,
+          "step_p50_ms": 523.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "982d12a5-beab-424f-8d38-d2a48429e511",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 56.69,
+          "steps": 24,
+          "step_p50_ms": 573.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 54.17,
+          "steps": 24,
+          "step_p50_ms": 512.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "e2b5e914-ffe1-44d2-8e92-58f8c5d92bb2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 56.74,
+          "steps": 25,
+          "step_p50_ms": 508.0,
+          "parse_errors": 0
+        }
+      ]
+    },
+    "Holo-3.1-4B (Q4_K_M GGUF)": {
+      "summary": {
+        "model": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 4.67,
+        "n_tasks": 60,
+        "passed": 6,
+        "pass_pct": 10.0,
+        "ci95": [
+          4.7,
+          20.1
+        ],
+        "median_wall_s": 72.5,
+        "mean_wall_s": 72.6,
+        "median_win_wall_s": 16.8,
+        "step_p50_ms": 604.1,
+        "parse_errors": 0,
+        "total_steps": 1375,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "0/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
+      "tasks": [
+        {
+          "domain": "chrome",
+          "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 57.37,
+          "steps": 24,
+          "step_p50_ms": 501.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "2888b4e6-5b47-4b57-8bf5-c73827890774",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.89,
+          "steps": 25,
+          "step_p50_ms": 693.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "7f52cab9-535c-4835-ac8c-391ee64dc930",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 75.9,
+          "steps": 25,
+          "step_p50_ms": 928.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "93eabf48-6a27-4cb6-b963-7d5fe1e0d3a9",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 18.97,
+          "steps": 8,
+          "step_p50_ms": 562.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "a728a36e-8bf1-4bb6-9a03-ef039a5233f0",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 7.93,
+          "steps": 4,
+          "step_p50_ms": 425.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "chrome",
+          "task_id": "f3b19d1e-2d48-44e9-b4e1-defcae1a0197",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.85,
+          "steps": 25,
+          "step_p50_ms": 552.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.88,
+          "steps": 25,
+          "step_p50_ms": 538.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "62f7fd55-0687-4a43-b6e1-3eda16fc6252",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.72,
+          "steps": 24,
+          "step_p50_ms": 428.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "8ea73f6f-9689-42ad-8c60-195bbf06a7ba",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 81.4,
+          "steps": 24,
+          "step_p50_ms": 536.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 85.71,
+          "steps": 25,
+          "step_p50_ms": 671.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "dbbf4b99-2253-4b10-9274-45f246af2466",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.17,
+          "steps": 25,
+          "step_p50_ms": 901.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 83.58,
+          "steps": 25,
+          "step_p50_ms": 532.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 64.73,
+          "steps": 25,
+          "step_p50_ms": 435.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 77.52,
+          "steps": 25,
+          "step_p50_ms": 476.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 86.59,
+          "steps": 25,
+          "step_p50_ms": 664.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 82.28,
+          "steps": 25,
+          "step_p50_ms": 610.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.13,
+          "steps": 25,
+          "step_p50_ms": 816.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 76.8,
+          "steps": 25,
+          "step_p50_ms": 403.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "2cd43775-7085-45d8-89fa-9e35c0a915cf",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 71.19,
+          "steps": 25,
+          "step_p50_ms": 840.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 73.87,
+          "steps": 25,
+          "step_p50_ms": 746.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "70bca0cc-c117-427e-b0be-4df7299ebeb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 77.41,
+          "steps": 25,
+          "step_p50_ms": 979.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "a434992a-89df-4577-925c-0c58b747f0f4",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 78.34,
+          "steps": 25,
+          "step_p50_ms": 943.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "ac1b39ff-ee4d-4483-abce-c117e98942f0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 77.91,
+          "steps": 25,
+          "step_p50_ms": 632.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "bf4e9888-f10f-47af-8dba-76413038b73c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.48,
+          "steps": 25,
+          "step_p50_ms": 702.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0810415c-bde4-4443-9047-d5f70165a697",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 78.54,
+          "steps": 25,
+          "step_p50_ms": 917.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0b17a146-2934-46c7-8727-73ff6b6483e8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 77.38,
+          "steps": 25,
+          "step_p50_ms": 803.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 70.24,
+          "steps": 25,
+          "step_p50_ms": 506.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 69.52,
+          "steps": 25,
+          "step_p50_ms": 597.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "adf5e2c3-64c7-4644-b7b6-d2f0167927e7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 67.63,
+          "steps": 25,
+          "step_p50_ms": 526.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.5,
+          "steps": 25,
+          "step_p50_ms": 883.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.81,
+          "steps": 25,
+          "step_p50_ms": 513.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "7e287123-70ca-47b9-8521-47db09b69b14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 69.93,
+          "steps": 25,
+          "step_p50_ms": 879.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 85.69,
+          "steps": 25,
+          "step_p50_ms": 506.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "da52d699-e8d2-4dc5-9191-a2199e0b6a9b",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.71,
+          "steps": 25,
+          "step_p50_ms": 490.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "ee9a3c83-f437-4879-8918-be5efbb9fac7",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 325.57,
+          "steps": 4,
+          "step_p50_ms": 459.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "f8cfa149-d1c1-4215-8dac-4a0932bad3c2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 150.26,
+          "steps": 25,
+          "step_p50_ms": 525.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "28cc3b7e-b194-4bc9-8353-d04c0f4d56d2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.79,
+          "steps": 25,
+          "step_p50_ms": 474.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.21,
+          "steps": 23,
+          "step_p50_ms": 844.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.67,
+          "steps": 25,
+          "step_p50_ms": 338.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.74,
+          "steps": 25,
+          "step_p50_ms": 523.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 8.35,
+          "steps": 4,
+          "step_p50_ms": 489.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.74,
+          "steps": 24,
+          "step_p50_ms": 531.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "10a730d5-d414-4b40-b479-684bed1ae522",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 14.61,
+          "steps": 7,
+          "step_p50_ms": 506.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "15c3b339-88f7-4a86-ab16-e71c58dcb01e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 73.95,
+          "steps": 25,
+          "step_p50_ms": 976.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.05,
+          "steps": 25,
+          "step_p50_ms": 744.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f49d2cc-f400-4e7d-90cc-9b18e401cc31",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 54.19,
+          "steps": 24,
+          "step_p50_ms": 509.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "7b1e1ff9-bb85-49be-b01d-d6424be18cd0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.42,
+          "steps": 25,
+          "step_p50_ms": 964.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "f201fbc3-44e6-46fc-bcaa-432f9815454c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.3,
+          "steps": 25,
+          "step_p50_ms": 968.6,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 70.75,
+          "steps": 25,
+          "step_p50_ms": 1008.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.79,
+          "steps": 25,
+          "step_p50_ms": 760.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.15,
+          "steps": 25,
+          "step_p50_ms": 896.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 73.73,
+          "steps": 25,
+          "step_p50_ms": 571.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "d06f0d4d-2cd5-4ede-8de9-598629438c6e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.69,
+          "steps": 24,
+          "step_p50_ms": 494.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "f3977615-2b45-4ac5-8bba-80c17dbe2a37",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.02,
+          "steps": 25,
+          "step_p50_ms": 832.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "4e60007a-f5be-4bfc-9723-c39affa0a6d3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 68.74,
+          "steps": 25,
+          "step_p50_ms": 902.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7aeae0e2-70ee-4705-821d-1bba5d5b2ddd",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 60.22,
+          "steps": 25,
+          "step_p50_ms": 616.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7c4cc09e-7a92-40dd-8338-b2286535c4ed",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 59.8,
+          "steps": 25,
+          "step_p50_ms": 530.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "982d12a5-beab-424f-8d38-d2a48429e511",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 14.1,
+          "steps": 6,
+          "step_p50_ms": 934.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 52.13,
+          "steps": 25,
+          "step_p50_ms": 490.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "e2b5e914-ffe1-44d2-8e92-58f8c5d92bb2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 61.18,
+          "steps": 25,
+          "step_p50_ms": 934.4,
+          "parse_errors": 0
+        }
+      ]
+    },
+    "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+      "summary": {
+        "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 5.77,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 61.3,
+        "mean_wall_s": 75.8,
+        "median_win_wall_s": 54.1,
+        "step_p50_ms": 436.1,
+        "parse_errors": 247,
+        "total_steps": 1480,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "2/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "tasks": [
+        {
+          "domain": "chrome",
+          "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 19.43,
+          "steps": 25,
+          "step_p50_ms": 353.4,
+          "parse_errors": 21
+        },
+        {
+          "domain": "chrome",
+          "task_id": "2888b4e6-5b47-4b57-8bf5-c73827890774",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 43.75,
+          "steps": 25,
+          "step_p50_ms": 829.6,
+          "parse_errors": 18
+        },
+        {
+          "domain": "chrome",
+          "task_id": "7f52cab9-535c-4835-ac8c-391ee64dc930",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 60.12,
+          "steps": 25,
+          "step_p50_ms": 460.5,
+          "parse_errors": 4
+        },
+        {
+          "domain": "chrome",
+          "task_id": "93eabf48-6a27-4cb6-b963-7d5fe1e0d3a9",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 54.14,
+          "steps": 25,
+          "step_p50_ms": 428.2,
+          "parse_errors": 3
+        },
+        {
+          "domain": "chrome",
+          "task_id": "a728a36e-8bf1-4bb6-9a03-ef039a5233f0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 33.29,
+          "steps": 25,
+          "step_p50_ms": 507.4,
+          "parse_errors": 18
+        },
+        {
+          "domain": "chrome",
+          "task_id": "f3b19d1e-2d48-44e9-b4e1-defcae1a0197",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.67,
+          "steps": 25,
+          "step_p50_ms": 461.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.56,
+          "steps": 25,
+          "step_p50_ms": 373.6,
+          "parse_errors": 3
+        },
+        {
+          "domain": "gimp",
+          "task_id": "62f7fd55-0687-4a43-b6e1-3eda16fc6252",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 74.82,
+          "steps": 25,
+          "step_p50_ms": 389.6,
+          "parse_errors": 2
+        },
+        {
+          "domain": "gimp",
+          "task_id": "8ea73f6f-9689-42ad-8c60-195bbf06a7ba",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 75.18,
+          "steps": 25,
+          "step_p50_ms": 340.7,
+          "parse_errors": 1
+        },
+        {
+          "domain": "gimp",
+          "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 80.39,
+          "steps": 25,
+          "step_p50_ms": 445.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "gimp",
+          "task_id": "dbbf4b99-2253-4b10-9274-45f246af2466",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.96,
+          "steps": 25,
+          "step_p50_ms": 427.6,
+          "parse_errors": 2
+        },
+        {
+          "domain": "gimp",
+          "task_id": "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 87.31,
+          "steps": 25,
+          "step_p50_ms": 478.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 50.5,
+          "steps": 25,
+          "step_p50_ms": 433.5,
+          "parse_errors": 10
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 70.4,
+          "steps": 25,
+          "step_p50_ms": 422.3,
+          "parse_errors": 2
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.65,
+          "steps": 25,
+          "step_p50_ms": 446.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 33.93,
+          "steps": 17,
+          "step_p50_ms": 611.7,
+          "parse_errors": 7
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 52.82,
+          "steps": 25,
+          "step_p50_ms": 773.9,
+          "parse_errors": 12
+        },
+        {
+          "domain": "libreoffice_calc",
+          "task_id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 101.2,
+          "steps": 25,
+          "step_p50_ms": 460.9,
+          "parse_errors": 1
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "2cd43775-7085-45d8-89fa-9e35c0a915cf",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 95.05,
+          "steps": 25,
+          "step_p50_ms": 417.4,
+          "parse_errors": 2
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 73.67,
+          "steps": 25,
+          "step_p50_ms": 465.3,
+          "parse_errors": 2
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "70bca0cc-c117-427e-b0be-4df7299ebeb6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 58.61,
+          "steps": 25,
+          "step_p50_ms": 349.3,
+          "parse_errors": 1
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "a434992a-89df-4577-925c-0c58b747f0f4",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 58.59,
+          "steps": 25,
+          "step_p50_ms": 450.2,
+          "parse_errors": 4
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "ac1b39ff-ee4d-4483-abce-c117e98942f0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 64.29,
+          "steps": 25,
+          "step_p50_ms": 590.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_impress",
+          "task_id": "bf4e9888-f10f-47af-8dba-76413038b73c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 67.35,
+          "steps": 25,
+          "step_p50_ms": 381.3,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0810415c-bde4-4443-9047-d5f70165a697",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 62.46,
+          "steps": 25,
+          "step_p50_ms": 319.4,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0b17a146-2934-46c7-8727-73ff6b6483e8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 63.75,
+          "steps": 25,
+          "step_p50_ms": 460.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 65.77,
+          "steps": 25,
+          "step_p50_ms": 434.3,
+          "parse_errors": 2
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.93,
+          "steps": 25,
+          "step_p50_ms": 439.9,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "adf5e2c3-64c7-4644-b7b6-d2f0167927e7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.06,
+          "steps": 25,
+          "step_p50_ms": 676.1,
+          "parse_errors": 0
+        },
+        {
+          "domain": "libreoffice_writer",
+          "task_id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 45.79,
+          "steps": 25,
+          "step_p50_ms": 642.4,
+          "parse_errors": 13
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 74.79,
+          "steps": 25,
+          "step_p50_ms": 466.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "7e287123-70ca-47b9-8521-47db09b69b14",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 54.75,
+          "steps": 25,
+          "step_p50_ms": 474.0,
+          "parse_errors": 11
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 109.75,
+          "steps": 25,
+          "step_p50_ms": 582.4,
+          "parse_errors": 4
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "da52d699-e8d2-4dc5-9191-a2199e0b6a9b",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 44.61,
+          "steps": 25,
+          "step_p50_ms": 649.8,
+          "parse_errors": 15
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "ee9a3c83-f437-4879-8918-be5efbb9fac7",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 876.05,
+          "steps": 25,
+          "step_p50_ms": 479.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "multi_apps",
+          "task_id": "f8cfa149-d1c1-4215-8dac-4a0932bad3c2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 138.4,
+          "steps": 25,
+          "step_p50_ms": 367.2,
+          "parse_errors": 1
+        },
+        {
+          "domain": "os",
+          "task_id": "28cc3b7e-b194-4bc9-8353-d04c0f4d56d2",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 60.04,
+          "steps": 25,
+          "step_p50_ms": 188.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 20.89,
+          "steps": 25,
+          "step_p50_ms": 364.1,
+          "parse_errors": 20
+        },
+        {
+          "domain": "os",
+          "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 84.35,
+          "steps": 25,
+          "step_p50_ms": 545.8,
+          "parse_errors": 0
+        },
+        {
+          "domain": "os",
+          "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 53.06,
+          "steps": 25,
+          "step_p50_ms": 340.5,
+          "parse_errors": 11
+        },
+        {
+          "domain": "os",
+          "task_id": "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.72,
+          "steps": 25,
+          "step_p50_ms": 367.3,
+          "parse_errors": 1
+        },
+        {
+          "domain": "os",
+          "task_id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 34.66,
+          "steps": 25,
+          "step_p50_ms": 369.5,
+          "parse_errors": 14
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "10a730d5-d414-4b40-b479-684bed1ae522",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.04,
+          "steps": 25,
+          "step_p50_ms": 349.5,
+          "parse_errors": 1
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "15c3b339-88f7-4a86-ab16-e71c58dcb01e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 66.21,
+          "steps": 25,
+          "step_p50_ms": 865.2,
+          "parse_errors": 0
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+          "passed": true,
+          "score": 1.0,
+          "wall_time_s": 14.53,
+          "steps": 13,
+          "step_p50_ms": 397.2,
+          "parse_errors": 7
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "3f49d2cc-f400-4e7d-90cc-9b18e401cc31",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 48.99,
+          "steps": 25,
+          "step_p50_ms": 235.5,
+          "parse_errors": 1
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "7b1e1ff9-bb85-49be-b01d-d6424be18cd0",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 51.36,
+          "steps": 25,
+          "step_p50_ms": 366.7,
+          "parse_errors": 1
+        },
+        {
+          "domain": "thunderbird",
+          "task_id": "f201fbc3-44e6-46fc-bcaa-432f9815454c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.26,
+          "steps": 25,
+          "step_p50_ms": 425.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.96,
+          "steps": 25,
+          "step_p50_ms": 423.7,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.14,
+          "steps": 25,
+          "step_p50_ms": 423.6,
+          "parse_errors": 5
+        },
+        {
+          "domain": "vlc",
+          "task_id": "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 81.45,
+          "steps": 25,
+          "step_p50_ms": 453.5,
+          "parse_errors": 2
+        },
+        {
+          "domain": "vlc",
+          "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 71.71,
+          "steps": 25,
+          "step_p50_ms": 531.6,
+          "parse_errors": 1
+        },
+        {
+          "domain": "vlc",
+          "task_id": "d06f0d4d-2cd5-4ede-8de9-598629438c6e",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 59.47,
+          "steps": 25,
+          "step_p50_ms": 265.0,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vlc",
+          "task_id": "f3977615-2b45-4ac5-8bba-80c17dbe2a37",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 55.86,
+          "steps": 25,
+          "step_p50_ms": 438.9,
+          "parse_errors": 3
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "4e60007a-f5be-4bfc-9723-c39affa0a6d3",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 63.86,
+          "steps": 25,
+          "step_p50_ms": 745.9,
+          "parse_errors": 2
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7aeae0e2-70ee-4705-821d-1bba5d5b2ddd",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 50.92,
+          "steps": 25,
+          "step_p50_ms": 361.3,
+          "parse_errors": 1
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "7c4cc09e-7a92-40dd-8338-b2286535c4ed",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 50.05,
+          "steps": 25,
+          "step_p50_ms": 416.5,
+          "parse_errors": 0
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "982d12a5-beab-424f-8d38-d2a48429e511",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 80.19,
+          "steps": 25,
+          "step_p50_ms": 519.5,
+          "parse_errors": 3
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 72.66,
+          "steps": 25,
+          "step_p50_ms": 437.9,
+          "parse_errors": 1
+        },
+        {
+          "domain": "vs_code",
+          "task_id": "e2b5e914-ffe1-44d2-8e92-58f8c5d92bb2",
+          "passed": false,
+          "score": 0.0,
+          "wall_time_s": 30.03,
+          "steps": 25,
+          "step_p50_ms": 369.4,
+          "parse_errors": 14
         }
       ]
     }

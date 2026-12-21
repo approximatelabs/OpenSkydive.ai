@@ -7154,19 +7154,46 @@
       },
       {
         "model_a": "GUI-Owl-1.5-32B (bf16)",
-        "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
-        "diff_pts": 6.7,
+        "model_b": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "diff_pts": 5.0,
         "a_only": 7,
+        "b_only": 4,
+        "mcnemar_p": 0.548828,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "model_b": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "diff_pts": 1.7,
+        "a_only": 5,
+        "b_only": 4,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 3,
         "b_only": 3,
-        "mcnemar_p": 0.34375,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
-        "model_b": "Deixis-4B (Q8_0 GGUF)",
+        "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
         "diff_pts": 0.0,
         "a_only": 1,
         "b_only": 1,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-4B-Games (Q8_0 GGUF)",
+        "model_b": "Deixis-4B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 0,
+        "b_only": 0,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -7457,6 +7484,72 @@
           "vs_code": "0/6"
         }
       },
+      "Holo-3.1-4B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 4.67,
+        "n_tasks": 60,
+        "passed": 6,
+        "pass_pct": 10.0,
+        "ci95": [
+          4.7,
+          20.1
+        ],
+        "median_wall_s": 72.5,
+        "mean_wall_s": 72.6,
+        "median_win_wall_s": 16.8,
+        "step_p50_ms": 604.1,
+        "parse_errors": 0,
+        "total_steps": 1375,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "0/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
+      "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 5.77,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 61.3,
+        "mean_wall_s": 75.8,
+        "median_win_wall_s": 54.1,
+        "step_p50_ms": 436.1,
+        "parse_errors": 247,
+        "total_steps": 1480,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "2/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
       "Open-Skydive-Reflex-4B-v5.0 (bf16)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
@@ -7488,6 +7581,39 @@
           "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "1/6"
+        }
+      },
+      "Deixis-4B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-4B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.32,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 67.9,
+        "mean_wall_s": 80.0,
+        "median_win_wall_s": 11.1,
+        "step_p50_ms": 522.8,
+        "parse_errors": 0,
+        "total_steps": 1395,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
         }
       },
       "Deixis-4B (Q8_0 GGUF)": {
