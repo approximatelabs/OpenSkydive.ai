@@ -13,14 +13,6 @@
   ],
   "queued": [
     {
-      "model": "Echo Vision 1 (Q8_0 & Q4_K_M GGUF)",
-      "repo": "deegoo/echo-vision-1",
-      "runtime": "llama.cpp CUDA GGUF",
-      "suites": "Full ScreenSpot-Pro (N=1,581, single + zoom) & DeixisBench EN150",
-      "status": "Queued / running",
-      "notes": "MiniCPM-o-4.5 LoRA merged to GGUF for Windows Echo shell; point-coordinate grounder (Layer 2)."
-    },
-    {
       "model": "OpenSkydive-9B-preview (v0.3 upcoming)",
       "repo": "approximatelabs/OpenSkydive-9B-preview",
       "runtime": "SASH native fp8 KV",
@@ -46,6 +38,13 @@
     }
   ],
   "recently_completed": [
+    {
+      "date": "2026-12-21",
+      "model": "Echo Vision 1 (Q8_0 & Q4_K_M GGUF)",
+      "repo": "deegoo/echo-vision-1",
+      "suites": "Full ScreenSpot-Pro (N=1,581, single + native zoom) & DeixisBench EN150",
+      "headline": "Q4_K_M (6.77 GB): 44.91% (710/1,581) native zoom @ 484 ms (+22.8 pts over 22.14% 1280px single @ 316 ms, 0 parse errors); Q8_0 (9.91 GB): 43.20% (683/1,581) zoom @ 523 ms (23.09% single @ 336 ms); DeixisBench: 42-44% click, 0-4% absent refusal, 0% drag."
+    },
     {
       "date": "2026-12-20",
       "model": "Open-Skydive-Reflex-4B-v5.0 (bf16 + 2-stage zoom)",

@@ -83,12 +83,6 @@
         </tr></thead>
         <tbody role="rowgroup">
           <tr role="row">
-            <th scope="row" role="rowheader"><a href="https://huggingface.co/deegoo/echo-vision-1">Echo Vision 1 (Q8_0 &amp; Q4_K_M)</a> <span>llama.cpp GGUF</span></th>
-            <td role="cell" data-label="Target suites">Full ScreenSpot-Pro (N=1,581, single + zoom) &amp; DeixisBench EN150</td>
-            <td role="cell" data-label="Status">Queued / running</td>
-            <td role="cell" data-label="Notes">MiniCPM-o-4.5 LoRA merged to GGUF for Windows Echo shell; point-coordinate grounder (Layer 2).</td>
-          </tr>
-          <tr role="row">
             <th scope="row" role="rowheader"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">OpenSkydive-9B-preview (v0.3)</a> <span>SASH fp8 KV</span></th>
             <td role="cell" data-label="Target suites">All 5 suites</td>
             <td role="cell" data-label="Status">Waiting on checkpoint</td>
@@ -120,6 +114,12 @@
           <th scope="col" role="columnheader">Headline finding</th>
         </tr></thead>
         <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><a href="https://huggingface.co/deegoo/echo-vision-1">Echo Vision 1 (Q8_0 &amp; Q4_K_M GGUF)</a></th>
+            <td role="cell" data-label="Date">Dec 21, 2026</td>
+            <td role="cell" data-label="Suites">Full ScreenSpot-Pro (N=1,581, single + native zoom) &amp; DeixisBench EN150</td>
+            <td role="cell" data-label="Headline">Q4_K_M (6.77 GB): 44.91% (710/1,581) native zoom @ 484 ms (+22.8 pts over 22.14% 1280px single @ 316 ms, 0 parse errors); Q8_0 (9.91 GB): 43.20% (683/1,581) zoom @ 523 ms (23.09% single @ 336 ms); DeixisBench: 42–44% click, 0–4% absent refusal, 0% drag.</td>
+          </tr>
           <tr role="row">
             <th scope="row" role="rowheader"><a href="https://huggingface.co/zachreichert2000/Open-Skydive-Reflex-4B-v5.0">Open-Skydive-Reflex-4B-v5.0</a></th>
             <td role="cell" data-label="Date">Dec 20, 2026</td>

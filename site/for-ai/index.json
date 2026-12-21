@@ -2,18 +2,18 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-21T01:27:47Z",
+  "updated_utc": "2026-12-21T02:06:46Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 80,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
-    "deixisbench_en150_configs": 37,
+    "deixisbench_en150_configs": 39,
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 26,
+    "screenspot_pro_full1581_configs": 30,
     "componentbench_v1_300_configs": 23,
     "osworld_holdout60_configs": 12
   },
@@ -38,8 +38,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 228569,
-      "sha256": "0d795ca9525df80f648d94cf1b12c96cff5569972b621c94ca485e5515c016ed",
+      "bytes": 235711,
+      "sha256": "82a5c5f0d7b0bc07d4000a28c41d268ec21beae07135dedce9390da83b606145",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -78,8 +78,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 18322,
-      "sha256": "a4efe836b01b916501bbbf0e3aa70a2dc422e3f9b9ce6a077c58acf40b1af7e3",
+      "bytes": 19336,
+      "sha256": "3dd77b020f5aa748772c4192db577f2927a12ef99a99a271572132d56d056efc",
       "description": "DeixisBench EN150 same-GPU results across 33 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
     },
     {
@@ -149,8 +149,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
       "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 26 Pareto-frontier open configs.",
-      "bytes": 488768,
-      "sha256": "b775457222c7b7af50407e46fc97804b1cd09481a55b714d2c00eb7b315951ce"
+      "bytes": 563960,
+      "sha256": "0f53dae4f1bbe2f0fae71a99f0dd8848694912ea893570ccd8514b7c0f2f0657"
     },
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",

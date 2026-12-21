@@ -2819,6 +2819,38 @@
         "absent_refused": "36/50",
         "click_p50_ms": 179.8,
         "all_p50_ms": 179.8
+      },
+      "Echo Vision 1 (Q8_0 GGUF)": {
+        "model": "Echo Vision 1 (Q8_0 GGUF)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (Echo native)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 9.91,
+        "click_acc_pct": 42.0,
+        "click_hits": "21/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 4.0,
+        "absent_refused": "2/50",
+        "click_p50_ms": 335.0,
+        "all_p50_ms": 337.0
+      },
+      "Echo Vision 1 (Q4_K_M GGUF)": {
+        "model": "Echo Vision 1 (Q4_K_M GGUF)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (Echo native)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 6.77,
+        "click_acc_pct": 44.0,
+        "click_hits": "22/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 308.8,
+        "all_p50_ms": 313.2
       }
     }
   },
@@ -4608,12 +4640,30 @@
       },
       {
         "model_a": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "model_b": "Echo Vision 1 (Q4_K_M GGUF, zoom)",
+        "diff_pts": 0.95,
+        "a_only": 237,
+        "b_only": 222,
+        "mcnemar_p": 0.513501,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Echo Vision 1 (Q4_K_M GGUF, zoom)",
+        "model_b": "Echo Vision 1 (Q8_0 GGUF, zoom)",
+        "diff_pts": 1.71,
+        "a_only": 153,
+        "b_only": 126,
+        "mcnemar_p": 0.119413,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Echo Vision 1 (Q8_0 GGUF, zoom)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
-        "diff_pts": 4.37,
-        "a_only": 203,
-        "b_only": 134,
-        "mcnemar_p": 0.000202,
-        "significant_p05": true
+        "diff_pts": 1.71,
+        "a_only": 248,
+        "b_only": 221,
+        "mcnemar_p": 0.229882,
+        "significant_p05": false
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
@@ -4680,12 +4730,30 @@
       },
       {
         "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
-        "model_b": "Swooplet-Omni-2B (Q8_0, 1-look)",
-        "diff_pts": 8.22,
-        "a_only": 239,
-        "b_only": 109,
+        "model_b": "Echo Vision 1 (Q8_0 GGUF)",
+        "diff_pts": 7.71,
+        "a_only": 244,
+        "b_only": 122,
         "mcnemar_p": 0.0,
         "significant_p05": true
+      },
+      {
+        "model_a": "Echo Vision 1 (Q8_0 GGUF)",
+        "model_b": "Swooplet-Omni-2B (Q8_0, 1-look)",
+        "diff_pts": 0.51,
+        "a_only": 146,
+        "b_only": 138,
+        "mcnemar_p": 0.677943,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Swooplet-Omni-2B (Q8_0, 1-look)",
+        "model_b": "Echo Vision 1 (Q4_K_M GGUF)",
+        "diff_pts": 0.44,
+        "a_only": 142,
+        "b_only": 135,
+        "mcnemar_p": 0.71854,
+        "significant_p05": false
       }
     ],
     "results": {
@@ -5573,6 +5641,110 @@
           }
         }
       },
+      "Echo Vision 1 (Q4_K_M GGUF, zoom)": {
+        "model": "Echo Vision 1 (Q4_K_M GGUF, zoom)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (Echo native crop zoom)",
+        "vram_gb": 6.77,
+        "n_total": 1581,
+        "hits": 710,
+        "overall_pct": 44.91,
+        "ci95": [
+          42.47,
+          47.37
+        ],
+        "text_hits": "590/977",
+        "text_pct": 60.39,
+        "icon_hits": "120/604",
+        "icon_pct": 19.87,
+        "p50_ms": 484.1,
+        "p95_ms": 537.3,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 121,
+            "total": 299,
+            "pct": 40.5
+          },
+          "CAD": {
+            "hits": 110,
+            "total": 261,
+            "pct": 42.1
+          },
+          "Creative": {
+            "hits": 134,
+            "total": 341,
+            "pct": 39.3
+          },
+          "Scientific": {
+            "hits": 134,
+            "total": 254,
+            "pct": 52.8
+          },
+          "Office": {
+            "hits": 141,
+            "total": 230,
+            "pct": 61.3
+          },
+          "OS": {
+            "hits": 70,
+            "total": 196,
+            "pct": 35.7
+          }
+        }
+      },
+      "Echo Vision 1 (Q8_0 GGUF, zoom)": {
+        "model": "Echo Vision 1 (Q8_0 GGUF, zoom)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (Echo native crop zoom)",
+        "vram_gb": 9.91,
+        "n_total": 1581,
+        "hits": 683,
+        "overall_pct": 43.2,
+        "ci95": [
+          40.78,
+          45.66
+        ],
+        "text_hits": "544/977",
+        "text_pct": 55.68,
+        "icon_hits": "139/604",
+        "icon_pct": 23.01,
+        "p50_ms": 523.3,
+        "p95_ms": 571.7,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 125,
+            "total": 299,
+            "pct": 41.8
+          },
+          "CAD": {
+            "hits": 99,
+            "total": 261,
+            "pct": 37.9
+          },
+          "Creative": {
+            "hits": 132,
+            "total": 341,
+            "pct": 38.7
+          },
+          "Scientific": {
+            "hits": 123,
+            "total": 254,
+            "pct": 48.4
+          },
+          "Office": {
+            "hits": 143,
+            "total": 230,
+            "pct": 62.2
+          },
+          "OS": {
+            "hits": 61,
+            "total": 196,
+            "pct": 31.1
+          }
+        }
+      },
       "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Stage 1 crisp)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
@@ -5989,6 +6161,58 @@
           }
         }
       },
+      "Echo Vision 1 (Q8_0 GGUF)": {
+        "model": "Echo Vision 1 (Q8_0 GGUF)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (native 1280px)",
+        "vram_gb": 9.91,
+        "n_total": 1581,
+        "hits": 365,
+        "overall_pct": 23.09,
+        "ci95": [
+          21.08,
+          25.23
+        ],
+        "text_hits": "329/977",
+        "text_pct": 33.67,
+        "icon_hits": "36/604",
+        "icon_pct": 5.96,
+        "p50_ms": 335.9,
+        "p95_ms": 354.7,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 69,
+            "total": 299,
+            "pct": 23.1
+          },
+          "CAD": {
+            "hits": 32,
+            "total": 261,
+            "pct": 12.3
+          },
+          "Creative": {
+            "hits": 67,
+            "total": 341,
+            "pct": 19.6
+          },
+          "Scientific": {
+            "hits": 92,
+            "total": 254,
+            "pct": 36.2
+          },
+          "Office": {
+            "hits": 82,
+            "total": 230,
+            "pct": 35.7
+          },
+          "OS": {
+            "hits": 23,
+            "total": 196,
+            "pct": 11.7
+          }
+        }
+      },
       "Swooplet-Omni-2B (Q8_0, 1-look)": {
         "model": "Swooplet-Omni-2B (Q8_0, 1-look)",
         "repo": "kareemgameel/Swooplet-Omni-2B",
@@ -6038,6 +6262,58 @@
             "hits": 38,
             "total": 196,
             "pct": 19.4
+          }
+        }
+      },
+      "Echo Vision 1 (Q4_K_M GGUF)": {
+        "model": "Echo Vision 1 (Q4_K_M GGUF)",
+        "repo": "deegoo/echo-vision-1",
+        "runtime": "llama.cpp CUDA GGUF (native 1280px)",
+        "vram_gb": 6.77,
+        "n_total": 1581,
+        "hits": 350,
+        "overall_pct": 22.14,
+        "ci95": [
+          20.16,
+          24.25
+        ],
+        "text_hits": "315/977",
+        "text_pct": 32.24,
+        "icon_hits": "35/604",
+        "icon_pct": 5.79,
+        "p50_ms": 315.5,
+        "p95_ms": 346.6,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 62,
+            "total": 299,
+            "pct": 20.7
+          },
+          "CAD": {
+            "hits": 33,
+            "total": 261,
+            "pct": 12.6
+          },
+          "Creative": {
+            "hits": 68,
+            "total": 341,
+            "pct": 19.9
+          },
+          "Scientific": {
+            "hits": 81,
+            "total": 254,
+            "pct": 31.9
+          },
+          "Office": {
+            "hits": 79,
+            "total": 230,
+            "pct": 34.3
+          },
+          "OS": {
+            "hits": 27,
+            "total": 196,
+            "pct": 13.8
           }
         }
       }

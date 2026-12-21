@@ -590,5 +590,37 @@
     "absent_refused": "36/50",
     "click_p50_ms": 179.8,
     "all_p50_ms": 179.8
+  },
+  "Echo Vision 1 (Q8_0 GGUF)": {
+    "model": "Echo Vision 1 (Q8_0 GGUF)",
+    "repo": "deegoo/echo-vision-1",
+    "runtime": "llama.cpp CUDA GGUF (Echo native)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 9.91,
+    "click_acc_pct": 42.0,
+    "click_hits": "21/50",
+    "false_refusal_pct": 0.0,
+    "drag_acc_pct": 0.0,
+    "drag_hits": "0/50",
+    "absent_refusal_pct": 4.0,
+    "absent_refused": "2/50",
+    "click_p50_ms": 335.0,
+    "all_p50_ms": 337.0
+  },
+  "Echo Vision 1 (Q4_K_M GGUF)": {
+    "model": "Echo Vision 1 (Q4_K_M GGUF)",
+    "repo": "deegoo/echo-vision-1",
+    "runtime": "llama.cpp CUDA GGUF (Echo native)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 6.77,
+    "click_acc_pct": 44.0,
+    "click_hits": "22/50",
+    "false_refusal_pct": 0.0,
+    "drag_acc_pct": 0.0,
+    "drag_hits": "0/50",
+    "absent_refusal_pct": 0.0,
+    "absent_refused": "0/50",
+    "click_p50_ms": 308.8,
+    "all_p50_ms": 313.2
   }
 }
