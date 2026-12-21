@@ -7154,11 +7154,20 @@
       },
       {
         "model_a": "GUI-Owl-1.5-32B (bf16)",
-        "model_b": "Deixis-4B (Q8_0 GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
         "diff_pts": 6.7,
-        "a_only": 6,
-        "b_only": 2,
-        "mcnemar_p": 0.289062,
+        "a_only": 7,
+        "b_only": 3,
+        "mcnemar_p": 0.34375,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "model_b": "Deixis-4B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 1,
+        "b_only": 1,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -7446,6 +7455,39 @@
           "thunderbird": "3/6",
           "vlc": "1/6",
           "vs_code": "0/6"
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (bf16)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 8.9,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 68.1,
+        "mean_wall_s": 83.4,
+        "median_win_wall_s": 64.6,
+        "step_p50_ms": 466.1,
+        "parse_errors": 59,
+        "total_steps": 1463,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "1/6"
         }
       },
       "Deixis-4B (Q8_0 GGUF)": {
