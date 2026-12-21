@@ -2297,6 +2297,100 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "skyduplex",
+      "name": "SkyDuplex (OpenSkydive-Qwen3.5-4B)",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "lose4578 / Traly",
+      "license": "MIT (engine) / Apache 2.0 (weights)",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-21",
+      "summary": "Standalone 4B full-duplex visual streaming and real-time computer-use model trained into Qwen/Qwen3.5-4B (safetensors + Q4_K_M GGUF + mmproj-F16). Uses eight streaming control tokens in unused Qwen3.5 slots, sparse 3D M-RoPE visual updates, Dual-Key Visual Change Gate, 5-section KV compaction, and +16.7 ms fresh-frame guard.",
+      "caveat": "Newly published Dec 21 checkpoint; queued for independent same-GPU evaluation on our RTX PRO 6000 suites. Independent of Approximate Labs OpenSkydive.",
+      "links": {
+        "huggingface": "https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B",
+        "gguf": "https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B-GGUF",
+        "github": "https://github.com/lose4578/skyduplex"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "full-duplex-motor"
+    },
+    {
+      "id": "skywiggle",
+      "name": "SkyWiggle (Skydive-Style Looped Transformer)",
+      "layer": "model",
+      "category": "research-models",
+      "creator": "Twu31",
+      "license": "Apache 2.0",
+      "open_weights": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "date": "2026-12-21",
+      "summary": "Experimental GPU-free looped-transformer GUI decision model distilled from INT4 Qwen4-35B-A3B, reporting 5.78 ms median in-memory CPU proposal latency on changing images on Apple M5.",
+      "caveat": "Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.",
+      "links": {
+        "huggingface": "https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "looped-transformer"
+    },
+    {
+      "id": "dsdivex",
+      "name": "DSDiveX",
+      "layer": "app",
+      "category": "shells",
+      "creator": "FangKuaiAAA",
+      "license": "GPL-3.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "macOS GUI desktop agent using continuous fast non-thinking LLM screenshot turns instead of streaming video.",
+      "caveat": "Turn-based screenshot polling shell for macOS rather than a native video motor.",
+      "links": {
+        "github": "https://github.com/FangKuaiAAA/DSDiveX"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "dsh-skydive-win",
+      "name": "SkyDive Panel (dsh-skydive-win)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "lzx6133-cloud-all",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-20",
+      "summary": "Windows 10/11 WPF floating panel plugin for DeepSeek Harness featuring voice approval, mouse-move takeover, read-only blue-circle UIA guide mode, and per-app notes.",
+      "caveat": "Windows plugin requiring DeepSeek Harness >= 0.3.0-rc.4.",
+      "links": {
+        "github": "https://github.com/lzx6133-cloud-all/dsh-skydive-win"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [

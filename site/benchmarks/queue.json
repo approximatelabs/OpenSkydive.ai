@@ -13,6 +13,14 @@
   ],
   "queued": [
     {
+      "model": "SkyDuplex (OpenSkydive-Qwen3.5-4B, bf16 & GGUF)",
+      "repo": "Traly/OpenSkydive-Qwen3.5-4B",
+      "runtime": "PyTorch bf16 & llama.cpp GGUF",
+      "suites": "Full ScreenSpot-Pro (N=1,581), ComponentBench v1_300 & DeixisBench EN150",
+      "status": "Queued next",
+      "notes": "Newly published Dec 21 full-duplex Qwen3.5-4B checkpoint (lose4578/skyduplex); queued right after current PlayerBench waves."
+    },
+    {
       "model": "OpenSkydive-9B-preview (v0.3 upcoming)",
       "repo": "approximatelabs/OpenSkydive-9B-preview",
       "runtime": "SASH native fp8 KV",

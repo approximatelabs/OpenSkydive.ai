@@ -450,6 +450,17 @@
             <p class="caveat">Reflex and click-aim specialist meant to pair with an external planner; our independent DeixisBench test noted 30% false refusal on valid clicks and 0% drag under the v5.0 refusal prompt. Independent of Approximate Labs OpenSkydive.</p>
           </article>
 
+          <article class="project" id="skyduplex" data-cat="live-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>SkyDuplex (OpenSkydive-Qwen3.5-4B)</h3>
+              <span class="project-type">Full-duplex streaming 4B model + engine</span>
+            </div>
+            <div class="attribution">lose4578 / Traly <span>MIT engine · Apache 2.0 weights</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
+            <p>Standalone 4B full-duplex visual streaming and computer-use checkpoint trained into <code>Qwen/Qwen3.5-4B</code> (723 safetensors plus <code>Q4_K_M</code> GGUF and <code>mmproj-F16</code> for llama.cpp/Ollama). Binds eight streaming control tokens (<code>&lt;|say|&gt;</code>, <code>&lt;|act|&gt;</code>, <code>&lt;note&gt;</code>, <code>&lt;|wait|&gt;</code>, <code>&lt;|sleep|&gt;</code>) to unused Qwen3.5 slots without vocabulary expansion, pairing normalized 0–1000 coordinates with a sparse 3D M-RoPE visual change gate, 5-section KV compaction, and a +16.7&nbsp;ms fresh-frame guard.</p>
+            <div class="sources"><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B-GGUF">GGUF builds <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/lose4578/skyduplex">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Newly published Dec 21 checkpoint; queued for independent same-GPU evaluation on our RTX PRO 6000 suites. Independent of Approximate Labs OpenSkydive.</p>
+          </article>
+
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
 
           <article class="project" id="omni-lora" data-cat="research-models" data-weights="true" data-os="windows macos linux">
@@ -504,6 +515,17 @@
             <p>An open-source full-duplex voice interaction and voice-control research stack (80&nbsp;ms frame streaming, open weights, harness and training data). Ships <code>AmphionLive-VoiceControl-9B</code> in safetensors, FP8, MLX-4bit and GGUF builds for continuous listening, barge-in and tool calling.</p>
             <div class="sources"><a href="https://github.com/AmphionTeam/AmphionLive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/AmphionLive/AmphionLive-VoiceControl-9B">9B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/AmphionLive/AmphionLive-VoiceControl-9B-MLX-4bit">MLX 4-bit <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2612.13684">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Full-duplex speech and tool-calling backbone rather than a screen-pixel motor; relevant for building the live voice layer alongside a visual motor.</p>
+          </article>
+
+          <article class="project" id="skywiggle" data-cat="research-models" data-weights="true" data-os="macos linux windows">
+            <div class="project-heading">
+              <h3>SkyWiggle (Skydive-Style Looped Transformer)</h3>
+              <span class="project-type">Experimental CPU looped-transformer model</span>
+            </div>
+            <div class="attribution">Twu31 <span>Apache 2.0</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
+            <p>Experimental GPU-free looped-transformer GUI decision model distilled from an INT4 Qwen4-35B-A3B teacher. Author reports 5.78&nbsp;ms median in-memory proposal latency on changing images (0.18&nbsp;ms when only the target changes) on an Apple M5 CPU across a 6-image benchmark.</p>
+            <div class="sources"><a href="https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.</p>
           </article>
 
           <div class="group-label" id="models">Grounding and screenshot GUI models
@@ -1167,6 +1189,18 @@
                     <td role="cell" class="meta-cell">Android</td>
                     <td role="cell" class="meta-cell">AGPL-3.0</td>
                     <td role="cell">Non-root Kotlin Android voice/text agent with accessibility focus, Gemini Live, GPT Realtime, local controls and unofficial ChatGPT Skydive WebRTC support.</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/FangKuaiAAA/DSDiveX">DSDiveX</a></th>
+                    <td role="cell" class="meta-cell">macOS</td>
+                    <td role="cell" class="meta-cell">GPL-3.0</td>
+                    <td role="cell">macOS GUI desktop agent using continuous fast non-thinking LLM screenshot turns instead of streaming video.</td>
+                  </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/lzx6133-cloud-all/dsh-skydive-win">SkyDive Panel (dsh-skydive-win)</a></th>
+                    <td role="cell" class="meta-cell">Windows 10 / 11</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Windows WPF floating panel plugin for DeepSeek Harness featuring voice approval, mouse-move takeover, read-only blue-circle UIA guide mode and per-app notes.</td>
                   </tr>
                 </tbody>
               </table>
