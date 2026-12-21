@@ -2391,6 +2391,29 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "deepdive-app",
+      "name": "Deepdive",
+      "layer": "app",
+      "category": "shells",
+      "creator": "darkknight3333 (Discord community)",
+      "license": "Free binary (closed source)",
+      "open_weights": false,
+      "platforms": [
+        "Windows",
+        "macOS (rebuilding)"
+      ],
+      "date": "2026-12-21",
+      "summary": "Free desktop voice-and-screen companion with Ask, Teach (step-by-step button circling), and Do modes, local per-window blackout privacy, single-app share, double-Esc stop, and direct BYOK or local Ollama support (Claude, OpenAI, Gemini, OpenRouter, Ollama).",
+      "caveat": "Distributed as an unsigned Windows installer / Python zip (macOS DMG currently rebuilding) with no public source repository; uses turn-based screenshots per step plus optional OpenAI/Gemini Live voice-and-video keys.",
+      "links": {
+        "site": "https://getdeepy.netlify.app/"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [
