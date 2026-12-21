@@ -6851,11 +6851,20 @@
       },
       {
         "model_a": "NorthCUA-Nano (9B bf16)",
-        "model_b": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-9B (bf16)",
         "diff_pts": 5.0,
         "a_only": 6,
         "b_only": 3,
         "mcnemar_p": 0.507812,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-9B (bf16)",
+        "model_b": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 4,
+        "b_only": 4,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -7061,6 +7070,39 @@
           "os": "3/6",
           "thunderbird": "3/6",
           "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
+      "Holo-3.1-9B (bf16)": {
+        "model": "Holo-3.1-9B (bf16)",
+        "repo": "Hcompany/Holo-3.1-9B",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 18.13,
+        "n_tasks": 60,
+        "passed": 9,
+        "pass_pct": 15.0,
+        "ci95": [
+          8.1,
+          26.1
+        ],
+        "median_wall_s": 69.3,
+        "mean_wall_s": 90.5,
+        "median_win_wall_s": 66.2,
+        "step_p50_ms": 684.9,
+        "parse_errors": 0,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "0/6",
+          "thunderbird": "3/6",
+          "vlc": "1/6",
           "vs_code": "1/6"
         }
       },

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "request_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml",
   "submit_results_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=submit-results.yml",
@@ -12,6 +12,14 @@
     "Open 720p Grounding (19 desktop targets)"
   ],
   "queued": [
+    {
+      "model": "Echo Vision 1 (Q8_0 & Q4_K_M GGUF)",
+      "repo": "deegoo/echo-vision-1",
+      "runtime": "llama.cpp CUDA GGUF",
+      "suites": "Full ScreenSpot-Pro (N=1,581, single + zoom) & DeixisBench EN150",
+      "status": "Queued / running",
+      "notes": "MiniCPM-o-4.5 LoRA merged to GGUF for Windows Echo shell; point-coordinate grounder (Layer 2)."
+    },
     {
       "model": "OpenSkydive-9B-preview (v0.3 upcoming)",
       "repo": "approximatelabs/OpenSkydive-9B-preview",

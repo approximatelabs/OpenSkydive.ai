@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2108,6 +2108,56 @@
       "open_model": false,
       "downloadable": true,
       "mode": "cursor-overlay"
+    },
+    {
+      "id": "echo-vision-1",
+      "name": "Echo Vision 1",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "deego (deegoo)",
+      "license": "Research / non-commercial (Apache 2.0 base)",
+      "open_weights": true,
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Rank-32 desktop-grounding LoRA merged into openbmb/MiniCPM-o-4_5 and shipped as single-file llama.cpp GGUFs (Q8_0 8.11 GB, Q4_K_M 4.68 GB, mmproj-F16 1.02 GB) for Echo. Takes a screenshot and target description and outputs normalized 000..999 click coordinates with an optional native-resolution crop zoom pass.",
+      "caveat": "Single-frame coordinate grounder rather than a live video action motor (model card states it outputs point coordinates only and never executes OS input directly). Weights are marked research/non-commercial due to 2,428 js0nwu/webui rows in agentsea/wave-ui.",
+      "links": {
+        "huggingface": "https://huggingface.co/deegoo/echo-vision-1",
+        "github": "https://github.com/deegolol/echo",
+        "demo": "https://x.com/deegolol/status/2134782265939075219"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based-grounder"
+    },
+    {
+      "id": "echo-windows",
+      "name": "Echo (deegolol)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "deegolol",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-20",
+      "summary": "Freefall-based Rust Windows 11 voice agent with floating orb, companion cursor, on-screen note cards, mouse-yield killswitch, local CPU Parakeet v3 STT and Kokoro-82M TTS, Windows UI Automation-first clicking (96.2% of clicks on its 16-task suite), cloud planning (Claude Haiku 5.5 default), and local Echo Vision 1 grounding fallback.",
+      "caveat": "Windows 11 x64 app; relies on a BYOK cloud planner and Windows UI Automation with single-frame local Echo Vision 1 grounding fallback rather than a continuous local video action motor.",
+      "links": {
+        "github": "https://github.com/deegolol/echo",
+        "huggingface": "https://huggingface.co/deegoo/echo-vision-1",
+        "demo": "https://x.com/deegolol/status/2134782265939075219"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [

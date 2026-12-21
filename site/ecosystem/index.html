@@ -551,6 +551,17 @@
             <p class="caveat">Single-shot screenshot grounder (pre-Skydive turn-based loop) rather than a continuous video motor; benchmarked on our same-GPU 720p, LiveBench, DeixisBench and ScreenSpot-Pro-100 suites.</p>
           </article>
 
+          <article id="echo-vision-1" data-cat="gui-models" data-weights="true" data-os="windows linux macos">
+            <div class="project-heading">
+              <h3>Echo Vision 1</h3>
+              <span class="project-type">Screenshot GUI model (GGUF click grounder)</span>
+            </div>
+            <div class="attribution">deego (deegoo) <span>Research / non-commercial weights (Apache 2.0 base)</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>A rank-32 desktop-grounding LoRA merged into <code>openbmb/MiniCPM-o-4_5</code> and shipped as single-file <code>llama.cpp</code> GGUFs (<code>Q8_0</code> at 8.11&nbsp;GB and <code>Q4_K_M</code> at 4.68&nbsp;GB, plus 1.02&nbsp;GB <code>mmproj-F16</code>) for <a href="#echo-windows">Echo</a>. Takes a screenshot and target description and returns normalized <code>000..999</code> click coordinates, with an optional native-resolution crop zoom pass. Author reports 83.3% (60/72) zoom and 77.8% (56/72) single-pass on an internal 72-target Windows 11 set on an RX 7800 XT.</p>
+            <div class="sources"><a href="https://huggingface.co/deegoo/echo-vision-1">Weights (GGUF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/deegolol/echo">Echo GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/deegolol/status/2134782265939075219">Launch post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-frame coordinate grounder rather than a live video action motor (model card states it outputs point coordinates only and never executes OS input directly). Checkpoint is marked research/non-commercial due to 2,428 <code>js0nwu/webui</code> rows in <code>agentsea/wave-ui</code>; now running on our same-GPU Full ScreenSpot-Pro (N=1,581) and DeixisBench suites.</p>
+          </article>
+
           <article id="holo" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
             <div class="project-heading">
               <h3>Holo-3.1 0.8B</h3>
@@ -1114,6 +1125,12 @@
                     <td role="cell" class="meta-cell">Windows</td>
                     <td role="cell" class="meta-cell">MIT</td>
                     <td role="cell">Lightweight C++20/D3D11/DirectComposition cursor overlay that morphs a Skydive-style pointer into a comet trail during fast motion.</td>
+                  </tr>
+                  <tr id="echo-windows" role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/deegolol/echo">Echo (deegolol)</a></th>
+                    <td role="cell" class="meta-cell">Windows 11</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Freefall-based Rust Windows 11 voice agent with floating orb, companion cursor, on-screen notes, local Parakeet v3 STT and Kokoro-82M TTS, Windows UI Automation clicking (96.2% of clicks on its 16-task suite), cloud planning (Claude Haiku 5.5 default), and local <a href="#echo-vision-1">Echo Vision 1</a> grounding fallback.</td>
                   </tr>
                 </tbody>
               </table>
