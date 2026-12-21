@@ -2080,7 +2080,8 @@
       "summary": "Local-first macOS 14+ (Apple Silicon) voice assistant built on Skydrift with STT + Local Gate routing, optional Kinglet 2B local vision or cloud BYOK backup, screen markup, and double-Esc stop.",
       "caveat": "macOS Apple Silicon source/DMG build (ad-hoc signed); local 2B vision is experimental and cloud backup handles harder multi-step tasks.",
       "links": {
-        "github": "https://github.com/jakemoshel/openskydiver"
+        "github": "https://github.com/jakemoshel/openskydiver",
+        "huggingface": "https://huggingface.co/jakemoshel/openskydiver-steering-head"
       },
       "ships_weights": false,
       "open_model": false,
@@ -2158,6 +2159,51 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "open-sky-orgo",
+      "name": "Open Sky (nickvasilescu)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "nickvasilescu",
+      "license": "Apache 2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Linux (Orgo cloud VM)"
+      ],
+      "date": "2026-12-19",
+      "summary": "Voice-first macOS Electron client for Orgo cloud Linux desktops pairing OpenAI gpt-live-1.2 full-duplex WebRTC voice and opt-in live 720p H.264 vision with Orgo's streaming computer-use agent.",
+      "caveat": "Drives remote Orgo cloud Linux VMs using OpenAI gpt-live-1.2 and Orgo API keys rather than local desktop models.",
+      "links": {
+        "github": "https://github.com/nickvasilescu/open-sky"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
+    },
+    {
+      "id": "skydive-niri-and-not-niri",
+      "name": "skydive-niri-and-not-niri",
+      "layer": "harness",
+      "category": "closed-clients",
+      "creator": "nakasyou",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "summary": "Unofficial Linux client for OpenAI Skydive supporting Wayland (Niri) and X11 monitor sharing with text or microphone control.",
+      "caveat": "Requires OpenAI Skydive access and a ChatGPT sign-in through Codex; closed-model Linux client rather than an open-weight model.",
+      "links": {
+        "github": "https://github.com/nakasyou/skydive-niri-and-not-niri"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "closed-client"
     }
   ],
   "user_experiences": [
