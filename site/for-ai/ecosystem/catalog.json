@@ -2414,6 +2414,53 @@
       "open_model": false,
       "downloadable": true,
       "mode": "voice-shell"
+    },
+    {
+      "id": "skysilent",
+      "name": "SkySilent",
+      "layer": "harness",
+      "category": "closed-clients",
+      "creator": "HS1CMU",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-20",
+      "summary": "Open-source silent lip-reading speech interface for OpenAI Skydive on Apple Silicon, allowing users to mouth commands with the microphone off.",
+      "caveat": "Silent lip-reading input interface built to pair with OpenAI Skydive on macOS.",
+      "links": {
+        "github": "https://github.com/HS1CMU/SkySilent",
+        "site": "https://www.skysilent.app"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-input"
+    },
+    {
+      "id": "actilo",
+      "name": "Actilo",
+      "layer": "app",
+      "category": "shells",
+      "creator": "HosniBelfeki",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "summary": "Single 4-10 MB Go binary desktop voice-and-screen agent with Drive, Background, Guide, and Dry-run modes, code-enforced safety rules, local voice, MCP server, and TypeScript/Python SDKs.",
+      "caveat": "BYO-model desktop harness; latency and multi-step capability depend on the configured model.",
+      "links": {
+        "github": "https://github.com/HosniBelfeki/actilo"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "voice-shell"
     }
   ],
   "user_experiences": [
