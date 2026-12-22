@@ -622,5 +622,21 @@
     "absent_refused": "0/50",
     "click_p50_ms": 308.8,
     "all_p50_ms": 313.2
+  },
+  "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)": {
+    "model": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
+    "repo": "Traly/OpenSkydive-Qwen3.5-4B-GGUF",
+    "runtime": "llama.cpp CUDA GGUF (native <|act|>)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "vram_gb": 20.21,
+    "click_acc_pct": 24.0,
+    "click_hits": "12/50",
+    "false_refusal_pct": 0.0,
+    "drag_acc_pct": 4.0,
+    "drag_hits": "2/50",
+    "absent_refusal_pct": 6.0,
+    "absent_refused": "3/50",
+    "click_p50_ms": 522.0,
+    "all_p50_ms": 520.4
   }
 }

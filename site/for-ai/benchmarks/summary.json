@@ -2851,6 +2851,22 @@
         "absent_refused": "0/50",
         "click_p50_ms": 308.8,
         "all_p50_ms": 313.2
+      },
+      "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)": {
+        "model": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
+        "repo": "Traly/OpenSkydive-Qwen3.5-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (native <|act|>)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 20.21,
+        "click_acc_pct": 24.0,
+        "click_hits": "12/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 4.0,
+        "drag_hits": "2/50",
+        "absent_refusal_pct": 6.0,
+        "absent_refused": "3/50",
+        "click_p50_ms": 522.0,
+        "all_p50_ms": 520.4
       }
     }
   },
@@ -4676,11 +4692,20 @@
       },
       {
         "model_a": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "diff_pts": 0.82,
+        "a_only": 208,
+        "b_only": 195,
+        "mcnemar_p": 0.550052,
+        "significant_p05": false
+      },
+      {
+        "model_a": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
-        "diff_pts": 1.07,
-        "a_only": 200,
-        "b_only": 183,
-        "mcnemar_p": 0.413642,
+        "diff_pts": 0.25,
+        "a_only": 185,
+        "b_only": 181,
+        "mcnemar_p": 0.87542,
         "significant_p05": false
       },
       {
@@ -4754,6 +4779,15 @@
         "b_only": 135,
         "mcnemar_p": 0.71854,
         "significant_p05": false
+      },
+      {
+        "model_a": "Echo Vision 1 (Q4_K_M GGUF)",
+        "model_b": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
+        "diff_pts": 3.73,
+        "a_only": 169,
+        "b_only": 110,
+        "mcnemar_p": 0.000494,
+        "significant_p05": true
       }
     ],
     "results": {
@@ -5849,6 +5883,58 @@
           }
         }
       },
+      "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)": {
+        "model": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+        "runtime": "llama.cpp CUDA GGUF + DSpark-Q4_0 (native tool_call)",
+        "vram_gb": 21.1,
+        "n_total": 1581,
+        "hits": 643,
+        "overall_pct": 40.67,
+        "ci95": [
+          38.27,
+          43.11
+        ],
+        "text_hits": "497/977",
+        "text_pct": 50.87,
+        "icon_hits": "146/604",
+        "icon_pct": 24.17,
+        "p50_ms": 269.0,
+        "p95_ms": 578.5,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 126,
+            "total": 299,
+            "pct": 42.1
+          },
+          "CAD": {
+            "hits": 50,
+            "total": 261,
+            "pct": 19.2
+          },
+          "Creative": {
+            "hits": 120,
+            "total": 341,
+            "pct": 35.2
+          },
+          "Scientific": {
+            "hits": 138,
+            "total": 254,
+            "pct": 54.3
+          },
+          "Office": {
+            "hits": 142,
+            "total": 230,
+            "pct": 61.7
+          },
+          "OS": {
+            "hits": 67,
+            "total": 196,
+            "pct": 34.2
+          }
+        }
+      },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF, 1-stage)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
@@ -6314,6 +6400,58 @@
             "hits": 27,
             "total": 196,
             "pct": 13.8
+          }
+        }
+      },
+      "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)": {
+        "model": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
+        "repo": "Traly/OpenSkydive-Qwen3.5-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (native 1280x704 <|act|>)",
+        "vram_gb": 20.21,
+        "n_total": 1581,
+        "hits": 291,
+        "overall_pct": 18.41,
+        "ci95": [
+          16.57,
+          20.39
+        ],
+        "text_hits": "259/977",
+        "text_pct": 26.51,
+        "icon_hits": "32/604",
+        "icon_pct": 5.3,
+        "p50_ms": 377.5,
+        "p95_ms": 1148.1,
+        "parse_errors": 11,
+        "by_group": {
+          "Dev": {
+            "hits": 43,
+            "total": 299,
+            "pct": 14.4
+          },
+          "CAD": {
+            "hits": 13,
+            "total": 261,
+            "pct": 5.0
+          },
+          "Creative": {
+            "hits": 56,
+            "total": 341,
+            "pct": 16.4
+          },
+          "Scientific": {
+            "hits": 78,
+            "total": 254,
+            "pct": 30.7
+          },
+          "Office": {
+            "hits": 64,
+            "total": 230,
+            "pct": 27.8
+          },
+          "OS": {
+            "hits": 37,
+            "total": 196,
+            "pct": 18.9
           }
         }
       }
@@ -7865,6 +8003,164 @@
         "median_win_s": 20.0,
         "median_all_s": 315.7,
         "games_count": 50
+      }
+    }
+  },
+  "lfm3_dspark_dflash2_speed": {
+    "description": "Same-GPU RTX PRO 6000 speculative decoding comparison across 30 desktop screenshots (ScreenSpot-Pro) for LiquidAI/LFM3-VL-2B (F16 & QAD-Q4_0) and Uddipan242/LFM3-VL-2B-ComputerUse (Q8_0) with and without LiquidAI DSpark-Q4_0 and DFlash2-Q4_0 drafters.",
+    "raw_url": "/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json",
+    "configs": {
+      "LFM3-VL-2B (F16, plain)": {
+        "config": "LFM3-VL-2B (F16, plain)",
+        "vram_gb": 4.73,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 606.3,
+          "prompt_p50_ms": 58.5,
+          "decode_p50_ms": 534.7,
+          "decode_tps_p50": 297.4,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 152.1,
+          "prompt_p50_ms": 63.7,
+          "decode_p50_ms": 76.9,
+          "decode_tps_p50": 299.0,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B (F16 + DSpark-Q4_0)": {
+        "config": "LFM3-VL-2B (F16 + DSpark-Q4_0)",
+        "vram_gb": 5.5,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 454.0,
+          "prompt_p50_ms": 62.7,
+          "decode_p50_ms": 385.1,
+          "decode_tps_p50": 412.9,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 118.4,
+          "prompt_p50_ms": 65.0,
+          "decode_p50_ms": 44.6,
+          "decode_tps_p50": 515.6,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B (F16 + DFlash2-Q4_0)": {
+        "config": "LFM3-VL-2B (F16 + DFlash2-Q4_0)",
+        "vram_gb": 5.29,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 460.3,
+          "prompt_p50_ms": 62.6,
+          "decode_p50_ms": 388.5,
+          "decode_tps_p50": 409.2,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 119.7,
+          "prompt_p50_ms": 63.8,
+          "decode_p50_ms": 42.2,
+          "decode_tps_p50": 545.5,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B (QAD-Q4_0, plain)": {
+        "config": "LFM3-VL-2B (QAD-Q4_0, plain)",
+        "vram_gb": 2.48,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 365.5,
+          "prompt_p50_ms": 57.1,
+          "decode_p50_ms": 295.2,
+          "decode_tps_p50": 538.7,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 108.1,
+          "prompt_p50_ms": 54.0,
+          "decode_p50_ms": 42.9,
+          "decode_tps_p50": 536.4,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B (QAD-Q4_0 + DSpark-Q4_0)": {
+        "config": "LFM3-VL-2B (QAD-Q4_0 + DSpark-Q4_0)",
+        "vram_gb": 3.25,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 382.0,
+          "prompt_p50_ms": 59.9,
+          "decode_p50_ms": 317.6,
+          "decode_tps_p50": 500.6,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 109.3,
+          "prompt_p50_ms": 61.4,
+          "decode_p50_ms": 38.0,
+          "decode_tps_p50": 605.7,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B (QAD-Q4_0 + DFlash2-Q4_0)": {
+        "config": "LFM3-VL-2B (QAD-Q4_0 + DFlash2-Q4_0)",
+        "vram_gb": 3.04,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 390.3,
+          "prompt_p50_ms": 61.4,
+          "decode_p50_ms": 322.3,
+          "decode_tps_p50": 493.4,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 109.0,
+          "prompt_p50_ms": 60.5,
+          "decode_p50_ms": 38.8,
+          "decode_tps_p50": 593.0,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B-CU (Q8_0, plain)": {
+        "config": "LFM3-VL-2B-CU (Q8_0, plain)",
+        "vram_gb": 3.22,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 463.1,
+          "prompt_p50_ms": 60.4,
+          "decode_p50_ms": 387.7,
+          "decode_tps_p50": 410.1,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 129.8,
+          "prompt_p50_ms": 62.5,
+          "decode_p50_ms": 56.6,
+          "decode_tps_p50": 406.2,
+          "mean_tokens": 24
+        }
+      },
+      "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)": {
+        "config": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "vram_gb": 3.99,
+        "n_trials": 30,
+        "plan_160tok": {
+          "wall_p50_ms": 382.1,
+          "prompt_p50_ms": 62.1,
+          "decode_p50_ms": 307.4,
+          "decode_tps_p50": 517.3,
+          "mean_tokens": 160
+        },
+        "click_1shot": {
+          "wall_p50_ms": 113.2,
+          "prompt_p50_ms": 60.9,
+          "decode_p50_ms": 38.1,
+          "decode_tps_p50": 604.0,
+          "mean_tokens": 24
+        }
       }
     }
   }

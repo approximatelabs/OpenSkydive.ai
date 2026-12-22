@@ -1,0 +1,160 @@
+{
+  "suite": "lfm3_dspark_dflash2_speed",
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
+  "runtime": "llama.cpp 1.2.0 CUDA (build 13368, auto-detected draft-dspark / draft-dflash single-chain verification)",
+  "description": "Same-GPU RTX PRO 6000 speculative decoding comparison across 30 desktop screenshots (ScreenSpot-Pro) for LiquidAI/LFM3-VL-2B (F16 & QAD-Q4_0) and Uddipan242/LFM3-VL-2B-ComputerUse (Q8_0) with and without LiquidAI DSpark-Q4_0 and DFlash2-Q4_0 drafters.",
+  "configs": {
+    "LFM3-VL-2B (F16, plain)": {
+      "config": "LFM3-VL-2B (F16, plain)",
+      "vram_gb": 4.73,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 606.3,
+        "prompt_p50_ms": 58.5,
+        "decode_p50_ms": 534.7,
+        "decode_tps_p50": 297.4,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 152.1,
+        "prompt_p50_ms": 63.7,
+        "decode_p50_ms": 76.9,
+        "decode_tps_p50": 299.0,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B (F16 + DSpark-Q4_0)": {
+      "config": "LFM3-VL-2B (F16 + DSpark-Q4_0)",
+      "vram_gb": 5.5,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 454.0,
+        "prompt_p50_ms": 62.7,
+        "decode_p50_ms": 385.1,
+        "decode_tps_p50": 412.9,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 118.4,
+        "prompt_p50_ms": 65.0,
+        "decode_p50_ms": 44.6,
+        "decode_tps_p50": 515.6,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B (F16 + DFlash2-Q4_0)": {
+      "config": "LFM3-VL-2B (F16 + DFlash2-Q4_0)",
+      "vram_gb": 5.29,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 460.3,
+        "prompt_p50_ms": 62.6,
+        "decode_p50_ms": 388.5,
+        "decode_tps_p50": 409.2,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 119.7,
+        "prompt_p50_ms": 63.8,
+        "decode_p50_ms": 42.2,
+        "decode_tps_p50": 545.5,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B (QAD-Q4_0, plain)": {
+      "config": "LFM3-VL-2B (QAD-Q4_0, plain)",
+      "vram_gb": 2.48,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 365.5,
+        "prompt_p50_ms": 57.1,
+        "decode_p50_ms": 295.2,
+        "decode_tps_p50": 538.7,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 108.1,
+        "prompt_p50_ms": 54.0,
+        "decode_p50_ms": 42.9,
+        "decode_tps_p50": 536.4,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B (QAD-Q4_0 + DSpark-Q4_0)": {
+      "config": "LFM3-VL-2B (QAD-Q4_0 + DSpark-Q4_0)",
+      "vram_gb": 3.25,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 382.0,
+        "prompt_p50_ms": 59.9,
+        "decode_p50_ms": 317.6,
+        "decode_tps_p50": 500.6,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 109.3,
+        "prompt_p50_ms": 61.4,
+        "decode_p50_ms": 38.0,
+        "decode_tps_p50": 605.7,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B (QAD-Q4_0 + DFlash2-Q4_0)": {
+      "config": "LFM3-VL-2B (QAD-Q4_0 + DFlash2-Q4_0)",
+      "vram_gb": 3.04,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 390.3,
+        "prompt_p50_ms": 61.4,
+        "decode_p50_ms": 322.3,
+        "decode_tps_p50": 493.4,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 109.0,
+        "prompt_p50_ms": 60.5,
+        "decode_p50_ms": 38.8,
+        "decode_tps_p50": 593.0,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B-CU (Q8_0, plain)": {
+      "config": "LFM3-VL-2B-CU (Q8_0, plain)",
+      "vram_gb": 3.22,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 463.1,
+        "prompt_p50_ms": 60.4,
+        "decode_p50_ms": 387.7,
+        "decode_tps_p50": 410.1,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 129.8,
+        "prompt_p50_ms": 62.5,
+        "decode_p50_ms": 56.6,
+        "decode_tps_p50": 406.2,
+        "mean_tokens": 24
+      }
+    },
+    "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)": {
+      "config": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+      "vram_gb": 3.99,
+      "n_trials": 30,
+      "plan_160tok": {
+        "wall_p50_ms": 382.1,
+        "prompt_p50_ms": 62.1,
+        "decode_p50_ms": 307.4,
+        "decode_tps_p50": 517.3,
+        "mean_tokens": 160
+      },
+      "click_1shot": {
+        "wall_p50_ms": 113.2,
+        "prompt_p50_ms": 60.9,
+        "decode_p50_ms": 38.1,
+        "decode_tps_p50": 604.0,
+        "mean_tokens": 24
+      }
+    }
+  }
+}

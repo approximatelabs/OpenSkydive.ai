@@ -458,7 +458,7 @@
             <div class="attribution">lose4578 / Traly <span>MIT engine · Apache 2.0 weights</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
             <p>Standalone 4B full-duplex visual streaming and computer-use checkpoint trained into <code>Qwen/Qwen3.5-4B</code> (723 safetensors plus <code>Q4_K_M</code> GGUF and <code>mmproj-F16</code> for llama.cpp/Ollama). Binds eight streaming control tokens (<code>&lt;|say|&gt;</code>, <code>&lt;|act|&gt;</code>, <code>&lt;note&gt;</code>, <code>&lt;|wait|&gt;</code>, <code>&lt;|sleep|&gt;</code>) to unused Qwen3.5 slots without vocabulary expansion, pairing normalized 0–1000 coordinates with a sparse 3D M-RoPE visual change gate, 5-section KV compaction, and a +16.7&nbsp;ms fresh-frame guard.</p>
             <div class="sources"><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B-GGUF">GGUF builds <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/lose4578/skyduplex">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Newly published Dec 21 checkpoint; queued for independent same-GPU evaluation on our RTX PRO 6000 suites. Independent of Approximate Labs OpenSkydive.</p>
+            <p class="caveat">Benchmarked Dec 22 on our RTX PRO 6000 (`Q4_K_M GGUF`, native 1280×704 <code>&lt;|act|&gt;</code>): <strong>18.41%</strong> (291/1,581, 378&nbsp;ms, 11 parse errors) on Full ScreenSpot-Pro (reflecting 1280×704 downscaling on 4K icons without crop zoom) and <strong>24.0% click / 4.0% drag / 6.0% absent refusal</strong> on DeixisBench EN150. Independent of Approximate Labs OpenSkydive.</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
@@ -479,9 +479,20 @@
               <span class="project-type">Experimental open weights</span>
             </div>
             <div class="attribution">Uddipan242 <span>LFM 1.0</span> <time datetime="2026-12-17">Dec 17, 2026</time></div>
-            <p>Compact 1.92B computer-use fine-tune of Liquid AI’s LFM3-VL-2B with native tool calling and GGUF support. Author reports 90.0% on a 300-sample ScreenSpot-v2 split and 16.67% on a 120-sample ScreenSpot-Pro slice.</p>
-            <div class="sources"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">HuggingFace <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Early community checkpoint; queued for our same-GPU 720p benchmark suite.</p>
+            <p>Compact 1.92B computer-use fine-tune of Liquid AI’s LFM3-VL-2B with native tool calling and GGUF support. Paired with Liquid AI’s stock <code>LFM3-VL-2B-DSpark-Q4_0</code> drafter (3.99&nbsp;GB total VRAM) on our RTX PRO 6000, it reaches <strong>40.67% (643/1,581) on Full ScreenSpot-Pro</strong> in <strong>269&nbsp;ms p50</strong> with 0 parse errors (a new 2B Pareto-frontier point), while DSpark speeds up its 160-token planning decode by +26% (410 to 517&nbsp;tok/s) and pulls 1-shot clicks down to 113&nbsp;ms.</p>
+            <div class="sources"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">HuggingFace <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark-GGUF">LFM3 DSpark drafter <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/benchmarks/#screenspot-pro">Full N=1,581 benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+            <p class="caveat">Demonstrates that Liquid AI’s stock DSpark drafter transfers directly onto a community CUA fine-tune with zero retraining; multi-step Layer 1 ComponentBench evaluation running next.</p>
+          </article>
+
+          <article class="project" id="lfm3-dflash2" data-cat="research-models" data-weights="true" data-os="macos linux windows">
+            <div class="project-heading">
+              <h3>Liquid LFM3-DFlash2 &amp; DSpark Drafters</h3>
+              <span class="project-type">Speculative draft models (328–339M)</span>
+            </div>
+            <div class="attribution">Liquid AI <span>LFM 1.0</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
+            <p>Hardware-aware 5-layer speculative-decoding draft models for <code>LFM3-1.7B</code> and <code>LFM3-VL-2B</code> (BF16 and GGUF) plus the open-source Apple Silicon Metal 4 engine <code>lfm3-metal</code>. Liquid reports 1,283&nbsp;tok/s vision decode on Apple M5 Max (3.0× baseline) via tree verification; our RTX PRO 6000 single-chain <code>llama.cpp</code> measurements confirm +39% decode speedup on <code>LFM3-VL-2B F16</code> (297 to 413&nbsp;tok/s) and +26% cross-finetune transfer onto <code>LFM3-VL-2B-ComputerUse</code>.</p>
+            <div class="sources"><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2">DFlash2 VL weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark-GGUF">DSpark VL GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.liquid.ai/blog/lfm3-dflash2">Blog post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Exact speculative drafters rather than standalone GUI agents; accelerate multi-token decode without changing target accuracy, while single-frame vision prefill remains unchanged.</p>
           </article>
 
           <article class="project" id="wsp-cu" data-cat="research-models" data-weights="true" data-os="linux macos windows">

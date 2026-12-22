@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "request_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=request-benchmark.yml",
   "submit_results_url": "https://github.com/approximatelabs/OpenSkydive.ai/issues/new?template=submit-results.yml",
@@ -12,14 +12,6 @@
     "Open 720p Grounding (19 desktop targets)"
   ],
   "queued": [
-    {
-      "model": "SkyDuplex (OpenSkydive-Qwen3.5-4B, bf16 & GGUF)",
-      "repo": "Traly/OpenSkydive-Qwen3.5-4B",
-      "runtime": "PyTorch bf16 & llama.cpp GGUF",
-      "suites": "Full ScreenSpot-Pro (N=1,581), ComponentBench v1_300 & DeixisBench EN150",
-      "status": "Queued next",
-      "notes": "Newly published Dec 21 full-duplex Qwen3.5-4B checkpoint (lose4578/skyduplex); queued right after current PlayerBench waves."
-    },
     {
       "model": "OpenSkydive-9B-preview (v0.3 upcoming)",
       "repo": "approximatelabs/OpenSkydive-9B-preview",
@@ -46,6 +38,20 @@
     }
   ],
   "recently_completed": [
+    {
+      "date": "2026-12-22",
+      "model": "LFM3-VL-2B-CU + Liquid DSpark-Q4_0",
+      "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+      "suites": "Full ScreenSpot-Pro (N=1,581) + 8-config DSpark/DFlash2 speed comparison",
+      "headline": "40.67% (643/1,581, 0 parse errors) @ 269 ms p50 in 3.99 GB VRAM (new 2B Pareto point); Liquid stock DSpark-Q4_0 transfers cleanly (+26% tok/s to 517 tok/s, 1-shot clicks cut to 113 ms)."
+    },
+    {
+      "date": "2026-12-22",
+      "model": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
+      "repo": "Traly/OpenSkydive-Qwen3.5-4B-GGUF",
+      "suites": "Full ScreenSpot-Pro (N=1,581) & DeixisBench EN150",
+      "headline": "18.41% (291/1,581, 11 parse errors) @ 378 ms on Full SSP-1581; DeixisBench EN150: 24.0% click (12/50, 0% false refusal), 4.0% drag, 6.0% absent refusal."
+    },
     {
       "date": "2026-12-21",
       "model": "Echo Vision 1 (Q8_0 & Q4_K_M GGUF)",
