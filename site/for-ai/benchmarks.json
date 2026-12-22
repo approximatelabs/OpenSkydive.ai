@@ -7941,7 +7941,7 @@
           8.44
         ],
         "median_win_s": 27.9,
-        "median_all_s": 407.4,
+        "median_all_s": 408.2,
         "games_count": 50
       },
       "Holo-3.1-9B (bf16)": {
@@ -8017,6 +8017,21 @@
         ],
         "median_win_s": 42.6,
         "median_all_s": 283.9,
+        "games_count": 50
+      },
+      "Deixis-4B (Q8_0 GGUF)": {
+        "model": "Deixis-4B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 11,
+        "total": 287,
+        "pass_pct": 3.83,
+        "ci95": [
+          2.15,
+          6.73
+        ],
+        "median_win_s": 32.7,
+        "median_all_s": 286.9,
         "games_count": 50
       },
       "Holo-3.1-9B (Q8_0 GGUF)": {

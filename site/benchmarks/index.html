@@ -382,32 +382,32 @@
 
     <section id="playerbench" aria-labelledby="playerbench-heading">
       <span class="layer-kicker">Layer 1 · Real-world performance</span>
-      <h2 id="playerbench-heading">Unpaused real-time control (PlayerBench, 287 tasks, 9 local models)</h2>
-      <div class="story-strip"><div><b>User story</b>"Keep up with a live app, video player or game that does not freeze while you decide where to click next."</div><div><b>Skydive capability</b>Acting under a live unpaused clock (<code>pause_count = 0</code>), where thinking latency directly costs you state transitions and task wins.</div><div><b>Who qualifies</b>Models that emit full mouse and keyboard actions continuously over a live viewport. Additional local models (Holo4-27B bf16, Deixis-4B Q8_0, GUI-Owl-1.5-2B) are running now.</div></div>
-      <p class="skydive-ref"><strong>What 287 unpaused tasks expose:</strong> On <a href="https://game2player.github.io/skydives.html">PlayerBench</a> (50 live HTML5/Unity web games, 287 tasks, <code>inference: realtime</code>, <code>pause_count = 0</code>), OpenAI Skydive reaches <strong>59.2%</strong> and 16 humans reach <strong>51.9%</strong>. Across nine full same-GPU unpaused real-time runs on our RTX PRO 6000, our #1 open OSWorld agent <strong>NorthCUA-Mini (35B-A3B bf16)</strong> leads open models at <strong>10.5% (30/287, 95% CI [7.4–14.5%], 47.5&nbsp;s med win)</strong>, roughly doubling 4B–9B models: <strong>GUI-Owl-1.5-4B Q8_0</strong> at <strong>5.2%</strong> (15/287, edging out slower 8B <strong>GUI-Owl-1.5-8B Q8_0</strong> at <strong>4.9%</strong>), <strong>Holo-3.1-9B bf16</strong> at <strong>4.9%</strong> (21.7&nbsp;s med win, beating <strong>Holo-3.1-9B Q8_0</strong> at <strong>3.8%</strong>), <strong>Holo-3.1-4B Q4_K_M / Q8_0</strong> and <strong>Deixis-4B-Games Q8_0</strong> tied at <strong>4.5%</strong>, and <strong>NorthCUA-Nano 9B</strong> at <strong>3.1%</strong>. Even our strongest open local desktop model still trails OpenAI Skydive by 48.7 points when the world does not freeze while the model thinks.</p>
+      <h2 id="playerbench-heading">Unpaused real-time control (PlayerBench, 287 tasks, 10 local models)</h2>
+      <div class="story-strip"><div><b>User story</b>"Keep up with a live app, video player or game that does not freeze while you decide where to click next."</div><div><b>Skydive capability</b>Acting under a live unpaused clock (<code>pause_count = 0</code>), where thinking latency directly costs you state transitions and task wins.</div><div><b>Who qualifies</b>Models that emit full mouse and keyboard actions continuously over a live viewport. Additional local models (Holo4-27B bf16, GUI-Owl-1.5-2B) are running now.</div></div>
+      <p class="skydive-ref"><strong>What 287 unpaused tasks expose:</strong> On <a href="https://game2player.github.io/skydives.html">PlayerBench</a> (50 live HTML5/Unity web games, 287 tasks, <code>inference: realtime</code>, <code>pause_count = 0</code>), OpenAI Skydive reaches <strong>59.2%</strong> and 16 humans reach <strong>51.9%</strong>. Across ten full same-GPU unpaused real-time runs on our RTX PRO 6000, our #1 open OSWorld agent <strong>NorthCUA-Mini (35B-A3B bf16)</strong> leads open models at <strong>10.5% (30/287, 95% CI [7.4–14.5%], 47.5&nbsp;s med win)</strong>, roughly doubling 4B–9B models: <strong>GUI-Owl-1.5-4B Q8_0</strong> at <strong>5.2%</strong> (15/287, edging out slower 8B <strong>GUI-Owl-1.5-8B Q8_0</strong> at <strong>4.9%</strong>), <strong>Holo-3.1-9B bf16</strong> at <strong>4.9%</strong> (21.7&nbsp;s med win, beating <strong>Holo-3.1-9B Q8_0</strong> at <strong>3.8%</strong>), <strong>Holo-3.1-4B Q4_K_M / Q8_0</strong> and game-tuned <strong>Deixis-4B-Games Q8_0</strong> tied at <strong>4.5%</strong> (edging out base <strong>Deixis-4B Q8_0</strong> at <strong>3.8%</strong>), and <strong>NorthCUA-Nano 9B</strong> at <strong>3.1%</strong>. Even our strongest completed open local desktop model still trails OpenAI Skydive by 48.7 points when the world does not freeze while the model thinks.</p>
       <figure>
 <!-- AUTO:PLAYERBENCH_CHART:START -->
 <div class="auto-pareto" id="playerbench-chart">
   <div class="axis-title"><span>PlayerBench unpaused real-time completion (50 games / 287 tasks, pause_count = 0) →</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Higher is better</span></div>
-  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenAI Skydive (ref)</span><span class="lg-item"><i class="lg-dot ext"></i>Human / paused refs</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU unpaused open models (9 complete)</span><span class="lg-item"><i class="lg-ci"></i>95% Wilson CI (N=287)</span></div>
-  <svg class="auto-plot" viewBox="0 0 920 570" role="img" aria-labelledby="playerbench-title">
-    <title id="playerbench-title">PlayerBench unpaused real-time completion across 9 same-GPU open models vs. Skydive and human baselines</title>
-    <line x1="258.0" y1="32.0" x2="258.0" y2="540.0" stroke="#0b1023" stroke-width="1.2"/>
-    <text x="258.0" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">0%</text>
-    <line x1="341.4" y1="32.0" x2="341.4" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="341.4" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">10%</text>
-    <line x1="424.9" y1="32.0" x2="424.9" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="424.9" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">20%</text>
-    <line x1="508.3" y1="32.0" x2="508.3" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="508.3" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">30%</text>
-    <line x1="591.7" y1="32.0" x2="591.7" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="591.7" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">40%</text>
-    <line x1="675.1" y1="32.0" x2="675.1" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="675.1" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">50%</text>
-    <line x1="758.6" y1="32.0" x2="758.6" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="758.6" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">60%</text>
-    <line x1="842.0" y1="32.0" x2="842.0" y2="540.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="842.0" y="559.0" text-anchor="middle" fill="#475569" font-size="12.5">70%</text>
+  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenAI Skydive (ref)</span><span class="lg-item"><i class="lg-dot ext"></i>Human / paused refs</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU unpaused open models (10 complete)</span><span class="lg-item"><i class="lg-ci"></i>95% Wilson CI (N=287)</span></div>
+  <svg class="auto-plot" viewBox="0 0 920 608" role="img" aria-labelledby="playerbench-title">
+    <title id="playerbench-title">PlayerBench unpaused real-time completion across 10 same-GPU open models vs. Skydive and human baselines</title>
+    <line x1="258.0" y1="32.0" x2="258.0" y2="578.0" stroke="#0b1023" stroke-width="1.2"/>
+    <text x="258.0" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">0%</text>
+    <line x1="341.4" y1="32.0" x2="341.4" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="341.4" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">10%</text>
+    <line x1="424.9" y1="32.0" x2="424.9" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="424.9" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">20%</text>
+    <line x1="508.3" y1="32.0" x2="508.3" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="508.3" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">30%</text>
+    <line x1="591.7" y1="32.0" x2="591.7" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="591.7" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">40%</text>
+    <line x1="675.1" y1="32.0" x2="675.1" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="675.1" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">50%</text>
+    <line x1="758.6" y1="32.0" x2="758.6" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="758.6" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">60%</text>
+    <line x1="842.0" y1="32.0" x2="842.0" y2="578.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="842.0" y="597.0" text-anchor="middle" fill="#475569" font-size="12.5">70%</text>
     <g class="pt" tabindex="0" data-tip="OpenAI Skydive (unpaused realtime): 59.2% · Official PlayerBench real-time unpaused score (50 games / 287 tasks, pause_count=0; median 64s on shared wins)."><title>OpenAI Skydive (unpaused realtime): 59.2% · Official PlayerBench real-time unpaused score (50 games / 287 tasks, pause_count=0; median 64s on shared wins).</title>
       <text x="246.0" y="59.4" text-anchor="end" fill="#bd3100" font-size="12.8" font-weight="680">OpenAI Skydive (unpaused)</text>
       <rect x="258.0" y="42.0" width="493.9" height="26.0" rx="4" fill="#ff4c0b" opacity="0.9"/>
@@ -481,21 +481,29 @@
       <line x1="321.3" y1="421.0" x2="321.3" y2="429.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <text x="330.3" y="429.4" fill="#0735e8" font-size="12.5" font-weight="700">4.5% (13/287)</text>
     </g>
-    <g class="pt" tabindex="0" data-tip="Holo-3.1-9B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 35.8s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Holo-3.1-9B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 35.8s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="467.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Holo-3.1 9B Q8</text>
+    <g class="pt" tabindex="0" data-tip="Deixis-4B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 32.7s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Deixis-4B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 32.7s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
+      <text x="246.0" y="467.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Deixis-4B Q8</text>
       <rect x="258.0" y="450.0" width="32.0" height="26.0" rx="4" fill="#0735e8"/>
       <line x1="275.9" y1="463.0" x2="314.1" y2="463.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="275.9" y1="459.0" x2="275.9" y2="467.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="314.1" y1="459.0" x2="314.1" y2="467.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <text x="323.1" y="467.4" fill="#0735e8" font-size="12.5" font-weight="700">3.8% (11/287)</text>
     </g>
+    <g class="pt" tabindex="0" data-tip="Holo-3.1-9B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 35.8s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Holo-3.1-9B (Q8_0 GGUF): 3.83% (11/287, 95% CI [2.1-6.7%]) · 35.8s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
+      <text x="246.0" y="505.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Holo-3.1 9B Q8</text>
+      <rect x="258.0" y="488.0" width="32.0" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="275.9" y1="501.0" x2="314.1" y2="501.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="275.9" y1="497.0" x2="275.9" y2="505.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="314.1" y1="497.0" x2="314.1" y2="505.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="323.1" y="505.4" fill="#0735e8" font-size="12.5" font-weight="700">3.8% (11/287)</text>
+    </g>
     <g class="pt" tabindex="0" data-tip="NorthCUA-Nano (9B bf16): 3.14% (9/287, 95% CI [1.7-5.8%]) · 20.0s med win · vLLM bf16 (realtime unpaused)"><title>NorthCUA-Nano (9B bf16): 3.14% (9/287, 95% CI [1.7-5.8%]) · 20.0s med win · vLLM bf16 (realtime unpaused)</title>
-      <text x="246.0" y="505.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">NorthCUA 9B</text>
-      <rect x="258.0" y="488.0" width="26.2" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="271.8" y1="501.0" x2="306.8" y2="501.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="271.8" y1="497.0" x2="271.8" y2="505.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="306.8" y1="497.0" x2="306.8" y2="505.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="315.8" y="505.4" fill="#0735e8" font-size="12.5" font-weight="700">3.1% (9/287)</text>
+      <text x="246.0" y="543.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">NorthCUA 9B</text>
+      <rect x="258.0" y="526.0" width="26.2" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="271.8" y1="539.0" x2="306.8" y2="539.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="271.8" y1="535.0" x2="271.8" y2="543.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="306.8" y1="535.0" x2="306.8" y2="543.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="315.8" y="543.4" fill="#0735e8" font-size="12.5" font-weight="700">3.1% (9/287)</text>
     </g>
   </svg>
   <div class="time-title"><span>0%</span>Tasks completed across 50 live unpaused web games (287 tasks, pause_count = 0)<span>70%</span></div>
