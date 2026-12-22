@@ -2488,6 +2488,32 @@
       "open_model": true,
       "downloadable": true,
       "mode": "speculative-drafter"
+    },
+    {
+      "id": "argona-jarvis",
+      "name": "Jarvis (Argona7)",
+      "layer": "harness",
+      "category": "closed-clients",
+      "creator": "Argona7",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-21",
+      "summary": "Agent skill and cross-platform setup kit wiring GPT-6.3 Astra (via Codex, Claude Code, or Cursor) to OpenAI Skydive over a CLI or MCP bridge, adding Plan, Verify, and user-approval checkpoints before desktop actions run.",
+      "caveat": "Workflow and bridge kit driving OpenAI's closed Skydive backend rather than an open model; checkpoints are agent instructions rather than OS-level sandboxing.",
+      "links": {
+        "github": "https://github.com/Argona7/jarvis",
+        "site": "https://jarvis.ocury.com/"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "remote-closed",
+      "github_stars": 18
     }
   ],
   "user_experiences": [
