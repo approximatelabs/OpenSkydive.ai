@@ -7791,6 +7791,21 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "GUI-Owl-1.5-8B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 14,
+        "total": 286,
+        "pass_pct": 4.9,
+        "ci95": [
+          2.94,
+          8.05
+        ],
+        "median_win_s": 29.2,
+        "median_all_s": 482.1,
+        "games_count": 50
+      },
       "Holo-3.1-4B (Q8_0 GGUF)": {
         "model": "Holo-3.1-4B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-4B-GGUF",
@@ -7834,6 +7849,21 @@
         ],
         "median_win_s": 35.8,
         "median_all_s": 427.1,
+        "games_count": 50
+      },
+      "NorthCUA-Nano (9B bf16)": {
+        "model": "NorthCUA-Nano (9B bf16)",
+        "repo": "beipo-ai/NorthCUA-Nano",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 9,
+        "total": 287,
+        "pass_pct": 3.14,
+        "ci95": [
+          1.66,
+          5.85
+        ],
+        "median_win_s": 20.0,
+        "median_all_s": 315.7,
         "games_count": 50
       }
     }
