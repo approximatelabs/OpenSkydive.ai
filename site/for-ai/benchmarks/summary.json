@@ -7929,6 +7929,36 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-4B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 27.9,
+        "median_all_s": 407.4,
+        "games_count": 50
+      },
+      "Holo-3.1-9B (bf16)": {
+        "model": "Holo-3.1-9B (bf16)",
+        "repo": "Hcompany/Holo-3.1-9B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 14,
+        "total": 287,
+        "pass_pct": 4.88,
+        "ci95": [
+          2.93,
+          8.02
+        ],
+        "median_win_s": 21.7,
+        "median_all_s": 326.1,
+        "games_count": 50
+      },
       "GUI-Owl-1.5-8B (Q8_0 GGUF)": {
         "model": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
         "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
