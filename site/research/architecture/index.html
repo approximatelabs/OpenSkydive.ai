@@ -354,6 +354,23 @@
           </svg>
           <div><h3>Affordance-app context managers</h3><p>An <a href="https://github.com/approximatelabs/affordance">Affordance app</a> is a stateful TSX program that renders each running agent's view (voice, planner, controller) directly to exact token IDs under per-role token budgets, so training and serving share one contract. It enforces one writer per window, rejects stale frames and late replies after goal changes, checks focus and DPI, and on voice barge-in sends “stop”, releases held buttons and clears queued moves immediately.</p></div>
         </article>
+        <article id="symbolic-world-models">
+          <svg class="diagram" viewBox="0 0 320 126" role="img" aria-label="A local model consults and updates a persistent symbolic world model of software maps, rules and skills across sessions.">
+            <rect x="12" y="14" width="96" height="32" rx="3" class="window"/>
+            <text x="60" y="34" text-anchor="middle">Local model</text>
+            <rect x="156" y="14" width="152" height="32" rx="3" class="blue-fill"/>
+            <text x="232" y="34" text-anchor="middle" class="reverse">Symbolic world model</text>
+            <path class="signal" d="M108 25h46m-4-4 4 4-4 4M154 35h-46m4-4-4 4 4 4"/>
+            <rect x="156" y="64" width="152" height="44" rx="3" class="window"/>
+            <text x="232" y="82" text-anchor="middle">App maps · rules</text>
+            <text x="232" y="99" text-anchor="middle">Executable skills</text>
+            <path class="signal" d="M232 46v18"/>
+            <rect x="12" y="72" width="96" height="32" rx="3" class="orange-fill"/>
+            <text x="60" y="92" text-anchor="middle" class="reverse">Desktop apps</text>
+            <path class="motor" d="M60 46v24m-4-4 4 4 4-4"/>
+          </svg>
+          <div><h3>Symbolic world models (continual workflow memory)</h3><p>An adjacent planning approach (highlighted by NeoCognition pairing local open-weights <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini</a> with continual learning) builds persistent code and file maps of recurring software workflows, business rules and executable skills so smaller models avoid rediscovering multi-step enterprise procedures from raw pixels every run. This targets repeatable knowledge work rather than real-time voice steering or unmapped canvases. NeoCognition’s SWM runtime is not publicly released yet, so it cannot be independently evaluated on our open benchmark harness.</p></div>
+        </article>
       </div>
     </section>
     <a class="next" href="/research/recipes/">Recipes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>

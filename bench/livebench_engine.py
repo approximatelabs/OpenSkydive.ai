@@ -193,3 +193,139 @@ def evaluate_single_shot(name, repo, runtime, predict_fn):
         "shift_150ms_pct": round(100.0 * shift_hits / 12, 1),
         "shift_decoy_clicks": shift_wrong_decoy,
     }
+
+
+def evaluate_closed_loop(
+    name,
+    repo,
+    runtime,
+    step_fn,
+    *,
+    reset_fn=None,
+    loop_label="Closed-loop live homing",
+    start_cursor=(W * 0.5, H * 0.5),
+    move_max_t_sec=1.8,
+    toast_extra_sec=0.2,
+    shift_max_t_sec=1.5,
+    max_steps=60,
+):
+    """Run all 84 physical-clock trials against a closed-loop cursor controller.
+
+    step_fn(pil_img, prompt, t_clock_sec, cursor_xy) -> (next_cursor_xy, clicked, dt_ms)
+      - pil_img: live 1280x720 RGB frame rendered at t_clock_sec with cursor drawn
+      - next_cursor_xy: (x, y) in pixels (or None to leave cursor unchanged)
+      - clicked: True once the controller clicks / finishes the episode
+      - dt_ms: wall-clock inference latency for this step in milliseconds
+
+    reset_fn() (optional): called before each trial to reset cursor/history buffers.
+    """
+    w_img = render_moving_scene(640, 360, cursor=start_cursor)
+    if reset_fn is not None:
+        reset_fn()
+    for _ in range(3):
+        step_fn(w_img, "Click the orange target circle", 0.0, start_cursor)
+
+    step_lats = []
+    click_lats = []
+
+    def run_episode(render_at_t, prompt, max_t_sec):
+        if reset_fn is not None:
+            reset_fn()
+        t_clock = 0.0
+        cur_xy = (float(start_cursor[0]), float(start_cursor[1]))
+        for _ in range(max_steps):
+            if t_clock >= max_t_sec:
+                break
+            img = render_at_t(t_clock, cur_xy)
+            next_xy, clicked, dt_ms = step_fn(img, prompt, t_clock, cur_xy)
+            dt_ms = max(0.0, float(dt_ms))
+            step_lats.append(dt_ms)
+            t_clock += dt_ms / 1000.0
+            if next_xy is not None:
+                cur_xy = (float(next_xy[0]), float(next_xy[1]))
+            if clicked:
+                click_ms = t_clock * 1000.0
+                click_lats.append(click_ms)
+                return cur_xy, click_ms
+        return None, t_clock * 1000.0
+
+    # 1. Moving targets
+    move_by_speed = {80: [], 180: [], 320: []}
+    move_lags = []
+    for tr in moving_target_trials():
+        def r_move(t, cur, tr=tr):
+            tx, ty = target_pos_at(tr, t)
+            return render_moving_scene(tx, ty, tr["radius"], tr["distractors"], cursor=cur)
+        pt, click_ms = run_episode(r_move, tr["prompt"], move_max_t_sec)
+        xt, yt = target_pos_at(tr, click_ms / 1000.0)
+        if pt is not None:
+            dist = math.hypot(pt[0] - xt, pt[1] - yt)
+            hit = dist <= tr["radius"]
+            move_lags.append(dist)
+        else:
+            hit = False
+            move_lags.append(999.0)
+        move_by_speed[int(tr["speed_px_s"])].append(hit)
+
+    # 2. Expiring toasts
+    toast_by_ttl = {200: [], 500: [], 1000: []}
+    stale_clicks = 0
+    for tr in expiring_toast_trials():
+        bx, by, bx2, by2 = tr["box"]
+        bw, bh = bx2 - bx, by2 - by
+        def r_toast(t, cur, tr=tr, bx=bx, by=by, bw=bw, bh=bh):
+            return render_toast_scene(bx, by, bw, bh, visible=(t * 1000.0 <= tr["ttl_ms"]), cursor=cur)
+        pt, click_ms = run_episode(r_toast, tr["prompt"], max(1.2, tr["ttl_ms"] / 1000.0 + toast_extra_sec))
+        in_time = click_ms <= tr["ttl_ms"]
+        on_box = (pt is not None) and in_box(pt[0], pt[1], tr["box"])
+        toast_by_ttl[tr["ttl_ms"]].append(in_time and on_box)
+        if (not in_time) and (pt is not None):
+            stale_clicks += 1
+
+    # 3. Mid-approach layout shift (separates beating 150 ms vs. re-homing after the shift)
+    shift_hits = shift_wrong_decoy = 0
+    shift_pre_trials = shift_pre_hits = 0
+    shift_post_trials = shift_post_hits = 0
+    for tr in layout_shift_trials():
+        bx, by, bx2, by2 = tr["box_before"]
+        bw, bh = bx2 - bx, by2 - by
+        def r_shift(t, cur, tr=tr, bx=bx, by=by, bw=bw, bh=bh):
+            return render_toast_scene(bx, by, bw, bh, visible=True, shifted=(t * 1000.0 > tr["shift_at_ms"]), cursor=cur)
+        pt, click_ms = run_episode(r_shift, tr["prompt"], shift_max_t_sec)
+        crossed = click_ms > tr["shift_at_ms"]
+        if crossed:
+            shift_post_trials += 1
+        else:
+            shift_pre_trials += 1
+        active_box = tr["box_after"] if crossed else tr["box_before"]
+        if pt is not None:
+            if in_box(pt[0], pt[1], active_box):
+                shift_hits += 1
+                if crossed:
+                    shift_post_hits += 1
+                else:
+                    shift_pre_hits += 1
+            elif crossed and in_box(pt[0], pt[1], tr["box_before"]):
+                shift_wrong_decoy += 1
+
+    return {
+        "model": name, "repo": repo, "runtime": runtime, "loop": loop_label,
+        "step_p50_ms": round(statistics.median(step_lats), 1) if step_lats else 0.0,
+        "click_p50_ms": round(statistics.median(click_lats), 1) if click_lats else None,
+        "moving_80_pct": round(100.0 * sum(move_by_speed[80]) / 12, 1),
+        "moving_180_pct": round(100.0 * sum(move_by_speed[180]) / 12, 1),
+        "moving_320_pct": round(100.0 * sum(move_by_speed[320]) / 12, 1),
+        "moving_overall_pct": round(100.0 * sum(sum(v) for v in move_by_speed.values()) / 36, 1),
+        "moving_median_lag_px": round(statistics.median(move_lags), 1),
+        "toast_200ms_pct": round(100.0 * sum(toast_by_ttl[200]) / 12, 1),
+        "toast_500ms_pct": round(100.0 * sum(toast_by_ttl[500]) / 12, 1),
+        "toast_1000ms_pct": round(100.0 * sum(toast_by_ttl[1000]) / 12, 1),
+        "toast_overall_pct": round(100.0 * sum(sum(v) for v in toast_by_ttl.values()) / 36, 1),
+        "toast_stale_clicks": stale_clicks,
+        "shift_150ms_pct": round(100.0 * shift_hits / 12, 1),
+        "shift_decoy_clicks": shift_wrong_decoy,
+        "shift_pre_150ms_trials": shift_pre_trials,
+        "shift_pre_150ms_hits": shift_pre_hits,
+        "shift_post_150ms_trials": shift_post_trials,
+        "shift_post_150ms_hits": shift_post_hits,
+    }

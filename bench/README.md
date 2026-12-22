@@ -42,6 +42,22 @@ python3 bench/run_bench.py \
   --out my_livebench_result.json
 ```
 
+### Closed-loop Live Reaction evaluation
+
+For continuous / multi-step cursor controllers (such as Dexter-1 or local CPU homing models), `bench/livebench_engine.py` also exposes `evaluate_closed_loop(name, repo, runtime, step_fn, reset_fn=...)`. On each step it re-renders the live `1280x720` scene at the current wall-clock timestamp with the live cursor drawn (`cursor=`) and dynamic state transitions (`visible=(t_ms <= ttl_ms)` for toasts and `shifted=(t_ms > 150)` for layout shifts).
+
+In addition to `step_p50_ms`, `evaluate_closed_loop()` reports `click_p50_ms` (median total wall-clock time to click) and splits layout-shift trials into `shift_pre_150ms_trials` / `shift_pre_150ms_hits` (landed before the 150 ms shift) vs. `shift_post_150ms_trials` / `shift_post_150ms_hits` (crossed 150 ms and re-homed onto the shifted button).
+
+```python
+from bench.livebench_engine import evaluate_closed_loop
+
+def step_fn(pil_img, prompt, t_clock_sec, cursor_xy):
+    # Return (next_cursor_xy, clicked_bool, step_latency_ms)
+    ...
+
+res = evaluate_closed_loop("my-motor", "local", "CPU", step_fn, reset_fn=reset_state)
+```
+
 ## Submitting results via PR
 
 1. Run the suite and save your raw JSON output.
