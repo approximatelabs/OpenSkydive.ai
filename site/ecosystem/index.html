@@ -392,7 +392,7 @@
             <div class="attribution">Kareem Gameel <span>LFM 1.0</span> <time datetime="2026-12-17">Dec 17, 2026</time></div>
             <p><strong>The Mac and Linux app handles simple voice commands offline.</strong> It runs a 2.2B audio-and-vision fine-tune of Liquid AI’s LFM3-Omni-2B in llama.cpp (1.39 GB Q4_K_M and Q8_0 GGUF available). On our RTX PRO 6000, Q8_0 1-look hits 19/19 (100%, 4.8 px) in 74.8 ms (3.61 GB VRAM).</p>
             <p>On an 8 GB M1 Mac mini, the author reports 0.15 s typed / 0.24 s spoken latency with a cached UI button list (95.2% typed / 89.4% spoken) and 2.13 s (+ 0.86 s close-up) for raw screenshot grounding (83.8% ScreenSpot-v2, 74.0% GroundCUA).</p>
-            <div class="sources"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Weights (GGUF + LoRA) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/kareem-g/swooplet">Rust App GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/kareemgameel_/status/2133536423596687572">Demo post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="sources"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Weights (GGUF + LoRA) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/mlboydaisuke/Swooplet-Omni-2B-LiteRT">LiteRT INT8 port <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/kareem-g/swooplet">Rust App GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/kareemgameel_/status/2133536423596687572">Demo post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">The app uses the pre-Skydive turn-based loop for screenshot clicks. It takes one look per click. The M1 timings come from the author.</p>
           </article>
 
@@ -459,6 +459,17 @@
             <p>Standalone 4B full-duplex visual streaming and computer-use checkpoint trained into <code>Qwen/Qwen3.5-4B</code> (723 safetensors plus <code>Q4_K_M</code> GGUF and <code>mmproj-F16</code> for llama.cpp/Ollama). Binds eight streaming control tokens (<code>&lt;|say|&gt;</code>, <code>&lt;|act|&gt;</code>, <code>&lt;note&gt;</code>, <code>&lt;|wait|&gt;</code>, <code>&lt;|sleep|&gt;</code>) to unused Qwen3.5 slots without vocabulary expansion, pairing normalized 0–1000 coordinates with a sparse 3D M-RoPE visual change gate, 5-section KV compaction, and a +16.7&nbsp;ms fresh-frame guard.</p>
             <div class="sources"><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Traly/OpenSkydive-Qwen3.5-4B-GGUF">GGUF builds <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/lose4578/skyduplex">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Benchmarked Dec 22 on our RTX PRO 6000 (`Q4_K_M GGUF`, native 1280×704 <code>&lt;|act|&gt;</code>): <strong>18.41%</strong> (291/1,581, 378&nbsp;ms, 11 parse errors) on Full ScreenSpot-Pro (reflecting 1280×704 downscaling on 4K icons without crop zoom) and <strong>24.0% click / 4.0% drag / 6.0% absent refusal</strong> on DeixisBench EN150. Independent of Approximate Labs OpenSkydive.</p>
+          </article>
+
+          <article class="project" id="dexter-cn-m2" data-cat="live-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Dexter-CN-M2 0.8B</h3>
+              <span class="project-type">Bilingual 30 Hz live mouse motor</span>
+            </div>
+            <div class="attribution">LanLanHuang <span>Apache 2.0</span> <time datetime="2026-12-22">Dec 22, 2026</time></div>
+            <p>Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs’ <code>Dexter-1-0.8B</code> 30&nbsp;Hz VLA cursor motor trained on <code>Dexter-CN-Spatial-V3</code>, <code>GroundCUA</code> and <code>wave-ui</code>. Author reports 92.25% cold-start 2-step servo Hit@1 (1.10&nbsp;px median error) on held-out Chinese/cross-res desktop scenes and 25.93% English / 18.15% Chinese 2-step servo Hit@1 on full ScreenSpot-Pro (1,581).</p>
+            <div class="sources"><a href="https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Newly released community motor fine-tune; ScreenSpot-Pro and cold-start metrics above are author-reported pending our same-GPU verification.</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
@@ -1230,6 +1241,24 @@
                     <td role="cell" class="meta-cell">Win / Mac / Linux</td>
                     <td role="cell" class="meta-cell">MIT</td>
                     <td role="cell">Single 4–10&nbsp;MB Go binary voice-and-screen desktop agent with Drive, Background, Guide and Dry-run modes, code-enforced safety approvals, MCP server, and TypeScript/Python SDKs.</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/PycKamil/skyfall">Skyfall (PycKamil)</a></th>
+                    <td role="cell" class="meta-cell">macOS 27+ (Apple Silicon)</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Local-first Swift macOS desktop agent powered by on-device Gemma (3.2&nbsp;GB download) and Apple Core AI, reading the screen and proposing actions without cloud calls (distinct from <code>joshdeanski/skyfall</code>).</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/yiss/parachute">Parachute (yiss)</a></th>
+                    <td role="cell" class="meta-cell">macOS 26+ (Apple Silicon)</td>
+                    <td role="cell" class="meta-cell">Apache 2.0</td>
+                    <td role="cell">Voice-controlled Swift macOS desktop shell combining local Liquid d1-2B screen checks, local Cohere Transcribe 2 Nano STT, an Accessibility screen graph and streamed DeepSeek V4.1 Flash / Fireworks Nexus tool batches (distinct from <code>andrewmlu/parachute</code> Chrome CLI).</td>
+                  </tr>
+                  <tr role="row" data-os="macos windows linux">
+                    <th role="rowheader" scope="row"><a href="https://github.com/HUST-AI-HYZ/memory-for-skydive">Memory for Skydive</a></th>
+                    <td role="cell" class="meta-cell">Mac / Win / Linux</td>
+                    <td role="cell" class="meta-cell">Apache 2.0</td>
+                    <td role="cell">Long-term cross-session memory add-on for Skydive-style desktop agents built on MIRIX, allowing recall of prior screen activity and workflows across sessions.</td>
                   </tr>
                 </tbody>
               </table>

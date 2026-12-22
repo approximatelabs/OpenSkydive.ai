@@ -7934,14 +7934,29 @@
         "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
         "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
         "passed": 14,
-        "total": 286,
-        "pass_pct": 4.9,
+        "total": 287,
+        "pass_pct": 4.88,
         "ci95": [
-          2.94,
-          8.05
+          2.93,
+          8.02
         ],
         "median_win_s": 29.2,
-        "median_all_s": 482.1,
+        "median_all_s": 480.2,
+        "games_count": 50
+      },
+      "Holo-3.1-4B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-4B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 13,
+        "total": 287,
+        "pass_pct": 4.53,
+        "ci95": [
+          2.67,
+          7.59
+        ],
+        "median_win_s": 33.6,
+        "median_all_s": 288.5,
         "games_count": 50
       },
       "Holo-3.1-4B (Q8_0 GGUF)": {

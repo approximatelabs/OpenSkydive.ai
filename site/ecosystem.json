@@ -88,7 +88,8 @@
       "links": {
         "huggingface": "https://huggingface.co/kareemgameel/Swooplet-Omni-2B",
         "github_(app)": "https://github.com/kareem-g/swooplet",
-        "demo_post": "https://x.com/kareemgameel_/status/2133536423596687572"
+        "demo_post": "https://x.com/kareemgameel_/status/2133536423596687572",
+        "litert_port": "https://huggingface.co/mlboydaisuke/Swooplet-Omni-2B-LiteRT"
       },
       "ships_weights": true,
       "open_model": true,
@@ -1620,7 +1621,8 @@
       "ships_weights": false,
       "open_model": false,
       "downloadable": true,
-      "mode": "closed-client"
+      "mode": "closed-client",
+      "github_stars": 66
     },
     {
       "id": "skyfall",
@@ -2227,7 +2229,8 @@
       "ships_weights": false,
       "open_model": false,
       "downloadable": true,
-      "mode": "closed-client"
+      "mode": "closed-client",
+      "github_stars": 602
     },
     {
       "id": "mindsurf",
@@ -2513,7 +2516,108 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 18
+      "github_stars": 28
+    },
+    {
+      "id": "dexter-cn-m2",
+      "name": "Dexter-CN-M2 0.8B",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "LanLanHuang",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-22",
+      "summary": "Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs' Dexter-1-0.8B 30 Hz VLA cursor motor trained on Dexter-CN-Spatial-V3, GroundCUA, and wave-ui. Author reports 92.25% cold-start 2-step servo Hit@1 (1.10 px median error) on held-out Chinese/cross-res desktop scenes and 25.93% English / 18.15% Chinese 2-step servo Hit@1 on full ScreenSpot-Pro (1,581).",
+      "caveat": "Newly released community motor fine-tune; ScreenSpot-Pro and cold-start metrics are author-reported pending same-GPU verification.",
+      "links": {
+        "huggingface": "https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "continuous-30hz",
+      "control_loop": "Continuous 30 Hz closed-loop cursor chunks (bilingual EN/ZH)",
+      "trained_weights": "Yes: 0.8B safetensors (Apache-2.0)",
+      "app_runner": "Python VLA motor",
+      "voice_support": "No (motor only)",
+      "screen_annotations": "No"
+    },
+    {
+      "id": "skyfall-pyckamil",
+      "name": "Skyfall (PycKamil)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "PycKamil",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-19",
+      "summary": "Local-first Swift macOS 27+ desktop agent powered by on-device Gemma (3.2 GB download) and Apple Core AI, reading the screen and proposing actions without cloud calls (distinct from joshdeanski/skyfall).",
+      "caveat": "Alpha macOS 27+ Apple Silicon app proposing turn-based desktop actions; distinct from joshdeanski/skyfall.",
+      "links": {
+        "github": "https://github.com/PycKamil/skyfall"
+      },
+      "ships_weights": false,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 162
+    },
+    {
+      "id": "parachute-yiss",
+      "name": "Parachute (yiss)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Ilias Yahia (yiss)",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-17",
+      "summary": "Voice-controlled Swift macOS 26+ desktop shell combining local Liquid d1-2B screen checks, local Cohere Transcribe 2 Nano STT, an Accessibility screen graph, and streamed DeepSeek V4.1 Flash / Fireworks Nexus tool batches (distinct from andrewmlu/parachute Chrome CLI).",
+      "caveat": "Turn-based streamed tool-call loop over macOS Accessibility and cloud APIs (~530 ms median on Fireworks Ultra-fast at ~5x cost, 760-770 ms DeepSeek direct) rather than continuous raw-pixel video-to-cursor control.",
+      "links": {
+        "github": "https://github.com/yiss/parachute",
+        "demo": "https://x.com/ilias_yahia/status/2133521433573626067"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 9
+    },
+    {
+      "id": "memory-for-skydive",
+      "name": "Memory for Skydive",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "HUST-AI-HYZ",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "summary": "Long-term cross-session memory add-on for Skydive-style desktop agents built on MIRIX, allowing agents to recall prior screen activity and workflows across sessions.",
+      "caveat": "Memory add-on layer requiring an OpenAI-compatible vision model and MIRIX backend rather than a standalone desktop controller.",
+      "links": {
+        "github": "https://github.com/HUST-AI-HYZ/memory-for-skydive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "memory-addon",
+      "github_stars": 9
     }
   ],
   "user_experiences": [
