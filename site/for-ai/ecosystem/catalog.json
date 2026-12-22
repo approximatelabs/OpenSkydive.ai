@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 602
+      "github_stars": 725
     },
     {
       "id": "mindsurf",
@@ -2516,7 +2516,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 28
+      "github_stars": 49
     },
     {
       "id": "dexter-cn-m2",
@@ -2617,6 +2617,30 @@
       "open_model": false,
       "downloadable": true,
       "mode": "memory-addon",
+      "github_stars": 9
+    },
+    {
+      "id": "basejump",
+      "name": "Basejump",
+      "layer": "app",
+      "category": "shells",
+      "creator": "jparavisini",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-21",
+      "summary": "Local-first Rust desktop voice and computer-use shell for macOS and Linux supporting Ollama, Tailscale-hosted local servers, and OpenAI-compatible vision APIs.",
+      "caveat": "Turn-based desktop shell requiring an external or local OpenAI-compatible/Ollama vision model.",
+      "links": {
+        "github": "https://github.com/jparavisini/basejump"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
       "github_stars": 9
     }
   ],
