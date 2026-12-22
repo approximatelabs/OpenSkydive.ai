@@ -260,6 +260,31 @@
         <p>Speculative drafters like <a href="https://www.liquid.ai/blog/lfm3-dflash2">Liquid AI’s LFM3-DFlash2 and DSpark</a> pair a 5-layer attention drafter (~330M params conditioned on 5 target hidden layers) with a low-rank selector or Markov head to draft 9 to 15 tokens per pass and verify them losslessly in one target forward pass. On Apple M5 Max with tree verification (<code>lfm3-metal</code>), 4-bit LFM3-VL-2B reaches 1,283&nbsp;tok/s (3.0× baseline).</p>
         <p>On our RTX PRO 6000 in stock single-chain <code>llama.cpp 1.2.0</code> (<a href="/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json">8-config speed trace</a>), <code>DSpark-Q4_0</code> lifts <code>LFM3-VL-2B F16</code> planning from 297 to <strong>413&nbsp;tok/s (+39%)</strong> and transfers directly onto the community CUA fine-tune <code>LFM3-VL-2B-ComputerUse Q8_0</code> (410 to <strong>517&nbsp;tok/s, +26%</strong>, cutting 1-shot click latency from 130 to <strong>113&nbsp;ms</strong>). The real-time lesson is clear: draft trees accelerate multi-token planning, action chunks and screen ink cards dramatically, while frame vision prefill (~54–65&nbsp;ms) stays untouched and becomes the dominant floor on single clicks.</p></div>
       </div>
+      <div class="mechanic" id="pipelined-serving">
+          <svg class="diagram" viewBox="0 0 320 156" role="img" aria-label="Overlapped turn pipelining runs client capture and upload for frame 2 while the server decodes frame 1, alongside idle-gap KV compaction.">
+            <text x="16" y="34" text-anchor="start">Turn 1</text>
+            <rect x="74" y="18" width="54" height="22" rx="3" class="window"/>
+            <text x="101" y="33" text-anchor="middle">QUIC Δ</text>
+            <rect x="132" y="18" width="76" height="22" rx="3" class="blue-fill"/>
+            <text x="170" y="33" text-anchor="middle" class="reverse">ViT + RIL</text>
+            <rect x="212" y="18" width="44" height="22" rx="3" class="orange-fill"/>
+            <text x="234" y="33" text-anchor="middle" class="reverse">Act 1</text>
+            <text x="16" y="72" text-anchor="start">Turn 2</text>
+            <rect x="132" y="56" width="54" height="22" rx="3" class="window"/>
+            <text x="159" y="71" text-anchor="middle">QUIC Δ</text>
+            <rect x="190" y="56" width="76" height="22" rx="3" class="blue-fill"/>
+            <text x="228" y="71" text-anchor="middle" class="reverse">ViT + RIL</text>
+            <rect x="270" y="56" width="38" height="22" rx="3" class="orange-fill"/>
+            <text x="289" y="71" text-anchor="middle" class="reverse">Act</text>
+            <text x="16" y="112" text-anchor="start">Idle GPU</text>
+            <rect x="74" y="96" width="234" height="24" rx="3" class="move"/>
+            <text x="191" y="112" text-anchor="middle">Pre-compact old frames &amp; swap KV (0 stall)</text>
+            <text x="160" y="145" text-anchor="middle" class="axis-note">Cadence bounded by slowest stage, not sum</text>
+          </svg>
+        <div><h3>Pipelined serving, compact action DSLs &amp; idle-gap KV compaction</h3>
+        <p>Even with fast weights, surrounding systems overhead often accounts for half of turn time. CMU’s <a href="https://cmu-l3.github.io/blog/2026/flashcua/">FlashCUA</a> stack demonstrates seven serving optimizations that push off-the-shelf open VLMs (such as <code>Qwen4-35B-A3B NVFP4</code> on 1× B300) to ~100&nbsp;ms turns without retraining: megakernels plus MTP/DFlash2 decoding (&gt;1,000&nbsp;tok/s), a compact &lt;10-token action syntax (<a href="https://github.com/Pranjal2041/ril">RIL</a> replacing ~50-token JSON wrappers), persistent QUIC transport of H.265 changed-region deltas, overlapping frame 2 capture/upload with frame 1 decode, live streaming character execution during typing, elapsed-time behavior prompting, and ahead-of-time KV compaction that downsamples older frames (&gt;10× fewer tokens) during idle GPU gaps and swaps caches with zero stall.</p>
+        <p>These serving patterns complement native motor training directly: systems pipelining shrinks transport, syntax and KV stalls, while 10&nbsp;FPS RL training, native audio and click-through ink annotations remain necessary to close the remaining accuracy and interaction gap on consumer GPUs.</p></div>
+      </div>
     </section>
     <section class="layer" data-chapter id="systems">
       <div class="layer-title">

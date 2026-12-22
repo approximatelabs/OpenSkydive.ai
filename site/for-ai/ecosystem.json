@@ -2642,6 +2642,58 @@
       "downloadable": true,
       "mode": "turn-based",
       "github_stars": 9
+    },
+    {
+      "id": "flashcua",
+      "name": "FlashCUA & RIL",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Pranjal Aggarwal \u00b7 Sean Welleck (CMU L3 Lab)",
+      "license": "Unlisted",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "date": "2026-12-22",
+      "summary": "Open-source vLLM serving fork and macOS client turning off-the-shelf VLMs into ~10 FPS computer-use agents with zero extra training via NVFP4 weights, megakernels, MTP/DFlash2 speculative decoding, a <10-token action DSL (RIL), QUIC H.265 delta frames, overlapped turn pipelining, streaming action execution, and idle-gap KV compaction. On 1x B300, authors report ~100 ms turns with Qwen4-35B-A3B, 219 ms/target on Aim Trainer (vs. 504 ms Skydive), and 75.8% on CUA-Speedrun OSWorld-50 in 6.36 s median.",
+      "caveat": "Requires datacenter NVIDIA B300 GPUs (1x to 4x B300) for published speeds, uses a separate STT model rather than native omni voice or click-through ink annotations, and notes a >12-point OSWorld accuracy gap without 10 FPS RL training.",
+      "links": {
+        "github": "https://github.com/Pranjal2041/FlashCUA",
+        "ril": "https://github.com/Pranjal2041/ril",
+        "blog": "https://cmu-l3.github.io/blog/2026/flashcua/"
+      },
+      "ships_weights": false,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "pipelined-realtime",
+      "github_stars": 10
+    },
+    {
+      "id": "deskforge-gemma4",
+      "name": "DeskForge-Gemma4-E4B",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Docling Project",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-10-09",
+      "summary": "Apache-2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample DeskForge-1M corpus, emitting PyAutoGUI actions from a screenshot and instruction (community Q4_K_M GGUF available). Authors report 85.12% mean on held-out DeskForge conditions, 79.56% on ScreenSpot-v2, and 21.95% on ScreenSpot-Pro.",
+      "caveat": "Single-step grounding specialist designed to pair with an external planner; author-reported scores pending same-GPU verification.",
+      "links": {
+        "huggingface": "https://huggingface.co/docling-project/DeskForge-Gemma4-E4B",
+        "dataset": "https://huggingface.co/datasets/docling-project/DeskForge-1M",
+        "paper": "https://arxiv.org/abs/2610.02320"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based"
     }
   ],
   "user_experiences": [

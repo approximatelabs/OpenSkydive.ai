@@ -657,6 +657,17 @@
             <div class="sources"><a href="https://huggingface.co/preconquer/computer-use-2b-v1">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/gogoymh/self-improving-computer-use">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Evaluates multiple-choice candidate UI boxes rather than raw coordinate regression, so it is not directly comparable to coordinate-grounding models on ScreenSpot-Pro-100.</p>
           </article>
+
+          <article id="deskforge-gemma4" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>DeskForge-Gemma4-E4B</h3>
+              <span class="project-type">Open GUI grounding model (Gemma 4 E4B)</span>
+            </div>
+            <div class="attribution">Docling Project <span>Apache 2.0</span></div>
+            <p>Apache 2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample <code>DeskForge-1M</code> corpus, emitting PyAutoGUI actions from a screenshot and instruction (community Q4_K_M GGUF available). Authors report 85.12% mean on held-out DeskForge conditions, 79.56% on ScreenSpot-v2 and 21.95% on ScreenSpot-Pro.</p>
+            <div class="sources"><a href="https://huggingface.co/docling-project/DeskForge-Gemma4-E4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/datasets/docling-project/DeskForge-1M">DeskForge-1M dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.02320">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-step grounding specialist designed to pair with an external planner; author-reported scores pending same-GPU verification.</p>
+          </article>
         </section>
 
         <section id="harness-layer" aria-label="Apps and harnesses">
@@ -730,6 +741,17 @@
             <div class="attribution">lymvista <span>MIT / Apache 2.0</span> <time datetime="2026-12-15">Dec 15, 2026</time></div>
             <p>DeskDive runs as a native Rust binary on Linux, macOS and Windows. It captures 1080p frames in under 6&nbsp;ms and stops in 10.7&nbsp;ms when you press Escape. It keeps click-through annotations out of screenshots and includes an MCP stdio server. The authors benchmark local CUDA pointer control under 25 ms/step (~40 steps/s) driving <a href="#dexter">Dexter-1 0.8B</a> on an RTX 4090.</p>
             <div class="sources"><a href="https://github.com/lymvista/DeskDive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </article>
+
+          <article id="flashcua" data-cat="runtimes" data-weights="false" data-os="linux macos">
+            <div class="project-heading">
+              <h3>FlashCUA &amp; RIL</h3>
+              <span class="project-type">~100 ms real-time VLM serving stack</span>
+            </div>
+            <div class="attribution">Pranjal Aggarwal · Sean Welleck (CMU L3 Lab) <span>Unlisted</span> <time datetime="2026-12-22">Dec 22, 2026</time></div>
+            <p>Open-source vLLM serving fork and macOS client turning off-the-shelf VLMs into ~10&nbsp;FPS computer-use agents with zero extra training via NVFP4 weights, megakernels, MTP/DFlash2 speculative decoding, a &lt;10-token action DSL (<code>RIL</code>), QUIC H.265 delta frames, overlapped turn pipelining, streaming action execution and idle-gap KV compaction. On one B300 GPU, authors report ~100&nbsp;ms turns with <code>Qwen4-35B-A3B</code>, 219&nbsp;ms/target on Aim Trainer (vs. 504&nbsp;ms Skydive) and 75.8% on CUA-Speedrun OSWorld-50 in 6.36&nbsp;s median (vs. 88.3% in 7.98&nbsp;s for Skydive fastest).</p>
+            <div class="sources"><a href="https://github.com/Pranjal2041/FlashCUA">FlashCUA GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Pranjal2041/ril">RIL DSL <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://cmu-l3.github.io/blog/2026/flashcua/">Technical blog <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Requires datacenter NVIDIA B300 GPUs (1× to 4× B300) for published speeds, uses a separate STT model rather than native omni voice or screen ink annotations, and notes a &gt;12-point OSWorld accuracy gap without 10&nbsp;FPS RL training.</p>
           </article>
 
           <article id="nanoskydive" data-cat="runtimes" data-weights="false" data-os="macos linux">
