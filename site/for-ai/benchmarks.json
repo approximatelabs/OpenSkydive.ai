@@ -8063,6 +8063,21 @@
         "median_win_s": 20.0,
         "median_all_s": 315.7,
         "games_count": 50
+      },
+      "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+        "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 8,
+        "total": 287,
+        "pass_pct": 2.79,
+        "ci95": [
+          1.42,
+          5.4
+        ],
+        "median_win_s": 15.3,
+        "median_all_s": 276.5,
+        "games_count": 50
       }
     }
   },

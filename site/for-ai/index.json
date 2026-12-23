@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-23T03:10:55Z",
+  "updated_utc": "2026-12-23T05:31:43Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 103,
@@ -16,7 +16,7 @@
     "screenspot_pro_full1581_configs": 32,
     "componentbench_v1_300_configs": 23,
     "osworld_holdout60_configs": 16,
-    "playerbench_realtime_configs": 10
+    "playerbench_realtime_configs": 11
   },
   "files": [
     {
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 254177,
-      "sha256": "eb8583637dd67986ec61430020a1818fcbbd973a51dc7071e428012943572490",
+      "bytes": 254609,
+      "sha256": "e69370679c602df1876412910c03b15fc84540f1ce157ef259ad6d6f153d9d1c",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -171,8 +171,8 @@
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json",
       "media_type": "application/json",
-      "bytes": 48458,
-      "sha256": "201af07d2c9ac27d72357d3ebb715f355669c73e41fbdbef695567d38b7d08f6",
+      "bytes": 53222,
+      "sha256": "7c5c42a1b40dbf1df4f57efb7cf49b3ee5515d50f24ca2ad98894facfc16f497",
       "description": "Same-GPU unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) results with 95% Wilson CIs and per-game breakdowns."
     },
     {
