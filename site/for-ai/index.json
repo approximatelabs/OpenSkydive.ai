@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-23T08:34:29Z",
+  "updated_utc": "2026-12-23T09:41:50Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 103,
@@ -16,7 +16,7 @@
     "screenspot_pro_full1581_configs": 32,
     "componentbench_v1_300_configs": 25,
     "osworld_holdout60_configs": 16,
-    "playerbench_realtime_configs": 12
+    "playerbench_realtime_configs": 13
   },
   "files": [
     {
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 256949,
-      "sha256": "b796aff42c49be29b2b8e22e04830097d1a2bfcf1e99bcbb204772a912dd0547",
+      "bytes": 257371,
+      "sha256": "5e51b5fa82658a9fb330428a7690e1aa8a95370e9701ac3ddaedee6eeeac1460",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 107611,
-      "sha256": "f378ed2dbce7438efcc0ef1d409b4a8313948c16a2c654adefae8005fdbbc52b",
+      "bytes": 107612,
+      "sha256": "c915ace048ddc2724a70dbbdc381a492fe2ae4f127a69a453a9f21675a3ada1a",
       "description": "Structured catalog of 103 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -171,8 +171,8 @@
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json",
       "media_type": "application/json",
-      "bytes": 57945,
-      "sha256": "ec0d02fcc5eb4303b2015b66b7082763457b7bee1688817768f66f58e6949df2",
+      "bytes": 62699,
+      "sha256": "dd5c66dbcac7e01607c99d18c2aef30d9e298f01e83d6e73404ef5e13e9fb1ec",
       "description": "Same-GPU unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) results with 95% Wilson CIs and per-game breakdowns."
     },
     {

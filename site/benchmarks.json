@@ -8161,6 +8161,21 @@
         "median_win_s": 15.3,
         "median_all_s": 276.5,
         "games_count": 50
+      },
+      "LFM3-VL-2B-CU (Q8_0 GGUF)": {
+        "model": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 6,
+        "total": 287,
+        "pass_pct": 2.09,
+        "ci95": [
+          0.96,
+          4.49
+        ],
+        "median_win_s": 6.0,
+        "median_all_s": 132.4,
+        "games_count": 50
       }
     }
   },

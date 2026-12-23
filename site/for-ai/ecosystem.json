@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 816
+      "github_stars": 891
     },
     {
       "id": "mindsurf",
@@ -2569,7 +2569,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 397
+      "github_stars": 498
     },
     {
       "id": "parachute-yiss",
@@ -2668,7 +2668,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "pipelined-realtime",
-      "github_stars": 67
+      "github_stars": 132
     },
     {
       "id": "deskforge-gemma4",
