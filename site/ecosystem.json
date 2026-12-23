@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 725
+      "github_stars": 816
     },
     {
       "id": "mindsurf",
@@ -2325,7 +2325,8 @@
       "ships_weights": true,
       "open_model": true,
       "downloadable": true,
-      "mode": "full-duplex-motor"
+      "mode": "full-duplex-motor",
+      "github_stars": 14
     },
     {
       "id": "skywiggle",
@@ -2568,7 +2569,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 162
+      "github_stars": 397
     },
     {
       "id": "parachute-yiss",
@@ -2667,7 +2668,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "pipelined-realtime",
-      "github_stars": 10
+      "github_stars": 67
     },
     {
       "id": "deskforge-gemma4",
@@ -2694,6 +2695,34 @@
       "open_model": true,
       "downloadable": true,
       "mode": "turn-based"
+    },
+    {
+      "id": "skydive-duo",
+      "name": "Skydive Duo & DuoCodec",
+      "layer": "model",
+      "category": "research-models",
+      "creator": "Skywalker-yqz",
+      "license": "CC0-1.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-22",
+      "summary": "Public-domain (CC0-1.0) full-duplex speech architecture pairing differentiable latent bridging (Bridging DUO-AudioMoT) with a 24 kHz five-code-group speech codec (DuoCodec) so full-duplex audio attaches to a frozen base model without text drift.",
+      "caveat": "Full-duplex speech and latent-bridging architecture rather than a desktop-actuation model; relevant as an open woven voice-layer reference alongside AmphionLive.",
+      "links": {
+        "github": "https://github.com/Skywalker-yqz/SkydiveDuo",
+        "huggingface": "https://huggingface.co/Skywalker0410/SkydiveDuo",
+        "codec": "https://github.com/Skywalker-yqz/DuoCodec",
+        "paper": "https://arxiv.org/abs/2612.27098"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "full-duplex-speech",
+      "github_stars": 3
     }
   ],
   "user_experiences": [

@@ -550,6 +550,17 @@
             <p class="caveat">Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.</p>
           </article>
 
+          <article class="project" id="skydive-duo" data-cat="research-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Skydive Duo &amp; DuoCodec</h3>
+              <span class="project-type">Latent-bridged full-duplex speech model</span>
+            </div>
+            <div class="attribution">Skywalker-yqz <span>CC0 1.0</span> <time datetime="2026-12-22">Dec 22, 2026</time></div>
+            <p>Public-domain (CC0) full-duplex speech architecture pairing differentiable latent bridging (<code>Bridging DUO-AudioMoT</code>) with a 24&nbsp;kHz five-code-group speech codec (<code>DuoCodec</code>) so full-duplex audio attaches to a frozen base model without text drift.</p>
+            <div class="sources"><a href="https://github.com/Skywalker-yqz/SkydiveDuo">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Skywalker0410/SkydiveDuo">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Skywalker-yqz/DuoCodec">DuoCodec <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2612.27098">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Full-duplex speech and latent-bridging architecture rather than a desktop-actuation model; relevant as an open woven voice-layer reference alongside AmphionLive.</p>
+          </article>
+
           <div class="group-label" id="models">Grounding and screenshot GUI models
             <p>In the pre-Skydive turn-based loop, the app sends one static screenshot per turn and waits for the model’s reply before acting.</p>
           </div>
