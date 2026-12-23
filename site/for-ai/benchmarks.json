@@ -7982,6 +7982,21 @@
       }
     ],
     "results": {
+      "Holo4-27B (bf16)": {
+        "model": "Holo4-27B (bf16)",
+        "repo": "Hcompany/Holo4-27B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 35,
+        "total": 286,
+        "pass_pct": 12.24,
+        "ci95": [
+          8.93,
+          16.54
+        ],
+        "median_win_s": 66.7,
+        "median_all_s": 780.8,
+        "games_count": 50
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
@@ -8015,7 +8030,7 @@
       "Holo-3.1-9B (bf16)": {
         "model": "Holo-3.1-9B (bf16)",
         "repo": "Hcompany/Holo-3.1-9B",
-        "runtime": "vLLM bf16 (realtime unpaused)",
+        "runtime": "PyTorch bf16 SDPA (realtime unpaused)",
         "passed": 14,
         "total": 287,
         "pass_pct": 4.88,
