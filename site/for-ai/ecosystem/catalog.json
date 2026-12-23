@@ -2746,6 +2746,32 @@
       "downloadable": true,
       "mode": "background-window",
       "github_stars": 11
+    },
+    {
+      "id": "realtime-bench",
+      "name": "Realtime-Bench 1.5",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "RealtimeAgents",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-22",
+      "summary": "MIT-licensed end-to-end benchmark of 15 time-sensitive, evolving interactive tasks (5 work, 5 daily life, 5 play across 13 domains including air traffic control, IT incident paging, parcel rebooking, home security, and arcade games) where timing determines success. Includes both a live browser test site and a local Linux MCP package; OpenAI Skydive leads the 1.5 leaderboard at 46.7% pass@1.",
+      "links": {
+        "leaderboard": "https://realtimeagents.org/leaderboard/",
+        "github": "https://github.com/RealtimeAgents/Realtime-Bench",
+        "paper": "https://arxiv.org/abs/2610.22155"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "realtime-benchmark",
+      "github_stars": 15
     }
   ],
   "user_experiences": [
