@@ -2550,6 +2550,38 @@
       "screen_annotations": "No"
     },
     {
+      "id": "dexterity-webgpu",
+      "name": "Dexterity (WebGPU Dexter-1)",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "WaveCut",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-23",
+      "summary": "Chrome extension running a 338 MB 3-bit quantized build of SteelmanLabs/Dexter-1-0.8B completely client-side on WebGPU with no local Python server. Watches the active browser tab to steer and click live, while handling typing, key presses, and scrolling in the extension layer (companion ONNX WebGPU exports at 734 MB Q8 / 1.2 GB FP16 are also published at ai-ecoverse/Dexter-1-0.8B-ONNX).",
+      "caveat": "Browser-tab scope only and inherits base Dexter-1 single-step limits; requires a WebGPU-capable Chromium browser.",
+      "links": {
+        "repo": "https://github.com/iamwavecut/Dexterity",
+        "huggingface": "https://huggingface.co/WaveCut/Dexterity",
+        "onnx_webgpu": "https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "continuous-webgpu",
+      "control_loop": "Client-side WebGPU browser cursor steering",
+      "trained_weights": "Yes: 338 MB 3-bit WebGPU quantization of Dexter-1-0.8B (Apache-2.0)",
+      "app_runner": "Chrome extension (WebGPU)",
+      "voice_support": "No",
+      "screen_annotations": "Overlay status band + cursor indicator",
+      "github_stars": 14
+    },
+    {
       "id": "skyfall-pyckamil",
       "name": "Skyfall (PycKamil)",
       "layer": "app",

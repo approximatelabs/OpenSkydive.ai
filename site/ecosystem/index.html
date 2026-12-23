@@ -472,6 +472,17 @@
             <p class="caveat">Single-step System-1 mouse motor only; pair with a higher-level planner for multi-step desktop workflows.</p>
           </article>
 
+          <article class="project" id="dexterity-webgpu" data-cat="live-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Dexterity (WebGPU Dexter-1)</h3>
+              <span class="project-type">In-browser 3-bit WebGPU mouse motor</span>
+            </div>
+            <div class="attribution">WaveCut <span>Apache 2.0</span> <time datetime="2026-12-23">Dec 23, 2026</time></div>
+            <p>Chrome extension running a 338&nbsp;MB 3-bit quantized build of <code>SteelmanLabs/Dexter-1-0.8B</code> completely client-side on WebGPU with no local Python server. Watches the active browser tab to steer and click live, while handling typing, key presses and scrolling in the extension layer (companion community ONNX WebGPU exports at 734&nbsp;MB Q8 and 1.2&nbsp;GB FP16 are also available via <code>ai-ecoverse/Dexter-1-0.8B-ONNX</code>).</p>
+            <div class="sources"><a href="https://github.com/iamwavecut/Dexterity">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/WaveCut/Dexterity">3-bit weights (HF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX">ONNX WebGPU export <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Browser-tab scope only and inherits base Dexter-1 single-step limits; requires a WebGPU-capable Chromium browser.</p>
+          </article>
+
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
 
           <article class="project" id="omni-lora" data-cat="research-models" data-weights="true" data-os="windows macos linux">

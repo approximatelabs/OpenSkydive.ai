@@ -2,10 +2,10 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-23T20:09:13Z",
+  "updated_utc": "2026-12-23T21:11:08Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
-    "ecosystem_projects": 106,
+    "ecosystem_projects": 107,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
@@ -111,9 +111,9 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 111189,
-      "sha256": "d69be66af81b34a409a7344ad60dde247e7ac14fc931bae4c60ee3117b22961c",
-      "description": "Structured catalog of 106 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
+      "bytes": 112762,
+      "sha256": "7ca1cf84b83b5a6f8d55ca720fc685bef10726b41b146da5a52719c38a567920",
+      "description": "Structured catalog of 107 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
       "path": "/for-ai/research/datasets.json",
