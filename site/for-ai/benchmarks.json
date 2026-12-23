@@ -6626,11 +6626,29 @@
       },
       {
         "model_a": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "diff_pts": 1.6,
+        "a_only": 39,
+        "b_only": 34,
+        "mcnemar_p": 0.639973,
+        "significant_p05": false
+      },
+      {
+        "model_a": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "diff_pts": 0.4,
+        "a_only": 1,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "LFM3-VL-2B-CU (Q8_0 GGUF)",
         "model_b": "Holo-3.1-0.8B (Q8_0 GGUF)",
-        "diff_pts": 11.3,
-        "a_only": 52,
-        "b_only": 18,
-        "mcnemar_p": 5.8e-05,
+        "diff_pts": 9.3,
+        "a_only": 45,
+        "b_only": 17,
+        "mcnemar_p": 0.000497,
         "significant_p05": true
       },
       {
@@ -7136,6 +7154,56 @@
         "datepickers": "8/21",
         "other": "74/132",
         "parse_errors": 311
+      },
+      "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)": {
+        "model": "LFM3-VL-2B-CU (Q8_0 + DSpark-Q4_0)",
+        "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+        "runtime": "llama.cpp CUDA GGUF + DSpark-Q4_0",
+        "vram_gb": 4.01,
+        "passed": 146,
+        "total": 300,
+        "pass_pct": 48.7,
+        "ci95": [
+          43.1,
+          54.3
+        ],
+        "median_wall_s": 2.46,
+        "mean_wall_s": 2.61,
+        "median_passed_wall_s": 0.54,
+        "step_p50_ms": 124.1,
+        "text_inputs": "19/47",
+        "dropdowns": "24/44",
+        "sliders": "2/12",
+        "drag_and_drop": "7/19",
+        "toggles": "16/25",
+        "datepickers": "5/21",
+        "other": "73/132",
+        "parse_errors": 186
+      },
+      "LFM3-VL-2B-CU (Q8_0 GGUF)": {
+        "model": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 3.23,
+        "passed": 145,
+        "total": 300,
+        "pass_pct": 48.3,
+        "ci95": [
+          42.7,
+          54.0
+        ],
+        "median_wall_s": 2.45,
+        "mean_wall_s": 2.56,
+        "median_passed_wall_s": 0.53,
+        "step_p50_ms": 111.8,
+        "text_inputs": "19/47",
+        "dropdowns": "24/44",
+        "sliders": "2/12",
+        "drag_and_drop": "7/19",
+        "toggles": "15/25",
+        "datepickers": "5/21",
+        "other": "73/132",
+        "parse_errors": 165
       },
       "Holo-3.1-0.8B (Q8_0 GGUF)": {
         "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
