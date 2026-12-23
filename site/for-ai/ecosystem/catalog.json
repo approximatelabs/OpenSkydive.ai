@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 891
+      "github_stars": 937
     },
     {
       "id": "mindsurf",
@@ -2517,7 +2517,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 49
+      "github_stars": 51
     },
     {
       "id": "dexter-cn-m2",
@@ -2569,7 +2569,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 498
+      "github_stars": 1141
     },
     {
       "id": "parachute-yiss",
@@ -2668,7 +2668,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "pipelined-realtime",
-      "github_stars": 132
+      "github_stars": 165
     },
     {
       "id": "deskforge-gemma4",
@@ -2723,6 +2723,29 @@
       "downloadable": true,
       "mode": "full-duplex-speech",
       "github_stars": 3
+    },
+    {
+      "id": "blood-computer-use",
+      "name": "blood-computer-use",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "robzilla1738",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-23",
+      "summary": "Apple Silicon macOS 15+ background automation driver (Blood + Objective-C) exposing an MCP server, CLI, and C library so agents read Accessibility element lists, capture fallback screenshots, and send clicks/keys to a background window without taking your foreground pointer.",
+      "caveat": "Background window actuation layer rather than a model or live voice-reactive controller; requires an external agent.",
+      "links": {
+        "github": "https://github.com/robzilla1738/blood-computer-use"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "background-window",
+      "github_stars": 11
     }
   ],
   "user_experiences": [
