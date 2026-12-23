@@ -4611,11 +4611,20 @@
       },
       {
         "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "model_b": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "diff_pts": 1.51,
+        "a_only": 191,
+        "b_only": 167,
+        "mcnemar_p": 0.224091,
+        "significant_p05": false
+      },
+      {
+        "model_a": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
         "model_b": "NorthCUA-Nano (9B bf16)",
-        "diff_pts": 1.83,
-        "a_only": 221,
-        "b_only": 192,
-        "mcnemar_p": 0.168191,
+        "diff_pts": 0.32,
+        "a_only": 247,
+        "b_only": 242,
+        "mcnemar_p": 0.85648,
         "significant_p05": false
       },
       {
@@ -4755,12 +4764,21 @@
       },
       {
         "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
-        "model_b": "Echo Vision 1 (Q8_0 GGUF)",
-        "diff_pts": 7.71,
-        "a_only": 244,
-        "b_only": 122,
-        "mcnemar_p": 0.0,
+        "model_b": "Dexter-CN-M2 0.8B (2-step fovea)",
+        "diff_pts": 5.88,
+        "a_only": 235,
+        "b_only": 142,
+        "mcnemar_p": 2e-06,
         "significant_p05": true
+      },
+      {
+        "model_a": "Dexter-CN-M2 0.8B (2-step fovea)",
+        "model_b": "Echo Vision 1 (Q8_0 GGUF)",
+        "diff_pts": 1.83,
+        "a_only": 191,
+        "b_only": 162,
+        "mcnemar_p": 0.136035,
+        "significant_p05": false
       },
       {
         "model_a": "Echo Vision 1 (Q8_0 GGUF)",
@@ -4782,11 +4800,20 @@
       },
       {
         "model_a": "Echo Vision 1 (Q4_K_M GGUF)",
+        "model_b": "DeskForge-Gemma4-E4B (bf16)",
+        "diff_pts": 0.38,
+        "a_only": 153,
+        "b_only": 147,
+        "mcnemar_p": 0.772887,
+        "significant_p05": false
+      },
+      {
+        "model_a": "DeskForge-Gemma4-E4B (bf16)",
         "model_b": "SkyDuplex-Qwen3.5-4B (Q4_K_M GGUF)",
-        "diff_pts": 3.73,
-        "a_only": 169,
-        "b_only": 110,
-        "mcnemar_p": 0.000494,
+        "diff_pts": 3.35,
+        "a_only": 192,
+        "b_only": 139,
+        "mcnemar_p": 0.004191,
         "significant_p05": true
       }
     ],
@@ -5412,6 +5439,58 @@
             "hits": 91,
             "total": 196,
             "pct": 46.4
+          }
+        }
+      },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 9.18,
+        "n_total": 1581,
+        "hits": 771,
+        "overall_pct": 48.77,
+        "ci95": [
+          46.31,
+          51.23
+        ],
+        "text_hits": "637/977",
+        "text_pct": 65.2,
+        "icon_hits": "134/604",
+        "icon_pct": 22.19,
+        "p50_ms": 371.5,
+        "p95_ms": 389.0,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 129,
+            "total": 299,
+            "pct": 43.1
+          },
+          "CAD": {
+            "hits": 119,
+            "total": 261,
+            "pct": 45.6
+          },
+          "Creative": {
+            "hits": 154,
+            "total": 341,
+            "pct": 45.2
+          },
+          "Scientific": {
+            "hits": 140,
+            "total": 254,
+            "pct": 55.1
+          },
+          "Office": {
+            "hits": 139,
+            "total": 230,
+            "pct": 60.4
+          },
+          "OS": {
+            "hits": 90,
+            "total": 196,
+            "pct": 45.9
           }
         }
       },
@@ -6247,6 +6326,58 @@
           }
         }
       },
+      "Dexter-CN-M2 0.8B (2-step fovea)": {
+        "model": "Dexter-CN-M2 0.8B (2-step fovea)",
+        "repo": "LanLanHuang/Dexter-CN-M2-0.8B",
+        "runtime": "PyTorch bf16 (dexter-server, 2-step fovea)",
+        "vram_gb": 2.57,
+        "n_total": 1581,
+        "hits": 394,
+        "overall_pct": 24.92,
+        "ci95": [
+          22.85,
+          27.11
+        ],
+        "text_hits": "303/977",
+        "text_pct": 31.01,
+        "icon_hits": "91/604",
+        "icon_pct": 15.07,
+        "p50_ms": 142.1,
+        "p95_ms": 226.9,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 80,
+            "total": 299,
+            "pct": 26.8
+          },
+          "CAD": {
+            "hits": 38,
+            "total": 261,
+            "pct": 14.6
+          },
+          "Creative": {
+            "hits": 69,
+            "total": 341,
+            "pct": 20.2
+          },
+          "Scientific": {
+            "hits": 80,
+            "total": 254,
+            "pct": 31.5
+          },
+          "Office": {
+            "hits": 79,
+            "total": 230,
+            "pct": 34.3
+          },
+          "OS": {
+            "hits": 48,
+            "total": 196,
+            "pct": 24.5
+          }
+        }
+      },
       "Echo Vision 1 (Q8_0 GGUF)": {
         "model": "Echo Vision 1 (Q8_0 GGUF)",
         "repo": "deegoo/echo-vision-1",
@@ -6400,6 +6531,58 @@
             "hits": 27,
             "total": 196,
             "pct": 13.8
+          }
+        }
+      },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16",
+        "vram_gb": 15.37,
+        "n_total": 1581,
+        "hits": 344,
+        "overall_pct": 21.76,
+        "ci95": [
+          19.79,
+          23.86
+        ],
+        "text_hits": "324/977",
+        "text_pct": 33.16,
+        "icon_hits": "20/604",
+        "icon_pct": 3.31,
+        "p50_ms": 786.2,
+        "p95_ms": 863.5,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 55,
+            "total": 299,
+            "pct": 18.4
+          },
+          "CAD": {
+            "hits": 33,
+            "total": 261,
+            "pct": 12.6
+          },
+          "Creative": {
+            "hits": 78,
+            "total": 341,
+            "pct": 22.9
+          },
+          "Scientific": {
+            "hits": 65,
+            "total": 254,
+            "pct": 25.6
+          },
+          "Office": {
+            "hits": 87,
+            "total": 230,
+            "pct": 37.8
+          },
+          "OS": {
+            "hits": 26,
+            "total": 196,
+            "pct": 13.3
           }
         }
       },

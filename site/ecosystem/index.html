@@ -467,9 +467,9 @@
               <span class="project-type">Bilingual 30 Hz live mouse motor</span>
             </div>
             <div class="attribution">LanLanHuang <span>Apache 2.0</span> <time datetime="2026-12-22">Dec 22, 2026</time></div>
-            <p>Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs’ <code>Dexter-1-0.8B</code> 30&nbsp;Hz VLA cursor motor trained on <code>Dexter-CN-Spatial-V3</code>, <code>GroundCUA</code> and <code>wave-ui</code>. Author reports 92.25% cold-start 2-step servo Hit@1 (1.10&nbsp;px median error) on held-out Chinese/cross-res desktop scenes and 25.93% English / 18.15% Chinese 2-step servo Hit@1 on full ScreenSpot-Pro (1,581).</p>
-            <div class="sources"><a href="https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Newly released community motor fine-tune; ScreenSpot-Pro and cold-start metrics above are author-reported pending our same-GPU verification.</p>
+            <p>Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs’ <code>Dexter-1-0.8B</code> 30&nbsp;Hz VLA cursor motor trained on <code>Dexter-CN-Spatial-V3</code>, <code>GroundCUA</code> and <code>wave-ui</code>. Drop-in compatible with <code>dexter-server</code>. On our same-GPU RTX PRO 6000 suite, it scores 19/19 (100%, 52.6&nbsp;ms 1-step; 1.7&nbsp;px median error closed-loop) on our 720p targets and reaches 24.92% (394/1,581, 142.1&nbsp;ms p50, 2.57&nbsp;GB VRAM) via 2-step native fovea servo on full ScreenSpot-Pro, 16.4x higher than base <code>Dexter-1 0.8B</code> (1.52%).</p>
+            <div class="sources"><a href="https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/CrazyNB/dexter-cn-spatial">Code &amp; report <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-step System-1 mouse motor only; pair with a higher-level planner for multi-step desktop workflows.</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
@@ -669,15 +669,26 @@
             <p class="caveat">Evaluates multiple-choice candidate UI boxes rather than raw coordinate regression, so it is not directly comparable to coordinate-grounding models on ScreenSpot-Pro-100.</p>
           </article>
 
-          <article id="deskforge-gemma4" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+          <article class="project" id="deskforge-qwen35-4b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>DeskForge-Qwen3.5-4B (v1.1)</h3>
+              <span class="project-type">Open GUI grounding model (Qwen 3.5 4B)</span>
+            </div>
+            <div class="attribution">Docling Project <span>Apache 2.0</span></div>
+            <p>Apache 2.0 desktop grounding and next-action fine-tune of Qwen3.5-4B trained on the 1M-sample <code>DeskForge-1M</code> corpus and GUI workflows, emitting fractional-coordinate PyAutoGUI calls. Independently verified on our RTX PRO 6000 at 48.77% (771/1,581, 65.2% text, 22.2% icons, 371.5&nbsp;ms p50, 9.18&nbsp;GB VRAM, 0 parse errors) on full ScreenSpot-Pro, matching the authors’ reported 49.02%.</p>
+            <div class="sources"><a href="https://huggingface.co/docling-project/DeskForge-Qwen3.5-4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/datasets/docling-project/DeskForge-1M">DeskForge-1M dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.02320">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-step grounding and next-action specialist designed to pair with an external planner; verified on our full ScreenSpot-Pro Pareto frontier.</p>
+          </article>
+
+          <article class="project" id="deskforge-gemma4" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
             <div class="project-heading">
               <h3>DeskForge-Gemma4-E4B</h3>
               <span class="project-type">Open GUI grounding model (Gemma 4 E4B)</span>
             </div>
             <div class="attribution">Docling Project <span>Apache 2.0</span></div>
-            <p>Apache 2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample <code>DeskForge-1M</code> corpus, emitting PyAutoGUI actions from a screenshot and instruction (community Q4_K_M GGUF available). Authors report 85.12% mean on held-out DeskForge conditions, 79.56% on ScreenSpot-v2 and 21.95% on ScreenSpot-Pro.</p>
+            <p>Apache 2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample <code>DeskForge-1M</code> corpus, emitting PyAutoGUI actions from a screenshot and instruction (community GGUFs available). Independently verified on our RTX PRO 6000 at 21.76% (344/1,581, 33.2% text, 3.3% icons, 786.2&nbsp;ms p50, 15.37&nbsp;GB VRAM, 0 parse errors) on full ScreenSpot-Pro, reproducing the authors’ reported 21.95%.</p>
             <div class="sources"><a href="https://huggingface.co/docling-project/DeskForge-Gemma4-E4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/datasets/docling-project/DeskForge-1M">DeskForge-1M dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.02320">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Single-step grounding specialist designed to pair with an external planner; author-reported scores pending same-GPU verification.</p>
+            <p class="caveat">Single-step grounding specialist designed to pair with an external planner; trails sibling DeskForge-Qwen3.5-4B (48.77%) primarily on small desktop icons (3.3% vs. 22.2%).</p>
           </article>
         </section>
 

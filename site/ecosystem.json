@@ -2533,10 +2533,11 @@
         "Windows"
       ],
       "date": "2026-12-22",
-      "summary": "Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs' Dexter-1-0.8B 30 Hz VLA cursor motor trained on Dexter-CN-Spatial-V3, GroundCUA, and wave-ui. Author reports 92.25% cold-start 2-step servo Hit@1 (1.10 px median error) on held-out Chinese/cross-res desktop scenes and 25.93% English / 18.15% Chinese 2-step servo Hit@1 on full ScreenSpot-Pro (1,581).",
-      "caveat": "Newly released community motor fine-tune; ScreenSpot-Pro and cold-start metrics are author-reported pending same-GPU verification.",
+      "summary": "Bilingual Chinese and English spatial-grounding fine-tune of Steelman Labs' Dexter-1-0.8B 30 Hz VLA cursor motor trained on Dexter-CN-Spatial-V3, GroundCUA, and wave-ui. Same-GPU verified on RTX PRO 6000 at 19/19 (100%, 52.6 ms 1-step, 1.7 px median error closed-loop) on our 720p suite and 24.92% (394/1,581, 142.1 ms p50, 2.57 GB VRAM) via 2-step native fovea servo on full ScreenSpot-Pro, 16.4x higher than base Dexter-1 0.8B (1.52%).",
+      "caveat": "Single-step System-1 mouse motor only; pair with a higher-level planner for multi-step desktop workflows.",
       "links": {
-        "huggingface": "https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B"
+        "huggingface": "https://huggingface.co/LanLanHuang/Dexter-CN-M2-0.8B",
+        "repo": "https://github.com/CrazyNB/dexter-cn-spatial"
       },
       "ships_weights": true,
       "open_model": true,
@@ -2671,6 +2672,32 @@
       "github_stars": 165
     },
     {
+      "id": "deskforge-qwen35-4b",
+      "name": "DeskForge-Qwen3.5-4B (v1.1)",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Docling Project",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-10-09",
+      "summary": "Apache-2.0 desktop grounding and next-action fine-tune of Qwen3.5-4B trained on the 1M-sample DeskForge-1M corpus and GUI workflows, emitting fractional-coordinate PyAutoGUI calls. Independently verified on our RTX PRO 6000 at 48.77% (771/1,581, 65.2% text, 22.2% icons, 371.5 ms p50, 9.18 GB VRAM, 0 parse errors) on full ScreenSpot-Pro, matching the authors' reported 49.02%.",
+      "caveat": "Single-step grounding and next-action specialist designed to pair with an external planner; verified on our full ScreenSpot-Pro Pareto frontier.",
+      "links": {
+        "huggingface": "https://huggingface.co/docling-project/DeskForge-Qwen3.5-4B",
+        "dataset": "https://huggingface.co/datasets/docling-project/DeskForge-1M",
+        "paper": "https://arxiv.org/abs/2610.02320"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based"
+    },
+    {
       "id": "deskforge-gemma4",
       "name": "DeskForge-Gemma4-E4B",
       "layer": "model",
@@ -2684,8 +2711,8 @@
         "Windows"
       ],
       "date": "2026-10-09",
-      "summary": "Apache-2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample DeskForge-1M corpus, emitting PyAutoGUI actions from a screenshot and instruction (community Q4_K_M GGUF available). Authors report 85.12% mean on held-out DeskForge conditions, 79.56% on ScreenSpot-v2, and 21.95% on ScreenSpot-Pro.",
-      "caveat": "Single-step grounding specialist designed to pair with an external planner; author-reported scores pending same-GPU verification.",
+      "summary": "Apache-2.0 desktop grounding fine-tune of Gemma 4 E4B trained on the 1M-sample DeskForge-1M corpus, emitting PyAutoGUI actions from a screenshot and instruction (community GGUFs available). Independently verified on our RTX PRO 6000 at 21.76% (344/1,581, 33.2% text, 3.3% icons, 786.2 ms p50, 15.37 GB VRAM, 0 parse errors) on full ScreenSpot-Pro, reproducing the authors' reported 21.95%.",
+      "caveat": "Single-step grounding specialist designed to pair with an external planner; trails sibling DeskForge-Qwen3.5-4B (48.77%) primarily on small desktop icons (3.3% vs. 22.2%).",
       "links": {
         "huggingface": "https://huggingface.co/docling-project/DeskForge-Gemma4-E4B",
         "dataset": "https://huggingface.co/datasets/docling-project/DeskForge-1M",

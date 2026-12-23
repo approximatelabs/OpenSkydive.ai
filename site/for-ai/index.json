@@ -2,10 +2,10 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-23T19:02:40Z",
+  "updated_utc": "2026-12-23T20:09:13Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
-    "ecosystem_projects": 105,
+    "ecosystem_projects": 106,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
@@ -13,7 +13,7 @@
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 32,
+    "screenspot_pro_full1581_configs": 35,
     "componentbench_v1_300_configs": 25,
     "osworld_holdout60_configs": 16,
     "playerbench_realtime_configs": 14
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 257843,
-      "sha256": "3f5924a7cc79b2fa52fbe54a54f21e360e234f8ba25f9f2e529a75a7ab15fe64",
+      "bytes": 262343,
+      "sha256": "cb73065e7fd7dd41075006f250f0977cf06deacd207e6b231b4ab9c167e93742",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -111,9 +111,9 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 109696,
-      "sha256": "ee5502752262ea44569c695ae68f67a0b41623c364db904ff1f2f3d9950ec932",
-      "description": "Structured catalog of 105 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
+      "bytes": 111189,
+      "sha256": "d69be66af81b34a409a7344ad60dde247e7ac14fc931bae4c60ee3117b22961c",
+      "description": "Structured catalog of 106 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
       "path": "/for-ai/research/datasets.json",
@@ -149,9 +149,9 @@
     {
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
-      "description": "Full ScreenSpot-Pro (N=1,581, +/-2.4 pts 95% Wilson CI, per-item binary hit masks and paired McNemar p-values) across 26 Pareto-frontier open configs.",
-      "bytes": 601631,
-      "sha256": "9ddfd9c34b10b6fe4da9cfd4aa9687efbbcacb851e840c2e913994094f2c3661"
+      "description": "Full ScreenSpot-Pro (N=1,581) same-GPU results, binary hit masks, and paired McNemar p-values across 35 open model configurations.",
+      "bytes": 658025,
+      "sha256": "68bac31dd26e36e3a862ab0af3e82b9961b42306e992270bd90a2dc6e9c56278"
     },
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
