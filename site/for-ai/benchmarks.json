@@ -8670,6 +8670,36 @@
         "median_win_s": 6.0,
         "median_all_s": 132.4,
         "games_count": 50
+      },
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 5,
+        "total": 287,
+        "pass_pct": 1.74,
+        "ci95": [
+          0.75,
+          4.01
+        ],
+        "median_win_s": 21.7,
+        "median_all_s": 122.9,
+        "games_count": 50
+      },
+      "Swooplet-Omni-2B (Q8_0 GGUF)": {
+        "model": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "repo": "kareemgameel/Swooplet-Omni-2B",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 4,
+        "total": 287,
+        "pass_pct": 1.39,
+        "ci95": [
+          0.54,
+          3.53
+        ],
+        "median_win_s": 21.8,
+        "median_all_s": 128.3,
+        "games_count": 50
       }
     }
   },
