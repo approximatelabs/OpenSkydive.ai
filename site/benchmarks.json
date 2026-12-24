@@ -7611,11 +7611,20 @@
       },
       {
         "model_a": "GUI-Owl-1.5-32B (bf16)",
+        "model_b": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "diff_pts": 1.7,
+        "a_only": 8,
+        "b_only": 7,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
         "model_b": "Holo-3.1-4B (Q4_K_M GGUF)",
-        "diff_pts": 5.0,
-        "a_only": 7,
-        "b_only": 4,
-        "mcnemar_p": 0.548828,
+        "diff_pts": 3.3,
+        "a_only": 3,
+        "b_only": 1,
+        "mcnemar_p": 0.625,
         "significant_p05": false
       },
       {
@@ -7683,11 +7692,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q8_0 GGUF)",
-        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-0.8B (Q8_0 GGUF)",
         "diff_pts": 3.4,
-        "a_only": 3,
+        "a_only": 4,
+        "b_only": 2,
+        "mcnemar_p": 0.6875,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 1,
         "b_only": 1,
-        "mcnemar_p": 0.625,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       }
     ],
@@ -7950,6 +7968,39 @@
           "vs_code": "0/6"
         }
       },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 9.13,
+        "n_tasks": 60,
+        "passed": 8,
+        "pass_pct": 13.3,
+        "ci95": [
+          6.9,
+          24.2
+        ],
+        "median_wall_s": 63.9,
+        "mean_wall_s": 61.3,
+        "median_win_wall_s": 16.9,
+        "step_p50_ms": 534.2,
+        "parse_errors": 72,
+        "total_steps": 1231,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
+        }
+      },
       "Holo-3.1-4B (Q4_K_M GGUF)": {
         "model": "Holo-3.1-4B (Q4_K_M GGUF)",
         "repo": "mradermacher/Holo-3.1-4B-GGUF",
@@ -8210,6 +8261,39 @@
           "multi_apps": "0/6",
           "os": "0/6",
           "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Holo-3.1-0.8B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 2.02,
+        "n_tasks": 60,
+        "passed": 2,
+        "pass_pct": 3.3,
+        "ci95": [
+          0.9,
+          11.4
+        ],
+        "median_wall_s": 59.5,
+        "mean_wall_s": 68.4,
+        "median_win_wall_s": 55.3,
+        "step_p50_ms": 200.5,
+        "parse_errors": 4,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
         }
