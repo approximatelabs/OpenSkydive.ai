@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenSkydive Ecosystem | Compare 50+ OpenAI Skydive Alternatives, Models &amp; Desktop Apps</title>
+  <title>OpenSkydive Ecosystem | Compare 140+ OpenAI Skydive Alternatives, Models &amp; Desktop Apps</title>
   <meta name="description" content="Canonical directory and name-disambiguation guide for every open-source OpenAI Skydive alternative: real-time open-weight models, turn-based desktop shells, and closed Skydive clients.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://openskydive.ai/ecosystem/">
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenSkydive">
-  <meta property="og:title" content="OpenSkydive Ecosystem | Compare 50+ OpenAI Skydive Alternatives, Models &amp; Desktop Apps">
+  <meta property="og:title" content="OpenSkydive Ecosystem | Compare 140+ OpenAI Skydive Alternatives, Models &amp; Desktop Apps">
   <meta property="og:description" content="Canonical directory and name-disambiguation guide for every open-source OpenAI Skydive alternative: real-time open-weight models, turn-based desktop shells, and closed Skydive clients.">
   <meta property="og:url" content="https://openskydive.ai/ecosystem/">
   <meta property="og:image" content="https://openskydive.ai/assets/share/ecosystem-v3.jpg">
@@ -43,7 +43,7 @@
         "@type": "CollectionPage",
         "name": "OpenSkydive Open Ecosystem Directory",
         "url": "https://openskydive.ai/ecosystem/",
-        "description": "Canonical directory and disambiguation guide comparing 50+ open-source OpenAI Skydive alternatives across trained models, desktop apps and closed Skydive clients.",
+        "description": "Canonical directory and disambiguation guide comparing 140+ open-source OpenAI Skydive alternatives across trained models, desktop and mobile apps, robotics extensions and closed Skydive clients.",
         "isPartOf": {"@type": "WebSite", "name": "OpenSkydive", "url": "https://openskydive.ai/"},
         "publisher": {"@type": "Organization", "name": "Approximate Labs", "url": "https://approximatelabs.com/"},
         "dateModified": "2026-12-18"
@@ -478,9 +478,42 @@
               <span class="project-type">In-browser 3-bit WebGPU mouse motor</span>
             </div>
             <div class="attribution">WaveCut <span>Apache 2.0</span> <time datetime="2026-12-23">Dec 23, 2026</time></div>
-            <p>Chrome extension running a 338&nbsp;MB 3-bit quantized build of <code>SteelmanLabs/Dexter-1-0.8B</code> completely client-side on WebGPU with no local Python server. Watches the active browser tab to steer and click live, while handling typing, key presses and scrolling in the extension layer (companion community ONNX WebGPU exports at 734&nbsp;MB Q8 and 1.2&nbsp;GB FP16 are also available via <code>ai-ecoverse/Dexter-1-0.8B-ONNX</code>).</p>
-            <div class="sources"><a href="https://github.com/iamwavecut/Dexterity">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/WaveCut/Dexterity">3-bit weights (HF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX">ONNX WebGPU export <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p>Chrome extension running a 338&nbsp;MB 3-bit quantized build of <code>SteelmanLabs/Dexter-1-0.8B</code> completely client-side on WebGPU with no local Python server. Watches the active browser tab to steer and click live, while handling typing, key presses and scrolling in the extension layer. Companion community ports of <code>Dexter-1-0.8B</code> also ship for standalone WebGPU ONNX (734&nbsp;MB Q8), CUDA INT8 (<code>NInfer-all</code>), Android LiteRT and Apple Silicon MLX MXFP8.</p>
+            <div class="sources"><a href="https://github.com/iamwavecut/Dexterity">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/WaveCut/Dexterity">3-bit weights (HF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX">ONNX WebGPU <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/WaveCut/Dexter-1-0.8B-NInfer-all">NInfer INT8 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/mlboydaisuke/Dexter-1-0.8B-LiteRT">Android LiteRT <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/OsaurusAI/Dexter-1-0.8B-MXFP8">MLX MXFP8 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Browser-tab scope only and inherits base Dexter-1 single-step limits; requires a WebGPU-capable Chromium browser.</p>
+          </article>
+
+          <article class="project" id="gemma4-skyfall" data-cat="live-models" data-weights="true" data-os="macos">
+            <div class="project-heading">
+              <h3>Gemma-4-E2B-Skyfall (CoreAI)</h3>
+              <span class="project-type">Apple Neural Engine on-device CUA weights</span>
+            </div>
+            <div class="attribution">KamilPyc <span>Apache 2.0</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
+            <p>Gemma 4 E2B fine-tune trained on <code>Screen2AX-Tree</code> and <code>UiPad</code> specifically for <a href="#skyfall-pyc">Skyfall</a> on macOS. Packaged as a LiteRT-LM Core AI bundle so the text decoder runs directly on Apple Neural Engine over the macOS accessibility tree (18,400+ downloads on Hugging Face).</p>
+            <div class="sources"><a href="https://huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/PycKamil/skyfall">Skyfall app <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Apple Silicon CoreAI / LiteRT-LM format targeting accessibility-tree actions rather than raw pixel pointing.</p>
+          </article>
+
+          <article class="project" id="flow-matching-cua-v7" data-cat="live-models" data-weights="true" data-os="macos linux">
+            <div class="project-heading">
+              <h3>Flow-Matching CUA v7</h3>
+              <span class="project-type">404M continuous flow-matching mouse VLA</span>
+            </div>
+            <div class="attribution">tanaysingh1 <span>Apache 2.0</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>404M-parameter continuous flow-matching vision-language-action model built on <code>Holo-3.1-0.8B</code> that drives a desktop cursor at 10–15&nbsp;fps from pure RGB screenshots on Apple Silicon (MLX) or CUDA (PyTorch), with no DOM or accessibility tree required.</p>
+            <div class="sources"><a href="https://huggingface.co/tanaysingh1/flow-matching-cua-v7">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Experimental PyTorch/MLX research checkpoint (ships custom Python modules and a <code>.pt</code> weight file; inspect or sandbox before loading).</p>
+          </article>
+
+          <article class="project" id="skydive-neo" data-cat="live-models" data-weights="false" data-os="linux">
+            <div class="project-heading">
+              <h3>Skydive-Neo</h3>
+              <span class="project-type">Native full-duplex 27B voice CUA paper</span>
+            </div>
+            <div class="attribution">Skywalker-yqz <span>Research preprint</span> <time datetime="2026-12-23">Dec 23, 2026</time></div>
+            <p>Full-duplex native voice computer-use architecture (<code>arXiv:2612.36607</code>) aligning a causal audio adapter and slot-selective CrossLink ports onto a frozen 27B VLM so speech understanding, live screen updates and action emission run concurrently.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2612.36607">Paper (arXiv) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Paper is public on arXiv; linked GitHub and Hugging Face weight repositories are currently gated or not yet publicly accessible.</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>
@@ -570,6 +603,28 @@
             <p>Public-domain (CC0) full-duplex speech architecture pairing differentiable latent bridging (<code>Bridging DUO-AudioMoT</code>) with a 24&nbsp;kHz five-code-group speech codec (<code>DuoCodec</code>) so full-duplex audio attaches to a frozen base model without text drift.</p>
             <div class="sources"><a href="https://github.com/Skywalker-yqz/SkydiveDuo">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Skywalker0410/SkydiveDuo">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Skywalker-yqz/DuoCodec">DuoCodec <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2612.27098">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Full-duplex speech and latent-bridging architecture rather than a desktop-actuation model; relevant as an open woven voice-layer reference alongside AmphionLive.</p>
+          </article>
+
+          <article class="project" id="valen-cua-preview" data-cat="research-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Valen-CUA-Preview</h3>
+              <span class="project-type">4B CUA decision model</span>
+            </div>
+            <div class="attribution">Valen-Team <span>Apache 2.0</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
+            <p>4B-class computer-use decision model built on the <code>Valen-Decision-1.5</code> architecture specifically for <code>Valen-Team/open-skydive</code>, outputting structured GUI decisions and grounding predictions.</p>
+            <div class="sources"><a href="https://huggingface.co/Valen-Team/Valen-CUA-Preview">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Valen-Team/open-skydive">Valen open-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Uses custom modeling code via Hugging Face <code>auto_map</code>; audit custom Python files before loading.</p>
+          </article>
+
+          <article class="project" id="cue-reflex-4b" data-cat="research-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>CueReflex-E4B</h3>
+              <span class="project-type">Single-pass System-1 decision LoRA (Gemma 4 E4B)</span>
+            </div>
+            <div class="attribution">oidlabs <span>Apache 2.0</span> <time datetime="2026-12-24">Dec 24, 2026</time></div>
+            <p>Calibrated System-1 decision LoRA on <code>google/gemma-4-E4B-it</code> returning a probability distribution over bounded action/decision options in one forward pass without autoregressive text decoding (evaluated on JevBench).</p>
+            <div class="sources"><a href="https://huggingface.co/oidlabs/cue-reflex-4B">Adapter weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Closed-option decision adapter rather than a pixel-coordinate pointer model.</p>
           </article>
 
           <div class="group-label" id="models">Grounding and screenshot GUI models
@@ -701,6 +756,39 @@
             <div class="sources"><a href="https://huggingface.co/docling-project/DeskForge-Gemma4-E4B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/datasets/docling-project/DeskForge-1M">DeskForge-1M dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.02320">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Single-step grounding specialist designed to pair with an external planner; trails sibling DeskForge-Qwen3.5-4B (48.77%) primarily on small desktop icons (3.3% vs. 22.2%).</p>
           </article>
+
+          <article class="project" id="lumi-vl-8b-cua" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Lumi-VL-8B-CUA (merged)</h3>
+              <span class="project-type">Open GUI grounding model (Qwen3.5-9B)</span>
+            </div>
+            <div class="attribution">BH-Language-AI <span>Custom open weights</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
+            <p>Merged <code>Qwen/Qwen3.5-9B</code> GUI grounding fine-tune in pure safetensors. Authors report 64.71% (1,023/1,581; 76.05% text, 46.36% icons) on full native-resolution ScreenSpot-Pro with per-item prediction logs.</p>
+            <div class="sources"><a href="https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Author-reported ScreenSpot-Pro score; queued for independent same-GPU verification on our RTX PRO 6000.</p>
+          </article>
+
+          <article class="project" id="cua-s1-4b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>Cua-S1-4B (0.2)</h3>
+              <span class="project-type">System-1 CUA LoRA &amp; GGUFs (Qwen3.5-4B)</span>
+            </div>
+            <div class="attribution">trycua / Cua AI <span>Apache 2.0</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
+            <p>Text and multimodal LoRA adapters on <code>Qwen/Qwen3.5-4B</code> for closed-option computer-use decisions and multi-step GUI rollouts inside <code>trycua/cua</code>, with community merged GGUF/MLX builds from GCSA-AiLab (4,000+ downloads).</p>
+            <div class="sources"><a href="https://huggingface.co/cua-ai/cua-s1-4b-0.2">Adapters (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/GCSA-AiLab/cua-s1-4b-0.2-GGUF-Q8_0">Community Q8_0 GGUF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/trycua/cua/tree/main/libs/cua-s1">Code (GitHub) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Pending same-GPU verification on our benchmark suite.</p>
+          </article>
+
+          <article class="project" id="computeruse-qwen35-9b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>ComputerUse-Qwen3.5-9B</h3>
+              <span class="project-type">Community Qwen3.5-9B CUA fine-tune</span>
+            </div>
+            <div class="attribution">master-is-six <span>Apache 2.0</span> <time datetime="2026-12-12">Dec 12, 2026</time></div>
+            <p>Post-trained bilingual English/Chinese <code>Qwen/Qwen3.5-9B</code> computer-use checkpoint in safetensors and GGUF (36,000+ combined downloads across official and community imatrix GGUFs).</p>
+            <div class="sources"><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF">GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Community abliterated/zero-refusal fine-tune; pending independent same-GPU accuracy and safety-refusal verification.</p>
+          </article>
         </section>
 
         <section id="harness-layer" aria-label="Apps and harnesses">
@@ -762,6 +850,94 @@
             <p>Gliderun takes voice or text on macOS, Windows and Linux. It can transcribe speech locally with Whisper and use Smart Turn v3 to wait through a pause. AXP-CU combines screenshots, OCR and accessibility data to find controls. You can switch between local and hosted models without changing approval rules.</p>
             <div class="sources"><a href="https://github.com/ml-rust/gliderun">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">You supply the planning model. Gliderun acts in turns, so it cannot continuously steer the pointer from live video.</p>
+          </article>
+
+          <article id="tiptour-macos" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>TipTour</h3>
+              <span class="project-type">macOS voice overlay &amp; control app</span>
+            </div>
+            <div class="attribution">milind-soni <span>Open source</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Native macOS voice-triggered desktop overlay (press Control + Option and speak) that finds controls and executes desktop actions using bring-your-own models (770+ stars on GitHub).</p>
+            <div class="sources"><a href="https://github.com/milind-soni/tiptour-macos">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Bring-your-own-model macOS app with no trained visual-motor weights.</p>
+          </article>
+
+          <article id="stardive" data-cat="runtimes" data-weights="false" data-os="ios">
+            <div class="project-heading">
+              <h3>Stardive</h3>
+              <span class="project-type">iOS voice phone-use agent</span>
+            </div>
+            <div class="attribution">DanielOu1208 <span>Open source</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Voice-driven iOS agent that runs on iPhone (IPA or source build), taking spoken commands and tapping through iOS apps via OpenRouter, Soniox or Apple models (630+ stars).</p>
+            <div class="sources"><a href="https://github.com/DanielOu1208/stardive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">iOS-only BYO-model client; requires sideloading or Xcode build.</p>
+          </article>
+
+          <article id="jiwa" data-cat="runtimes" data-weights="false" data-os="macos windows">
+            <div class="project-heading">
+              <h3>Jiwa</h3>
+              <span class="project-type">Wake-word desktop voice agent</span>
+            </div>
+            <div class="attribution">AryaBandhu <span>Open source</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Cross-platform macOS and Windows "Hey Jiwa" voice desktop agent supporting local commands without an API key plus Gemini vision-and-action sessions (420+ stars).</p>
+            <div class="sources"><a href="https://github.com/AryaBandhu/jiwa">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Turn-based BYO-model shell rather than a continuous visual-motor model.</p>
+          </article>
+
+          <article id="dsh-cua-turbo" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>dsh-cua-turbo</h3>
+              <span class="project-type">Fast macOS DeepSeek CUA harness</span>
+            </div>
+            <div class="attribution">howtomakeaname <span>Open source</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Low-overhead macOS computer-use harness tuned for fast DeepSeek and compatible vision-language loops (160+ stars).</p>
+            <div class="sources"><a href="https://github.com/howtomakeaname/dsh-cua-turbo">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">BYO-model turn-based harness; inherits the latency of your chosen API or local server.</p>
+          </article>
+
+          <article id="droid-android" data-cat="runtimes" data-weights="false" data-os="android">
+            <div class="project-heading">
+              <h3>Droid</h3>
+              <span class="project-type">Android voice &amp; app agent (Kotlin)</span>
+            </div>
+            <div class="attribution">AlexanderDetkov <span>Open source</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Kotlin Android agent that operates apps across your phone via voice or text using free models, ChatGPT or Claude (125+ stars).</p>
+            <div class="sources"><a href="https://github.com/AlexanderDetkov/droid">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Android-only turn-based BYO-model client.</p>
+          </article>
+
+          <article id="openclicky" data-cat="runtimes" data-weights="false" data-os="windows">
+            <div class="project-heading">
+              <h3>OpenClicky</h3>
+              <span class="project-type">Native C# Windows voice agent</span>
+            </div>
+            <div class="attribution">prasanthsasikumar <span>Open source</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Native C# Windows voice-and-screen desktop agent built as an open Windows counterpart to Skydive (80+ stars).</p>
+            <div class="sources"><a href="https://github.com/prasanthsasikumar/openclicky">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Windows-only BYO-model harness.</p>
+          </article>
+
+          <article id="mikuda" data-cat="runtimes" data-weights="false" data-os="windows">
+            <div class="project-heading">
+              <h3>Mikuda</h3>
+              <span class="project-type">Rust Windows Skydive alternative</span>
+            </div>
+            <div class="attribution">ferdousmikdad <span>Open source</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>Lightweight Rust desktop voice-and-vision agent for Windows connecting Claude, Codex, Gemini or local model endpoints (60+ stars).</p>
+            <div class="sources"><a href="https://github.com/ferdousmikdad/Mikuda">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Windows-only BYO-model runtime; no trained weights.</p>
+          </article>
+
+          <article id="kalino" data-cat="runtimes" data-weights="false" data-os="macos linux">
+            <div class="project-heading">
+              <h3>Kalino</h3>
+              <span class="project-type">Rust voice desktop agent (macOS / Linux)</span>
+            </div>
+            <div class="attribution">anycua <span>Open source</span> <time datetime="2026-12-23">Dec 23, 2026</time></div>
+            <p>Open-source voice agent for macOS and Linux rewritten as a single Rust binary in v0.2.0, supporting Claude, DeepSeek, Gemini, OpenAI and self-hosted Qwen endpoints.</p>
+            <div class="sources"><a href="https://github.com/anycua/kalino">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://heykalino.com/docs/">Docs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">BYO-model turn-based desktop shell.</p>
           </article>
 
           <div class="group-label" id="runners">Low-latency capture and actuation runtimes</div>
@@ -906,6 +1082,28 @@
             <p>Swift macOS 14+ voice assistant aimed at Computer Use and Robot Use. Reads interface text and macOS Accessibility controls first, falling back to screenshots only when visual context is needed to cut vision token usage.</p>
             <div class="sources"><a href="https://github.com/cybopal/PauliBot">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://lab.cybopal.com/">CyboPal Lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Apache-2.0 macOS client, while its hosted full-duplex omni-modal backend is currently in private beta with no open model weights released.</p>
+          </article>
+
+          <article id="agent-s" data-cat="runtimes" data-weights="false" data-os="macos windows linux">
+            <div class="project-heading">
+              <h3>Agent-S</h3>
+              <span class="project-type">Open computer-use agent framework</span>
+            </div>
+            <div class="attribution">Simular AI <span>Apache 2.0</span></div>
+            <p>Established open-source computer-use agent framework (13,200+ stars) pairing hierarchical planning with modular grounding models, including a private local macOS sandbox mode powered by Ollama.</p>
+            <div class="sources"><a href="https://github.com/simular-ai/Agent-S">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Turn-based planning-and-grounding framework (not a live streaming audio/video motor); inherits speed from your chosen planner and grounder.</p>
+          </article>
+
+          <article id="microsoft-ufo" data-cat="runtimes" data-weights="false" data-os="windows">
+            <div class="project-heading">
+              <h3>UFO³</h3>
+              <span class="project-type">Multi-device Windows CUA framework</span>
+            </div>
+            <div class="attribution">Microsoft <span>MIT</span></div>
+            <p>Microsoft’s open Windows UI-focused agent framework (10,200+ stars) combining UI Automation trees, screenshot grounding and multi-device orchestration across Windows apps with Ollama or cloud APIs.</p>
+            <div class="sources"><a href="https://github.com/microsoft/UFO">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Windows-centric turn-based multi-agent orchestrator rather than a continuous real-time motor.</p>
           </article>
 
           <div class="group-label" id="wrappers">More voice shells</div>
@@ -1321,6 +1519,66 @@
                     <td role="cell" class="meta-cell">MIT</td>
                     <td role="cell">Local-first Rust desktop voice and computer-use shell supporting Ollama, Tailscale-hosted local servers and OpenAI-compatible vision APIs.</td>
                   </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/zqkra/cloudglide">CloudGlide</a></th>
+                    <td role="cell" class="meta-cell">Mac</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">macOS voice and desktop shell routing tasks to Claude Code, Codex and OpenRouter (53★).</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/demeyer1/Autobot">AutoBot</a></th>
+                    <td role="cell" class="meta-cell">Mac</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">macOS voice and computer-use driver wired to ChatGPT and Codex sessions (26★).</td>
+                  </tr>
+                  <tr role="row" data-os="android">
+                    <th role="rowheader" scope="row"><a href="https://github.com/ManiraM-1/spacejump">SpaceJump</a></th>
+                    <td role="cell" class="meta-cell">Android</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Kotlin voice-driven AI agent that taps, types and scrolls across Android apps (23★).</td>
+                  </tr>
+                  <tr role="row" data-os="macos">
+                    <th role="rowheader" scope="row"><a href="https://github.com/yang-yizhe/OpenDive">OpenDive (yang-yizhe)</a></th>
+                    <td role="cell" class="meta-cell">Mac</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">100% native Swift macOS app with local speech listening and OpenAI-compatible vision APIs (22★).</td>
+                  </tr>
+                  <tr role="row" data-os="windows android">
+                    <th role="rowheader" scope="row"><a href="https://github.com/thekaifansari01/Jarvis-OS-Agent">Jarvis OS Agent</a></th>
+                    <td role="cell" class="meta-cell">Win / Android</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Windows and Android autonomous desktop agent with mid-execution interruption and persistent memory (20★).</td>
+                  </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/Sh1fuIs/urPal">Fast urPal</a></th>
+                    <td role="cell" class="meta-cell">Windows</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Windows Gemini Live desktop agent supporting side-by-side comparison sessions with your own key (19★).</td>
+                  </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/mikilezen/arsidesk">ArsiDesk</a></th>
+                    <td role="cell" class="meta-cell">Windows</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Open-source Windows desktop automation agent with OpenAI and Gemini backends (18★).</td>
+                  </tr>
+                  <tr role="row" data-os="macos windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/byte271/BlinkDive">BlinkDive</a></th>
+                    <td role="cell" class="meta-cell">Mac / Win</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Bilingual English and Chinese voice-and-text desktop controller supporting OpenAI, Claude, Gemini and OpenRouter (16★).</td>
+                  </tr>
+                  <tr role="row" data-os="macos windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/PansaLegrand/open-source-skydive">Open Source Skydive (PansaLegrand)</a></th>
+                    <td role="cell" class="meta-cell">Mac / Win</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Interruptible cross-platform desktop copilot built as an independent Skydive alternative (16★).</td>
+                  </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/SiddharthDevmurari/Jonathan">Jonathan</a></th>
+                    <td role="cell" class="meta-cell">Windows</td>
+                    <td role="cell" class="meta-cell">Open source</td>
+                    <td role="cell">Windows 10/11 desktop voice agent supporting English, Hindi and Hinglish with local planning options.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -1372,6 +1630,50 @@
             <p>Apple Silicon macOS 15+ background automation driver (written in Blood and Objective-C) exposing an MCP server, CLI and C library so agents read Accessibility element lists, take fallback screenshots and send clicks/keys to a background window without hijacking your foreground cursor, with a menu-bar Stop indicator and pre-send confirmation prompts.</p>
             <div class="sources"><a href="https://github.com/robzilla1738/blood-computer-use">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Background window actuation layer rather than a model or live voice-reactive controller; requires an external agent.</p>
+          </article>
+
+          <article id="skydive-streamrua" data-cat="body-tools" data-weights="false" data-os="linux">
+            <div class="project-heading">
+              <h3>JevStream-RUA (Skydive-StreamRUA)</h3>
+              <span class="project-type">Streaming barge-in robot-use runtime</span>
+            </div>
+            <div class="attribution">Mosi-AI <span>Open source</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>Real-time streaming Robot-Use Agent runtime enabling simulated and physical robots to accept mid-motion spoken barge-in, pause and replan from live physical state (36★).</p>
+            <div class="sources"><a href="https://github.com/Mosi-AI/Skydive-StreamRUA">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Robotics control harness rather than a desktop computer-use model.</p>
+          </article>
+
+          <article id="robosky" data-cat="body-tools" data-weights="false" data-os="linux">
+            <div class="project-heading">
+              <h3>RoboSky</h3>
+              <span class="project-type">VLM screen-and-key robot operator</span>
+            </div>
+            <div class="attribution">phy17 <span>Open source</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>Applies the Opensky screen-watching and key-pressing loop to robot teleoperation and simulation using OpenAI, Gemini, OpenRouter or local vision models (31★).</p>
+            <div class="sources"><a href="https://github.com/phy17/RoboSky">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Robotics wrapper built around bring-your-own VLM endpoints.</p>
+          </article>
+
+          <article id="skydive-humanoid" data-cat="body-tools" data-weights="false" data-os="linux macos">
+            <div class="project-heading">
+              <h3>Skydive-Humanoid</h3>
+              <span class="project-type">Browser bridge for Unitree G1 &amp; MuJoCo</span>
+            </div>
+            <div class="attribution">ShengqianChen <span>Open source</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Browser control interface letting Skydive or desktop CUA agents operate Unitree G1 humanoid robots and MuJoCo Real2Sim whole-body simulations directly through a web UI (28★).</p>
+            <div class="sources"><a href="https://github.com/ShengqianChen/Skydive-Humanoid">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Simulation and robotics control bridge rather than a standalone agent.</p>
+          </article>
+
+          <article id="skydive-rua" data-cat="body-tools" data-weights="false" data-os="linux">
+            <div class="project-heading">
+              <h3>skydive-RUA</h3>
+              <span class="project-type">Async WebRTC visual robot controller</span>
+            </div>
+            <div class="attribution">Roboparty <span>Open source</span> <time datetime="2026-12-20">Dec 20, 2026</time></div>
+            <p>Go WebRTC service paired with Python policies for asynchronous visual control of simulated robots using OpenAI-compatible vision endpoints (19★).</p>
+            <div class="sources"><a href="https://github.com/Roboparty/skydive-RUA">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Robotics WebRTC harness; bring your own policy model.</p>
           </article>
         </section>
 
@@ -1455,6 +1757,39 @@
             <div class="sources"><a href="https://github.com/Argona7/jarvis">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://jarvis.ocury.com/">Setup builder <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Workflow and bridge kit driving OpenAI’s closed Skydive backend rather than an open model; checkpoints are agent instructions rather than OS-level sandboxing.</p>
           </article>
+
+          <article id="mobile-dive" data-cat="closed-clients" data-weights="false" data-os="ios macos">
+            <div class="project-heading">
+              <h3>Mobile-Dive</h3>
+              <span class="project-type">iPhone voice bridge for OpenAI Skydive</span>
+            </div>
+            <div class="attribution">Pallav Agarwal <span>Open source</span> <time datetime="2026-12-19">Dec 19, 2026</time></div>
+            <p>Swift iOS and macOS bridge letting you speak to control your iPhone through OpenAI Skydive (115+ stars).</p>
+            <div class="sources"><a href="https://github.com/PallavAg/mobile-dive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Drives OpenAI’s closed Skydive service rather than an open local model.</p>
+          </article>
+
+          <article id="skydive-ios" data-cat="closed-clients" data-weights="false" data-os="ios macos">
+            <div class="project-heading">
+              <h3>skydive-ios</h3>
+              <span class="project-type">iOS client bridge for OpenAI Skydive</span>
+            </div>
+            <div class="attribution">anandx <span>Open source</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Community iOS client bridge connecting an iPhone screen to OpenAI’s macOS Skydive app (83★).</p>
+            <div class="sources"><a href="https://github.com/anandx/skydive-ios">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Requires OpenAI’s closed Skydive client; ships no open weights.</p>
+          </article>
+
+          <article id="envious-skydive-skill" data-cat="closed-clients" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>Claude Code -> Skydive Skill</h3>
+              <span class="project-type">Coding-agent bridge to OpenAI Skydive</span>
+            </div>
+            <div class="attribution">Envious-Labs-LLC <span>Open source</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Claude Code skill that dispatches GUI tasks directly into OpenAI’s macOS Skydive panel and returns the completed status inside the same coding chat (25★).</p>
+            <div class="sources"><a href="https://github.com/Envious-Labs-LLC/skydive-skill">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Bridge for OpenAI’s closed macOS Skydive client; ships no open weights.</p>
+          </article>
         </section>
         <section id="benchmarks">
           <h2>Benchmarks</h2>
@@ -1495,9 +1830,9 @@
             <div class="sources"><a href="https://realtimeagents.org/leaderboard/">Leaderboard <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/RealtimeAgents/Realtime-Bench">GitHub (MIT) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.22155">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </article>
           <aside id="community-lists" data-resource="benchmarks" data-os="any">
-            <h3>Community lists</h3>
-            <p>Curated collections of firsthand Skydive demos, real-world use cases and robotics experiments.</p>
-            <div class="sources"><a href="https://github.com/Wanli-Lee/awesome-skydive">awesome-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">Awesome-skydive-robotics <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <h3>Long-tail directories &amp; reverse-engineering notes (270–530+ scraped repos)</h3>
+            <p>We verify and curate 140 active open models, desktop and mobile apps, robotics bridges and benchmarks above, and run independent same-GPU tests on the open weights. Automated GitHub scrapers track 270 to 530+ total repositories (mostly small weekend clones and single-commit forks); browse the raw firehose and protocol reverse-engineering notes below.</p>
+            <div class="sources"><a href="https://github.com/0xtigerclaw/skydive-alternatives">SkyIndex (273 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">awesome-skydive-alternatives (536 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/RealtimeAgents/awesome-skydive-agents">awesome-skydive-agents <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Wanli-Lee/awesome-skydive">awesome-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">Awesome-skydive-robotics <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/ClementineY/inside-skydive">inside-skydive (protocol notes) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/aezizhu/skydive-reverse-engineering">skydive-reverse-engineering <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </aside>
         </section>
         <section id="contribute">

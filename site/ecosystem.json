@@ -2568,7 +2568,10 @@
       "links": {
         "repo": "https://github.com/iamwavecut/Dexterity",
         "huggingface": "https://huggingface.co/WaveCut/Dexterity",
-        "onnx_webgpu": "https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX"
+        "onnx_webgpu": "https://huggingface.co/ai-ecoverse/Dexter-1-0.8B-ONNX",
+        "ninfer_int8": "https://huggingface.co/WaveCut/Dexter-1-0.8B-NInfer-all",
+        "litert_android": "https://huggingface.co/mlboydaisuke/Dexter-1-0.8B-LiteRT",
+        "mlx_mxfp8": "https://huggingface.co/OsaurusAI/Dexter-1-0.8B-MXFP8"
       },
       "ships_weights": true,
       "open_model": true,
@@ -2831,6 +2834,767 @@
       "downloadable": true,
       "mode": "realtime-benchmark",
       "github_stars": 15
+    },
+    {
+      "id": "gemma4-skyfall",
+      "name": "Gemma-4-E2B-Skyfall (CoreAI)",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "KamilPyc",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-21",
+      "mode": "on-device-ane",
+      "summary": "Gemma 4 E2B fine-tune trained on Screen2AX-Tree and UiPad for Skyfall on macOS, packaged as a LiteRT-LM Core AI bundle for Apple Neural Engine (18,400+ downloads on Hugging Face).",
+      "caveat": "Apple Silicon CoreAI / LiteRT-LM format targeting accessibility-tree actions rather than raw pixel pointing.",
+      "links": {
+        "huggingface": "https://huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai",
+        "repo": "https://github.com/PycKamil/skyfall"
+      }
+    },
+    {
+      "id": "flow-matching-cua-v7",
+      "name": "Flow-Matching CUA v7",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "tanaysingh1",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-19",
+      "mode": "continuous-15hz",
+      "summary": "404M-parameter continuous flow-matching vision-language-action model built on Holo-3.1-0.8B that drives a desktop cursor at 10-15 fps from pure RGB screenshots on Apple Silicon (MLX) or CUDA.",
+      "caveat": "Experimental PyTorch/MLX research checkpoint shipping custom Python modules and a .pt weight file; inspect or sandbox before loading.",
+      "links": {
+        "huggingface": "https://huggingface.co/tanaysingh1/flow-matching-cua-v7"
+      }
+    },
+    {
+      "id": "skydive-neo",
+      "name": "Skydive-Neo",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "Skywalker-yqz",
+      "license": "Research preprint",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": false,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-23",
+      "mode": "full-duplex",
+      "summary": "Full-duplex native voice computer-use architecture (arXiv:2612.36607) aligning a causal audio adapter and slot-selective CrossLink ports onto a frozen 27B VLM.",
+      "caveat": "Paper is public on arXiv; linked GitHub and Hugging Face weight repositories are currently gated or not yet publicly accessible.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.36607"
+      }
+    },
+    {
+      "id": "valen-cua-preview",
+      "name": "Valen-CUA-Preview",
+      "layer": "model",
+      "category": "research-models",
+      "creator": "Valen-Team",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-16",
+      "mode": "decision-model",
+      "summary": "4B-class computer-use decision model built on the Valen-Decision-1.5 architecture specifically for Valen-Team/open-skydive.",
+      "caveat": "Uses custom modeling code via Hugging Face auto_map; audit custom Python files before loading.",
+      "links": {
+        "huggingface": "https://huggingface.co/Valen-Team/Valen-CUA-Preview",
+        "repo": "https://github.com/Valen-Team/open-skydive"
+      }
+    },
+    {
+      "id": "cue-reflex-4b",
+      "name": "CueReflex-E4B",
+      "layer": "model",
+      "category": "research-models",
+      "creator": "oidlabs",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-24",
+      "mode": "decision-model",
+      "summary": "Calibrated System-1 decision LoRA on google/gemma-4-E4B-it returning a probability distribution over bounded options in one forward pass (evaluated on JevBench).",
+      "caveat": "Closed-option decision adapter rather than a pixel-coordinate pointer model.",
+      "links": {
+        "huggingface": "https://huggingface.co/oidlabs/cue-reflex-4B"
+      }
+    },
+    {
+      "id": "lumi-vl-8b-cua",
+      "name": "Lumi-VL-8B-CUA (merged)",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "BH-Language-AI",
+      "license": "Custom open weights",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-16",
+      "mode": "turn-based",
+      "summary": "Merged Qwen/Qwen3.5-9B GUI grounding fine-tune in pure safetensors. Authors report 64.71% (1,023/1,581; 76.05% text, 46.36% icons) on full ScreenSpot-Pro with per-item prediction logs.",
+      "caveat": "Author-reported ScreenSpot-Pro score; queued for independent same-GPU verification on our RTX PRO 6000.",
+      "links": {
+        "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged"
+      }
+    },
+    {
+      "id": "cua-s1-4b",
+      "name": "Cua-S1-4B (0.2)",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "trycua / Cua AI",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-16",
+      "mode": "turn-based",
+      "summary": "Text and multimodal LoRA adapters on Qwen/Qwen3.5-4B for closed-option computer-use decisions and multi-step GUI rollouts inside trycua/cua, with community merged GGUF/MLX builds (4,000+ downloads).",
+      "caveat": "Pending same-GPU verification on our benchmark suite.",
+      "links": {
+        "huggingface": "https://huggingface.co/cua-ai/cua-s1-4b-0.2",
+        "gguf": "https://huggingface.co/GCSA-AiLab/cua-s1-4b-0.2-GGUF-Q8_0",
+        "repo": "https://github.com/trycua/cua/tree/main/libs/cua-s1"
+      }
+    },
+    {
+      "id": "computeruse-qwen35-9b",
+      "name": "ComputerUse-Qwen3.5-9B",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "master-is-six",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-12",
+      "mode": "turn-based",
+      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B computer-use checkpoint in safetensors and GGUF (36,000+ combined downloads across official and community imatrix GGUFs).",
+      "caveat": "Community abliterated/zero-refusal fine-tune; pending independent same-GPU accuracy and safety-refusal verification.",
+      "links": {
+        "huggingface": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "gguf": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF"
+      }
+    },
+    {
+      "id": "tiptour-macos",
+      "name": "TipTour",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "milind-soni",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 776,
+      "summary": "Native macOS voice-triggered desktop overlay (Control + Option) that finds controls and executes desktop actions using bring-your-own models.",
+      "caveat": "Bring-your-own-model macOS app with no trained weights.",
+      "links": {
+        "repo": "https://github.com/milind-soni/tiptour-macos"
+      }
+    },
+    {
+      "id": "jiwa",
+      "name": "Jiwa",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "AryaBandhu",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 429,
+      "summary": "Cross-platform macOS and Windows 'Hey Jiwa' voice desktop agent supporting local commands without an API key plus Gemini vision-and-action sessions.",
+      "caveat": "Turn-based BYO-model shell rather than a continuous visual-motor model.",
+      "links": {
+        "repo": "https://github.com/AryaBandhu/jiwa"
+      }
+    },
+    {
+      "id": "dsh-cua-turbo",
+      "name": "dsh-cua-turbo",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "howtomakeaname",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 161,
+      "summary": "Low-overhead macOS computer-use harness tuned for fast DeepSeek and compatible vision-language loops.",
+      "caveat": "BYO-model turn-based harness.",
+      "links": {
+        "repo": "https://github.com/howtomakeaname/dsh-cua-turbo"
+      }
+    },
+    {
+      "id": "droid-android",
+      "name": "Droid",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "AlexanderDetkov",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 126,
+      "summary": "Kotlin Android agent that operates apps across your phone via voice or text using free models, ChatGPT or Claude.",
+      "caveat": "Android-only turn-based BYO-model client.",
+      "links": {
+        "repo": "https://github.com/AlexanderDetkov/droid"
+      }
+    },
+    {
+      "id": "openclicky",
+      "name": "OpenClicky",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "prasanthsasikumar",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 83,
+      "summary": "Native C# Windows voice-and-screen desktop agent built as an open Windows counterpart to Skydive.",
+      "caveat": "Windows-only BYO-model harness.",
+      "links": {
+        "repo": "https://github.com/prasanthsasikumar/openclicky"
+      }
+    },
+    {
+      "id": "mikuda",
+      "name": "Mikuda",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "ferdousmikdad",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-20",
+      "mode": "turn-based",
+      "github_stars": 64,
+      "summary": "Lightweight Rust desktop voice-and-vision agent for Windows connecting Claude, Codex, Gemini or local model endpoints.",
+      "caveat": "Windows-only BYO-model runtime; no trained weights.",
+      "links": {
+        "repo": "https://github.com/ferdousmikdad/Mikuda"
+      }
+    },
+    {
+      "id": "kalino",
+      "name": "Kalino",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "anycua",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-23",
+      "mode": "turn-based",
+      "summary": "Open-source voice agent for macOS and Linux rewritten as a single Rust binary in v0.2.0, supporting Claude, DeepSeek, Gemini, OpenAI and self-hosted Qwen endpoints.",
+      "caveat": "BYO-model turn-based desktop shell.",
+      "links": {
+        "repo": "https://github.com/anycua/kalino",
+        "docs": "https://heykalino.com/docs/"
+      }
+    },
+    {
+      "id": "agent-s",
+      "name": "Agent-S",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Simular AI",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-01",
+      "mode": "turn-based",
+      "github_stars": 13278,
+      "summary": "Established open-source computer-use agent framework pairing hierarchical planning with modular grounding models, including a private local macOS sandbox mode powered by Ollama.",
+      "caveat": "Turn-based planning-and-grounding framework (not a live streaming audio/video motor).",
+      "links": {
+        "repo": "https://github.com/simular-ai/Agent-S"
+      }
+    },
+    {
+      "id": "microsoft-ufo",
+      "name": "UFO3",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Microsoft",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-01",
+      "mode": "turn-based",
+      "github_stars": 10242,
+      "summary": "Microsoft's open Windows UI-focused agent framework combining UI Automation trees, screenshot grounding and multi-device orchestration across Windows apps with Ollama or cloud APIs.",
+      "caveat": "Windows-centric turn-based multi-agent orchestrator rather than a continuous real-time motor.",
+      "links": {
+        "repo": "https://github.com/microsoft/UFO"
+      }
+    },
+    {
+      "id": "cloudglide",
+      "name": "CloudGlide",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "zqkra",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 53,
+      "summary": "macOS voice and desktop shell routing tasks to Claude Code, Codex and OpenRouter.",
+      "links": {
+        "repo": "https://github.com/zqkra/cloudglide"
+      }
+    },
+    {
+      "id": "autobot-mac",
+      "name": "AutoBot",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "demeyer1",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 26,
+      "summary": "macOS voice and computer-use driver wired to ChatGPT and Codex sessions.",
+      "links": {
+        "repo": "https://github.com/demeyer1/Autobot"
+      }
+    },
+    {
+      "id": "spacejump-android",
+      "name": "SpaceJump",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "ManiraM-1",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 23,
+      "summary": "Kotlin voice-driven AI agent that taps, types and scrolls across Android apps.",
+      "links": {
+        "repo": "https://github.com/ManiraM-1/spacejump"
+      }
+    },
+    {
+      "id": "opendive-yang",
+      "name": "OpenDive (yang-yizhe)",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "yang-yizhe",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "mode": "turn-based",
+      "github_stars": 22,
+      "summary": "100% native Swift macOS app with local speech listening and OpenAI-compatible vision APIs.",
+      "links": {
+        "repo": "https://github.com/yang-yizhe/OpenDive"
+      }
+    },
+    {
+      "id": "jarvis-os-agent",
+      "name": "Jarvis OS Agent",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "thekaifansari01",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows",
+        "Android"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 20,
+      "summary": "Windows and Android autonomous desktop agent with mid-execution interruption and persistent memory.",
+      "links": {
+        "repo": "https://github.com/thekaifansari01/Jarvis-OS-Agent"
+      }
+    },
+    {
+      "id": "fast-urpal",
+      "name": "Fast urPal",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "Sh1fuIs",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 19,
+      "summary": "Windows Gemini Live desktop agent supporting side-by-side comparison sessions with your own key.",
+      "links": {
+        "repo": "https://github.com/Sh1fuIs/urPal"
+      }
+    },
+    {
+      "id": "arsidesk",
+      "name": "ArsiDesk",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "mikilezen",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 18,
+      "summary": "Open-source Windows desktop automation agent with OpenAI and Gemini backends.",
+      "links": {
+        "repo": "https://github.com/mikilezen/arsidesk"
+      }
+    },
+    {
+      "id": "blinkdive",
+      "name": "BlinkDive",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "byte271",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 16,
+      "summary": "Bilingual English and Chinese voice-and-text desktop controller supporting OpenAI, Claude, Gemini and OpenRouter.",
+      "links": {
+        "repo": "https://github.com/byte271/BlinkDive"
+      }
+    },
+    {
+      "id": "open-source-skydive-pansa",
+      "name": "Open Source Skydive (PansaLegrand)",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "PansaLegrand",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "mode": "turn-based",
+      "github_stars": 16,
+      "summary": "Interruptible cross-platform desktop copilot built as an independent Skydive alternative.",
+      "links": {
+        "repo": "https://github.com/PansaLegrand/open-source-skydive"
+      }
+    },
+    {
+      "id": "jonathan-win",
+      "name": "Jonathan",
+      "layer": "shell",
+      "category": "shells",
+      "creator": "SiddharthDevmurari",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-21",
+      "mode": "turn-based",
+      "summary": "Windows 10/11 desktop voice agent supporting English, Hindi and Hinglish with local planning options.",
+      "links": {
+        "repo": "https://github.com/SiddharthDevmurari/Jonathan"
+      }
+    },
+    {
+      "id": "skydive-streamrua",
+      "name": "JevStream-RUA (Skydive-StreamRUA)",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "Mosi-AI",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "mode": "streaming-robotics",
+      "github_stars": 36,
+      "summary": "Real-time streaming Robot-Use Agent runtime enabling simulated and physical robots to accept mid-motion spoken barge-in, pause and replan from live physical state.",
+      "links": {
+        "repo": "https://github.com/Mosi-AI/Skydive-StreamRUA"
+      }
+    },
+    {
+      "id": "robosky",
+      "name": "RoboSky",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "phy17",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "mode": "turn-based",
+      "github_stars": 31,
+      "summary": "Applies the Opensky screen-watching and key-pressing loop to robot teleoperation and simulation using OpenAI, Gemini, OpenRouter or local vision models.",
+      "links": {
+        "repo": "https://github.com/phy17/RoboSky"
+      }
+    },
+    {
+      "id": "skydive-humanoid",
+      "name": "Skydive-Humanoid",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "ShengqianChen",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "date": "2026-12-19",
+      "mode": "robotics-bridge",
+      "github_stars": 28,
+      "summary": "Browser control interface letting Skydive or desktop CUA agents operate Unitree G1 humanoid robots and MuJoCo Real2Sim whole-body simulations directly through a web UI.",
+      "links": {
+        "repo": "https://github.com/ShengqianChen/Skydive-Humanoid"
+      }
+    },
+    {
+      "id": "skydive-rua",
+      "name": "skydive-RUA",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "Roboparty",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-20",
+      "mode": "streaming-robotics",
+      "github_stars": 19,
+      "summary": "Go WebRTC service paired with Python policies for asynchronous visual control of simulated robots using OpenAI-compatible vision endpoints.",
+      "links": {
+        "repo": "https://github.com/Roboparty/skydive-RUA"
+      }
+    },
+    {
+      "id": "mobile-dive",
+      "name": "Mobile-Dive",
+      "layer": "closed-client",
+      "category": "closed-clients",
+      "creator": "Pallav Agarwal",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "date": "2026-12-19",
+      "mode": "closed-client",
+      "github_stars": 117,
+      "summary": "Swift iOS and macOS bridge letting you speak to control your iPhone through OpenAI Skydive.",
+      "caveat": "Drives OpenAI's closed Skydive service rather than an open local model.",
+      "links": {
+        "repo": "https://github.com/PallavAg/mobile-dive"
+      }
+    },
+    {
+      "id": "envious-skydive-skill",
+      "name": "Claude Code -> Skydive Skill",
+      "layer": "closed-client",
+      "category": "closed-clients",
+      "creator": "Envious-Labs-LLC",
+      "license": "Open source",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-18",
+      "mode": "closed-client",
+      "github_stars": 25,
+      "summary": "Claude Code skill that dispatches GUI tasks directly into OpenAI's macOS Skydive panel and returns the completed status inside the same coding chat.",
+      "caveat": "Bridge for OpenAI's closed macOS Skydive client; ships no open weights.",
+      "links": {
+        "repo": "https://github.com/Envious-Labs-LLC/skydive-skill"
+      }
     }
   ],
   "user_experiences": [
