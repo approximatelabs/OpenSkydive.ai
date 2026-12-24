@@ -2970,8 +2970,8 @@
       ],
       "date": "2026-12-16",
       "mode": "turn-based",
-      "summary": "Merged Qwen/Qwen3.5-9B GUI grounding fine-tune in pure safetensors. Authors report 64.71% (1,023/1,581; 76.05% text, 46.36% icons) on full ScreenSpot-Pro with per-item prediction logs.",
-      "caveat": "Author-reported ScreenSpot-Pro score; queued for independent same-GPU verification on our RTX PRO 6000.",
+      "summary": "Merged Qwen/Qwen3.5-9B GUI tap grounding fine-tune in pure safetensors (18.2 GB true VRAM). Independently verified on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581): 64.83% (1,025/1,581, 0 parse errors, 1,023 ms) at 4 MP (#1 single-model score, beating NorthCUA-Mini 35B by +6.89 pts, p < 1e-6) and 55.72% (571 ms) at 2 MP.",
+      "caveat": "Tap-only specialist (DeixisBench EN150: 64% click, 0% drag, 0% absent-target refusal); needs an external planner and non-click action layer for multi-step desktop control.",
       "links": {
         "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged"
       }
@@ -2995,7 +2995,7 @@
       "date": "2026-12-16",
       "mode": "turn-based",
       "summary": "Text and multimodal LoRA adapters on Qwen/Qwen3.5-4B for closed-option computer-use decisions and multi-step GUI rollouts inside trycua/cua, with community merged GGUF/MLX builds (4,000+ downloads).",
-      "caveat": "Pending same-GPU verification on our benchmark suite.",
+      "caveat": "Closed-option numbered-control selector (requires host-numbered candidate elements rather than raw pixel coordinates), so it is not directly comparable on coordinate-only ScreenSpot-Pro.",
       "links": {
         "huggingface": "https://huggingface.co/cua-ai/cua-s1-4b-0.2",
         "gguf": "https://huggingface.co/GCSA-AiLab/cua-s1-4b-0.2-GGUF-Q8_0",
@@ -3020,8 +3020,8 @@
       ],
       "date": "2026-12-12",
       "mode": "turn-based",
-      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B computer-use checkpoint in safetensors and GGUF (36,000+ combined downloads across official and community imatrix GGUFs).",
-      "caveat": "Community abliterated/zero-refusal fine-tune; pending independent same-GPU accuracy and safety-refusal verification.",
+      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B multimodal checkpoint in BF16 safetensors (18.2 GB true VRAM; GGUF mirror is text-only, 36,000+ combined downloads). Independently verified on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581): 44.85% (709/1,581, 593 ms) and DeixisBench EN150 (34% click, 0% drag, 64% absent-target refusal).",
+      "caveat": "Community abliterated fine-tune; companion GGUF repo omits mmproj vision weights (use BF16 safetensors for screenshot input).",
       "links": {
         "huggingface": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
         "gguf": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF"

@@ -89,6 +89,10 @@ def short_label(name: str) -> str:
         "Dexter-CN-M2 0.8B (2-step fovea)": "Dexter-CN-M2 0.8B",
         "DeskForge-Qwen3.5-4B (v1.1 bf16)": "DeskForge 4B v1.1",
         "DeskForge-Gemma4-E4B (bf16)": "DeskForge Gemma4 E4B",
+        "Lumi-VL-8B-CUA (merged bf16, 4 MP)": "Lumi-VL-8B 4MP",
+        "Lumi-VL-8B-CUA (merged bf16, 2 MP)": "Lumi-VL-8B 2MP",
+        "ComputerUse-Qwen3.5-9B (bf16)": "ComputerUse 9B",
+        "DeskForge-Gemma4-E4B (bf16)": "DeskForge Gemma4 E4B",
         "NorthCUA-Nano 9B (direct)": "NorthCUA 9B",
         "NorthCUA-Nano (9B bf16)": "NorthCUA 9B",
         "NorthCUA-Nano-9B": "NorthCUA 9B",
@@ -1204,10 +1208,10 @@ def main() -> int:
         x_min=65.0,
         x_max=2400.0,
         x_ticks=[80, 120, 200, 350, 500, 1000, 1500, 2000],
-        y_max=70.0,
-        y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
+        y_max=80.0,
+        y_ticks=[0, 20, 40, 60, 80],
         always_label=set(ssp_full.keys()),
-        max_labels=14,
+        max_labels=15,
     ) if ssp_full_pts else ""
 
     ssp_svg = build_svg_scatter(

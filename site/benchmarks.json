@@ -2867,6 +2867,70 @@
         "absent_refused": "3/50",
         "click_p50_ms": 522.0,
         "all_p50_ms": 520.4
+      },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 9.18,
+        "click_acc_pct": 46.0,
+        "click_hits": "23/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 293.6,
+        "all_p50_ms": 309.9
+      },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 15.37,
+        "click_acc_pct": 30.0,
+        "click_hits": "15/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 783.6,
+        "all_p50_ms": 772.4
+      },
+      "Lumi-VL-8B-CUA (merged bf16, 2 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.22,
+        "click_acc_pct": 64.0,
+        "click_hits": "32/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 421.3,
+        "all_p50_ms": 441.2
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.22,
+        "click_acc_pct": 34.0,
+        "click_hits": "17/50",
+        "false_refusal_pct": 8.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 64.0,
+        "absent_refused": "32/50",
+        "click_p50_ms": 410.5,
+        "all_p50_ms": 430.1
       }
     }
   },
@@ -4511,6 +4575,15 @@
     "raw_per_item_url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
     "paired_mcnemar_adjacent": [
       {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
+        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
+        "diff_pts": 6.89,
+        "a_only": 281,
+        "b_only": 172,
+        "mcnemar_p": 0.0,
+        "significant_p05": true
+      },
+      {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
         "model_b": "Holo4-27B (bf16)",
         "diff_pts": 0.44,
@@ -4557,11 +4630,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q8_0 GGUF)",
+        "model_b": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "diff_pts": 0.32,
+        "a_only": 169,
+        "b_only": 164,
+        "mcnemar_p": 0.826536,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
         "model_b": "GUI-Owl-1.5-32B (bf16)",
-        "diff_pts": 0.57,
-        "a_only": 177,
-        "b_only": 168,
-        "mcnemar_p": 0.666744,
+        "diff_pts": 0.25,
+        "a_only": 203,
+        "b_only": 199,
+        "mcnemar_p": 0.881083,
         "significant_p05": false
       },
       {
@@ -4674,11 +4756,20 @@
       },
       {
         "model_a": "Echo Vision 1 (Q4_K_M GGUF, zoom)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 0.06,
+        "a_only": 237,
+        "b_only": 236,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "ComputerUse-Qwen3.5-9B (bf16)",
         "model_b": "Echo Vision 1 (Q8_0 GGUF, zoom)",
-        "diff_pts": 1.71,
-        "a_only": 153,
-        "b_only": 126,
-        "mcnemar_p": 0.119413,
+        "diff_pts": 1.65,
+        "a_only": 258,
+        "b_only": 232,
+        "mcnemar_p": 0.258713,
         "significant_p05": false
       },
       {
@@ -4818,6 +4909,58 @@
       }
     ],
     "results": {
+      "Lumi-VL-8B-CUA (merged bf16, 4 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 1025,
+        "overall_pct": 64.83,
+        "ci95": [
+          62.45,
+          67.15
+        ],
+        "text_hits": "759/977",
+        "text_pct": 77.69,
+        "icon_hits": "266/604",
+        "icon_pct": 44.04,
+        "p50_ms": 1022.5,
+        "p95_ms": 1112.6,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 195,
+            "total": 299,
+            "pct": 65.2
+          },
+          "CAD": {
+            "hits": 166,
+            "total": 261,
+            "pct": 63.6
+          },
+          "Creative": {
+            "hits": 189,
+            "total": 341,
+            "pct": 55.4
+          },
+          "Scientific": {
+            "hits": 169,
+            "total": 254,
+            "pct": 66.5
+          },
+          "Office": {
+            "hits": 186,
+            "total": 230,
+            "pct": 80.9
+          },
+          "OS": {
+            "hits": 120,
+            "total": 196,
+            "pct": 61.2
+          }
+        }
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
@@ -5127,6 +5270,58 @@
             "hits": 99,
             "total": 196,
             "pct": 50.5
+          }
+        }
+      },
+      "Lumi-VL-8B-CUA (merged bf16, 2 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 881,
+        "overall_pct": 55.72,
+        "ci95": [
+          53.26,
+          58.16
+        ],
+        "text_hits": "683/977",
+        "text_pct": 69.91,
+        "icon_hits": "198/604",
+        "icon_pct": 32.78,
+        "p50_ms": 570.6,
+        "p95_ms": 600.1,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 164,
+            "total": 299,
+            "pct": 54.8
+          },
+          "CAD": {
+            "hits": 128,
+            "total": 261,
+            "pct": 49.0
+          },
+          "Creative": {
+            "hits": 166,
+            "total": 341,
+            "pct": 48.7
+          },
+          "Scientific": {
+            "hits": 157,
+            "total": 254,
+            "pct": 61.8
+          },
+          "Office": {
+            "hits": 170,
+            "total": 230,
+            "pct": 73.9
+          },
+          "OS": {
+            "hits": 96,
+            "total": 196,
+            "pct": 49.0
           }
         }
       },
@@ -5803,6 +5998,58 @@
             "hits": 70,
             "total": 196,
             "pct": 35.7
+          }
+        }
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 709,
+        "overall_pct": 44.85,
+        "ci95": [
+          42.41,
+          47.31
+        ],
+        "text_hits": "572/977",
+        "text_pct": 58.55,
+        "icon_hits": "137/604",
+        "icon_pct": 22.68,
+        "p50_ms": 593.0,
+        "p95_ms": 714.8,
+        "parse_errors": 190,
+        "by_group": {
+          "Dev": {
+            "hits": 135,
+            "total": 299,
+            "pct": 45.2
+          },
+          "CAD": {
+            "hits": 91,
+            "total": 261,
+            "pct": 34.9
+          },
+          "Creative": {
+            "hits": 132,
+            "total": 341,
+            "pct": 38.7
+          },
+          "Scientific": {
+            "hits": 136,
+            "total": 254,
+            "pct": 53.5
+          },
+          "Office": {
+            "hits": 138,
+            "total": 230,
+            "pct": 60.0
+          },
+          "OS": {
+            "hits": 77,
+            "total": 196,
+            "pct": 39.3
           }
         }
       },

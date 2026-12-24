@@ -763,9 +763,9 @@
               <span class="project-type">Open GUI grounding model (Qwen3.5-9B)</span>
             </div>
             <div class="attribution">BH-Language-AI <span>Custom open weights</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
-            <p>Merged <code>Qwen/Qwen3.5-9B</code> GUI grounding fine-tune in pure safetensors. Authors report 64.71% (1,023/1,581; 76.05% text, 46.36% icons) on full native-resolution ScreenSpot-Pro with per-item prediction logs.</p>
+            <p>Merged <code>Qwen/Qwen3.5-9B</code> GUI tap grounding fine-tune in pure safetensors (18.2&nbsp;GB true VRAM). Independently verified on our RTX PRO 6000 <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (N=1,581)</a>: <strong>64.83%</strong> (1,025/1,581, 0 parse errors, 1,023&nbsp;ms) at 4&nbsp;MP (#1 single-model score, beating NorthCUA-Mini 35B by +6.89&nbsp;pts, <em>p</em>&nbsp;&lt;&nbsp;10<sup>-6</sup>) and <strong>55.72%</strong> (571&nbsp;ms) at 2&nbsp;MP.</p>
             <div class="sources"><a href="https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Author-reported ScreenSpot-Pro score; queued for independent same-GPU verification on our RTX PRO 6000.</p>
+            <p class="caveat">Tap-only specialist (DeixisBench EN150: 64% click, 0% drag, 0% absent-target refusal); needs an external planner and non-click action layer for multi-step desktop control.</p>
           </article>
 
           <article class="project" id="cua-s1-4b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
@@ -776,7 +776,7 @@
             <div class="attribution">trycua / Cua AI <span>Apache 2.0</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
             <p>Text and multimodal LoRA adapters on <code>Qwen/Qwen3.5-4B</code> for closed-option computer-use decisions and multi-step GUI rollouts inside <code>trycua/cua</code>, with community merged GGUF/MLX builds from GCSA-AiLab (4,000+ downloads).</p>
             <div class="sources"><a href="https://huggingface.co/cua-ai/cua-s1-4b-0.2">Adapters (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/GCSA-AiLab/cua-s1-4b-0.2-GGUF-Q8_0">Community Q8_0 GGUF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/trycua/cua/tree/main/libs/cua-s1">Code (GitHub) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Pending same-GPU verification on our benchmark suite.</p>
+            <p class="caveat">Closed-option numbered-control selector (requires host-numbered candidate elements rather than raw pixel coordinates), so it is not directly comparable on coordinate-only ScreenSpot-Pro.</p>
           </article>
 
           <article class="project" id="computeruse-qwen35-9b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
@@ -785,9 +785,9 @@
               <span class="project-type">Community Qwen3.5-9B CUA fine-tune</span>
             </div>
             <div class="attribution">master-is-six <span>Apache 2.0</span> <time datetime="2026-12-12">Dec 12, 2026</time></div>
-            <p>Post-trained bilingual English/Chinese <code>Qwen/Qwen3.5-9B</code> computer-use checkpoint in safetensors and GGUF (36,000+ combined downloads across official and community imatrix GGUFs).</p>
+            <p>Post-trained bilingual English/Chinese <code>Qwen/Qwen3.5-9B</code> multimodal checkpoint in BF16 safetensors (18.2&nbsp;GB true VRAM; 36,000+ combined downloads). Independently verified on our RTX PRO 6000 <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (N=1,581)</a>: <strong>44.85%</strong> (709/1,581, 593&nbsp;ms) and <a href="/benchmarks/#deixisbench">DeixisBench EN150</a> (34% click, 0% drag, 64% absent-target refusal).</p>
             <div class="sources"><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF">GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Community abliterated/zero-refusal fine-tune; pending independent same-GPU accuracy and safety-refusal verification.</p>
+            <p class="caveat">Community abliterated fine-tune; companion GGUF repo omits mmproj vision weights (use BF16 safetensors for screenshot input).</p>
           </article>
         </section>
 
