@@ -6764,11 +6764,20 @@
       },
       {
         "model_a": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "model_b": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "diff_pts": 2.0,
+        "a_only": 33,
+        "b_only": 27,
+        "mcnemar_p": 0.518958,
+        "significant_p05": false
+      },
+      {
+        "model_a": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
         "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
-        "diff_pts": 3.0,
-        "a_only": 31,
-        "b_only": 22,
-        "mcnemar_p": 0.271679,
+        "diff_pts": 1.0,
+        "a_only": 27,
+        "b_only": 24,
+        "mcnemar_p": 0.779768,
         "significant_p05": false
       },
       {
@@ -7212,6 +7221,31 @@
         "datepickers": "10/21",
         "other": "84/132",
         "parse_errors": 159
+      },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 9.18,
+        "passed": 179,
+        "total": 300,
+        "pass_pct": 59.7,
+        "ci95": [
+          54.0,
+          65.1
+        ],
+        "median_wall_s": 1.52,
+        "mean_wall_s": 2.53,
+        "median_passed_wall_s": 1.03,
+        "step_p50_ms": 266.0,
+        "text_inputs": "24/47",
+        "dropdowns": "30/44",
+        "sliders": "2/12",
+        "drag_and_drop": "9/19",
+        "toggles": "20/25",
+        "datepickers": "4/21",
+        "other": "90/132",
+        "parse_errors": 0
       },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
@@ -8238,6 +8272,21 @@
         ],
         "median_win_s": 27.9,
         "median_all_s": 408.2,
+        "games_count": 50
+      },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 40.9,
+        "median_all_s": 139.0,
         "games_count": 50
       },
       "Holo-3.1-9B (bf16)": {

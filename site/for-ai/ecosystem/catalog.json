@@ -2717,7 +2717,7 @@
         "Windows"
       ],
       "date": "2026-10-09",
-      "summary": "Apache-2.0 desktop grounding and next-action fine-tune of Qwen3.5-4B trained on the 1M-sample DeskForge-1M corpus and GUI workflows, emitting fractional-coordinate PyAutoGUI calls. Independently verified on our RTX PRO 6000 at 48.77% (771/1,581, 65.2% text, 22.2% icons, 371.5 ms p50, 9.18 GB VRAM, 0 parse errors) on full ScreenSpot-Pro, matching the authors' reported 49.02%.",
+      "summary": "Apache-2.0 desktop grounding and next-action fine-tune of Qwen3.5-4B trained on the 1M-sample DeskForge-1M corpus and GUI workflows, emitting fractional-coordinate PyAutoGUI calls. Same-GPU verified on our RTX PRO 6000 at 48.77% (771/1,581, 371.5 ms p50, 9.18 GB VRAM, 0 parse errors) on full ScreenSpot-Pro, 59.7% (179/300, 1.52 s med wall, 0 parse errors) on ComponentBench v1_300, and 5.23% (15/287) on unpaused real-time PlayerBench.",
       "caveat": "Single-step grounding and next-action specialist designed to pair with an external planner; verified on our full ScreenSpot-Pro Pareto frontier.",
       "links": {
         "huggingface": "https://huggingface.co/docling-project/DeskForge-Qwen3.5-4B",
