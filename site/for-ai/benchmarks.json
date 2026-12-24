@@ -8195,6 +8195,21 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "GUI-Owl-1.5-32B (bf16)": {
+        "model": "GUI-Owl-1.5-32B (bf16)",
+        "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 20,
+        "total": 287,
+        "pass_pct": 6.97,
+        "ci95": [
+          4.56,
+          10.52
+        ],
+        "median_win_s": 87.0,
+        "median_all_s": 832.8,
+        "games_count": 50
+      },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
@@ -8358,6 +8373,21 @@
         ],
         "median_win_s": 15.3,
         "median_all_s": 276.5,
+        "games_count": 50
+      },
+      "Holo-3.1-0.8B (Q8_0 GGUF)": {
+        "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
+        "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 7,
+        "total": 286,
+        "pass_pct": 2.45,
+        "ci95": [
+          1.19,
+          4.97
+        ],
+        "median_win_s": 9.7,
+        "median_all_s": 131.1,
         "games_count": 50
       },
       "LFM3-VL-2B-CU (Q8_0 GGUF)": {
