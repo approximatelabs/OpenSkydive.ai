@@ -7966,8 +7966,26 @@
       },
       {
         "model_a": "LFM3-VL-2B-CU (Q8_0 GGUF)",
-        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B-Games (Q8_0 GGUF)",
         "diff_pts": 1.6,
+        "a_only": 1,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 0,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "diff_pts": 1.7,
         "a_only": 1,
         "b_only": 0,
         "mcnemar_p": 1.0,
@@ -8629,6 +8647,39 @@
           "vs_code": "0/6"
         }
       },
+      "Deixis-0.8B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.92,
+        "n_tasks": 60,
+        "passed": 1,
+        "pass_pct": 1.7,
+        "ci95": [
+          0.3,
+          8.9
+        ],
+        "median_wall_s": 95.3,
+        "mean_wall_s": 116.4,
+        "median_win_wall_s": 91.2,
+        "step_p50_ms": 355.3,
+        "parse_errors": 13,
+        "total_steps": 1482,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
       "Fara-7B (Q8_0 GGUF)": {
         "model": "Fara-7B (Q8_0 GGUF)",
         "repo": "bartowski/microsoft_Fara-7B-GGUF",
@@ -8657,6 +8708,39 @@
           "libreoffice_writer": "0/6",
           "multi_apps": "0/6",
           "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Swooplet-Omni-2B (Q8_0 GGUF)": {
+        "model": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "repo": "kareemgameel/Swooplet-Omni-2B",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 3.65,
+        "n_tasks": 60,
+        "passed": 0,
+        "pass_pct": 0.0,
+        "ci95": [
+          0.0,
+          6.0
+        ],
+        "median_wall_s": 78.2,
+        "mean_wall_s": 107.5,
+        "median_win_wall_s": null,
+        "step_p50_ms": 243.7,
+        "parse_errors": 45,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
           "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
