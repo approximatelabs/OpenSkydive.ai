@@ -6836,11 +6836,20 @@
       },
       {
         "model_a": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "model_b": "DeskForge-Gemma4-E4B (bf16)",
+        "diff_pts": 0.6,
+        "a_only": 32,
+        "b_only": 30,
+        "mcnemar_p": 0.899076,
+        "significant_p05": false
+      },
+      {
+        "model_a": "DeskForge-Gemma4-E4B (bf16)",
         "model_b": "Holo-3.1-0.8B (Q8_0 GGUF)",
-        "diff_pts": 9.3,
-        "a_only": 45,
+        "diff_pts": 8.7,
+        "a_only": 43,
         "b_only": 17,
-        "mcnemar_p": 0.000497,
+        "mcnemar_p": 0.001066,
         "significant_p05": true
       },
       {
@@ -7422,6 +7431,31 @@
         "other": "73/132",
         "parse_errors": 165
       },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16",
+        "vram_gb": 15.37,
+        "passed": 143,
+        "total": 300,
+        "pass_pct": 47.7,
+        "ci95": [
+          42.1,
+          53.3
+        ],
+        "median_wall_s": 12.03,
+        "mean_wall_s": 7.65,
+        "median_passed_wall_s": 2.0,
+        "step_p50_ms": 789.2,
+        "text_inputs": "8/47",
+        "dropdowns": "22/44",
+        "sliders": "2/12",
+        "drag_and_drop": "6/19",
+        "toggles": "17/25",
+        "datepickers": "4/21",
+        "other": "84/132",
+        "parse_errors": 0
+      },
       "Holo-3.1-0.8B (Q8_0 GGUF)": {
         "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
@@ -7645,6 +7679,15 @@
         "a_only": 2,
         "b_only": 1,
         "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-9B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "diff_pts": 3.4,
+        "a_only": 3,
+        "b_only": 1,
+        "mcnemar_p": 0.625,
         "significant_p05": false
       }
     ],
@@ -8167,6 +8210,39 @@
           "multi_apps": "0/6",
           "os": "0/6",
           "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "LFM3-VL-2B-CU (Q8_0 GGUF)": {
+        "model": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 3.43,
+        "n_tasks": 60,
+        "passed": 2,
+        "pass_pct": 3.3,
+        "ci95": [
+          0.9,
+          11.4
+        ],
+        "median_wall_s": 52.0,
+        "mean_wall_s": 55.1,
+        "median_win_wall_s": 52.0,
+        "step_p50_ms": 233.6,
+        "parse_errors": 164,
+        "total_steps": 1380,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
         }

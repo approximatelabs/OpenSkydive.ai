@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-24T03:08:39Z",
+  "updated_utc": "2026-12-24T03:45:06Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 107,
@@ -14,8 +14,8 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 35,
-    "componentbench_v1_300_configs": 26,
-    "osworld_holdout60_configs": 16,
+    "componentbench_v1_300_configs": 27,
+    "osworld_holdout60_configs": 17,
     "playerbench_realtime_configs": 17
   },
   "files": [
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 264572,
-      "sha256": "76bd645eb6d08a941426db216eea26492a25d364c6c3d970beb4dd1caa97ecb6",
+      "bytes": 266699,
+      "sha256": "898b60f8a9380f000d8734b1adc93287de98a4f6eb227b24a6aa58e851aa02b1",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 112822,
-      "sha256": "5de1c07d12a1c062c035e400d0109c53abe8f51c4ed6a8ae195dfd0269ce1ce0",
+      "bytes": 112836,
+      "sha256": "717724c3aa47704db7051d23bb386b272cbe00f9dd29dd4ff2c545c9452479f7",
       "description": "Structured catalog of 107 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -156,16 +156,16 @@
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
-      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 26 open CUA configs.",
-      "bytes": 1663626,
-      "sha256": "743c838592c0e0fedb0a7c5dacc45788cc8d27ffe2e33808e2ae1f65ba2e0980"
+      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 27 open CUA configs.",
+      "bytes": 1727813,
+      "sha256": "f1af611eed244b17434f169ee4b3ca388783b2336613e055558f1158856edefc"
     },
     {
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",
       "format": "application/json",
-      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM desktop tasks across 10 apps, real wall-clock seconds, step latency, 95% Wilson CIs and paired McNemar p-values) across unified same-GPU open CUA agents.",
-      "bytes": 254299,
-      "sha256": "9c5afd165606485ffe0bfd7d0c3fed8928a52a17d935e1ade6126fc8f9ea1f2e"
+      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 17 open CUA configs.",
+      "bytes": 272387,
+      "sha256": "4262f47e288aac3e2445944c1e1b8cd4d30b70a520a3a65c9d31cd1f22fb8247"
     },
     {
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
