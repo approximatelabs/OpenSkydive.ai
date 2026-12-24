@@ -7701,10 +7701,19 @@
       },
       {
         "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
-        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B (Q8_0 GGUF)",
         "diff_pts": 0.0,
         "a_only": 1,
         "b_only": 1,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-0.8B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 2,
+        "b_only": 2,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -8302,6 +8311,39 @@
           "libreoffice_writer": "0/6",
           "multi_apps": "1/6",
           "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 2.0,
+        "n_tasks": 60,
+        "passed": 2,
+        "pass_pct": 3.3,
+        "ci95": [
+          0.9,
+          11.4
+        ],
+        "median_wall_s": 66.5,
+        "mean_wall_s": 128.9,
+        "median_win_wall_s": 59.9,
+        "step_p50_ms": 220.6,
+        "parse_errors": 2,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "0/6",
           "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
