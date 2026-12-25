@@ -3595,6 +3595,104 @@
       "links": {
         "repo": "https://github.com/Envious-Labs-LLC/skydive-skill"
       }
+    },
+    {
+      "id": "anydive",
+      "name": "AnyDive",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "JD Open Source (Joy Future Academy)",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-24",
+      "mode": "voice-cua-rua",
+      "github_stars": 723,
+      "summary": "Unified Anything-Use Agent (CUA + RUA) framework from JD Open Source for real-time, interruptible voice control across macOS, Windows, Linux and robotics platforms, with prebuilt macOS ARM64 and Windows release installers.",
+      "caveat": "Apache-2.0 framework and installers; relies on user-configured voice/vision model endpoints.",
+      "links": {
+        "repo": "https://github.com/jd-opensource/AnyDive",
+        "releases": "https://github.com/jd-opensource/AnyDive/releases"
+      }
+    },
+    {
+      "id": "open-voice-cursor",
+      "name": "Open Voice Cursor",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "Voice Cursor",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-24",
+      "mode": "voice-desktop",
+      "github_stars": 452,
+      "summary": "Native Swift macOS menu-bar voice-and-screen agent that clicks, types, drags and scrolls using your own OpenAI or Anthropic key with no account, backend or telemetry. Authors report 912 ms median between clicks on a 10-target Speed Grid test.",
+      "caveat": "macOS-only BYO-key app; author-reported latency on a custom Speed Grid test.",
+      "links": {
+        "repo": "https://github.com/voice-cursor/open-voice-cursor",
+        "website": "https://www.voicecursor.ai/"
+      }
+    },
+    {
+      "id": "terppilot",
+      "name": "TerpPilot",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "OnlyTerp",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-background-annotate",
+      "github_stars": 347,
+      "summary": "Open-source Windows 11 voice assistant (with an early macOS client) that operates open apps in the background without taking over your cursor, draws diagrams and annotations on screen, and connects to Claude/ChatGPT plans, API keys or local 24 GB GPU models.",
+      "caveat": "BYO-model desktop runtime focused on Windows 11; macOS client is early preview.",
+      "links": {
+        "repo": "https://github.com/OnlyTerp/TerpPilot"
+      }
+    },
+    {
+      "id": "aircue",
+      "name": "AirCue",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "YuyanYYt",
+      "license": "MIT OR Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-24",
+      "mode": "webrtc-dual-loop",
+      "github_stars": 30,
+      "summary": "Native macOS 14+ Apple Silicon menu-bar agent built in Swift 5 + AppKit with a Rust security kernel, WebRTC full-duplex live voice and a fast/slow dual-loop planner supporting pluggable vision and speech endpoints.",
+      "caveat": "macOS Apple Silicon BYO-model client; no standalone trained weights.",
+      "links": {
+        "repo": "https://github.com/YuyanYYt/AirCue",
+        "releases": "https://github.com/YuyanYYt/AirCue/releases"
+      }
     }
   ],
   "user_experiences": [
