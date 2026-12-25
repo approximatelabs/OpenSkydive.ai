@@ -588,9 +588,9 @@
               <h3>SkyWiggle (Skydive-Style Looped Transformer)</h3>
               <span class="project-type">Experimental CPU looped-transformer model</span>
             </div>
-            <div class="attribution">Twu31 <span>Apache 2.0</span> <time datetime="2026-12-21">Dec 21, 2026</time></div>
-            <p>Experimental GPU-free looped-transformer GUI decision model distilled from an INT4 Qwen4-35B-A3B teacher. Author reports 5.78&nbsp;ms median in-memory proposal latency on changing images (0.18&nbsp;ms when only the target changes) on an Apple M5 CPU across a 6-image benchmark.</p>
-            <div class="sources"><a href="https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="attribution">Twu31 <span>Apache 2.0</span> <time datetime="2026-12-25">Dec 25, 2026</time></div>
+            <p>Experimental GPU-free looped-transformer GUI decision model distilled from an INT4 Qwen4-35B-A3B teacher. Author reports 7.11&nbsp;ms (Intel Core i5) and 5.22&nbsp;ms (Apple M5) median in-memory proposal latency on changed images, and 66 to 83&nbsp;&micro;s on cached screens.</p>
+            <div class="sources"><a href="https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/twu3202/SkyWiggle">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.</p>
           </article>
 
@@ -982,6 +982,17 @@
             <p>Native macOS 14+ Apple Silicon menu-bar agent built in Swift 5 + AppKit with a Rust security kernel, WebRTC full-duplex live voice and a fast/slow dual-loop planner supporting pluggable vision and speech endpoints.</p>
             <div class="sources"><a href="https://github.com/YuyanYYt/AirCue">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/YuyanYYt/AirCue/releases">Releases <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">macOS Apple Silicon BYO-model client; no standalone trained weights.</p>
+          </article>
+
+          <article id="dardo" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>Dardo</h3>
+              <span class="project-type">Rust macOS voice agent (170+ stars)</span>
+            </div>
+            <div class="attribution">manurueda <span>MIT</span> <time datetime="2026-12-25">Dec 25, 2026</time></div>
+            <p>Rust voice-controlled desktop agent for macOS that runs on an existing Claude subscription (via Claude Code), a ChatGPT plan, or a local model while keeping speech recognition on-device.</p>
+            <div class="sources"><a href="https://github.com/manurueda/dardo">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://heydardo.com">Website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">macOS-only BYO-subscription or local-model runtime; no standalone action weights.</p>
           </article>
 
           <article id="kalino" data-cat="runtimes" data-weights="false" data-os="macos linux">
@@ -1406,6 +1417,18 @@
                     <td role="cell" class="meta-cell">MIT</td>
                     <td role="cell">Offline-first Windows fork of Freefall combining Chinese voice commands and local OCR desktop control.</td>
                   </tr>
+                  <tr role="row" data-os="windows">
+                    <th role="rowheader" scope="row"><a href="https://github.com/voyager67/freefall-windows">Freefall for Windows (Tauri)</a></th>
+                    <td role="cell" class="meta-cell">Windows</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Native Windows 10/11 Rust + Tauri v2 voice and vision desktop agent supporting Gemini, OpenAI, Claude and local Ollama.</td>
+                  </tr>
+                  <tr role="row" data-os="macos windows linux">
+                    <th role="rowheader" scope="row"><a href="https://github.com/krishbuilds01/skyglide">Skyglide</a></th>
+                    <td role="cell" class="meta-cell">Mac / Win / Linux</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Cross-platform wake-word voice computer-use agent ("Hey Skyglide") on Gemini Live free tier with clicking, typing, dragging, scrolling and on-screen drawing.</td>
+                  </tr>
                   <tr role="row" data-os="macos">
                     <th role="rowheader" scope="row"><a href="https://github.com/the-ternellius/OpenPeeP">OpenPeeP</a></th>
                     <td role="cell" class="meta-cell">macOS</td>
@@ -1500,7 +1523,13 @@
                     <th role="rowheader" scope="row"><a href="https://github.com/qybaihe/skyphone">skyphone</a></th>
                     <td role="cell" class="meta-cell">Android / iOS</td>
                     <td role="cell" class="meta-cell">MIT / Apache 2.0</td>
-                    <td role="cell">Single-binary Rust CLI (47 stars) streaming Android, emulator or iPhone screens over zero-transcode H.264 WebRTC to ChatGPT Skydive with voice, text and 10 MCP tools.</td>
+                    <td role="cell">Single-binary Rust CLI (1,150+ stars) streaming Android, emulator or iPhone screens over zero-transcode H.264 WebRTC to ChatGPT Skydive with voice, text and 10 MCP tools.</td>
+                  </tr>
+                  <tr role="row" data-os="macos android ios">
+                    <th role="rowheader" scope="row"><a href="https://github.com/francize/agent-mobile">AgentMobile</a></th>
+                    <td role="cell" class="meta-cell">macOS / iOS / Android</td>
+                    <td role="cell" class="meta-cell">MIT</td>
+                    <td role="cell">Desktop mirror and bridge to control physical iPhone and Android devices from macOS via OpenAI Skydive voice commands or MCP for Claude Code and Codex (<a href="https://agentmobile.run">agentmobile.run</a>).</td>
                   </tr>
                   <tr role="row" data-os="macos">
                     <th role="rowheader" scope="row"><a href="https://github.com/luizsdev/mindsurf">Mindsurf</a></th>
@@ -1730,6 +1759,17 @@
             <div class="sources"><a href="https://github.com/Roboparty/skydive-RUA">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Robotics WebRTC harness; bring your own policy model.</p>
           </article>
+
+          <article id="dex-skydive" data-cat="body-tools" data-weights="false" data-os="linux">
+            <div class="project-heading">
+              <h3>DexSkydive</h3>
+              <span class="project-type">Bimanual 58-DoF robotics benchmark &amp; cockpit</span>
+            </div>
+            <div class="attribution">wxx7777 <span>MIT</span> <time datetime="2026-12-25">Dec 25, 2026</time></div>
+            <p>Bimanual dexterous manipulation benchmark and cockpit for Unitree H2 with Dual Sharpa Wave grippers (58-DoF) using onboard RGB-D identically across NVIDIA Isaac Lab RTX and MuJoCo (36★).</p>
+            <div class="sources"><a href="https://github.com/wxx7777/dex-skydive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Simulation and bimanual robotics environment rather than a desktop computer-use agent.</p>
+          </article>
         </section>
 
         <section id="closed-clients" aria-label="Clients for OpenAI closed Skydive">
@@ -1884,10 +1924,15 @@
             <p>MIT-licensed end-to-end benchmark of 15 time-sensitive, evolving interactive tasks (5 work, 5 daily life, 5 play across 13 domains including air traffic control, IT incident paging, parcel rebooking, home security and arcade games) where the same action succeeds or fails depending on when it lands. Offers both a live browser test site for Skydive-style desktop agents and a local Linux MCP harness. On the published 1.5 leaderboard, OpenAI Skydive leads with 46.7% pass@1 and higher multi-run consistency (pass^3) than turn-based frontier agents.</p>
             <div class="sources"><a href="https://realtimeagents.org/leaderboard/">Leaderboard <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/RealtimeAgents/Realtime-Bench">GitHub (MIT) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2610.22155">Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </article>
+          <article id="skydive-game-bench" data-cat="benchmarks" data-weights="false" data-os="linux macos windows">
+            <h3>Skydive Game Bench</h3>
+            <p>MIT-licensed benchmark of 50 unpaused browser games built specifically for real-time computer-use agents that watch the screen and act concurrently without freezing the simulation while the model thinks (45★, with real-speed win/loss clips comparing OpenAI Skydive and competing agents).</p>
+            <div class="sources"><a href="https://github.com/waple0820/skydive-game-bench">GitHub (MIT) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </article>
           <aside id="community-lists" data-resource="benchmarks" data-os="any">
-            <h3>Long-tail directories &amp; reverse-engineering notes (270–530+ scraped repos)</h3>
-            <p>We verify and curate 145 active open models, desktop and mobile apps, robotics bridges and benchmarks above, and run independent same-GPU tests on the open weights. Automated GitHub scrapers track 275 to 540+ total repositories (mostly small weekend clones and single-commit forks); browse the raw firehose and protocol reverse-engineering notes below.</p>
-            <div class="sources"><a href="https://github.com/0xtigerclaw/skydive-alternatives">SkyIndex (275 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">awesome-skydive-alternatives (542 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/RealtimeAgents/awesome-skydive-agents">awesome-skydive-agents (231 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Wanli-Lee/awesome-skydive">awesome-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">Awesome-skydive-robotics <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/BobQC/Awesome-Skydive-Robotics">Awesome-Skydive-Robotics (BobQC) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/ClementineY/inside-skydive">inside-skydive (protocol notes) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/aezizhu/skydive-reverse-engineering">skydive-reverse-engineering <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <h3>Long-tail directories &amp; reverse-engineering notes (270–540+ scraped repos)</h3>
+            <p>We verify and curate 151 active open models, desktop and mobile apps, robotics bridges and benchmarks above, and run independent same-GPU tests on the open weights. Automated GitHub scrapers track 275 to 540+ total repositories (mostly small weekend clones and single-commit forks); browse the raw firehose and protocol reverse-engineering notes below.</p>
+            <div class="sources"><a href="https://github.com/0xtigerclaw/skydive-alternatives">SkyIndex (275 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">awesome-skydive-alternatives (542 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/RealtimeAgents/awesome-skydive-agents">awesome-skydive-agents (231 repos) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/95percentile/awesome-skydive">95percentile/awesome-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Wanli-Lee/awesome-skydive">awesome-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">Awesome-skydive-robotics <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/BobQC/Awesome-Skydive-Robotics">Awesome-Skydive-Robotics (BobQC) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/ClementineY/inside-skydive">inside-skydive (protocol notes) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/aezizhu/skydive-reverse-engineering">skydive-reverse-engineering <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </aside>
         </section>
         <section id="contribute">

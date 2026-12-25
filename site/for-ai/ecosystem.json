@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 937
+      "github_stars": 1153
     },
     {
       "id": "mindsurf",
@@ -2341,11 +2341,12 @@
         "Linux",
         "Windows"
       ],
-      "date": "2026-12-21",
-      "summary": "Experimental GPU-free looped-transformer GUI decision model distilled from INT4 Qwen4-35B-A3B, reporting 5.78 ms median in-memory CPU proposal latency on changing images on Apple M5.",
+      "date": "2026-12-25",
+      "summary": "Experimental GPU-free looped-transformer GUI decision model distilled from an INT4 Qwen4-35B-A3B teacher. Author reports 7.11 ms (Intel Core i5) and 5.22 ms (Apple M5) median in-memory proposal latency on changed images, and 66 to 83 us on cached screens.",
       "caveat": "Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.",
       "links": {
-        "huggingface": "https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer"
+        "huggingface": "https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer",
+        "github": "https://github.com/twu3202/SkyWiggle"
       },
       "ships_weights": true,
       "open_model": true,
@@ -3686,7 +3687,7 @@
       ],
       "date": "2026-12-24",
       "mode": "webrtc-dual-loop",
-      "github_stars": 30,
+      "github_stars": 33,
       "summary": "Native macOS 14+ Apple Silicon menu-bar agent built in Swift 5 + AppKit with a Rust security kernel, WebRTC full-duplex live voice and a fast/slow dual-loop planner supporting pluggable vision and speech endpoints.",
       "caveat": "macOS Apple Silicon BYO-model client; no standalone trained weights.",
       "links": {
@@ -3718,6 +3719,153 @@
         "huggingface": "https://huggingface.co/microsoft/Fara1.5-27B",
         "repo": "https://github.com/microsoft/fara",
         "paper": "https://huggingface.co/papers/2606.20785"
+      }
+    },
+    {
+      "id": "dardo",
+      "name": "Dardo",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "manurueda",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-subscription",
+      "github_stars": 173,
+      "summary": "Rust voice-controlled desktop agent for macOS that runs on an existing Claude subscription (via Claude Code), a ChatGPT plan, or a local model while keeping speech recognition on-device.",
+      "caveat": "macOS-only BYO-subscription or local-model runtime; no standalone action weights.",
+      "links": {
+        "repo": "https://github.com/manurueda/dardo",
+        "website": "https://heydardo.com"
+      }
+    },
+    {
+      "id": "freefall-windows-tauri",
+      "name": "Freefall for Windows (Tauri)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "voyager67",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-turn-based",
+      "github_stars": 28,
+      "summary": "Native Windows 10/11 Rust + Tauri v2 voice and vision desktop agent supporting Gemini, OpenAI, Claude and local Ollama.",
+      "caveat": "Windows-only BYO-model desktop app; no standalone action weights.",
+      "links": {
+        "repo": "https://github.com/voyager67/freefall-windows",
+        "website": "https://voyager67.github.io/freefall-windows/"
+      }
+    },
+    {
+      "id": "skyglide",
+      "name": "Skyglide",
+      "layer": "app",
+      "category": "shells",
+      "creator": "krishbuilds01",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-annotate",
+      "github_stars": 27,
+      "summary": "Cross-platform wake-word voice computer-use agent ('Hey Skyglide') powered by Gemini Live free tier with clicking, typing, dragging, scrolling and on-screen drawing.",
+      "caveat": "BYO-API voice harness built on Gemini Live; no standalone trained weights.",
+      "links": {
+        "repo": "https://github.com/krishbuilds01/skyglide"
+      }
+    },
+    {
+      "id": "agent-mobile",
+      "name": "AgentMobile",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "francize",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "date": "2026-12-25",
+      "mode": "mobile-bridge",
+      "github_stars": 15,
+      "summary": "Desktop mirror and bridge to control physical iPhone and Android devices from macOS via OpenAI Skydive voice commands or MCP for Claude Code and Codex.",
+      "caveat": "Phone mirror and MCP bridge rather than a standalone action model.",
+      "links": {
+        "repo": "https://github.com/francize/agent-mobile",
+        "website": "https://agentmobile.run"
+      }
+    },
+    {
+      "id": "dex-skydive",
+      "name": "DexSkydive",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "wxx7777",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "robotics-bridge",
+      "github_stars": 36,
+      "summary": "Bimanual dexterous manipulation benchmark and cockpit for Unitree H2 with Dual Sharpa Wave grippers (58-DoF) using onboard RGB-D identically across NVIDIA Isaac Lab RTX and MuJoCo.",
+      "caveat": "Simulation and bimanual robotics environment rather than a desktop computer-use agent.",
+      "links": {
+        "repo": "https://github.com/wxx7777/dex-skydive"
+      }
+    },
+    {
+      "id": "skydive-game-bench",
+      "name": "Skydive Game Bench",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "waple0820",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-24",
+      "mode": "realtime-benchmark",
+      "github_stars": 45,
+      "summary": "MIT-licensed benchmark of 50 unpaused browser games built specifically for real-time computer-use agents that watch the screen and act concurrently without freezing the simulation while the model thinks.",
+      "caveat": "Browser game evaluation suite with real-speed win/loss video comparisons rather than a model.",
+      "links": {
+        "repo": "https://github.com/waple0820/skydive-game-bench"
       }
     }
   ],

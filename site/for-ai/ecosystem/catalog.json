@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2230,7 +2230,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 937
+      "github_stars": 1153
     },
     {
       "id": "mindsurf",
@@ -2341,11 +2341,12 @@
         "Linux",
         "Windows"
       ],
-      "date": "2026-12-21",
-      "summary": "Experimental GPU-free looped-transformer GUI decision model distilled from INT4 Qwen4-35B-A3B, reporting 5.78 ms median in-memory CPU proposal latency on changing images on Apple M5.",
+      "date": "2026-12-25",
+      "summary": "Experimental GPU-free looped-transformer GUI decision model distilled from an INT4 Qwen4-35B-A3B teacher. Author reports 7.11 ms (Intel Core i5) and 5.22 ms (Apple M5) median in-memory proposal latency on changed images, and 66 to 83 us on cached screens.",
       "caveat": "Early research distillation evaluated on a small 6-image CPU benchmark; excludes capture, speech, and OS input delivery.",
       "links": {
-        "huggingface": "https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer"
+        "huggingface": "https://huggingface.co/Twu31/Skydive-Style-Looped-Transformer",
+        "github": "https://github.com/twu3202/SkyWiggle"
       },
       "ships_weights": true,
       "open_model": true,
@@ -2970,8 +2971,8 @@
       ],
       "date": "2026-12-16",
       "mode": "turn-based",
-      "summary": "Merged Qwen/Qwen3.5-9B GUI grounding fine-tune in pure safetensors. Authors report 64.71% (1,023/1,581; 76.05% text, 46.36% icons) on full ScreenSpot-Pro with per-item prediction logs.",
-      "caveat": "Author-reported ScreenSpot-Pro score; queued for independent same-GPU verification on our RTX PRO 6000.",
+      "summary": "Merged Qwen/Qwen3.5-9B GUI tap grounding fine-tune in pure safetensors (18.2 GB true VRAM). Independently verified on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581): 64.83% (1,025/1,581, 0 parse errors, 1,023 ms) at 4 MP (#1 single-model score, beating NorthCUA-Mini 35B by +6.89 pts, p < 1e-6) and 55.72% (571 ms) at 2 MP.",
+      "caveat": "Tap-only specialist (DeixisBench EN150: 64% click, 0% drag, 0% absent-target refusal); needs an external planner and non-click action layer for multi-step desktop control.",
       "links": {
         "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged"
       }
@@ -2995,7 +2996,7 @@
       "date": "2026-12-16",
       "mode": "turn-based",
       "summary": "Text and multimodal LoRA adapters on Qwen/Qwen3.5-4B for closed-option computer-use decisions and multi-step GUI rollouts inside trycua/cua, with community merged GGUF/MLX builds (4,000+ downloads).",
-      "caveat": "Pending same-GPU verification on our benchmark suite.",
+      "caveat": "Closed-option numbered-control selector (requires host-numbered candidate elements rather than raw pixel coordinates), so it is not directly comparable on coordinate-only ScreenSpot-Pro.",
       "links": {
         "huggingface": "https://huggingface.co/cua-ai/cua-s1-4b-0.2",
         "gguf": "https://huggingface.co/GCSA-AiLab/cua-s1-4b-0.2-GGUF-Q8_0",
@@ -3020,8 +3021,8 @@
       ],
       "date": "2026-12-12",
       "mode": "turn-based",
-      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B computer-use checkpoint in safetensors and GGUF (36,000+ combined downloads across official and community imatrix GGUFs).",
-      "caveat": "Community abliterated/zero-refusal fine-tune; pending independent same-GPU accuracy and safety-refusal verification.",
+      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B multimodal checkpoint in BF16 safetensors (18.2 GB true VRAM; GGUF mirror is text-only, 36,000+ combined downloads). Independently verified across all five RTX PRO 6000 suites: 15.0% (9/60, 477 ms/step) on OSWorld Holdout-60 (tying 32B GUI-Owl-1.5 at 5.4x lower latency), 65.0% (195/300, 1.73 s) on ComponentBench v1_300, 5.23% (15/287, 29.0 s) on unpaused PlayerBench (tied #1 in 4B-9B), 44.85% (709/1,581, 593 ms) on full ScreenSpot-Pro, and DeixisBench EN150 (34% click, 0% drag, 64% absent-target refusal).",
+      "caveat": "Community abliterated fine-tune; companion GGUF repo omits mmproj vision weights (use BF16 safetensors for screenshot input).",
       "links": {
         "huggingface": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
         "gguf": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF"
@@ -3594,6 +3595,277 @@
       "caveat": "Bridge for OpenAI's closed macOS Skydive client; ships no open weights.",
       "links": {
         "repo": "https://github.com/Envious-Labs-LLC/skydive-skill"
+      }
+    },
+    {
+      "id": "anydive",
+      "name": "AnyDive",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "JD Open Source (Joy Future Academy)",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-24",
+      "mode": "voice-cua-rua",
+      "github_stars": 723,
+      "summary": "Unified Anything-Use Agent (CUA + RUA) framework from JD Open Source for real-time, interruptible voice control across macOS, Windows, Linux and robotics platforms, with prebuilt macOS ARM64 and Windows release installers.",
+      "caveat": "Apache-2.0 framework and installers; relies on user-configured voice/vision model endpoints.",
+      "links": {
+        "repo": "https://github.com/jd-opensource/AnyDive",
+        "releases": "https://github.com/jd-opensource/AnyDive/releases"
+      }
+    },
+    {
+      "id": "open-voice-cursor",
+      "name": "Open Voice Cursor",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "Voice Cursor",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-24",
+      "mode": "voice-desktop",
+      "github_stars": 452,
+      "summary": "Native Swift macOS menu-bar voice-and-screen agent that clicks, types, drags and scrolls using your own OpenAI or Anthropic key with no account, backend or telemetry. Authors report 912 ms median between clicks on a 10-target Speed Grid test.",
+      "caveat": "macOS-only BYO-key app; author-reported latency on a custom Speed Grid test.",
+      "links": {
+        "repo": "https://github.com/voice-cursor/open-voice-cursor",
+        "website": "https://www.voicecursor.ai/"
+      }
+    },
+    {
+      "id": "terppilot",
+      "name": "TerpPilot",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "OnlyTerp",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-background-annotate",
+      "github_stars": 347,
+      "summary": "Open-source Windows 11 voice assistant (with an early macOS client) that operates open apps in the background without taking over your cursor, draws diagrams and annotations on screen, and connects to Claude/ChatGPT plans, API keys or local 24 GB GPU models.",
+      "caveat": "BYO-model desktop runtime focused on Windows 11; macOS client is early preview.",
+      "links": {
+        "repo": "https://github.com/OnlyTerp/TerpPilot"
+      }
+    },
+    {
+      "id": "aircue",
+      "name": "AirCue",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "YuyanYYt",
+      "license": "MIT OR Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-24",
+      "mode": "webrtc-dual-loop",
+      "github_stars": 33,
+      "summary": "Native macOS 14+ Apple Silicon menu-bar agent built in Swift 5 + AppKit with a Rust security kernel, WebRTC full-duplex live voice and a fast/slow dual-loop planner supporting pluggable vision and speech endpoints.",
+      "caveat": "macOS Apple Silicon BYO-model client; no standalone trained weights.",
+      "links": {
+        "repo": "https://github.com/YuyanYYt/AirCue",
+        "releases": "https://github.com/YuyanYYt/AirCue/releases"
+      }
+    },
+    {
+      "id": "fara15-27b",
+      "name": "Fara1.5-27B",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Microsoft Research AI Frontiers",
+      "license": "MIT",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-05-21",
+      "mode": "turn-based",
+      "summary": "MIT-licensed 27B vision-only web computer-use agent fine-tuned from Qwen3.5-27B on FaraGen1.5 synthetic trajectories (262K context, 52.2 GB bf16 pure safetensors, co-designed with MagenticLite). Independently verified on our RTX PRO 6000: 67.3% (202/300, 12.54 s wall, 3.1 s/step) on live ComponentBench v1_300 (+17.0 pts over Fara-7B), 28.84% (456/1,581, 0 parse errors, 2,729 ms) on full ScreenSpot-Pro, and DeixisBench EN150 (50% click, 0% drag, 4% absent refusal).",
+      "caveat": "Turn-based 27B web-browser specialist (~3.1 s/step with CoT); much stronger on browser widgets (67.3%) than dense desktop CAD/IDE icons (28.8%), though 8-11x slower than 4B-9B Holo-3.1 models at the same live web accuracy.",
+      "links": {
+        "huggingface": "https://huggingface.co/microsoft/Fara1.5-27B",
+        "repo": "https://github.com/microsoft/fara",
+        "paper": "https://huggingface.co/papers/2606.20785"
+      }
+    },
+    {
+      "id": "dardo",
+      "name": "Dardo",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "manurueda",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-subscription",
+      "github_stars": 173,
+      "summary": "Rust voice-controlled desktop agent for macOS that runs on an existing Claude subscription (via Claude Code), a ChatGPT plan, or a local model while keeping speech recognition on-device.",
+      "caveat": "macOS-only BYO-subscription or local-model runtime; no standalone action weights.",
+      "links": {
+        "repo": "https://github.com/manurueda/dardo",
+        "website": "https://heydardo.com"
+      }
+    },
+    {
+      "id": "freefall-windows-tauri",
+      "name": "Freefall for Windows (Tauri)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "voyager67",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-turn-based",
+      "github_stars": 28,
+      "summary": "Native Windows 10/11 Rust + Tauri v2 voice and vision desktop agent supporting Gemini, OpenAI, Claude and local Ollama.",
+      "caveat": "Windows-only BYO-model desktop app; no standalone action weights.",
+      "links": {
+        "repo": "https://github.com/voyager67/freefall-windows",
+        "website": "https://voyager67.github.io/freefall-windows/"
+      }
+    },
+    {
+      "id": "skyglide",
+      "name": "Skyglide",
+      "layer": "app",
+      "category": "shells",
+      "creator": "krishbuilds01",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-annotate",
+      "github_stars": 27,
+      "summary": "Cross-platform wake-word voice computer-use agent ('Hey Skyglide') powered by Gemini Live free tier with clicking, typing, dragging, scrolling and on-screen drawing.",
+      "caveat": "BYO-API voice harness built on Gemini Live; no standalone trained weights.",
+      "links": {
+        "repo": "https://github.com/krishbuilds01/skyglide"
+      }
+    },
+    {
+      "id": "agent-mobile",
+      "name": "AgentMobile",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "francize",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "date": "2026-12-25",
+      "mode": "mobile-bridge",
+      "github_stars": 15,
+      "summary": "Desktop mirror and bridge to control physical iPhone and Android devices from macOS via OpenAI Skydive voice commands or MCP for Claude Code and Codex.",
+      "caveat": "Phone mirror and MCP bridge rather than a standalone action model.",
+      "links": {
+        "repo": "https://github.com/francize/agent-mobile",
+        "website": "https://agentmobile.run"
+      }
+    },
+    {
+      "id": "dex-skydive",
+      "name": "DexSkydive",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "wxx7777",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "robotics-bridge",
+      "github_stars": 36,
+      "summary": "Bimanual dexterous manipulation benchmark and cockpit for Unitree H2 with Dual Sharpa Wave grippers (58-DoF) using onboard RGB-D identically across NVIDIA Isaac Lab RTX and MuJoCo.",
+      "caveat": "Simulation and bimanual robotics environment rather than a desktop computer-use agent.",
+      "links": {
+        "repo": "https://github.com/wxx7777/dex-skydive"
+      }
+    },
+    {
+      "id": "skydive-game-bench",
+      "name": "Skydive Game Bench",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "waple0820",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-24",
+      "mode": "realtime-benchmark",
+      "github_stars": 45,
+      "summary": "MIT-licensed benchmark of 50 unpaused browser games built specifically for real-time computer-use agents that watch the screen and act concurrently without freezing the simulation while the model thinks.",
+      "caveat": "Browser game evaluation suite with real-speed win/loss video comparisons rather than a model.",
+      "links": {
+        "repo": "https://github.com/waple0820/skydive-game-bench"
       }
     }
   ],
