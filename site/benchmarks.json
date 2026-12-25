@@ -8967,6 +8967,21 @@
         "median_all_s": 408.2,
         "games_count": 50
       },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 29.0,
+        "median_all_s": 261.0,
+        "games_count": 50
+      },
       "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
         "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
         "repo": "docling-project/DeskForge-Qwen3.5-4B",

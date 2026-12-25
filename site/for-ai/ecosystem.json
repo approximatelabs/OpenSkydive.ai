@@ -3020,7 +3020,7 @@
       ],
       "date": "2026-12-12",
       "mode": "turn-based",
-      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B multimodal checkpoint in BF16 safetensors (18.2 GB true VRAM; GGUF mirror is text-only, 36,000+ combined downloads). Independently verified on our RTX PRO 6000: 15.0% (9/60, 477 ms/step) on OSWorld Holdout-60 (tying 32B GUI-Owl-1.5 at 5.4x lower latency), 65.0% (195/300, 1.73 s) on ComponentBench v1_300, 44.85% (709/1,581, 593 ms) on full ScreenSpot-Pro, and DeixisBench EN150 (34% click, 0% drag, 64% absent-target refusal).",
+      "summary": "Post-trained bilingual English/Chinese Qwen/Qwen3.5-9B multimodal checkpoint in BF16 safetensors (18.2 GB true VRAM; GGUF mirror is text-only, 36,000+ combined downloads). Independently verified across all five RTX PRO 6000 suites: 15.0% (9/60, 477 ms/step) on OSWorld Holdout-60 (tying 32B GUI-Owl-1.5 at 5.4x lower latency), 65.0% (195/300, 1.73 s) on ComponentBench v1_300, 5.23% (15/287, 29.0 s) on unpaused PlayerBench (tied #1 in 4B-9B), 44.85% (709/1,581, 593 ms) on full ScreenSpot-Pro, and DeixisBench EN150 (34% click, 0% drag, 64% absent-target refusal).",
       "caveat": "Community abliterated fine-tune; companion GGUF repo omits mmproj vision weights (use BF16 safetensors for screenshot input).",
       "links": {
         "huggingface": "https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",

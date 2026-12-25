@@ -2,7 +2,7 @@
   "suite": "playerbench_realtime",
   "n_tasks": 287,
   "n_games": 50,
-  "n_configs": 21,
+  "n_configs": 22,
   "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results with 95% Wilson CIs and per-game breakdowns.",
   "external_references": [
     {
@@ -1046,6 +1046,223 @@
         },
         "431_humanconstructionsite": {
           "passed": 1,
+          "total": 3
+        },
+        "449_pico-puzzle-league": {
+          "passed": 1,
+          "total": 3
+        },
+        "456_mechanical-commando-2-burning-skies": {
+          "passed": 0,
+          "total": 5
+        },
+        "457_give-up": {
+          "passed": 0,
+          "total": 8
+        },
+        "464_skyfyre-ii": {
+          "passed": 0,
+          "total": 6
+        },
+        "475_offroaders-2": {
+          "passed": 0,
+          "total": 5
+        },
+        "483_fair-squares": {
+          "passed": 0,
+          "total": 7
+        },
+        "491_bright-lancer": {
+          "passed": 0,
+          "total": 4
+        },
+        "495_debbie-s-diner-derby": {
+          "passed": 0,
+          "total": 6
+        },
+        "496_rhythm-quest-demo": {
+          "passed": 0,
+          "total": 9
+        },
+        "61_gun-knight": {
+          "passed": 0,
+          "total": 5
+        },
+        "64_kingdom-rush": {
+          "passed": 0,
+          "total": 6
+        },
+        "73_zombotron-reboot": {
+          "passed": 0,
+          "total": 9
+        },
+        "80_tiny-kingdom": {
+          "passed": 0,
+          "total": 4
+        },
+        "86_raide": {
+          "passed": 0,
+          "total": 7
+        },
+        "89_celeste-classic-2": {
+          "passed": 0,
+          "total": 7
+        }
+      }
+    },
+    "ComputerUse-Qwen3.5-9B (bf16)": {
+      "model": "ComputerUse-Qwen3.5-9B (bf16)",
+      "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+      "runtime": "vLLM bf16 (realtime unpaused)",
+      "passed": 15,
+      "total": 287,
+      "pass_pct": 5.23,
+      "ci95": [
+        3.19,
+        8.44
+      ],
+      "median_win_s": 29.0,
+      "median_all_s": 261.0,
+      "games_count": 50,
+      "by_game": {
+        "100_chess-by-sparsh": {
+          "passed": 1,
+          "total": 6
+        },
+        "105_memory-match": {
+          "passed": 0,
+          "total": 6
+        },
+        "107_simon-sequence": {
+          "passed": 0,
+          "total": 6
+        },
+        "125_shift-2": {
+          "passed": 0,
+          "total": 7
+        },
+        "134_nom-nom-great-autumn-jam": {
+          "passed": 0,
+          "total": 5
+        },
+        "142_hit8ox": {
+          "passed": 1,
+          "total": 6
+        },
+        "148_pigeon-ascent": {
+          "passed": 0,
+          "total": 6
+        },
+        "167_a-dance-of-fire-and-ice": {
+          "passed": 0,
+          "total": 8
+        },
+        "174_auto-necrochess": {
+          "passed": 0,
+          "total": 5
+        },
+        "175_project-intellisphere": {
+          "passed": 0,
+          "total": 3
+        },
+        "190_bonnies-bakery": {
+          "passed": 0,
+          "total": 2
+        },
+        "197_frogfall": {
+          "passed": 0,
+          "total": 6
+        },
+        "212_trichromat": {
+          "passed": 0,
+          "total": 5
+        },
+        "222_mindustry-classic": {
+          "passed": 1,
+          "total": 6
+        },
+        "224_a-small-world-cup": {
+          "passed": 1,
+          "total": 4
+        },
+        "226_dominoir": {
+          "passed": 0,
+          "total": 4
+        },
+        "241_two-timin-towers": {
+          "passed": 0,
+          "total": 4
+        },
+        "246_petal-quest": {
+          "passed": 0,
+          "total": 4
+        },
+        "252_alfonzo-s-bowling-challenge": {
+          "passed": 1,
+          "total": 7
+        },
+        "264_guardian-sphere": {
+          "passed": 0,
+          "total": 6
+        },
+        "299_packed-to-the-gills": {
+          "passed": 0,
+          "total": 7
+        },
+        "300_handshakes": {
+          "passed": 0,
+          "total": 6
+        },
+        "311_sulka": {
+          "passed": 0,
+          "total": 5
+        },
+        "332_forward": {
+          "passed": 0,
+          "total": 6
+        },
+        "354_conservation-of-bass": {
+          "passed": 0,
+          "total": 9
+        },
+        "357_snug": {
+          "passed": 0,
+          "total": 7
+        },
+        "363_dusk-child": {
+          "passed": 0,
+          "total": 7
+        },
+        "367_10-103": {
+          "passed": 0,
+          "total": 10
+        },
+        "38_mobs-inc": {
+          "passed": 2,
+          "total": 5
+        },
+        "396_william-and-sly": {
+          "passed": 0,
+          "total": 6
+        },
+        "410_my-own-hero-party": {
+          "passed": 3,
+          "total": 6
+        },
+        "413_family-reunion": {
+          "passed": 1,
+          "total": 3
+        },
+        "414_last-seen-online": {
+          "passed": 0,
+          "total": 4
+        },
+        "430_about-time": {
+          "passed": 3,
+          "total": 6
+        },
+        "431_humanconstructionsite": {
+          "passed": 0,
           "total": 3
         },
         "449_pico-puzzle-league": {
