@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-25T14:25:47Z",
+  "updated_utc": "2026-12-25T17:01:15Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 145,
@@ -15,7 +15,7 @@
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 41,
     "componentbench_v1_300_configs": 29,
-    "osworld_holdout60_configs": 28,
+    "osworld_holdout60_configs": 30,
     "playerbench_realtime_configs": 22
   },
   "files": [
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 295458,
-      "sha256": "d0c1eed22410272583e58040a5da6c81433ec4e78e6d1599e35a6f3d8b76418f",
+      "bytes": 297859,
+      "sha256": "4c8498e00e7ae014dddb1bd160792cef020fb8e4b639ace30d87cdb97148e67a",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -164,8 +164,8 @@
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",
       "format": "application/json",
       "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 20 open CUA configs.",
-      "bytes": 471902,
-      "sha256": "d9e9f89fdf2df23be4ca09ef97aa6f9ff55c64d936a35a6cc9b942bf53f49b9b"
+      "bytes": 508197,
+      "sha256": "c0097a43c529fb6bc98803c36e829e95290b57f5fff7010c9e7827e0a51e45f2"
     },
     {
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
