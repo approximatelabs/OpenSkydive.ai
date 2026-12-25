@@ -3693,6 +3693,32 @@
         "repo": "https://github.com/YuyanYYt/AirCue",
         "releases": "https://github.com/YuyanYYt/AirCue/releases"
       }
+    },
+    {
+      "id": "fara15-27b",
+      "name": "Fara1.5-27B",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Microsoft Research AI Frontiers",
+      "license": "MIT",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-05-21",
+      "mode": "turn-based",
+      "summary": "MIT-licensed 27B vision-only computer-use agent fine-tuned from Qwen3.5-27B on FaraGen1.5 synthetic trajectories (262K context, pure safetensors, co-designed with MagenticLite) emitting XML tool_call actions with critical-point pause safety.",
+      "caveat": "Turn-based 27B web agent (~51 GB bf16); queued for independent same-GPU verification on our RTX PRO 6000.",
+      "links": {
+        "huggingface": "https://huggingface.co/microsoft/Fara1.5-27B",
+        "repo": "https://github.com/microsoft/fara",
+        "paper": "https://huggingface.co/papers/2606.20785"
+      }
     }
   ],
   "user_experiences": [
