@@ -7999,6 +7999,15 @@
         "b_only": 0,
         "mcnemar_p": 1.0,
         "significant_p05": false
+      },
+      {
+        "model_a": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "model_b": "DeskForge-Gemma4-E4B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 0,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
       }
     ],
     "external_references": [
@@ -8773,6 +8782,39 @@
         "step_p50_ms": 243.7,
         "parse_errors": 45,
         "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 15.37,
+        "n_tasks": 60,
+        "passed": 0,
+        "pass_pct": 0.0,
+        "ci95": [
+          0.0,
+          6.0
+        ],
+        "median_wall_s": 151.5,
+        "mean_wall_s": 188.3,
+        "median_win_wall_s": null,
+        "step_p50_ms": 1683.0,
+        "parse_errors": 0,
+        "total_steps": 1434,
         "same_gpu_unified_harness": true,
         "openskydive": false,
         "by_domain": {
