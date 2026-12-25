@@ -1,7 +1,7 @@
 {
   "suite": "componentbench_v1_300",
   "n_tasks": 300,
-  "n_configs": 28,
+  "n_configs": 29,
   "description": "High-confidence ComponentBench v1_300 live Playwright CUA suite (nested 300 official tasks, exact zero-leakage DOM verification, 95% Wilson CIs, and paired McNemar tests).",
   "paired_mcnemar_adjacent": [
     {
@@ -78,11 +78,20 @@
     },
     {
       "model_a": "Holo-3.1-9B (bf16)",
+      "model_b": "Fara1.5-27B (bf16)",
+      "diff_pts": 0.0,
+      "a_only": 26,
+      "b_only": 26,
+      "mcnemar_p": 1.0,
+      "significant_p05": false
+    },
+    {
+      "model_a": "Fara1.5-27B (bf16)",
       "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
       "diff_pts": 1.0,
-      "a_only": 23,
-      "b_only": 20,
-      "mcnemar_p": 0.760792,
+      "a_only": 32,
+      "b_only": 29,
+      "mcnemar_p": 0.798153,
       "significant_p05": false
     },
     {
@@ -68257,6 +68266,2435 @@
           "passed": false,
           "wall_time_s": 12.285,
           "steps": 12,
+          "parse_errors": 0
+        }
+      ]
+    },
+    "Fara1.5-27B (bf16)": {
+      "summary": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (Fara1.5 native)",
+        "vram_gb": 52.16,
+        "passed": 202,
+        "total": 300,
+        "pass_pct": 67.3,
+        "ci95": [
+          61.8,
+          72.4
+        ],
+        "median_wall_s": 12.54,
+        "mean_wall_s": 18.6,
+        "median_passed_wall_s": 6.97,
+        "step_p50_ms": 3100.0,
+        "text_inputs": "32/47",
+        "dropdowns": "26/44",
+        "sliders": "4/12",
+        "drag_and_drop": "6/19",
+        "toggles": "22/25",
+        "datepickers": "10/21",
+        "other": "102/132",
+        "parse_errors": 37
+      },
+      "tasks": [
+        {
+          "task_id": "masked_input-mui-T05",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 14.595,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "window_splitter-mantine-T28",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 40.888,
+          "steps": 10,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "tree_grid-antd-T05",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 41.224,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "segmented_control-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.162,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_dropzone-antd-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.19,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rating-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 18.223,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mui-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.027,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mui-T01",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 38.355,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_native-mantine-T11",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 43.181,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-antd-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 13.789,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "split_button-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 11.627,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_single-mui-T03",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 3.107,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_single-mantine-T09",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 7.69,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tooltip-mui-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.842,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "window_splitter-antd-T04",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 43.347,
+          "steps": 12,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "progress_bar-mui-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 12.964,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-antd-T05",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 9.303,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "accordion-mui-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.99,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mui-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.961,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "autocomplete_freeform-mui-T07",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 3.155,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_native-mui-T10",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 42.76,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mui-T10",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 41.026,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-mantine-T03",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 3.284,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pin_input_otp-antd-T05",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 30.424,
+          "steps": 7,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tooltip-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.592,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "textarea-antd-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 17.389,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-mui-T03",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 5.198,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_multi-antd-T05",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 16.581,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mantine-T02",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 43.102,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "listbox_single-mantine-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.95,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_dropzone-mui-T04",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 41.235,
+          "steps": 8,
+          "parse_errors": 3
+        },
+        {
+          "task_id": "menu_button-mui-T06",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 13.366,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_grid-mui-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.548,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toggle_button_group_multi-mui-T17",
+          "family": "toggles",
+          "passed": false,
+          "wall_time_s": 40.428,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "button-mantine-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.36,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_single-antd-T04",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 6.227,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alert_dialog_confirm-mantine-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 28.35,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_sortable_list-antd-T01",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 42.264,
+          "steps": 12,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "pin_input_otp-mui-T11",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 44.835,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-mantine-T09",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 38.205,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toolbar-mui-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.097,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "code_editor-mantine-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 8.68,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "password_input-mui-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 6.94,
+          "steps": 2,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "markdown_editor-external-T26",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 41.82,
+          "steps": 8,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "combobox_editable_single-mui-T08",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 9.523,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tabs-mantine-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.762,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "cascader-antd-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 13.326,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "autocomplete_restricted-mantine-T05",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 41.375,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-mui-T09",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 14.108,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "context_menu-mantine-T04",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 5.993,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_filterable-mantine-T10",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 40.282,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drawer-mantine-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.114,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-mui-T06",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 41.199,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "listbox_multi-antd-T07",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 40.881,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_paginated-antd-T04",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 42.606,
+          "steps": 7,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "mentions_input-antd-T08",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 10.326,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "text_input-mantine-T07",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 13.297,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "calendar_embedded-antd-T06",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 41.223,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_input_text-mui-T01",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 22.996,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rich_text_editor-mantine-T24",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 40.631,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "date_input_text-mantine-T02",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 7.871,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "popover-antd-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 8.242,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mantine-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 4.269,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-antd-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 9.771,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_single-mui-T10",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 12.051,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "inline_editable_text-mui-T05",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 23.502,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "datetime_picker_single-mui-T05",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 37.568,
+          "steps": 12,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "inline_editable_text-mui-T06",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 18.779,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tags_input-antd-T07",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 42.335,
+          "steps": 6,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "stepper-mantine-T07",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 35.895,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_list_manager-antd-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.22,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toggle_button_group_multi-mui-T18",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 16.877,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-antd-T03",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 14.21,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "menu-antd-T06",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 3.004,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alpha_slider-mui-T01",
+          "family": "sliders",
+          "passed": true,
+          "wall_time_s": 6.661,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drawer-mui-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.316,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_sortable-mantine-T21",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 10.96,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "collapsible_disclosure-antd-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.159,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "context_menu-antd-T08",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 40.285,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_select-mantine-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 12.807,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "popover-antd-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.875,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alert_dialog_confirm-mui-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.362,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_single-antd-T08",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 18.131,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "context_menu-mui-T06",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 38.909,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "calendar_embedded-antd-T08",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 41.514,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-mantine-T02",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 2.815,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toggle_button_group_multi-mantine-T26",
+          "family": "toggles",
+          "passed": false,
+          "wall_time_s": 42.789,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tags_input-mantine-T03",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 3.295,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "dialog_modal-mantine-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 5.697,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "button-mantine-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.33,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "download_trigger-mantine-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 8.004,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "split_button-antd-T08",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 42.298,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drawer-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.96,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 14.155,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "context_menu-antd-T05",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 40.331,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-mui-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 19.847,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "button-mui-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.946,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "collapsible_disclosure-antd-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 5.972,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "menu_button-antd-T06",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 14.124,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tooltip-mui-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.493,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "collapsible_disclosure-antd-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.373,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_grid_editable-antd-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.856,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mantine-T03",
+          "family": "sliders",
+          "passed": true,
+          "wall_time_s": 3.183,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 12.978,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rich_text_editor-mantine-T12",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 42.458,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toast_snackbar-mantine-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 11.333,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "cascader-antd-T15",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 42.149,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_with_search-mui-T09",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 7.832,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-mui-T10",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 17.821,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toolbar-mui-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.071,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "text_input-mui-T06",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 5.11,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_grid-mantine-T07",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 43.669,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_view-mui-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 17.152,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "date_picker_single-mantine-T08",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 36.708,
+          "steps": 12,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "data_table_filterable-mui-T05",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 40.515,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pin_input_otp-mantine-T28",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 25.398,
+          "steps": 6,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pin_input_otp-mui-T13",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 41.857,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-antd-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 5.368,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_multi-mantine-T07",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 45.019,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_sortable_list-mantine-T07",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 19.842,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "split_button-mui-T09",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 34.988,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_tristate-antd-T01",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 3.132,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "radio_group-mantine-T05",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 18.453,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-mui-T10",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 38.368,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tooltip-antd-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.081,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_tristate-mantine-T08",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.894,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_tristate-mui-T01",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 7.113,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-antd-T05",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 25.786,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-mui-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 9.144,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "hover_card-mantine-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.99,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "date_picker_range-mui-T01",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 19.448,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rich_text_editor-mantine-T17",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 43.288,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pagination-antd-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 15.329,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_list_manager-mui-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.354,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "resizable_columns-mui-T08",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 43.025,
+          "steps": 12,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "drag_drop_sortable_list-mantine-T06",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 6.682,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-mui-T05",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 37.606,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alpha_slider-antd-T01",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 16.091,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mantine-T09",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 40.745,
+          "steps": 11,
+          "parse_errors": 3
+        },
+        {
+          "task_id": "datetime_picker_range-mui-T03",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 7.712,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "link-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.212,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_sortable-antd-T07",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 12.781,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pin_input_otp-mui-T15",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 40.453,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "autocomplete_freeform-mantine-T08",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 7.38,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "listbox_multi-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.099,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-antd-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.162,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pin_input_otp-mantine-T22",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 8.893,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "transfer_list-mui-T08",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 39.712,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "notification_center-antd-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.59,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "color_picker_2d-antd-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 15.256,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-antd-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 21.659,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_grid_row_selection-mui-T06",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 42.397,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-mui-T04",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 40.751,
+          "steps": 11,
+          "parse_errors": 6
+        },
+        {
+          "task_id": "color_text_input-mui-T06",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 11.37,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_single-antd-T08",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 8.791,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mantine-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.685,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "breadcrumb-mantine-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.953,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "segmented_control-mui-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.091,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_picker-mui-T03",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 13.906,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rich_text_editor-mantine-T28",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 8.722,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "clipboard_copy-mui-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.457,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "segmented_control-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.958,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mui-T06",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 43.103,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox-antd-T09",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 7.912,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "meter-antd-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 17.864,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "resizable_columns-antd-T10",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 49.946,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "date_input_text-antd-T02",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 9.031,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "segmented_control-mantine-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 4.275,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toggle_button-antd-T09",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 3.048,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_grid_editable-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 39.201,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox-mui-T07",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 16.071,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_input_text-antd-T06",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 41.404,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "cascader-antd-T02",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 38.019,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_dropzone-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 4.529,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_filterable-mantine-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.761,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_native-mantine-T09",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 41.261,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "table_static-mantine-T04",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 40.079,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "icon_button-mantine-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 10.994,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-mui-T03",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 18.038,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "kanban_board_drag_drop-mui-T03",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 3.189,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_picker-mantine-T08",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 41.372,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_single-mui-T09",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 9.928,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drawer-mui-T08",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 32.668,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "listbox_single-mui-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.914,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "mentions_input-mui-T05",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 14.849,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_filterable-mui-T08",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 37.495,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "window_splitter-mantine-T23",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 38.209,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "code_editor-mui-T09",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 40.036,
+          "steps": 9,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "tree_grid-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 11.456,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-mui-T09",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.691,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_select-antd-T06",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 43.508,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "download_trigger-mantine-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.824,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_sortable_list-mui-T06",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 49.993,
+          "steps": 10,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "toggle_button-mui-T18",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 3.281,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-mantine-T04",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 16.177,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pagination-mui-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.91,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "markdown_editor-external-T07",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 14.506,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "feed_infinite_scroll-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 28.72,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_multi-mui-T01",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 38.383,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "menu-mui-T02",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 2.942,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "calendar_embedded-antd-T03",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 4.27,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "markdown_editor-external-T22",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 8.96,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "cascader-antd-T26",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 21.158,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alpha_slider-mantine-T04",
+          "family": "sliders",
+          "passed": true,
+          "wall_time_s": 12.929,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "split_button-antd-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 19.392,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-mui-T08",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 46.042,
+          "steps": 6,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox-mantine-T04",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.48,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_picker-antd-T08",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 45.123,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-mui-T08",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 7.059,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_sortable-mui-T15",
+          "family": "drag_and_drop",
+          "passed": true,
+          "wall_time_s": 6.627,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alert_dialog_confirm-mantine-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.847,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_grid_row_selection-mantine-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 3.415,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "listbox_single-antd-T06",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 36.093,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toolbar-antd-T09",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 34.439,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "popover-mantine-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.087,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toolbar-mui-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.057,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-antd-T08",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 41.791,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "hover_card-mantine-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.593,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_group-mantine-T01",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.65,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rich_text_editor-mantine-T02",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 38.239,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tabs-mui-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.42,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "toast_snackbar-mui-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.976,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tabs-antd-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 12.525,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "code_editor-mui-T07",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 7.957,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_picker-mantine-T02",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 42.581,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "autocomplete_restricted-mantine-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 7.164,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "meter-mantine-T02",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 41.658,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "datetime_picker_single-mantine-T08",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 27.516,
+          "steps": 7,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_tristate-mui-T06",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.033,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "split_button-antd-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.902,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "link-antd-T05",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 32.247,
+          "steps": 10,
+          "parse_errors": 3
+        },
+        {
+          "task_id": "alert_dialog_confirm-antd-T01",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.091,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drawer-antd-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.239,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "window_splitter-mui-T16",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 42.458,
+          "steps": 9,
+          "parse_errors": 3
+        },
+        {
+          "task_id": "code_editor-mui-T04",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 43.115,
+          "steps": 6,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "text_input-mui-T05",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 11.16,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "autocomplete_restricted-mui-T07",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 6.277,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-mui-T02",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 40.135,
+          "steps": 8,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "download_trigger-mantine-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.202,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rating-antd-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 24.78,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "popover-mantine-T10",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 36.474,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_select-mui-T08",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 41.973,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "notification_center-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.95,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "combobox_editable_single-mantine-T08",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 12.837,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "icon_button-mui-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 2.621,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_list_manager-mui-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 12.902,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alert_dialog_confirm-mui-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.766,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_filterable-mui-T02",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 13.98,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_paginated-mui-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 13.451,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "search_input-mui-T07",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 8.676,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pagination-mantine-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.03,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_upload_button-mantine-T27",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.147,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "accordion-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.934,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-mui-T01",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 4.13,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "time_input_text-mui-T04",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 15.754,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "file_upload_button-antd-T06",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 12.16,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "notification_center-mantine-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.245,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "transfer_list-mui-T07",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 40.823,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-mantine-T06",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.823,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "virtual_list-mantine-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 5.979,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "number_input_spinbutton-mui-T06",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 12.548,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "menu_button-mui-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 3.004,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-mantine-T07",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 41.929,
+          "steps": 11,
+          "parse_errors": 2
+        },
+        {
+          "task_id": "toggle_button-antd-T08",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 10.171,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "datetime_picker_range-antd-T02",
+          "family": "datepickers",
+          "passed": false,
+          "wall_time_s": 42.653,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "radio_group-mantine-T03",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 2.797,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "data_table_paginated-mantine-T10",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 36.163,
+          "steps": 8,
+          "parse_errors": 1
+        },
+        {
+          "task_id": "combobox_editable_single-mui-T01",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 6.761,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_group-antd-T01",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.364,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_single-mui-T02",
+          "family": "sliders",
+          "passed": true,
+          "wall_time_s": 3.233,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "color_text_input-antd-T02",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 10.803,
+          "steps": 3,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "switch-antd-T03",
+          "family": "toggles",
+          "passed": false,
+          "wall_time_s": 14.425,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "feed_infinite_scroll-mantine-T03",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 15.289,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "rating-mui-T08",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.007,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "radio_group-mantine-T06",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 6.867,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "date_input_text-mui-T01",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 15.123,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tabs-antd-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.05,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "datetime_picker_single-mui-T01",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 9.526,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tree_select-antd-T05",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 43.479,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "accordion-antd-T09",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 4.132,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "drag_drop_between_lists-mantine-T01",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 41.308,
+          "steps": 11,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "tooltip-antd-T03",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 34.501,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_custom_multi-mantine-T04",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 19.206,
+          "steps": 6,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "checkbox_tristate-mantine-T03",
+          "family": "toggles",
+          "passed": true,
+          "wall_time_s": 5.923,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "datetime_picker_range-mui-T05",
+          "family": "datepickers",
+          "passed": true,
+          "wall_time_s": 30.572,
+          "steps": 4,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "resizable_columns-mui-T06",
+          "family": "drag_and_drop",
+          "passed": false,
+          "wall_time_s": 42.908,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "meter-mantine-T06",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 42.354,
+          "steps": 10,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "json_editor-antd-T10",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 40.072,
+          "steps": 9,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "segmented_control-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.224,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "code_editor-mantine-T01",
+          "family": "text_inputs",
+          "passed": false,
+          "wall_time_s": 15.881,
+          "steps": 5,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "menu-antd-T09",
+          "family": "dropdowns",
+          "passed": true,
+          "wall_time_s": 6.925,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "select_native-mantine-T10",
+          "family": "dropdowns",
+          "passed": false,
+          "wall_time_s": 36.975,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "slider_range-mui-T05",
+          "family": "sliders",
+          "passed": false,
+          "wall_time_s": 39.983,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "alert_dialog_confirm-antd-T05",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.439,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "masked_input-mantine-T03",
+          "family": "text_inputs",
+          "passed": true,
+          "wall_time_s": 5.238,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "clipboard_copy-mui-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 6.438,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "pagination-mui-T10",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 3.072,
+          "steps": 1,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "feed_infinite_scroll-mui-T05",
+          "family": "other",
+          "passed": false,
+          "wall_time_s": 36.406,
+          "steps": 12,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "notification_center-mui-T07",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 7.739,
+          "steps": 2,
+          "parse_errors": 0
+        },
+        {
+          "task_id": "progress_bar-antd-T04",
+          "family": "other",
+          "passed": true,
+          "wall_time_s": 14.625,
+          "steps": 4,
           "parse_errors": 0
         }
       ]

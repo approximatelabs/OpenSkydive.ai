@@ -7165,11 +7165,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (bf16)",
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 26,
+        "b_only": 26,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
         "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
         "diff_pts": 1.0,
-        "a_only": 23,
-        "b_only": 20,
-        "mcnemar_p": 0.760792,
+        "a_only": 32,
+        "b_only": 29,
+        "mcnemar_p": 0.798153,
         "significant_p05": false
       },
       {
@@ -7560,6 +7569,31 @@
         "datepickers": "7/21",
         "other": "99/132",
         "parse_errors": 10
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (Fara1.5 native)",
+        "vram_gb": 52.16,
+        "passed": 202,
+        "total": 300,
+        "pass_pct": 67.3,
+        "ci95": [
+          61.8,
+          72.4
+        ],
+        "median_wall_s": 12.54,
+        "mean_wall_s": 18.6,
+        "median_passed_wall_s": 6.97,
+        "step_p50_ms": 3100.0,
+        "text_inputs": "32/47",
+        "dropdowns": "26/44",
+        "sliders": "4/12",
+        "drag_and_drop": "6/19",
+        "toggles": "22/25",
+        "datepickers": "10/21",
+        "other": "102/132",
+        "parse_errors": 37
       },
       "Deixis-4B-Games (Q8_0 GGUF)": {
         "model": "Deixis-4B-Games (Q8_0 GGUF)",
