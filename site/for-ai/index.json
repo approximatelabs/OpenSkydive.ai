@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-25T00:15:41Z",
+  "updated_utc": "2026-12-25T00:42:59Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 140,
@@ -14,7 +14,7 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 38,
-    "componentbench_v1_300_configs": 27,
+    "componentbench_v1_300_configs": 28,
     "osworld_holdout60_configs": 25,
     "playerbench_realtime_configs": 20
   },
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 284202,
-      "sha256": "be62d848d6f2f84fd3f7dc1fa4f04203546dfd75f3e037f0742744334e170913",
+      "bytes": 285177,
+      "sha256": "3cc6daba9b9123b3d6e2d58e7c1d6efa9900530da20f5d1ab41479223e6f13a9",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 138450,
-      "sha256": "31fcc3dd5f11aa8580678e49f49e89db5393456ef7a220f307adc43bd5baf507",
+      "bytes": 138500,
+      "sha256": "bb503838bb9a2127c0abf44279f0e315bd6b1bd79d8b16b0b2adf455ada60d86",
       "description": "Structured catalog of 140 open-source Skydive alternatives, live motors, GUI models, mobile and desktop voice harnesses, robotics bridges, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -157,8 +157,8 @@
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
       "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 27 open CUA configs.",
-      "bytes": 1727813,
-      "sha256": "f1af611eed244b17434f169ee4b3ca388783b2336613e055558f1158856edefc"
+      "bytes": 1791780,
+      "sha256": "7041d041cf5e9de78b650c99e1986b435bbf5b32fe1256401b4c871f2c4a4bcb"
     },
     {
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",

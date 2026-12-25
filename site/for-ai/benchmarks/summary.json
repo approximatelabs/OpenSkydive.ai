@@ -6984,11 +6984,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 0.7,
+        "a_only": 23,
+        "b_only": 21,
+        "mcnemar_p": 0.880396,
+        "significant_p05": false
+      },
+      {
+        "model_a": "ComputerUse-Qwen3.5-9B (bf16)",
         "model_b": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
-        "diff_pts": 1.7,
+        "diff_pts": 1.0,
         "a_only": 24,
-        "b_only": 19,
-        "mcnemar_p": 0.542384,
+        "b_only": 21,
+        "mcnemar_p": 0.765992,
         "significant_p05": false
       },
       {
@@ -7402,6 +7411,31 @@
         "datepickers": "6/21",
         "other": "95/132",
         "parse_errors": 49
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "passed": 195,
+        "total": 300,
+        "pass_pct": 65.0,
+        "ci95": [
+          59.4,
+          70.2
+        ],
+        "median_wall_s": 1.73,
+        "mean_wall_s": 3.55,
+        "median_passed_wall_s": 1.28,
+        "step_p50_ms": 374.1,
+        "text_inputs": "30/47",
+        "dropdowns": "28/44",
+        "sliders": "5/12",
+        "drag_and_drop": "11/19",
+        "toggles": "20/25",
+        "datepickers": "7/21",
+        "other": "94/132",
+        "parse_errors": 150
       },
       "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
         "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
