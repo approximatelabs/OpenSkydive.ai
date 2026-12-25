@@ -9132,6 +9132,21 @@
         "median_all_s": 131.1,
         "games_count": 50
       },
+      "Fara-7B (Q8_0 GGUF)": {
+        "model": "Fara-7B (Q8_0 GGUF)",
+        "repo": "bartowski/microsoft_Fara-7B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 7,
+        "total": 286,
+        "pass_pct": 2.45,
+        "ci95": [
+          1.19,
+          4.97
+        ],
+        "median_win_s": 25.1,
+        "median_all_s": 635.3,
+        "games_count": 50
+      },
       "Deixis-0.8B-Games (Q8_0 GGUF)": {
         "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
         "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
