@@ -7865,11 +7865,20 @@
       },
       {
         "model_a": "NorthCUA-Nano (9B bf16)",
-        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
-        "diff_pts": 5.0,
+        "model_b": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "diff_pts": 3.3,
         "a_only": 5,
-        "b_only": 2,
-        "mcnemar_p": 0.453125,
+        "b_only": 3,
+        "mcnemar_p": 0.726562,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 1.7,
+        "a_only": 4,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -7973,10 +7982,28 @@
       },
       {
         "model_a": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 3,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 4,
+        "b_only": 4,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
         "model_b": "Holo-3.1-9B (Q8_0 GGUF)",
         "diff_pts": 1.6,
-        "a_only": 2,
-        "b_only": 1,
+        "a_only": 3,
+        "b_only": 2,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -8202,6 +8229,39 @@
           "thunderbird": "3/6",
           "vlc": "0/6",
           "vs_code": "1/6"
+        }
+      },
+      "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 8.46,
+        "n_tasks": 60,
+        "passed": 10,
+        "pass_pct": 16.7,
+        "ci95": [
+          9.3,
+          28.0
+        ],
+        "median_wall_s": 101.0,
+        "mean_wall_s": 115.1,
+        "median_win_wall_s": 82.0,
+        "step_p50_ms": 1121.7,
+        "parse_errors": 59,
+        "total_steps": 1410,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "2/6",
+          "thunderbird": "2/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
         }
       },
       "ComputerUse-Qwen3.5-9B (bf16)": {
@@ -8598,6 +8658,72 @@
           "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
+        }
+      },
+      "Holo-3.1-9B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-9B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.85,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 87.8,
+        "mean_wall_s": 99.0,
+        "median_win_wall_s": 85.2,
+        "step_p50_ms": 824.1,
+        "parse_errors": 4,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "2/6",
+          "vlc": "1/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 7.21,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 117.5,
+        "mean_wall_s": 146.9,
+        "median_win_wall_s": 92.5,
+        "step_p50_ms": 951.2,
+        "parse_errors": 31,
+        "total_steps": 1481,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "1/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
         }
       },
       "Holo-3.1-9B (Q8_0 GGUF)": {
