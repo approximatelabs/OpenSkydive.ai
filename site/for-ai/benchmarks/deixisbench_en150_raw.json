@@ -704,6 +704,22 @@
       "absent_refused": "32/50",
       "click_p50_ms": 410.5,
       "all_p50_ms": 430.1
+    },
+    "Fara1.5-27B (bf16)": {
+      "model": "Fara1.5-27B (bf16)",
+      "repo": "microsoft/Fara1.5-27B",
+      "runtime": "vLLM bf16 (norm1000)",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 52.16,
+      "click_acc_pct": 50.0,
+      "click_hits": "25/50",
+      "false_refusal_pct": 0.0,
+      "drag_acc_pct": 0.0,
+      "drag_hits": "0/50",
+      "absent_refusal_pct": 4.0,
+      "absent_refused": "2/50",
+      "click_p50_ms": 2565.8,
+      "all_p50_ms": 2669.1
     }
   }
 }

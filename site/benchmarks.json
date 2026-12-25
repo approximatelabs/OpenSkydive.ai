@@ -2931,6 +2931,22 @@
         "absent_refused": "32/50",
         "click_p50_ms": 410.5,
         "all_p50_ms": 430.1
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 52.16,
+        "click_acc_pct": 50.0,
+        "click_hits": "25/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 4.0,
+        "absent_refused": "2/50",
+        "click_p50_ms": 2565.8,
+        "all_p50_ms": 2669.1
       }
     }
   },
@@ -4873,11 +4889,20 @@
       },
       {
         "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 1.96,
+        "a_only": 208,
+        "b_only": 177,
+        "mcnemar_p": 0.126169,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
         "model_b": "Dexter-CN-M2 0.8B (2-step fovea)",
-        "diff_pts": 5.88,
-        "a_only": 235,
-        "b_only": 142,
-        "mcnemar_p": 2e-06,
+        "diff_pts": 3.92,
+        "a_only": 220,
+        "b_only": 158,
+        "mcnemar_p": 0.001668,
         "significant_p05": true
       },
       {
@@ -6692,6 +6717,58 @@
             "hits": 45,
             "total": 196,
             "pct": 23.0
+          }
+        }
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "vram_gb": 52.16,
+        "n_total": 1581,
+        "hits": 456,
+        "overall_pct": 28.84,
+        "ci95": [
+          26.66,
+          31.12
+        ],
+        "text_hits": "368/977",
+        "text_pct": 37.67,
+        "icon_hits": "88/604",
+        "icon_pct": 14.57,
+        "p50_ms": 2729.3,
+        "p95_ms": 3049.4,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 84,
+            "total": 299,
+            "pct": 28.1
+          },
+          "CAD": {
+            "hits": 41,
+            "total": 261,
+            "pct": 15.7
+          },
+          "Creative": {
+            "hits": 79,
+            "total": 341,
+            "pct": 23.2
+          },
+          "Scientific": {
+            "hits": 118,
+            "total": 254,
+            "pct": 46.5
+          },
+          "Office": {
+            "hits": 97,
+            "total": 230,
+            "pct": 42.2
+          },
+          "OS": {
+            "hits": 37,
+            "total": 196,
+            "pct": 18.9
           }
         }
       },

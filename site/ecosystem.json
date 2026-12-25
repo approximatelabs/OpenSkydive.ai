@@ -3712,8 +3712,8 @@
       ],
       "date": "2026-05-21",
       "mode": "turn-based",
-      "summary": "MIT-licensed 27B vision-only computer-use agent fine-tuned from Qwen3.5-27B on FaraGen1.5 synthetic trajectories (262K context, pure safetensors, co-designed with MagenticLite) emitting XML tool_call actions with critical-point pause safety.",
-      "caveat": "Turn-based 27B web agent (~51 GB bf16); queued for independent same-GPU verification on our RTX PRO 6000.",
+      "summary": "MIT-licensed 27B vision-only web computer-use agent fine-tuned from Qwen3.5-27B on FaraGen1.5 synthetic trajectories (262K context, 52.2 GB bf16 pure safetensors, co-designed with MagenticLite). Independently verified on our RTX PRO 6000: 28.84% (456/1,581, 0 parse errors, 2,729 ms) on full ScreenSpot-Pro and DeixisBench EN150 (50% click, 0% drag, 4% absent refusal).",
+      "caveat": "Turn-based 27B web-browser specialist (~2.7 s/step with CoT); much stronger on browser tasks than dense desktop CAD/IDE icons (live ComponentBench v1_300 test queued).",
       "links": {
         "huggingface": "https://huggingface.co/microsoft/Fara1.5-27B",
         "repo": "https://github.com/microsoft/fara",

@@ -2,18 +2,18 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-25T11:03:12Z",
+  "updated_utc": "2026-12-25T12:38:12Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 145,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
-    "deixisbench_en150_configs": 44,
+    "deixisbench_en150_configs": 45,
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 40,
+    "screenspot_pro_full1581_configs": 41,
     "componentbench_v1_300_configs": 28,
     "osworld_holdout60_configs": 28,
     "playerbench_realtime_configs": 22
@@ -39,8 +39,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 292551,
-      "sha256": "f3d133325f78025873c830422b60bede1f3610282c5e169239a6086bcb0b9e58",
+      "bytes": 294539,
+      "sha256": "3bcfdb1af72b9745617ddd3c31f04fb9713cc3415f59c4f8ef4b60a7665285f1",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 15 CapBench, 67 ScreenSpot-Pro-100, 67 LiveBench, 33 DeixisBench configs)."
     },
     {
@@ -79,8 +79,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 23557,
-      "sha256": "a3c84f30102057be4220f98c82e644d7d4fccc45259f426551cd16729a19ae57",
+      "bytes": 24071,
+      "sha256": "043f92033f505aa9f9b6514c8e6aba9f90fecefcf4973a38ca3bf67f10862a9a",
       "description": "DeixisBench EN150 same-GPU results across 33 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
     },
     {
@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 143367,
-      "sha256": "315701c1ca7f6f446e580e1e0da79fd8fc8963ed283ca4c0b0aef3c53a75eca7",
+      "bytes": 143557,
+      "sha256": "bfe39c8ee744ce9c64d622ca289f5a60788e73c5e252b498773dda99f673646b",
       "description": "Structured catalog of 145 open-source Skydive alternatives, live motors, GUI models, mobile and desktop voice harnesses, robotics bridges, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -150,8 +150,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
       "description": "Full ScreenSpot-Pro (N=1,581) same-GPU results, binary hit masks, and paired McNemar p-values across 35 open model configurations.",
-      "bytes": 751937,
-      "sha256": "76759e031956ada77f1a5a3d1db3b673c57b202250dccd71260a6d09babc84be"
+      "bytes": 770677,
+      "sha256": "4cf6cd95d9cb07f718baf26eb4fd061db4b920e2a77997899e97644457b72d4b"
     },
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
