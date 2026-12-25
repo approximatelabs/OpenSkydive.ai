@@ -7111,11 +7111,20 @@
       },
       {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
-        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
-        "diff_pts": 4.0,
-        "a_only": 26,
+        "model_b": "MAI-UI-8B (Q8_0 GGUF)",
+        "diff_pts": 2.0,
+        "a_only": 20,
         "b_only": 14,
-        "mcnemar_p": 0.08069,
+        "mcnemar_p": 0.391528,
+        "significant_p05": false
+      },
+      {
+        "model_a": "MAI-UI-8B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
+        "diff_pts": 2.0,
+        "a_only": 25,
+        "b_only": 19,
+        "mcnemar_p": 0.451381,
         "significant_p05": false
       },
       {
@@ -7419,6 +7428,31 @@
         "datepickers": "11/21",
         "other": "103/132",
         "parse_errors": 119
+      },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 10.47,
+        "passed": 214,
+        "total": 300,
+        "pass_pct": 71.3,
+        "ci95": [
+          66.0,
+          76.2
+        ],
+        "median_wall_s": 1.6,
+        "mean_wall_s": 3.15,
+        "median_passed_wall_s": 1.3,
+        "step_p50_ms": 392.1,
+        "text_inputs": "36/47",
+        "dropdowns": "30/44",
+        "sliders": "6/12",
+        "drag_and_drop": "12/19",
+        "toggles": "21/25",
+        "datepickers": "9/21",
+        "other": "100/132",
+        "parse_errors": 103
       },
       "Holo-3.1-4B (Q8_0 GGUF)": {
         "model": "Holo-3.1-4B (Q8_0 GGUF)",
@@ -9543,6 +9577,21 @@
         ],
         "median_win_s": 35.8,
         "median_all_s": 427.1,
+        "games_count": 50
+      },
+      "Holo-3.1-9B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-9B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 11,
+        "total": 287,
+        "pass_pct": 3.83,
+        "ci95": [
+          2.15,
+          6.73
+        ],
+        "median_win_s": 45.5,
+        "median_all_s": 479.8,
         "games_count": 50
       },
       "NorthCUA-Nano (9B bf16)": {
