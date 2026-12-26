@@ -9516,6 +9516,21 @@
         "median_all_s": 408.2,
         "games_count": 50
       },
+      "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 28.8,
+        "median_all_s": 305.8,
+        "games_count": 50
+      },
       "ComputerUse-Qwen3.5-9B (bf16)": {
         "model": "ComputerUse-Qwen3.5-9B (bf16)",
         "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-26T07:58:19Z",
+  "updated_utc": "2026-12-26T14:06:19Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 151,
@@ -16,7 +16,7 @@
     "screenspot_pro_full1581_configs": 41,
     "componentbench_v1_300_configs": 30,
     "osworld_holdout60_configs": 31,
-    "playerbench_realtime_configs": 25
+    "playerbench_realtime_configs": 26
   },
   "files": [
     {
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 301189,
-      "sha256": "501aff40ab65663730c94507a9c50bed1beb3569e633100e81e8ce34ab02d965",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 31 OSWorld Holdout-60, 30 ComponentBench v1_300, 25 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
+      "bytes": 301661,
+      "sha256": "6b7e16ee1c99b51c385751c694e855bd91334bec055413a6530c9ac0ed5553ac",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 31 OSWorld Holdout-60, 30 ComponentBench v1_300, 26 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -171,9 +171,9 @@
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json",
       "media_type": "application/json",
-      "bytes": 119798,
-      "sha256": "269c9632a17964b316d759887ed7b5c33bb4bb4bbcb10be749813104857cc09e",
-      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 25 open models vs. OpenAI Skydive and 16-human baselines."
+      "bytes": 124602,
+      "sha256": "492aa4b0118b48a9fccefb81211fa60668948c29ddb3427bc3b7688f3a76e567",
+      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 26 open models vs. OpenAI Skydive and 16-human baselines."
     },
     {
       "path": "/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json",
