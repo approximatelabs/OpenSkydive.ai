@@ -9399,6 +9399,21 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 20,
+        "total": 287,
+        "pass_pct": 6.97,
+        "ci95": [
+          4.56,
+          10.52
+        ],
+        "median_win_s": 36.2,
+        "median_all_s": 483.8,
+        "games_count": 50
+      },
       "GUI-Owl-1.5-32B (bf16)": {
         "model": "GUI-Owl-1.5-32B (bf16)",
         "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
@@ -9412,6 +9427,21 @@
         ],
         "median_win_s": 87.0,
         "median_all_s": 832.8,
+        "games_count": 50
+      },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 17,
+        "total": 287,
+        "pass_pct": 5.92,
+        "ci95": [
+          3.73,
+          9.28
+        ],
+        "median_win_s": 30.3,
+        "median_all_s": 496.3,
         "games_count": 50
       },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
