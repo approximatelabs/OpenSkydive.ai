@@ -8132,10 +8132,19 @@
       },
       {
         "model_a": "NorthCUA-Nano (9B bf16)",
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 3,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
         "model_b": "MAI-UI-8B (Q8_0 GGUF)",
         "diff_pts": 1.7,
-        "a_only": 4,
-        "b_only": 3,
+        "a_only": 3,
+        "b_only": 2,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -8513,6 +8522,39 @@
           "os": "3/6",
           "thunderbird": "3/6",
           "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 52.16,
+        "n_tasks": 60,
+        "passed": 12,
+        "pass_pct": 20.0,
+        "ci95": [
+          11.8,
+          31.8
+        ],
+        "median_wall_s": 136.9,
+        "mean_wall_s": 132.2,
+        "median_win_wall_s": 87.0,
+        "step_p50_ms": 2668.2,
+        "parse_errors": 70,
+        "total_steps": 1335,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "2/6",
+          "thunderbird": "4/6",
+          "vlc": "1/6",
           "vs_code": "1/6"
         }
       },

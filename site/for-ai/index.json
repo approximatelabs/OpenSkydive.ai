@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-26T05:59:04Z",
+  "updated_utc": "2026-12-26T07:58:19Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 151,
@@ -15,7 +15,7 @@
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 41,
     "componentbench_v1_300_configs": 30,
-    "osworld_holdout60_configs": 30,
+    "osworld_holdout60_configs": 31,
     "playerbench_realtime_configs": 25
   },
   "files": [
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 300061,
-      "sha256": "994b313bb15a8039d8ba2437b57a90acb27b08044368fdab6c22413faefd5f60",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 30 OSWorld Holdout-60, 30 ComponentBench v1_300, 25 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
+      "bytes": 301189,
+      "sha256": "501aff40ab65663730c94507a9c50bed1beb3569e633100e81e8ce34ab02d965",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 31 OSWorld Holdout-60, 30 ComponentBench v1_300, 25 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -163,9 +163,9 @@
     {
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",
       "format": "application/json",
-      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 30 open CUA configs.",
-      "bytes": 508197,
-      "sha256": "c0097a43c529fb6bc98803c36e829e95290b57f5fff7010c9e7827e0a51e45f2"
+      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 31 open CUA configs.",
+      "bytes": 526336,
+      "sha256": "0f7230e0556c97da5ef04adc96cd064fd555d2eb886a1ae6d168650617674454"
     },
     {
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
