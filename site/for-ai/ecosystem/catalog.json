@@ -3873,7 +3873,7 @@
       "name": "SkydiveLight",
       "layer": "app",
       "category": "runtimes",
-      "creator": "taintaintainu",
+      "creator": "skydivelight",
       "license": "Apache-2.0",
       "open_weights": false,
       "ships_weights": false,
@@ -3885,11 +3885,35 @@
       ],
       "date": "2026-12-26",
       "mode": "webrtc-full-duplex",
-      "github_stars": 11,
+      "github_stars": 20,
       "summary": "Apache-2.0 real-time full-duplex audio/video computer-use framework for Windows and macOS (DeepSeek and Qwen4 backends) that injects live screen frames and speech transcripts mid-generation, starts validated actions before tool calls close, and runs async KV-prefilled memory compaction. Authors report 278 ms reaction latency on Aim Trainer, 5 Hz observation rate, and <100 ms session switch.",
       "caveat": "Open serving and client framework requiring self-hosted DeepSeek or Qwen4 GPU backends; author-reported Aim Trainer latency not yet independently verified.",
       "links": {
-        "repo": "https://github.com/taintaintainu/SkydiveLight"
+        "repo": "https://github.com/skydivelight/SkydiveLight"
+      }
+    },
+    {
+      "id": "pi-roam-computer-use",
+      "name": "Pi Roam Computer Use",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "badlogic",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-26",
+      "mode": "background-window",
+      "github_stars": 47,
+      "summary": "MIT-licensed background computer-use driver and remote desktop plugin for macOS and Windows that lets agents read background windows, press buttons, type into fields, and capture frames without moving the user's cursor or stealing foreground focus, alongside browser and phone remote viewing.",
+      "caveat": "Background-window actuation driver and remote-desktop plugin; bring your own agent model.",
+      "links": {
+        "repo": "https://github.com/badlogic/pi-roam-computer-use"
       }
     }
   ],
