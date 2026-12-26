@@ -9505,6 +9505,21 @@
         "median_all_s": 832.8,
         "games_count": 50
       },
+      "Open-Skydive-Reflex-4B-v5.0 (bf16)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 17,
+        "total": 287,
+        "pass_pct": 5.92,
+        "ci95": [
+          3.73,
+          9.28
+        ],
+        "median_win_s": 26.1,
+        "median_all_s": 119.0,
+        "games_count": 50
+      },
       "MAI-UI-8B (Q8_0 GGUF)": {
         "model": "MAI-UI-8B (Q8_0 GGUF)",
         "repo": "mradermacher/MAI-UI-8B-GGUF",
