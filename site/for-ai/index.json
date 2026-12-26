@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-26T14:06:19Z",
+  "updated_utc": "2026-12-26T14:38:01Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 151,
@@ -14,7 +14,7 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 41,
-    "componentbench_v1_300_configs": 30,
+    "componentbench_v1_300_configs": 31,
     "osworld_holdout60_configs": 31,
     "playerbench_realtime_configs": 26
   },
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 301661,
-      "sha256": "6b7e16ee1c99b51c385751c694e855bd91334bec055413a6530c9ac0ed5553ac",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 31 OSWorld Holdout-60, 30 ComponentBench v1_300, 26 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
+      "bytes": 302618,
+      "sha256": "ea4570192d35f8fe007d961a1f45ce32436cb0c84a90aa8922c1574c36384c92",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 31 OSWorld Holdout-60, 31 ComponentBench v1_300, 26 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -156,9 +156,9 @@
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
-      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 30 open CUA configs.",
-      "bytes": 1919668,
-      "sha256": "bdf0364e388fef94d412e516ecbd1aae9f2de3101309a97137e26811d2e7eb4c"
+      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 31 open CUA configs.",
+      "bytes": 1983654,
+      "sha256": "8b81bbbe8aa6f046899224dcac14a48978b656fa5875af56d995f5976066e20a"
     },
     {
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",
