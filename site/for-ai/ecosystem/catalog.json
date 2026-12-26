@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -3866,6 +3866,30 @@
       "caveat": "Browser game evaluation suite with real-speed win/loss video comparisons rather than a model.",
       "links": {
         "repo": "https://github.com/waple0820/skydive-game-bench"
+      }
+    },
+    {
+      "id": "skydivelight",
+      "name": "SkydiveLight",
+      "layer": "app",
+      "category": "runtimes",
+      "creator": "taintaintainu",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "date": "2026-12-26",
+      "mode": "webrtc-full-duplex",
+      "github_stars": 11,
+      "summary": "Apache-2.0 real-time full-duplex audio/video computer-use framework for Windows and macOS (DeepSeek and Qwen4 backends) that injects live screen frames and speech transcripts mid-generation, starts validated actions before tool calls close, and runs async KV-prefilled memory compaction. Authors report 278 ms reaction latency on Aim Trainer, 5 Hz observation rate, and <100 ms session switch.",
+      "caveat": "Open serving and client framework requiring self-hosted DeepSeek or Qwen4 GPU backends; author-reported Aim Trainer latency not yet independently verified.",
+      "links": {
+        "repo": "https://github.com/taintaintainu/SkydiveLight"
       }
     }
   ],
