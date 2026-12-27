@@ -2867,6 +2867,86 @@
         "absent_refused": "3/50",
         "click_p50_ms": 522.0,
         "all_p50_ms": 520.4
+      },
+      "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
+        "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
+        "repo": "docling-project/DeskForge-Qwen3.5-4B",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 9.18,
+        "click_acc_pct": 46.0,
+        "click_hits": "23/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 293.6,
+        "all_p50_ms": 309.9
+      },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 15.37,
+        "click_acc_pct": 30.0,
+        "click_hits": "15/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 783.6,
+        "all_p50_ms": 772.4
+      },
+      "Lumi-VL-8B-CUA (merged bf16, 2 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.22,
+        "click_acc_pct": 64.0,
+        "click_hits": "32/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 421.3,
+        "all_p50_ms": 441.2
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.22,
+        "click_acc_pct": 34.0,
+        "click_hits": "17/50",
+        "false_refusal_pct": 8.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 64.0,
+        "absent_refused": "32/50",
+        "click_p50_ms": 410.5,
+        "all_p50_ms": 430.1
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 52.16,
+        "click_acc_pct": 50.0,
+        "click_hits": "25/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 0.0,
+        "drag_hits": "0/50",
+        "absent_refusal_pct": 4.0,
+        "absent_refused": "2/50",
+        "click_p50_ms": 2565.8,
+        "all_p50_ms": 2669.1
       }
     }
   },
@@ -4511,6 +4591,15 @@
     "raw_per_item_url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
     "paired_mcnemar_adjacent": [
       {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
+        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
+        "diff_pts": 6.89,
+        "a_only": 281,
+        "b_only": 172,
+        "mcnemar_p": 0.0,
+        "significant_p05": true
+      },
+      {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
         "model_b": "Holo4-27B (bf16)",
         "diff_pts": 0.44,
@@ -4557,11 +4646,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q8_0 GGUF)",
+        "model_b": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "diff_pts": 0.32,
+        "a_only": 169,
+        "b_only": 164,
+        "mcnemar_p": 0.826536,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
         "model_b": "GUI-Owl-1.5-32B (bf16)",
-        "diff_pts": 0.57,
-        "a_only": 177,
-        "b_only": 168,
-        "mcnemar_p": 0.666744,
+        "diff_pts": 0.25,
+        "a_only": 203,
+        "b_only": 199,
+        "mcnemar_p": 0.881083,
         "significant_p05": false
       },
       {
@@ -4611,11 +4709,20 @@
       },
       {
         "model_a": "Holo-3.1-4B (Q4_K_M GGUF)",
+        "model_b": "MAI-UI-8B (Q8_0 GGUF)",
+        "diff_pts": 0.5,
+        "a_only": 200,
+        "b_only": 192,
+        "mcnemar_p": 0.723723,
+        "significant_p05": false
+      },
+      {
+        "model_a": "MAI-UI-8B (Q8_0 GGUF)",
         "model_b": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
-        "diff_pts": 1.51,
-        "a_only": 191,
-        "b_only": 167,
-        "mcnemar_p": 0.224091,
+        "diff_pts": 1.01,
+        "a_only": 182,
+        "b_only": 166,
+        "mcnemar_p": 0.421388,
         "significant_p05": false
       },
       {
@@ -4674,11 +4781,20 @@
       },
       {
         "model_a": "Echo Vision 1 (Q4_K_M GGUF, zoom)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 0.06,
+        "a_only": 237,
+        "b_only": 236,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "ComputerUse-Qwen3.5-9B (bf16)",
         "model_b": "Echo Vision 1 (Q8_0 GGUF, zoom)",
-        "diff_pts": 1.71,
-        "a_only": 153,
-        "b_only": 126,
-        "mcnemar_p": 0.119413,
+        "diff_pts": 1.65,
+        "a_only": 258,
+        "b_only": 232,
+        "mcnemar_p": 0.258713,
         "significant_p05": false
       },
       {
@@ -4737,12 +4853,21 @@
       },
       {
         "model_a": "Holo2-4B (bf16)",
+        "model_b": "UI-TARS-1.5-7B (bf16)",
+        "diff_pts": 2.4,
+        "a_only": 247,
+        "b_only": 209,
+        "mcnemar_p": 0.083039,
+        "significant_p05": false
+      },
+      {
+        "model_a": "UI-TARS-1.5-7B (bf16)",
         "model_b": "Holo-3.1-0.8B (Q8_0 GGUF)",
-        "diff_pts": 2.72,
-        "a_only": 235,
-        "b_only": 192,
-        "mcnemar_p": 0.041975,
-        "significant_p05": true
+        "diff_pts": 0.32,
+        "a_only": 189,
+        "b_only": 184,
+        "mcnemar_p": 0.835957,
+        "significant_p05": false
       },
       {
         "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
@@ -4764,11 +4889,20 @@
       },
       {
         "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 1.96,
+        "a_only": 208,
+        "b_only": 177,
+        "mcnemar_p": 0.126169,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
         "model_b": "Dexter-CN-M2 0.8B (2-step fovea)",
-        "diff_pts": 5.88,
-        "a_only": 235,
-        "b_only": 142,
-        "mcnemar_p": 2e-06,
+        "diff_pts": 3.92,
+        "a_only": 220,
+        "b_only": 158,
+        "mcnemar_p": 0.001668,
         "significant_p05": true
       },
       {
@@ -4818,6 +4952,58 @@
       }
     ],
     "results": {
+      "Lumi-VL-8B-CUA (merged bf16, 4 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 1025,
+        "overall_pct": 64.83,
+        "ci95": [
+          62.45,
+          67.15
+        ],
+        "text_hits": "759/977",
+        "text_pct": 77.69,
+        "icon_hits": "266/604",
+        "icon_pct": 44.04,
+        "p50_ms": 1022.5,
+        "p95_ms": 1112.6,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 195,
+            "total": 299,
+            "pct": 65.2
+          },
+          "CAD": {
+            "hits": 166,
+            "total": 261,
+            "pct": 63.6
+          },
+          "Creative": {
+            "hits": 189,
+            "total": 341,
+            "pct": 55.4
+          },
+          "Scientific": {
+            "hits": 169,
+            "total": 254,
+            "pct": 66.5
+          },
+          "Office": {
+            "hits": 186,
+            "total": 230,
+            "pct": 80.9
+          },
+          "OS": {
+            "hits": 120,
+            "total": 196,
+            "pct": 61.2
+          }
+        }
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
@@ -5130,6 +5316,58 @@
           }
         }
       },
+      "Lumi-VL-8B-CUA (merged bf16, 2 MP)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16, 2 MP)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 881,
+        "overall_pct": 55.72,
+        "ci95": [
+          53.26,
+          58.16
+        ],
+        "text_hits": "683/977",
+        "text_pct": 69.91,
+        "icon_hits": "198/604",
+        "icon_pct": 32.78,
+        "p50_ms": 570.6,
+        "p95_ms": 600.1,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 164,
+            "total": 299,
+            "pct": 54.8
+          },
+          "CAD": {
+            "hits": 128,
+            "total": 261,
+            "pct": 49.0
+          },
+          "Creative": {
+            "hits": 166,
+            "total": 341,
+            "pct": 48.7
+          },
+          "Scientific": {
+            "hits": 157,
+            "total": 254,
+            "pct": 61.8
+          },
+          "Office": {
+            "hits": 170,
+            "total": 230,
+            "pct": 73.9
+          },
+          "OS": {
+            "hits": 96,
+            "total": 196,
+            "pct": 49.0
+          }
+        }
+      },
       "GUI-Owl-1.5-32B (bf16)": {
         "model": "GUI-Owl-1.5-32B (bf16)",
         "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
@@ -5439,6 +5677,58 @@
             "hits": 91,
             "total": 196,
             "pct": 46.4
+          }
+        }
+      },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 11.46,
+        "n_total": 1581,
+        "hits": 787,
+        "overall_pct": 49.78,
+        "ci95": [
+          47.32,
+          52.24
+        ],
+        "text_hits": "644/977",
+        "text_pct": 65.92,
+        "icon_hits": "143/604",
+        "icon_pct": 23.68,
+        "p50_ms": 945.9,
+        "p95_ms": 1126.0,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 136,
+            "total": 299,
+            "pct": 45.5
+          },
+          "CAD": {
+            "hits": 119,
+            "total": 261,
+            "pct": 45.6
+          },
+          "Creative": {
+            "hits": 157,
+            "total": 341,
+            "pct": 46.0
+          },
+          "Scientific": {
+            "hits": 146,
+            "total": 254,
+            "pct": 57.5
+          },
+          "Office": {
+            "hits": 152,
+            "total": 230,
+            "pct": 66.1
+          },
+          "OS": {
+            "hits": 77,
+            "total": 196,
+            "pct": 39.3
           }
         }
       },
@@ -5806,6 +6096,58 @@
           }
         }
       },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_total": 1581,
+        "hits": 709,
+        "overall_pct": 44.85,
+        "ci95": [
+          42.41,
+          47.31
+        ],
+        "text_hits": "572/977",
+        "text_pct": 58.55,
+        "icon_hits": "137/604",
+        "icon_pct": 22.68,
+        "p50_ms": 593.0,
+        "p95_ms": 714.8,
+        "parse_errors": 190,
+        "by_group": {
+          "Dev": {
+            "hits": 135,
+            "total": 299,
+            "pct": 45.2
+          },
+          "CAD": {
+            "hits": 91,
+            "total": 261,
+            "pct": 34.9
+          },
+          "Creative": {
+            "hits": 132,
+            "total": 341,
+            "pct": 38.7
+          },
+          "Scientific": {
+            "hits": 136,
+            "total": 254,
+            "pct": 53.5
+          },
+          "Office": {
+            "hits": 138,
+            "total": 230,
+            "pct": 60.0
+          },
+          "OS": {
+            "hits": 77,
+            "total": 196,
+            "pct": 39.3
+          }
+        }
+      },
       "Echo Vision 1 (Q8_0 GGUF, zoom)": {
         "model": "Echo Vision 1 (Q8_0 GGUF, zoom)",
         "repo": "deegoo/echo-vision-1",
@@ -6170,6 +6512,58 @@
           }
         }
       },
+      "UI-TARS-1.5-7B (bf16)": {
+        "model": "UI-TARS-1.5-7B (bf16)",
+        "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 16.09,
+        "n_total": 1581,
+        "hits": 566,
+        "overall_pct": 35.8,
+        "ci95": [
+          33.47,
+          38.2
+        ],
+        "text_hits": "470/977",
+        "text_pct": 48.11,
+        "icon_hits": "96/604",
+        "icon_pct": 15.89,
+        "p50_ms": 662.7,
+        "p95_ms": 724.3,
+        "parse_errors": 1,
+        "by_group": {
+          "Dev": {
+            "hits": 96,
+            "total": 299,
+            "pct": 32.1
+          },
+          "CAD": {
+            "hits": 58,
+            "total": 261,
+            "pct": 22.2
+          },
+          "Creative": {
+            "hits": 123,
+            "total": 341,
+            "pct": 36.1
+          },
+          "Scientific": {
+            "hits": 115,
+            "total": 254,
+            "pct": 45.3
+          },
+          "Office": {
+            "hits": 114,
+            "total": 230,
+            "pct": 49.6
+          },
+          "OS": {
+            "hits": 60,
+            "total": 196,
+            "pct": 30.6
+          }
+        }
+      },
       "Holo-3.1-0.8B (Q8_0 GGUF)": {
         "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
@@ -6323,6 +6717,58 @@
             "hits": 45,
             "total": 196,
             "pct": 23.0
+          }
+        }
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "vram_gb": 52.16,
+        "n_total": 1581,
+        "hits": 456,
+        "overall_pct": 28.84,
+        "ci95": [
+          26.66,
+          31.12
+        ],
+        "text_hits": "368/977",
+        "text_pct": 37.67,
+        "icon_hits": "88/604",
+        "icon_pct": 14.57,
+        "p50_ms": 2729.3,
+        "p95_ms": 3049.4,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 84,
+            "total": 299,
+            "pct": 28.1
+          },
+          "CAD": {
+            "hits": 41,
+            "total": 261,
+            "pct": 15.7
+          },
+          "Creative": {
+            "hits": 79,
+            "total": 341,
+            "pct": 23.2
+          },
+          "Scientific": {
+            "hits": 118,
+            "total": 254,
+            "pct": 46.5
+          },
+          "Office": {
+            "hits": 97,
+            "total": 230,
+            "pct": 42.2
+          },
+          "OS": {
+            "hits": 37,
+            "total": 196,
+            "pct": 18.9
           }
         }
       },
@@ -6665,11 +7111,20 @@
       },
       {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
-        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
-        "diff_pts": 4.0,
-        "a_only": 26,
+        "model_b": "MAI-UI-8B (Q8_0 GGUF)",
+        "diff_pts": 2.0,
+        "a_only": 20,
         "b_only": 14,
-        "mcnemar_p": 0.08069,
+        "mcnemar_p": 0.391528,
+        "significant_p05": false
+      },
+      {
+        "model_a": "MAI-UI-8B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-4B (Q8_0 GGUF)",
+        "diff_pts": 2.0,
+        "a_only": 25,
+        "b_only": 19,
+        "mcnemar_p": 0.451381,
         "significant_p05": false
       },
       {
@@ -6719,11 +7174,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (bf16)",
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 26,
+        "b_only": 26,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
         "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
         "diff_pts": 1.0,
-        "a_only": 23,
-        "b_only": 20,
-        "mcnemar_p": 0.760792,
+        "a_only": 32,
+        "b_only": 29,
+        "mcnemar_p": 0.798153,
         "significant_p05": false
       },
       {
@@ -6737,11 +7201,20 @@
       },
       {
         "model_a": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 0.7,
+        "a_only": 23,
+        "b_only": 21,
+        "mcnemar_p": 0.880396,
+        "significant_p05": false
+      },
+      {
+        "model_a": "ComputerUse-Qwen3.5-9B (bf16)",
         "model_b": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
-        "diff_pts": 1.7,
+        "diff_pts": 1.0,
         "a_only": 24,
-        "b_only": 19,
-        "mcnemar_p": 0.542384,
+        "b_only": 21,
+        "mcnemar_p": 0.765992,
         "significant_p05": false
       },
       {
@@ -6764,11 +7237,20 @@
       },
       {
         "model_a": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+        "model_b": "Lumi-VL-8B-CUA (merged bf16)",
+        "diff_pts": 0.7,
+        "a_only": 32,
+        "b_only": 30,
+        "mcnemar_p": 0.899076,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16)",
         "model_b": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
-        "diff_pts": 2.0,
-        "a_only": 33,
-        "b_only": 27,
-        "mcnemar_p": 0.518958,
+        "diff_pts": 1.3,
+        "a_only": 29,
+        "b_only": 25,
+        "mcnemar_p": 0.683489,
         "significant_p05": false
       },
       {
@@ -6956,6 +7438,31 @@
         "other": "103/132",
         "parse_errors": 119
       },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 10.47,
+        "passed": 214,
+        "total": 300,
+        "pass_pct": 71.3,
+        "ci95": [
+          66.0,
+          76.2
+        ],
+        "median_wall_s": 1.6,
+        "mean_wall_s": 3.15,
+        "median_passed_wall_s": 1.3,
+        "step_p50_ms": 392.1,
+        "text_inputs": "36/47",
+        "dropdowns": "30/44",
+        "sliders": "6/12",
+        "drag_and_drop": "12/19",
+        "toggles": "21/25",
+        "datepickers": "9/21",
+        "other": "100/132",
+        "parse_errors": 103
+      },
       "Holo-3.1-4B (Q8_0 GGUF)": {
         "model": "Holo-3.1-4B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-4B-GGUF",
@@ -7106,6 +7613,31 @@
         "other": "99/132",
         "parse_errors": 10
       },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (Fara1.5 native)",
+        "vram_gb": 52.16,
+        "passed": 202,
+        "total": 300,
+        "pass_pct": 67.3,
+        "ci95": [
+          61.8,
+          72.4
+        ],
+        "median_wall_s": 12.54,
+        "mean_wall_s": 18.6,
+        "median_passed_wall_s": 6.97,
+        "step_p50_ms": 3100.0,
+        "text_inputs": "32/47",
+        "dropdowns": "26/44",
+        "sliders": "4/12",
+        "drag_and_drop": "6/19",
+        "toggles": "22/25",
+        "datepickers": "10/21",
+        "other": "102/132",
+        "parse_errors": 37
+      },
       "Deixis-4B-Games (Q8_0 GGUF)": {
         "model": "Deixis-4B-Games (Q8_0 GGUF)",
         "repo": "eschatialabs/Deixis-4B-Games-GGUF",
@@ -7155,6 +7687,31 @@
         "datepickers": "6/21",
         "other": "95/132",
         "parse_errors": 49
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "passed": 195,
+        "total": 300,
+        "pass_pct": 65.0,
+        "ci95": [
+          59.4,
+          70.2
+        ],
+        "median_wall_s": 1.73,
+        "mean_wall_s": 3.55,
+        "median_passed_wall_s": 1.28,
+        "step_p50_ms": 374.1,
+        "text_inputs": "30/47",
+        "dropdowns": "28/44",
+        "sliders": "5/12",
+        "drag_and_drop": "11/19",
+        "toggles": "20/25",
+        "datepickers": "7/21",
+        "other": "94/132",
+        "parse_errors": 150
       },
       "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
         "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
@@ -7230,6 +7787,31 @@
         "datepickers": "10/21",
         "other": "84/132",
         "parse_errors": 159
+      },
+      "Lumi-VL-8B-CUA (merged bf16)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "passed": 183,
+        "total": 300,
+        "pass_pct": 61.0,
+        "ci95": [
+          55.4,
+          66.3
+        ],
+        "median_wall_s": 1.78,
+        "mean_wall_s": 4.33,
+        "median_passed_wall_s": 1.24,
+        "step_p50_ms": 389.1,
+        "text_inputs": "27/47",
+        "dropdowns": "30/44",
+        "sliders": "3/12",
+        "drag_and_drop": "5/19",
+        "toggles": "21/25",
+        "datepickers": "9/21",
+        "other": "88/132",
+        "parse_errors": 2
       },
       "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
         "model": "DeskForge-Qwen3.5-4B (v1.1 bf16)",
@@ -7584,11 +8166,47 @@
       },
       {
         "model_a": "NorthCUA-Nano (9B bf16)",
-        "model_b": "Holo-3.1-9B (bf16)",
-        "diff_pts": 5.0,
-        "a_only": 6,
+        "model_b": "Fara1.5-27B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 3,
         "b_only": 3,
-        "mcnemar_p": 0.507812,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara1.5-27B (bf16)",
+        "model_b": "MAI-UI-8B (Q8_0 GGUF)",
+        "diff_pts": 1.7,
+        "a_only": 3,
+        "b_only": 2,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "MAI-UI-8B (Q8_0 GGUF)",
+        "model_b": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "diff_pts": 1.6,
+        "a_only": 4,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
+        "diff_pts": 1.7,
+        "a_only": 4,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "ComputerUse-Qwen3.5-9B (bf16)",
+        "model_b": "Holo-3.1-9B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 2,
+        "b_only": 2,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -7647,10 +8265,19 @@
       },
       {
         "model_a": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "model_b": "Lumi-VL-8B-CUA (merged bf16)",
+        "diff_pts": 0.0,
+        "a_only": 3,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Lumi-VL-8B-CUA (merged bf16)",
         "model_b": "Deixis-4B-Games (Q8_0 GGUF)",
         "diff_pts": 0.0,
-        "a_only": 1,
-        "b_only": 1,
+        "a_only": 3,
+        "b_only": 3,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -7683,10 +8310,37 @@
       },
       {
         "model_a": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
-        "model_b": "Holo-3.1-9B (Q8_0 GGUF)",
+        "model_b": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 3,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 4,
+        "b_only": 4,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
+        "model_b": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
         "diff_pts": 1.6,
-        "a_only": 2,
-        "b_only": 1,
+        "a_only": 3,
+        "b_only": 2,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
+        "model_b": "Holo-3.1-9B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 4,
+        "b_only": 4,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -7701,7 +8355,7 @@
       },
       {
         "model_a": "Holo-3.1-0.8B (Q8_0 GGUF)",
-        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B (Q8_0 GGUF)",
         "diff_pts": 0.0,
         "a_only": 1,
         "b_only": 1,
@@ -7709,10 +8363,46 @@
         "significant_p05": false
       },
       {
+        "model_a": "Deixis-0.8B (Q8_0 GGUF)",
+        "model_b": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 2,
+        "b_only": 2,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
         "model_a": "LFM3-VL-2B-CU (Q8_0 GGUF)",
-        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "Deixis-0.8B-Games (Q8_0 GGUF)",
         "diff_pts": 1.6,
         "a_only": 1,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "model_b": "Fara-7B (Q8_0 GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 0,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Fara-7B (Q8_0 GGUF)",
+        "model_b": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "diff_pts": 1.7,
+        "a_only": 1,
+        "b_only": 0,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "model_b": "DeskForge-Gemma4-E4B (bf16)",
+        "diff_pts": 0.0,
+        "a_only": 0,
         "b_only": 0,
         "mcnemar_p": 1.0,
         "significant_p05": false
@@ -7876,6 +8566,138 @@
           "thunderbird": "3/6",
           "vlc": "0/6",
           "vs_code": "1/6"
+        }
+      },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 52.16,
+        "n_tasks": 60,
+        "passed": 12,
+        "pass_pct": 20.0,
+        "ci95": [
+          11.8,
+          31.8
+        ],
+        "median_wall_s": 136.9,
+        "mean_wall_s": 132.2,
+        "median_win_wall_s": 87.0,
+        "step_p50_ms": 2668.2,
+        "parse_errors": 70,
+        "total_steps": 1335,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "2/6",
+          "thunderbird": "4/6",
+          "vlc": "1/6",
+          "vs_code": "1/6"
+        }
+      },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 11.6,
+        "n_tasks": 60,
+        "passed": 11,
+        "pass_pct": 18.3,
+        "ci95": [
+          10.6,
+          29.9
+        ],
+        "median_wall_s": 96.2,
+        "mean_wall_s": 106.0,
+        "median_win_wall_s": 36.2,
+        "step_p50_ms": 1048.9,
+        "parse_errors": 42,
+        "total_steps": 1229,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "2/6",
+          "thunderbird": "3/6",
+          "vlc": "1/6",
+          "vs_code": "1/6"
+        }
+      },
+      "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 8.46,
+        "n_tasks": 60,
+        "passed": 10,
+        "pass_pct": 16.7,
+        "ci95": [
+          9.3,
+          28.0
+        ],
+        "median_wall_s": 101.0,
+        "mean_wall_s": 115.1,
+        "median_win_wall_s": 82.0,
+        "step_p50_ms": 1121.7,
+        "parse_errors": 59,
+        "total_steps": 1410,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "2/6",
+          "thunderbird": "2/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
+        }
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_tasks": 60,
+        "passed": 9,
+        "pass_pct": 15.0,
+        "ci95": [
+          8.1,
+          26.1
+        ],
+        "median_wall_s": 71.2,
+        "mean_wall_s": 78.4,
+        "median_win_wall_s": 14.1,
+        "step_p50_ms": 477.2,
+        "parse_errors": 43,
+        "total_steps": 1316,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "2/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
         }
       },
       "Holo-3.1-9B (bf16)": {
@@ -8109,6 +8931,39 @@
           "vs_code": "1/6"
         }
       },
+      "Lumi-VL-8B-CUA (merged bf16)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16",
+        "vram_gb": 18.22,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 69.7,
+        "mean_wall_s": 78.0,
+        "median_win_wall_s": 75.7,
+        "step_p50_ms": 466.6,
+        "parse_errors": 34,
+        "total_steps": 1457,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "2/6",
+          "thunderbird": "1/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
       "Deixis-4B-Games (Q8_0 GGUF)": {
         "model": "Deixis-4B-Games (Q8_0 GGUF)",
         "repo": "eschatialabs/Deixis-4B-Games-GGUF",
@@ -8241,6 +9096,105 @@
           "vs_code": "0/6"
         }
       },
+      "Holo-3.1-9B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-9B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.85,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 87.8,
+        "mean_wall_s": 99.0,
+        "median_win_wall_s": 85.2,
+        "step_p50_ms": 824.1,
+        "parse_errors": 4,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "2/6",
+          "vlc": "1/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 7.21,
+        "n_tasks": 60,
+        "passed": 5,
+        "pass_pct": 8.3,
+        "ci95": [
+          3.6,
+          18.1
+        ],
+        "median_wall_s": 117.5,
+        "mean_wall_s": 146.9,
+        "median_win_wall_s": 92.5,
+        "step_p50_ms": 951.2,
+        "parse_errors": 31,
+        "total_steps": 1481,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "1/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
+        }
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 6.85,
+        "n_tasks": 60,
+        "passed": 4,
+        "pass_pct": 6.7,
+        "ci95": [
+          2.6,
+          15.9
+        ],
+        "median_wall_s": 83.5,
+        "mean_wall_s": 105.3,
+        "median_win_wall_s": 82.6,
+        "step_p50_ms": 663.1,
+        "parse_errors": 36,
+        "total_steps": 1440,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "1/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "1/6"
+        }
+      },
       "Holo-3.1-9B (Q8_0 GGUF)": {
         "model": "Holo-3.1-9B (Q8_0 GGUF)",
         "repo": "mradermacher/Holo-3.1-9B-GGUF",
@@ -8307,6 +9261,39 @@
           "vs_code": "0/6"
         }
       },
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 2.0,
+        "n_tasks": 60,
+        "passed": 2,
+        "pass_pct": 3.3,
+        "ci95": [
+          0.9,
+          11.4
+        ],
+        "median_wall_s": 66.5,
+        "mean_wall_s": 128.9,
+        "median_win_wall_s": 59.9,
+        "step_p50_ms": 220.6,
+        "parse_errors": 2,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "0/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
       "LFM3-VL-2B-CU (Q8_0 GGUF)": {
         "model": "LFM3-VL-2B-CU (Q8_0 GGUF)",
         "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
@@ -8329,6 +9316,39 @@
         "openskydive": false,
         "by_domain": {
           "chrome": "1/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Deixis-0.8B-Games (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 1.92,
+        "n_tasks": 60,
+        "passed": 1,
+        "pass_pct": 1.7,
+        "ci95": [
+          0.3,
+          8.9
+        ],
+        "median_wall_s": 95.3,
+        "mean_wall_s": 116.4,
+        "median_win_wall_s": 91.2,
+        "step_p50_ms": 355.3,
+        "parse_errors": 13,
+        "total_steps": 1482,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
           "gimp": "0/6",
           "libreoffice_calc": "0/6",
           "libreoffice_impress": "0/6",
@@ -8368,6 +9388,72 @@
           "libreoffice_writer": "0/6",
           "multi_apps": "0/6",
           "os": "1/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "Swooplet-Omni-2B (Q8_0 GGUF)": {
+        "model": "Swooplet-Omni-2B (Q8_0 GGUF)",
+        "repo": "kareemgameel/Swooplet-Omni-2B",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 3.65,
+        "n_tasks": 60,
+        "passed": 0,
+        "pass_pct": 0.0,
+        "ci95": [
+          0.0,
+          6.0
+        ],
+        "median_wall_s": 78.2,
+        "mean_wall_s": 107.5,
+        "median_win_wall_s": null,
+        "step_p50_ms": 243.7,
+        "parse_errors": 45,
+        "total_steps": 1500,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
+          "thunderbird": "0/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
+      },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16 SDPA",
+        "vram_gb": 15.37,
+        "n_tasks": 60,
+        "passed": 0,
+        "pass_pct": 0.0,
+        "ci95": [
+          0.0,
+          6.0
+        ],
+        "median_wall_s": 151.5,
+        "mean_wall_s": 188.3,
+        "median_win_wall_s": null,
+        "step_p50_ms": 1683.0,
+        "parse_errors": 0,
+        "total_steps": 1434,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "0/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "0/6",
+          "os": "0/6",
           "thunderbird": "0/6",
           "vlc": "0/6",
           "vs_code": "0/6"
@@ -8416,6 +9502,21 @@
         "median_all_s": 780.8,
         "games_count": 50
       },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 30,
+        "total": 286,
+        "pass_pct": 10.49,
+        "ci95": [
+          7.45,
+          14.58
+        ],
+        "median_win_s": 86.4,
+        "median_all_s": 878.4,
+        "games_count": 50
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
@@ -8431,6 +9532,21 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
+        "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 20,
+        "total": 287,
+        "pass_pct": 6.97,
+        "ci95": [
+          4.56,
+          10.52
+        ],
+        "median_win_s": 36.2,
+        "median_all_s": 483.8,
+        "games_count": 50
+      },
       "GUI-Owl-1.5-32B (bf16)": {
         "model": "GUI-Owl-1.5-32B (bf16)",
         "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
@@ -8444,6 +9560,51 @@
         ],
         "median_win_s": 87.0,
         "median_all_s": 832.8,
+        "games_count": 50
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (bf16)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (bf16)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 17,
+        "total": 287,
+        "pass_pct": 5.92,
+        "ci95": [
+          3.73,
+          9.28
+        ],
+        "median_win_s": 26.1,
+        "median_all_s": 119.0,
+        "games_count": 50
+      },
+      "MAI-UI-8B (Q8_0 GGUF)": {
+        "model": "MAI-UI-8B (Q8_0 GGUF)",
+        "repo": "mradermacher/MAI-UI-8B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 17,
+        "total": 287,
+        "pass_pct": 5.92,
+        "ci95": [
+          3.73,
+          9.28
+        ],
+        "median_win_s": 30.3,
+        "median_all_s": 496.3,
+        "games_count": 50
+      },
+      "Lumi-VL-8B-CUA (merged bf16)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 15,
+        "total": 286,
+        "pass_pct": 5.24,
+        "ci95": [
+          3.2,
+          8.47
+        ],
+        "median_win_s": 25.1,
+        "median_all_s": 210.6,
         "games_count": 50
       },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
@@ -8474,6 +9635,36 @@
         ],
         "median_win_s": 27.9,
         "median_all_s": 408.2,
+        "games_count": 50
+      },
+      "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)": {
+        "model": "Open-Skydive-Reflex-4B-v5.0 (Q4_K_M GGUF)",
+        "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 28.8,
+        "median_all_s": 305.8,
+        "games_count": 50
+      },
+      "ComputerUse-Qwen3.5-9B (bf16)": {
+        "model": "ComputerUse-Qwen3.5-9B (bf16)",
+        "repo": "master-is-six/ComputerUse-Qwen3.5-9B-Uncensored",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 15,
+        "total": 287,
+        "pass_pct": 5.23,
+        "ci95": [
+          3.19,
+          8.44
+        ],
+        "median_win_s": 29.0,
+        "median_all_s": 261.0,
         "games_count": 50
       },
       "DeskForge-Qwen3.5-4B (v1.1 bf16)": {
@@ -8596,6 +9787,21 @@
         "median_all_s": 427.1,
         "games_count": 50
       },
+      "Holo-3.1-9B (Q4_K_M GGUF)": {
+        "model": "Holo-3.1-9B (Q4_K_M GGUF)",
+        "repo": "mradermacher/Holo-3.1-9B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 11,
+        "total": 287,
+        "pass_pct": 3.83,
+        "ci95": [
+          2.15,
+          6.73
+        ],
+        "median_win_s": 45.5,
+        "median_all_s": 479.8,
+        "games_count": 50
+      },
       "NorthCUA-Nano (9B bf16)": {
         "model": "NorthCUA-Nano (9B bf16)",
         "repo": "beipo-ai/NorthCUA-Nano",
@@ -8639,6 +9845,21 @@
         ],
         "median_win_s": 9.7,
         "median_all_s": 131.1,
+        "games_count": 50
+      },
+      "Fara-7B (Q8_0 GGUF)": {
+        "model": "Fara-7B (Q8_0 GGUF)",
+        "repo": "bartowski/microsoft_Fara-7B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 7,
+        "total": 286,
+        "pass_pct": 2.45,
+        "ci95": [
+          1.19,
+          4.97
+        ],
+        "median_win_s": 25.1,
+        "median_all_s": 635.3,
         "games_count": 50
       },
       "Deixis-0.8B-Games (Q8_0 GGUF)": {

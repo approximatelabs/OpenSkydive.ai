@@ -16,7 +16,7 @@
     "screenspot_pro_full1581_configs": 41,
     "componentbench_v1_300_configs": 31,
     "osworld_holdout60_configs": 32,
-    "playerbench_realtime_configs": 28
+    "playerbench_realtime_configs": 29
   },
   "files": [
     {
@@ -41,7 +41,7 @@
       "media_type": "application/json",
       "bytes": 304628,
       "sha256": "786b875600b1bec63798d5a5e61a7b825be1d9cd677a40d1e7cfd1154c850ed1",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 32 OSWorld Holdout-60, 31 ComponentBench v1_300, 28 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 32 OSWorld Holdout-60, 31 ComponentBench v1_300, 29 PlayerBench, 41 Full ScreenSpot-Pro, 45 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -173,7 +173,7 @@
       "media_type": "application/json",
       "bytes": 134099,
       "sha256": "1179d3fcf5aa4c2ea2cb604346234b809eda99c439672df54e3761dcb65aae71",
-      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 28 open models vs. OpenAI Skydive and 16-human baselines."
+      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 29 open models vs. OpenAI Skydive and 16-human baselines."
     },
     {
       "path": "/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json",

@@ -91,6 +91,7 @@ def short_label(name: str) -> str:
         "DeskForge-Gemma4-E4B (bf16)": "DeskForge Gemma4 E4B",
         "Lumi-VL-8B-CUA (merged bf16, 4 MP)": "Lumi-VL-8B 4MP",
         "Lumi-VL-8B-CUA (merged bf16, 2 MP)": "Lumi-VL-8B 2MP",
+        "Lumi-VL-8B-CUA (merged bf16)": "Lumi-VL-8B",
         "ComputerUse-Qwen3.5-9B (bf16)": "ComputerUse 9B",
         "Fara1.5-27B (bf16)": "Fara1.5-27B",
         "DeskForge-Gemma4-E4B (bf16)": "DeskForge Gemma4 E4B",

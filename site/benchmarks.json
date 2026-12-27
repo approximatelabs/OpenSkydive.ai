@@ -9592,6 +9592,21 @@
         "median_all_s": 496.3,
         "games_count": 50
       },
+      "Lumi-VL-8B-CUA (merged bf16)": {
+        "model": "Lumi-VL-8B-CUA (merged bf16)",
+        "repo": "BH-Language-AI/lumi-vl-8b-cua-merged",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 15,
+        "total": 286,
+        "pass_pct": 5.24,
+        "ci95": [
+          3.2,
+          8.47
+        ],
+        "median_win_s": 25.1,
+        "median_all_s": 210.6,
+        "games_count": 50
+      },
       "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)": {
         "model": "Open-Skydive-Reflex-4B-v5.0 (Q5_K_M GGUF)",
         "repo": "zachreichert2000/Open-Skydive-Reflex-4B-v5.0-GGUF",
