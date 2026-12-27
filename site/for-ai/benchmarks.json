@@ -8259,12 +8259,21 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
+        "model_b": "Holo4-35B-A3B (bf16)",
+        "diff_pts": 11.7,
+        "a_only": 10,
+        "b_only": 3,
+        "mcnemar_p": 0.092285,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-35B-A3B (bf16)",
         "model_b": "Holo4-27B (bf16)",
-        "diff_pts": 13.3,
-        "a_only": 9,
-        "b_only": 1,
-        "mcnemar_p": 0.021484,
-        "significant_p05": true
+        "diff_pts": 1.6,
+        "a_only": 7,
+        "b_only": 6,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
       },
       {
         "model_a": "Holo4-27B (bf16)",
@@ -8612,6 +8621,39 @@
         "same_gpu_unified_harness": false,
         "openskydive": true,
         "by_domain": {}
+      },
+      "Holo4-35B-A3B (bf16)": {
+        "model": "Holo4-35B-A3B (bf16)",
+        "repo": "Hcompany/Holo4-35B-A3B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 66.89,
+        "n_tasks": 60,
+        "passed": 14,
+        "pass_pct": 23.3,
+        "ci95": [
+          14.4,
+          35.4
+        ],
+        "median_wall_s": 58.2,
+        "mean_wall_s": 69.0,
+        "median_win_wall_s": 19.8,
+        "step_p50_ms": 277.8,
+        "parse_errors": 0,
+        "total_steps": 1256,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "3/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "2/6",
+          "libreoffice_impress": "1/6",
+          "libreoffice_writer": "1/6",
+          "multi_apps": "2/6",
+          "os": "1/6",
+          "thunderbird": "4/6",
+          "vlc": "0/6",
+          "vs_code": "0/6"
+        }
       },
       "Holo4-27B (bf16)": {
         "model": "Holo4-27B (bf16)",
