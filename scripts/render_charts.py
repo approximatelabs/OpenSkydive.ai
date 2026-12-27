@@ -95,6 +95,8 @@ def short_label(name: str) -> str:
         "ComputerUse-Qwen3.5-9B (bf16)": "ComputerUse 9B",
         "Fara1.5-27B (bf16)": "Fara1.5-27B",
         "Holo4-35B-A3B (bf16)": "Holo4-35B-A3B",
+        "Holo4-35B-A3B (Q4_K_M GGUF)": "Holo4-35B Q4",
+        "Holo4-27B (Q4_K_M GGUF)": "Holo4-27B Q4",
         "DeskForge-Gemma4-E4B (bf16)": "DeskForge Gemma4 E4B",
         "NorthCUA-Nano 9B (direct)": "NorthCUA 9B",
         "NorthCUA-Nano (9B bf16)": "NorthCUA 9B",
