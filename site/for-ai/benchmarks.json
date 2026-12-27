@@ -2947,6 +2947,22 @@
         "absent_refused": "2/50",
         "click_p50_ms": 2565.8,
         "all_p50_ms": 2669.1
+      },
+      "Holo4-35B-A3B (bf16)": {
+        "model": "Holo4-35B-A3B (bf16)",
+        "repo": "Hcompany/Holo4-35B-A3B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 66.89,
+        "click_acc_pct": 62.0,
+        "click_hits": "31/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 18.0,
+        "drag_hits": "9/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 217.2,
+        "all_p50_ms": 273.0
       }
     }
   },
@@ -4592,12 +4608,21 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
-        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
-        "diff_pts": 6.89,
-        "a_only": 281,
-        "b_only": 172,
-        "mcnemar_p": 0.0,
+        "model_b": "Holo4-35B-A3B (bf16)",
+        "diff_pts": 5.25,
+        "a_only": 219,
+        "b_only": 136,
+        "mcnemar_p": 1.2e-05,
         "significant_p05": true
+      },
+      {
+        "model_a": "Holo4-35B-A3B (bf16)",
+        "model_b": "NorthCUA-Mini (35B-A3B bf16)",
+        "diff_pts": 1.64,
+        "a_only": 214,
+        "b_only": 188,
+        "mcnemar_p": 0.212387,
+        "significant_p05": false
       },
       {
         "model_a": "NorthCUA-Mini (35B-A3B bf16)",
@@ -5001,6 +5026,58 @@
             "hits": 120,
             "total": 196,
             "pct": 61.2
+          }
+        }
+      },
+      "Holo4-35B-A3B (bf16)": {
+        "model": "Holo4-35B-A3B (bf16)",
+        "repo": "Hcompany/Holo4-35B-A3B",
+        "runtime": "vLLM bf16 (norm1000)",
+        "vram_gb": 66.89,
+        "n_total": 1581,
+        "hits": 942,
+        "overall_pct": 59.58,
+        "ci95": [
+          57.14,
+          61.98
+        ],
+        "text_hits": "702/977",
+        "text_pct": 71.85,
+        "icon_hits": "240/604",
+        "icon_pct": 39.74,
+        "p50_ms": 317.6,
+        "p95_ms": 331.3,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 185,
+            "total": 299,
+            "pct": 61.9
+          },
+          "CAD": {
+            "hits": 133,
+            "total": 261,
+            "pct": 51.0
+          },
+          "Creative": {
+            "hits": 191,
+            "total": 341,
+            "pct": 56.0
+          },
+          "Scientific": {
+            "hits": 155,
+            "total": 254,
+            "pct": 61.0
+          },
+          "Office": {
+            "hits": 171,
+            "total": 230,
+            "pct": 74.3
+          },
+          "OS": {
+            "hits": 107,
+            "total": 196,
+            "pct": 54.6
           }
         }
       },
