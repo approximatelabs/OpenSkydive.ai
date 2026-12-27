@@ -3938,6 +3938,172 @@
       "links": {
         "repo": "https://github.com/AliSharjeell/BUADive"
       }
+    },
+    {
+      "id": "freefall-hawerjamon",
+      "name": "Freefall (hawerjamon)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "hawerjamon",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-17",
+      "mode": "voice-turn-based",
+      "github_stars": 444,
+      "summary": "MIT-licensed Python voice and live-display desktop agent with hands-free spoken command execution and hosted tutorial documentation (distinct from colonelpanic8/freefall and walidboulanouar/freefall).",
+      "caveat": "Desktop voice and vision shell; requires an external or local VLM backend.",
+      "links": {
+        "repo": "https://github.com/hawerjamon/freefall",
+        "docs": "https://hawerjamon.github.io/freefall/"
+      }
+    },
+    {
+      "id": "dsh-skydive",
+      "name": "dsh-skydive",
+      "layer": "app",
+      "category": "shells",
+      "creator": "anfreshman",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-17",
+      "mode": "voice-turn-based",
+      "github_stars": 87,
+      "summary": "Zero-dependency MIT plugin for DeepSeek Harness on Windows combining Set-of-Mark overlays, live UIA control state, two-stage crop-zoom, cross-app memory, zero-token static Watch Mode, and a transparent voice overlay.",
+      "caveat": "Windows DeepSeek Harness plugin; relies on DeepSeek API rather than local open weights.",
+      "links": {
+        "repo": "https://github.com/anfreshman/dsh-skydive"
+      }
+    },
+    {
+      "id": "wingmode",
+      "name": "Wingmode",
+      "layer": "app",
+      "category": "shells",
+      "creator": "fursonek",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-19",
+      "mode": "voice-turn-based",
+      "github_stars": 58,
+      "summary": "Native Rust voice-and-vision desktop computer-use app for 64-bit Windows 10/11 with built-in blackout rules for password managers and confirmation prompts before irreversible actions.",
+      "caveat": "Windows-only desktop shell; bring your own model backend.",
+      "links": {
+        "repo": "https://github.com/fursonek/wingmode"
+      }
+    },
+    {
+      "id": "opendive-go",
+      "name": "OpenDive (Go)",
+      "layer": "app",
+      "category": "shells",
+      "creator": "Alezander9",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-18",
+      "mode": "voice-realtime",
+      "github_stars": 33,
+      "summary": "Compact ~6,500-line MIT Go live computer-use reference loop for macOS and Windows that continuously pushes screen deltas and speech to your chosen model and executes clicks, typing and drawing mid-response.",
+      "caveat": "Model-agnostic Go harness; no bundled open weights.",
+      "links": {
+        "repo": "https://github.com/Alezander9/OpenDive"
+      }
+    },
+    {
+      "id": "airflow-voice",
+      "name": "Airflow",
+      "layer": "app",
+      "category": "shells",
+      "creator": "galfrevn",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-19",
+      "mode": "voice-turn-based",
+      "github_stars": 30,
+      "summary": "Apache-2.0 multilingual voice desktop agent for Apple Silicon macOS (14+) with a cross-platform Python core, local public speech recognition, and fast zero-model commands for everyday window and browser navigation.",
+      "caveat": "Desktop app currently ships for macOS Apple Silicon (core tested on Linux and Windows).",
+      "links": {
+        "repo": "https://github.com/galfrevn/airflow"
+      }
+    },
+    {
+      "id": "skybleed",
+      "name": "Skybleed",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "ribelo",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "mcp-reflex",
+      "github_stars": 77,
+      "summary": "MIT-licensed CLI and MCP desktop reflex runner for Linux (argos/niri) powered by Liquid AI decision models (d1.3 to d1.3-ultra escalation) with embedded scripting for low-latency desktop actions.",
+      "caveat": "Linux Wayland/niri reflex runner and MCP driver; pairs with external or Liquid AI models.",
+      "links": {
+        "repo": "https://github.com/ribelo/skybleed"
+      }
+    },
+    {
+      "id": "phone-cli",
+      "name": "phone-cli",
+      "layer": "body",
+      "category": "body-tools",
+      "creator": "lusor-ai",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "date": "2026-12-25",
+      "mode": "mcp-mobile",
+      "github_stars": 41,
+      "summary": "MIT-licensed Rust CLI and MCP server for controlling real iPhones (iOS 27+ without Xcode) and Android devices from terminal agents or computer-use loops.",
+      "caveat": "Mobile device actuation CLI and MCP bridge; bring your own agent model.",
+      "links": {
+        "repo": "https://github.com/lusor-ai/phone-cli"
+      }
     }
   ],
   "user_experiences": [
