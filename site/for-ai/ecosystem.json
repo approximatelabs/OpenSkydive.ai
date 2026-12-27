@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -3914,6 +3914,29 @@
       "caveat": "Background-window actuation driver and remote-desktop plugin; bring your own agent model.",
       "links": {
         "repo": "https://github.com/badlogic/pi-roam-computer-use"
+      }
+    },
+    {
+      "id": "buadive",
+      "name": "BUADive",
+      "layer": "app",
+      "category": "shells",
+      "creator": "AliSharjeell",
+      "license": "Source-available",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2026-12-25",
+      "mode": "voice-turn-based",
+      "github_stars": 26,
+      "summary": "Rust voice-controlled desktop agent for Windows x64 supporting mid-task voice redirection using existing AI subscriptions.",
+      "caveat": "Windows-only BYO-subscription desktop shell; no SPDX license file in repo yet and no standalone action weights.",
+      "links": {
+        "repo": "https://github.com/AliSharjeell/BUADive"
       }
     }
   ],
