@@ -1,5 +1,25 @@
 const menu = document.querySelector('.menu');
 const header = document.querySelector('.mast');
+
+// Sticky masthead hairline + subtle reading progress bar
+(() => {
+  const bar = document.createElement('div');
+  bar.id = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+  let raf = 0;
+  function updateScroll() {
+    raf = 0;
+    const y = window.scrollY || 0;
+    document.body.classList.toggle('scrolled', y > 8);
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = max > 260 ? Math.min(1, Math.max(0, y / max)) : 0;
+    bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+  }
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(updateScroll); }, { passive: true });
+  window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(updateScroll); }, { passive: true });
+  updateScroll();
+})();
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   header.classList.toggle('open', open);
