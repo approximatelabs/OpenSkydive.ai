@@ -7170,12 +7170,21 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Holo4-27B (bf16)",
-        "model_b": "GUI-Owl-1.5-32B (bf16)",
-        "diff_pts": 7.3,
-        "a_only": 36,
-        "b_only": 14,
-        "mcnemar_p": 0.002602,
+        "model_b": "Holo4-35B-A3B (bf16)",
+        "diff_pts": 6.6,
+        "a_only": 31,
+        "b_only": 11,
+        "mcnemar_p": 0.002887,
         "significant_p05": true
+      },
+      {
+        "model_a": "Holo4-35B-A3B (bf16)",
+        "model_b": "GUI-Owl-1.5-32B (bf16)",
+        "diff_pts": 0.7,
+        "a_only": 25,
+        "b_only": 23,
+        "mcnemar_p": 0.885433,
+        "significant_p05": false
       },
       {
         "model_a": "GUI-Owl-1.5-32B (bf16)",
@@ -7464,6 +7473,31 @@
         "datepickers": "12/21",
         "other": "112/132",
         "parse_errors": 0
+      },
+      "Holo4-35B-A3B (bf16)": {
+        "model": "Holo4-35B-A3B (bf16)",
+        "repo": "Hcompany/Holo4-35B-A3B",
+        "runtime": "vLLM bf16",
+        "vram_gb": 66.89,
+        "passed": 227,
+        "total": 300,
+        "pass_pct": 75.7,
+        "ci95": [
+          70.5,
+          80.2
+        ],
+        "median_wall_s": 1.23,
+        "mean_wall_s": 2.4,
+        "median_passed_wall_s": 0.99,
+        "step_p50_ms": 248.9,
+        "text_inputs": "35/47",
+        "dropdowns": "31/44",
+        "sliders": "7/12",
+        "drag_and_drop": "12/19",
+        "toggles": "23/25",
+        "datepickers": "7/21",
+        "other": "112/132",
+        "parse_errors": 3
       },
       "GUI-Owl-1.5-32B (bf16)": {
         "model": "GUI-Owl-1.5-32B (bf16)",

@@ -14,7 +14,7 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 42,
-    "componentbench_v1_300_configs": 31,
+    "componentbench_v1_300_configs": 32,
     "osworld_holdout60_configs": 32,
     "playerbench_realtime_configs": 29
   },
@@ -41,7 +41,7 @@
       "media_type": "application/json",
       "bytes": 304628,
       "sha256": "786b875600b1bec63798d5a5e61a7b825be1d9cd677a40d1e7cfd1154c850ed1",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 32 OSWorld Holdout-60, 31 ComponentBench v1_300, 29 PlayerBench, 42 Full ScreenSpot-Pro, 46 DeixisBench configs)."
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 32 OSWorld Holdout-60, 32 ComponentBench v1_300, 29 PlayerBench, 42 Full ScreenSpot-Pro, 46 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
