@@ -9502,6 +9502,21 @@
         "median_all_s": 780.8,
         "games_count": 50
       },
+      "Fara1.5-27B (bf16)": {
+        "model": "Fara1.5-27B (bf16)",
+        "repo": "microsoft/Fara1.5-27B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 30,
+        "total": 286,
+        "pass_pct": 10.49,
+        "ci95": [
+          7.45,
+          14.58
+        ],
+        "median_win_s": 86.4,
+        "median_all_s": 878.4,
+        "games_count": 50
+      },
       "NorthCUA-Mini (35B-A3B bf16)": {
         "model": "NorthCUA-Mini (35B-A3B bf16)",
         "repo": "beipo-ai/NorthCUA-Mini",
