@@ -9685,6 +9685,21 @@
         "median_all_s": 669.4,
         "games_count": 50
       },
+      "Holo4-35B-A3B (bf16)": {
+        "model": "Holo4-35B-A3B (bf16)",
+        "repo": "Hcompany/Holo4-35B-A3B",
+        "runtime": "vLLM bf16 (realtime unpaused)",
+        "passed": 24,
+        "total": 287,
+        "pass_pct": 8.36,
+        "ci95": [
+          5.68,
+          12.14
+        ],
+        "median_win_s": 42.2,
+        "median_all_s": 162.9,
+        "games_count": 50
+      },
       "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {
         "model": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
         "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
