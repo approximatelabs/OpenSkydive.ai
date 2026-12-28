@@ -2995,6 +2995,22 @@
         "absent_refused": "0/50",
         "click_p50_ms": 782.4,
         "all_p50_ms": 965.9
+      },
+      "Holo4-27B (Q4_K_M GGUF)": {
+        "model": "Holo4-27B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-27B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (Q4_K_M)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.08,
+        "click_acc_pct": 62.0,
+        "click_hits": "31/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 38.0,
+        "drag_hits": "19/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 986.1,
+        "all_p50_ms": 1197.3
       }
     }
   },
@@ -4667,11 +4683,20 @@
       },
       {
         "model_a": "Holo4-35B-A3B (Q4_K_M GGUF)",
+        "model_b": "Holo4-27B (Q4_K_M GGUF)",
+        "diff_pts": 0.38,
+        "a_only": 183,
+        "b_only": 177,
+        "mcnemar_p": 0.792191,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-27B (Q4_K_M GGUF)",
         "model_b": "NorthCUA-Mini (35B-A3B bf16)",
-        "diff_pts": 1.14,
-        "a_only": 222,
-        "b_only": 204,
-        "mcnemar_p": 0.410167,
+        "diff_pts": 0.76,
+        "a_only": 211,
+        "b_only": 199,
+        "mcnemar_p": 0.587011,
         "significant_p05": false
       },
       {
@@ -5232,6 +5257,58 @@
             "hits": 105,
             "total": 196,
             "pct": 53.6
+          }
+        }
+      },
+      "Holo4-27B (Q4_K_M GGUF)": {
+        "model": "Holo4-27B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-27B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (Q4_K_M)",
+        "vram_gb": 18.08,
+        "n_total": 1581,
+        "hits": 928,
+        "overall_pct": 58.7,
+        "ci95": [
+          56.25,
+          61.1
+        ],
+        "text_hits": "688/977",
+        "text_pct": 70.42,
+        "icon_hits": "240/604",
+        "icon_pct": 39.74,
+        "p50_ms": 1397.5,
+        "p95_ms": 1431.2,
+        "parse_errors": 3,
+        "by_group": {
+          "Dev": {
+            "hits": 171,
+            "total": 299,
+            "pct": 57.2
+          },
+          "CAD": {
+            "hits": 125,
+            "total": 261,
+            "pct": 47.9
+          },
+          "Creative": {
+            "hits": 196,
+            "total": 341,
+            "pct": 57.5
+          },
+          "Scientific": {
+            "hits": 162,
+            "total": 254,
+            "pct": 63.8
+          },
+          "Office": {
+            "hits": 171,
+            "total": 230,
+            "pct": 74.3
+          },
+          "OS": {
+            "hits": 103,
+            "total": 196,
+            "pct": 52.6
           }
         }
       },
@@ -7324,11 +7401,20 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Holo4-27B (bf16)",
-        "model_b": "Holo4-27B (FP8)",
+        "model_b": "Holo4-27B (Q4_K_M GGUF)",
         "diff_pts": 2.0,
-        "a_only": 10,
-        "b_only": 4,
-        "mcnemar_p": 0.179565,
+        "a_only": 13,
+        "b_only": 7,
+        "mcnemar_p": 0.263176,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-27B (Q4_K_M GGUF)",
+        "model_b": "Holo4-27B (FP8)",
+        "diff_pts": 0.0,
+        "a_only": 8,
+        "b_only": 8,
+        "mcnemar_p": 1.0,
         "significant_p05": false
       },
       {
@@ -7644,6 +7730,31 @@
         "toggles": "24/25",
         "datepickers": "12/21",
         "other": "112/132",
+        "parse_errors": 0
+      },
+      "Holo4-27B (Q4_K_M GGUF)": {
+        "model": "Holo4-27B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-27B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (Q4_K_M)",
+        "vram_gb": 18.08,
+        "passed": 241,
+        "total": 300,
+        "pass_pct": 80.3,
+        "ci95": [
+          75.5,
+          84.4
+        ],
+        "median_wall_s": 2.29,
+        "mean_wall_s": 4.73,
+        "median_passed_wall_s": 2.23,
+        "step_p50_ms": 890.3,
+        "text_inputs": "40/47",
+        "dropdowns": "33/44",
+        "sliders": "8/12",
+        "drag_and_drop": "16/19",
+        "toggles": "24/25",
+        "datepickers": "11/21",
+        "other": "109/132",
         "parse_errors": 0
       },
       "Holo4-27B (FP8)": {
@@ -8535,10 +8646,19 @@
       },
       {
         "model_a": "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        "model_b": "Holo4-27B (Q4_K_M GGUF)",
+        "diff_pts": 0.0,
+        "a_only": 3,
+        "b_only": 3,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-27B (Q4_K_M GGUF)",
         "model_b": "ComputerUse-Qwen3.5-9B (bf16)",
         "diff_pts": 1.7,
-        "a_only": 4,
-        "b_only": 3,
+        "a_only": 3,
+        "b_only": 2,
         "mcnemar_p": 1.0,
         "significant_p05": false
       },
@@ -9047,6 +9167,39 @@
           "multi_apps": "2/6",
           "os": "2/6",
           "thunderbird": "2/6",
+          "vlc": "0/6",
+          "vs_code": "2/6"
+        }
+      },
+      "Holo4-27B (Q4_K_M GGUF)": {
+        "model": "Holo4-27B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-27B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF",
+        "vram_gb": 18.08,
+        "n_tasks": 60,
+        "passed": 10,
+        "pass_pct": 16.7,
+        "ci95": [
+          9.3,
+          28.0
+        ],
+        "median_wall_s": 131.3,
+        "mean_wall_s": 137.3,
+        "median_win_wall_s": 118.4,
+        "step_p50_ms": 3287.3,
+        "parse_errors": 0,
+        "total_steps": 1449,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "0/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "2/6",
+          "os": "1/6",
+          "thunderbird": "3/6",
           "vlc": "0/6",
           "vs_code": "2/6"
         }

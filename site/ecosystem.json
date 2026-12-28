@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -4103,6 +4103,31 @@
       "caveat": "Mobile device actuation CLI and MCP bridge; bring your own agent model.",
       "links": {
         "repo": "https://github.com/lusor-ai/phone-cli"
+      }
+    },
+    {
+      "id": "skybench",
+      "name": "SkyBench",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "0xtigerclaw",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "date": "2026-12-26",
+      "mode": "benchmark",
+      "github_stars": 11,
+      "summary": "MIT-licensed end-to-end computer-use benchmark measuring accuracy, wall-clock time, and cost per correct job-application form filled from fictional CVs across Linux and macOS agents (including OpenAI Skydive, Kalino, OpenSky, TuriX and Freefall).",
+      "caveat": "Open form-filling benchmark and community leaderboard rather than an agent model.",
+      "links": {
+        "repo": "https://github.com/0xtigerclaw/skybench",
+        "leaderboard": "https://0xtigerclaw.github.io/skybench/"
       }
     }
   ],
