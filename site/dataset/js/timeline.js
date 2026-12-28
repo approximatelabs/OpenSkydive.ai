@@ -8,7 +8,7 @@ export function timeline(rec, st, inp, { seek, film }) {
   const T = rec.count.ticks, mini = matchMedia('(max-width:720px)').matches; let as = {}
   const env = Uint8Array.from(atob(rec.audio), c => c.charCodeAt(0))
   const still = new Uint8Array(T); { let t = 0; for (const [n, , f] of st?.time || []) for (let i = 0; i < n && t < T; i++) still[t++] = f ? 1 : 0 }
-  const fresh = new Uint8Array(T), knows = !!rec.frame && rec.source === 'desktop'; if (knows) { let t = 0; for (const [, n] of rec.frame) { fresh[Math.min(T - 1, t)] = 1; t += n } }
+  const fresh = new Uint8Array(T), knows = !!rec.frame; if (knows) { let t = 0; for (const [, n] of rec.frame) { fresh[Math.min(T - 1, t)] = 1; t += n } }
   const saying = t => rec.asks.find(q => t / 5 >= q[0] - .1 && t / 5 < q[1])
   // Long-held keys get a row each, short taps share what is left.
   const long = inp.keys.filter(k => k[2] >= 5).slice(0, 4), taps = inp.keys.filter(k => !long.includes(k)).flatMap(([k, v]) => v.map(x => [x[0], x[1], k])).sort((a, b) => a[0] - b[0]), rows = long.map(([k, v]) => v.map(x => [x[0], x[1], k])), shared = []

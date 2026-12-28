@@ -14,6 +14,7 @@ const LINK = /https?:|www\.|\b[\w-]+\.[a-z]{2,}\/|\bt\.me\b|\S@\S+\.\w/i, SITE =
 
 // How often somebody at this address did something. The address is kept for a day, as a hash that changes every day.
 async function often(req, env, what, most, span) {
+  most *= +env.LIMIT_TIMES || 1   // only the preview sets it, for the test runs
   const ip = req.headers.get('CF-Connecting-IP') || '', near = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip, id = await hash([env.TEAM_KEY, Math.floor(now() / 86400), near].join('|')), DB = env.DATASET_DB
   const { n } = await DB.prepare('select count(*) as n from gates where who = ? and what = ? and at > ?').bind(id, what, now() - span).first(); if (n >= most) return true
   await DB.batch([DB.prepare('insert into gates values(?, ?, ?)').bind(id, what, now()), DB.prepare('delete from gates where at < ?').bind(now() - 86400)]); return false
@@ -40,7 +41,7 @@ async function join(req, env, url, d) {
   if (typeof d.token !== 'string' || !d.token || d.token.length > 2048) return no('Finish the check first.')
   const form = new FormData(); form.set('secret', env.TURNSTILE_SECRET); form.set('response', d.token); const ip = req.headers.get('CF-Connecting-IP'); if (ip) form.set('remoteip', ip)
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then(r => r.json()).catch(() => null); if (!r) return no('The check could not be reached. Try again.', 502); if (!r.success) return no('The check did not pass. Try again.', 403)
-  if (await often(req, env, 'name', +env.NAMES_AN_HOUR || 5, 3600)) return no('Too many new names from here. Try again in an hour.', 429)
+  if (await often(req, env, 'name', 5, 3600)) return no('Too many new names from here. Try again in an hour.', 429)
   const u = { id: crypto.randomUUID(), kind: 'guest', name }; await env.DATASET_DB.prepare('insert into users(id, kind, name, created) values(?, ?, ?, ?)').bind(u.id, u.kind, name, now()).run()
   return json({ me: face(env, u) }, 200, { 'Set-Cookie': await admit(env, url, u.id) })
 }

@@ -15,13 +15,13 @@ export async function random() {
   store.set('random', [...had.filter(i => i !== r.id), r.id].slice(-3000)); location.hash = '#/r/' + r.id
 }
 const LENGTHS = { '': 'Any length', a: 'Under 20 s', b: '20 to 60 s', c: '1 to 2 min', d: 'Over 2 min' }
-const SHOWS = { '': 'Anything in it', click: 'Has clicks', right: 'Has right clicks', key: 'Has keys', scroll: 'Has scrolling', follow: 'Has several requests' }
+const SHOWS = { '': 'Anything in it', click: 'Has clicks', right: 'Has right clicks', key: 'Has keys', scroll: 'Has scrolling', follow: 'Has several requests', film: 'Continuous recordings', still: 'Only screenshots, no real times' }
 const SORTS = { mixed: 'Mixed order', long: 'Longest first', short: 'Shortest first', busy: 'Most input', asks: 'Most requests' }
 const SEEN = { '': 'With or without comments', any: 'Has comments', open: 'Has open comments', held: 'Has a comment to allow', none: 'No comments yet' }
 const PAGE = 48
 export function matches(all, q, seen, source) {
   const t = q.get('q')?.toLowerCase().trim(), len = q.get('length'), show = q.get('shows'), rev = q.get('comments'), src = q.get('source'), who = q.get('who'), app = q.get('app'), lang = q.get('language')
-  const inLen = { a: n => n < 100, b: n => n >= 100 && n < 300, c: n => n >= 300 && n < 600, d: n => n >= 600 }[len], need = { click: r => r.click, key: r => r.key, right: r => r.right, scroll: r => r.scroll, follow: r => r.follow }[show]
+  const inLen = { a: n => n < 100, b: n => n >= 100 && n < 300, c: n => n >= 300 && n < 600, d: n => n >= 600 }[len], need = { click: r => r.click, key: r => r.key, right: r => r.right, scroll: r => r.scroll, follow: r => r.follow, film: r => !r.still, still: r => r.still }[show]
   return all.filter(r => (!src || r.source === src) && (!who || source[r.source].who === who) && (!app || r.app.split(', ').includes(app)) && (!lang || r.language === lang) && (!inLen || inLen(r.ticks)) && (!need || need(r)) &&
     (!rev || (rev === 'none' ? !seen.has(r.id) : rev === 'open' ? seen.get(r.id)?.open : rev === 'held' ? seen.get(r.id)?.held : seen.has(r.id))) && (!t || t.split(/\s+/).every(w => seen.text[r.i].includes(w) || r.id.toLowerCase().includes(w) || r.app.toLowerCase().includes(w))))
 }
