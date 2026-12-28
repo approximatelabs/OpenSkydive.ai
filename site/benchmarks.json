@@ -10114,6 +10114,21 @@
         "median_all_s": 780.8,
         "games_count": 50
       },
+      "Holo4-27B (FP8)": {
+        "model": "Holo4-27B (FP8)",
+        "repo": "Hcompany/Holo4-27B-FP8",
+        "runtime": "vLLM FP8 (realtime unpaused)",
+        "passed": 32,
+        "total": 286,
+        "pass_pct": 11.19,
+        "ci95": [
+          8.04,
+          15.37
+        ],
+        "median_win_s": 51.6,
+        "median_all_s": 618.4,
+        "games_count": 50
+      },
       "Fara1.5-27B (bf16)": {
         "model": "Fara1.5-27B (bf16)",
         "repo": "microsoft/Fara1.5-27B",
