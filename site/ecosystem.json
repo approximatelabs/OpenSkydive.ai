@@ -4129,6 +4129,94 @@
         "repo": "https://github.com/0xtigerclaw/skybench",
         "leaderboard": "https://0xtigerclaw.github.io/skybench/"
       }
+    },
+    {
+      "id": "hover-hcompany",
+      "name": "Hover",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "H Company",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-23",
+      "mode": "turn-based",
+      "github_stars": 47,
+      "summary": "H Company's official MIT-licensed Swift desktop client for Holo 4 models on macOS and Windows (preview). Accepts voice or text while working, checks macOS accessibility trees to verify clicks, pauses for confirmation before irreversible actions, and connects to a local or remote Holo server.",
+      "caveat": "Desktop client rather than weights; connects to a local or hosted Holo 4 model server.",
+      "links": {
+        "repo": "https://github.com/hcompai/hover"
+      },
+      "control_loop": "screenshot-step",
+      "trained_weights": "connects to Holo 4",
+      "app_runner": "native Swift desktop app (macOS, Windows preview)",
+      "voice_support": "voice and text input",
+      "screen_annotations": "none"
+    },
+    {
+      "id": "sleight-2b",
+      "name": "Sleight-2B",
+      "layer": "model",
+      "category": "open-models",
+      "creator": "xyrod6",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-27",
+      "mode": "hybrid",
+      "github_stars": 0,
+      "summary": "Apache-2.0 fine-tune of Qwen3.5-2B for fast local computer use (1.3 GB+ in MLX-4bit, GGUF Q4_K_M/Q8_0, and full safetensors). Reads system accessibility trees or screenshots, begins acting while you speak, and reports step confidence so hard steps can escalate to a larger planner.",
+      "caveat": "Small 2B reflex/action model designed to pair with a larger planner on harder multi-step workflows; not yet benchmarked on our RTX PRO 6000.",
+      "links": {
+        "weights": "https://huggingface.co/xyrod6/Sleight-2B"
+      },
+      "control_loop": "hybrid reflex + planner handoff",
+      "trained_weights": "2B Qwen3.5 fine-tune (safetensors, GGUF, MLX)",
+      "app_runner": "Python / llama.cpp / MLX",
+      "voice_support": "streaming prefix start",
+      "screen_annotations": "none"
+    },
+    {
+      "id": "skydive-linux",
+      "name": "Skydive Linux",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "omerdeb",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "turn-based",
+      "github_stars": 19,
+      "summary": "Native Rust voice and text desktop assistant for Linux supporting KDE Plasma, GNOME, Xfce, Cinnamon, MATE, and Sway, with local Vulkan GPU Whisper transcription and a top-of-screen status bar.",
+      "caveat": "Desktop shell and voice runner rather than trained open weights; speed depends on the connected model.",
+      "links": {
+        "repo": "https://github.com/omerdeb/skydive-linux",
+        "site": "https://skydive-linux.vercel.app"
+      },
+      "control_loop": "screenshot-step",
+      "trained_weights": "BYO model",
+      "app_runner": "native Rust Linux app",
+      "voice_support": "local Whisper (Vulkan GPU)",
+      "screen_annotations": "status bar indicator"
     }
   ],
   "user_experiences": [

@@ -5,7 +5,7 @@
   "updated_utc": "2026-12-27T09:10:51Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
-    "ecosystem_projects": 162,
+    "ecosystem_projects": 165,
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
@@ -184,5 +184,5 @@
       "description": "Same-GPU RTX PRO 6000 speculative decoding speed comparison (8 configs: LFM3-VL-2B F16, QAD-Q4_0, and LFM3-VL-2B-ComputerUse Q8_0 plain vs. DSpark-Q4_0 and DFlash2-Q4_0)."
     }
   ],
-  "updated": "2026-12-20"
+  "updated": "2026-12-28"
 }
