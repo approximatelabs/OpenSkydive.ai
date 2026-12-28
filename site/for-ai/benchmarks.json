@@ -2979,6 +2979,22 @@
         "absent_refused": "0/50",
         "click_p50_ms": 397.1,
         "all_p50_ms": 401.6
+      },
+      "Holo4-27B (FP8)": {
+        "model": "Holo4-27B (FP8)",
+        "repo": "Hcompany/Holo4-27B-FP8",
+        "runtime": "vLLM FP8",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 34.96,
+        "click_acc_pct": 58.0,
+        "click_hits": "29/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 34.0,
+        "drag_hits": "17/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 782.4,
+        "all_p50_ms": 965.9
       }
     }
   },
@@ -4624,12 +4640,21 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Lumi-VL-8B-CUA (merged bf16, 4 MP)",
-        "model_b": "Holo4-35B-A3B (bf16)",
-        "diff_pts": 5.25,
-        "a_only": 219,
-        "b_only": 136,
-        "mcnemar_p": 1.2e-05,
+        "model_b": "Holo4-27B (FP8)",
+        "diff_pts": 5.18,
+        "a_only": 233,
+        "b_only": 151,
+        "mcnemar_p": 3.4e-05,
         "significant_p05": true
+      },
+      {
+        "model_a": "Holo4-27B (FP8)",
+        "model_b": "Holo4-35B-A3B (bf16)",
+        "diff_pts": 0.07,
+        "a_only": 173,
+        "b_only": 172,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
       },
       {
         "model_a": "Holo4-35B-A3B (bf16)",
@@ -5051,6 +5076,58 @@
             "hits": 120,
             "total": 196,
             "pct": 61.2
+          }
+        }
+      },
+      "Holo4-27B (FP8)": {
+        "model": "Holo4-27B (FP8)",
+        "repo": "Hcompany/Holo4-27B-FP8",
+        "runtime": "vLLM FP8",
+        "vram_gb": 34.96,
+        "n_total": 1581,
+        "hits": 943,
+        "overall_pct": 59.65,
+        "ci95": [
+          57.21,
+          62.04
+        ],
+        "text_hits": "694/977",
+        "text_pct": 71.03,
+        "icon_hits": "249/604",
+        "icon_pct": 41.23,
+        "p50_ms": 1078.7,
+        "p95_ms": 1113.7,
+        "parse_errors": 1,
+        "by_group": {
+          "Dev": {
+            "hits": 173,
+            "total": 299,
+            "pct": 57.9
+          },
+          "CAD": {
+            "hits": 129,
+            "total": 261,
+            "pct": 49.4
+          },
+          "Creative": {
+            "hits": 202,
+            "total": 341,
+            "pct": 59.2
+          },
+          "Scientific": {
+            "hits": 160,
+            "total": 254,
+            "pct": 63.0
+          },
+          "Office": {
+            "hits": 172,
+            "total": 230,
+            "pct": 74.8
+          },
+          "OS": {
+            "hits": 107,
+            "total": 196,
+            "pct": 54.6
           }
         }
       },
@@ -7247,11 +7324,20 @@
     "paired_mcnemar_adjacent": [
       {
         "model_a": "Holo4-27B (bf16)",
+        "model_b": "Holo4-27B (FP8)",
+        "diff_pts": 2.0,
+        "a_only": 10,
+        "b_only": 4,
+        "mcnemar_p": 0.179565,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-27B (FP8)",
         "model_b": "Holo4-35B-A3B (bf16)",
-        "diff_pts": 6.6,
-        "a_only": 31,
-        "b_only": 11,
-        "mcnemar_p": 0.002887,
+        "diff_pts": 4.6,
+        "a_only": 27,
+        "b_only": 13,
+        "mcnemar_p": 0.038477,
         "significant_p05": true
       },
       {
@@ -7558,6 +7644,31 @@
         "toggles": "24/25",
         "datepickers": "12/21",
         "other": "112/132",
+        "parse_errors": 0
+      },
+      "Holo4-27B (FP8)": {
+        "model": "Holo4-27B (FP8)",
+        "repo": "Hcompany/Holo4-27B-FP8",
+        "runtime": "vLLM FP8",
+        "vram_gb": 34.96,
+        "passed": 241,
+        "total": 300,
+        "pass_pct": 80.3,
+        "ci95": [
+          75.5,
+          84.4
+        ],
+        "median_wall_s": 2.3,
+        "mean_wall_s": 4.89,
+        "median_passed_wall_s": 2.26,
+        "step_p50_ms": 893.2,
+        "text_inputs": "40/47",
+        "dropdowns": "31/44",
+        "sliders": "10/12",
+        "drag_and_drop": "15/19",
+        "toggles": "24/25",
+        "datepickers": "12/21",
+        "other": "109/132",
         "parse_errors": 0
       },
       "Holo4-35B-A3B (bf16)": {
@@ -9851,6 +9962,21 @@
         ],
         "median_win_s": 42.2,
         "median_all_s": 162.9,
+        "games_count": 50
+      },
+      "Holo4-35B-A3B (Q4_K_M GGUF)": {
+        "model": "Holo4-35B-A3B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-35B-A3B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 23,
+        "total": 287,
+        "pass_pct": 8.01,
+        "ci95": [
+          5.4,
+          11.74
+        ],
+        "median_win_s": 34.6,
+        "median_all_s": 414.7,
         "games_count": 50
       },
       "GUI-Owl-1.5-8B (Q4_K_M GGUF)": {

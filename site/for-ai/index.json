@@ -9,14 +9,14 @@
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
-    "deixisbench_en150_configs": 47,
+    "deixisbench_en150_configs": 48,
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 43,
-    "componentbench_v1_300_configs": 33,
+    "screenspot_pro_full1581_configs": 44,
+    "componentbench_v1_300_configs": 34,
     "osworld_holdout60_configs": 34,
-    "playerbench_realtime_configs": 31
+    "playerbench_realtime_configs": 32
   },
   "files": [
     {
@@ -41,7 +41,7 @@
       "media_type": "application/json",
       "bytes": 304628,
       "sha256": "786b875600b1bec63798d5a5e61a7b825be1d9cd677a40d1e7cfd1154c850ed1",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 34 OSWorld Holdout-60, 33 ComponentBench v1_300, 31 PlayerBench, 43 Full ScreenSpot-Pro, 47 DeixisBench configs)."
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 34 OSWorld Holdout-60, 34 ComponentBench v1_300, 32 PlayerBench, 44 Full ScreenSpot-Pro, 48 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -173,7 +173,7 @@
       "media_type": "application/json",
       "bytes": 134099,
       "sha256": "1179d3fcf5aa4c2ea2cb604346234b809eda99c439672df54e3761dcb65aae71",
-      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 31 open models vs. OpenAI Skydive and 16-human baselines."
+      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 32 open models vs. OpenAI Skydive and 16-human baselines."
     },
     {
       "path": "/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json",
