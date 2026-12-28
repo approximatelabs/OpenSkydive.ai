@@ -7,7 +7,7 @@ import { history, graph } from './history.js'
 import { film } from './film.js'
 import { FILES, save } from './config.js'
 import { moved } from './overlay.js'
-import { WHO } from './data.js'
+import { WHO, cut } from './data.js'
 const icon = { play: 'M4 2.5v11l9-5.5z', pause: 'M4 2.5h3v11H4zM9 2.5h3v11H9z', back: 'M11 3 5 8l6 5zM3 3h1.6v10H3z', next: 'M5 3l6 5-6 5zM11.4 3H13v10h-1.6z' }
 const svg = d => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 16 16'); e.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(e.namespaceURI, 'path'); p.setAttribute('d', d); e.append(p); return e }
 const kindName = { command: 'Request', followup: 'Follow-up', stop: 'Stop', resume: 'Go on', correction: 'Correction', request: 'Request', next: 'Next step', reaction: 'Reaction', question: 'Question', chat: 'Remark', continue: 'Go on', pause: 'Pause', idle: 'Not for the computer' }
@@ -16,7 +16,7 @@ export default async function (box, [id, start]) {
   const { all, by, source } = await recordings(), r = by.get(id); if (!r) throw Object.assign(Error('No trajectory has the ID ' + id), { status: 404 })
   const [rec, st] = await Promise.all([record(r), stageFile(r)]), src = source[r.source], T = rec.count.ticks, [W, H] = rec.size, i = rec.info
   let tick = -1, dead = false, as = null; const inp = inputs(rec)
-  document.title = (r.title || id) + ' | OpenSkydive'
+  r.title ||= cut(rec.asks[0]?.[2] || ''); document.title = (r.title || id) + ' | OpenSkydive'
 
   // ---- video. Each frame is one step, so frame n is shown for the 200 ms after step n begins.
   const films = [['av1', 'AV1', 'av01.0.08M.08, opus'], ['hevc', 'HEVC', 'hvc1.1.6.L120.90, mp4a.40.2'], ['h264', 'H.264', 'avc1.640028, mp4a.40.2']].filter(([k]) => rec.bytes[k]), files = () => films.map(([k, , c]) => h('source', { src: media(r, k + '.mp4'), type: `video/mp4; codecs="${c}"` }))
