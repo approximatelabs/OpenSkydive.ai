@@ -10123,6 +10123,21 @@
         "median_all_s": 479.8,
         "games_count": 50
       },
+      "DeskForge-Gemma4-E4B (bf16)": {
+        "model": "DeskForge-Gemma4-E4B (bf16)",
+        "repo": "docling-project/DeskForge-Gemma4-E4B",
+        "runtime": "PyTorch bf16 SDPA (realtime unpaused)",
+        "passed": 10,
+        "total": 287,
+        "pass_pct": 3.48,
+        "ci95": [
+          1.9,
+          6.29
+        ],
+        "median_win_s": 24.7,
+        "median_all_s": 650.5,
+        "games_count": 50
+      },
       "NorthCUA-Nano (9B bf16)": {
         "model": "NorthCUA-Nano (9B bf16)",
         "repo": "beipo-ai/NorthCUA-Nano",
