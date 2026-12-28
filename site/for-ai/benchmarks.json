@@ -8619,6 +8619,15 @@
       },
       {
         "model_a": "NorthCUA-Nano (9B bf16)",
+        "model_b": "Holo4-27B (FP8)",
+        "diff_pts": 0.0,
+        "a_only": 5,
+        "b_only": 5,
+        "mcnemar_p": 1.0,
+        "significant_p05": false
+      },
+      {
+        "model_a": "Holo4-27B (FP8)",
         "model_b": "Fara1.5-27B (bf16)",
         "diff_pts": 0.0,
         "a_only": 3,
@@ -9070,6 +9079,39 @@
           "thunderbird": "3/6",
           "vlc": "0/6",
           "vs_code": "1/6"
+        }
+      },
+      "Holo4-27B (FP8)": {
+        "model": "Holo4-27B (FP8)",
+        "repo": "Hcompany/Holo4-27B-FP8",
+        "runtime": "vLLM FP8",
+        "vram_gb": 34.96,
+        "n_tasks": 60,
+        "passed": 12,
+        "pass_pct": 20.0,
+        "ci95": [
+          11.8,
+          31.8
+        ],
+        "median_wall_s": 92.3,
+        "mean_wall_s": 104.4,
+        "median_win_wall_s": 81.2,
+        "step_p50_ms": 1586.2,
+        "parse_errors": 0,
+        "total_steps": 1454,
+        "same_gpu_unified_harness": true,
+        "openskydive": false,
+        "by_domain": {
+          "chrome": "2/6",
+          "gimp": "1/6",
+          "libreoffice_calc": "0/6",
+          "libreoffice_impress": "0/6",
+          "libreoffice_writer": "0/6",
+          "multi_apps": "1/6",
+          "os": "1/6",
+          "thunderbird": "3/6",
+          "vlc": "2/6",
+          "vs_code": "2/6"
         }
       },
       "Fara1.5-27B (bf16)": {
