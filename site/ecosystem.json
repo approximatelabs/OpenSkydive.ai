@@ -10,7 +10,7 @@
       "name": "OpenDive (Kinglet + Earlybird)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Sahil Mahendrakar \u00b7 Cerebellum Labs",
+      "creator": "Sahil Mahendrakar · Cerebellum Labs",
       "license": "MIT code / LFM-1.0 weights",
       "open_weights": true,
       "platforms": [
@@ -46,7 +46,7 @@
       "name": "Skysurf 4B (Upcoming Teaser)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Jian Liao \u00b7 Singular Intelligence",
+      "creator": "Jian Liao · Singular Intelligence",
       "license": "Unreleased (research preview)",
       "open_weights": false,
       "platforms": [
@@ -162,7 +162,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "servo",
-      "type": "All 5 layers \u00b7 Live 9B stack",
+      "type": "All 5 layers · Live 9B stack",
       "control_loop": "Live continuous: 5 Hz video -> 30 Hz mouse/keys + async planner",
       "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
@@ -199,7 +199,7 @@
       "name": "VegaML and Vegaflow",
       "layer": "model",
       "category": "research-models",
-      "creator": "Nandakishor M \u00b7 Embedding Space",
+      "creator": "Nandakishor M · Embedding Space",
       "license": "Apache-2.0 engine / Closed free app",
       "open_weights": "partial",
       "platforms": [
@@ -276,7 +276,7 @@
       "name": "MOSS-VL-Realtime",
       "layer": "model",
       "category": "research-models",
-      "creator": "OpenMOSS Team \u00b7 Shanghai Innovation Institute",
+      "creator": "OpenMOSS Team · Shanghai Innovation Institute",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -480,7 +480,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 3393,
+      "github_stars": 7067,
       "control_loop": "Building block: <6 ms capture (loop matches model)",
       "trained_weights": "None",
       "app_runner": "17 MB Rust runtime + MCP",
@@ -515,7 +515,7 @@
       "name": "Steelman and Valen open-skydive clients",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Steelman Labs \u00b7 Valen Team",
+      "creator": "Steelman Labs · Valen Team",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -540,7 +540,7 @@
       "name": "MiniSkydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Chaoyou Fu \u00b7 MiG Lab, Nanjing University",
+      "creator": "Chaoyou Fu · MiG Lab, Nanjing University",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -558,7 +558,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 220,
+      "github_stars": 1709,
       "control_loop": "Pre-Skydive turn-based (BYO vision API)",
       "trained_weights": "None",
       "app_runner": "macOS app",
@@ -597,7 +597,7 @@
       "name": "Doppio",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Zilong Zheng \u00b7 BIGAI NLCo",
+      "creator": "Zilong Zheng · BIGAI NLCo",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -895,7 +895,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 237,
+      "github_stars": 450,
       "caveat": "Unrelated to walidboulanouar/freefall. Drives OpenAI's closed Skydive model using your ChatGPT account; not an open model.",
       "control_loop": "Closed OpenAI stream (WebRTC H.264/Opus + SCTP)",
       "trained_weights": "None (OpenAI closed model)",
@@ -908,7 +908,7 @@
       "name": "skydive-mac-cli and Skydive MCP",
       "layer": "harness",
       "category": "closed-clients",
-      "creator": "Pallav Agarwal \u00b7 nullarch",
+      "creator": "Pallav Agarwal · nullarch",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -997,7 +997,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 30943,
+      "github_stars": 46967,
       "summary": "Most-starred open-source Skydive-style voice and screen app (v0.3.0 for Apple Silicon Mac, Windows MSI and Linux AppImage preview). Streams voice and screen, supports fast decision model + planner splits, and connects to OpenAI, Anthropic, Gemini, OpenRouter or local models.",
       "caveat": "Ships zero trained action weights. Speed and precision come entirely from the model you connect; unrelated to colonelpanic8/freefall.",
       "links": {
@@ -1026,7 +1026,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 5729,
+      "github_stars": 9705,
       "summary": "Cross-platform voice and text desktop agent supporting 74 languages across macOS, Windows and Linux, with ChatGPT sign-in, BYO API keys, or local models via Ollama.",
       "caveat": "Desktop app harness with no custom trained computer-use weights; out-of-the-box speed reflects the backend model.",
       "links": {
@@ -1080,7 +1080,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 522,
+      "github_stars": 718,
       "summary": "Fully local, free and open-source duplex-voice desktop agent with local STT, VLM and TTS and no cloud APIs; default profiles use the author's Deixis 0.8B and 4B models for pointing, dragging and refusal.",
       "caveat": "Local model cascade harness; end-to-end speed and click precision depend on the local VLM you load.",
       "links": {
@@ -1104,7 +1104,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "background",
-      "github_stars": 112,
+      "github_stars": 397,
       "summary": "macOS-first (Windows 11 preview) MCP service giving coding agents (Claude Code, Antigravity, DeepSeek harnesses) multi-cursor computer use inside background windows without hijacking your foreground mouse.",
       "caveat": "Background MCP execution layer, not a live voice-reactive model; published multi-cursor CapCut/Excel demos are sped up and separate from Approximate Labs OpenSkydive.",
       "links": {
@@ -1193,7 +1193,7 @@
       "name": "SkyBridge",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Quyu Kong \u00b7 OpenGCUA",
+      "creator": "Quyu Kong · OpenGCUA",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1289,7 +1289,7 @@
       "name": "Deixis (0.8B & 4B)",
       "layer": "model",
       "category": "gui-models",
-      "creator": "Mert Kaya \u00b7 Eschatia Labs",
+      "creator": "Mert Kaya · Eschatia Labs",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -1318,7 +1318,7 @@
       "name": "Linger-Skydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "SimplexAI Labs \u00b7 Linger",
+      "creator": "SimplexAI Labs · Linger",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1413,7 +1413,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based-byo",
-      "github_stars": 780,
+      "github_stars": 1587,
       "control_loop": "turn-based-screenshot",
       "trained_weights": "none",
       "app_runner": "Go native binary",
@@ -1999,7 +1999,8 @@
       "ships_weights": false,
       "open_model": false,
       "downloadable": true,
-      "mode": "voice-shell"
+      "mode": "voice-shell",
+      "github_stars": 1416
     },
     {
       "id": "blueski",
@@ -2230,7 +2231,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 1153
+      "github_stars": 1352
     },
     {
       "id": "mindsurf",
@@ -2686,7 +2687,7 @@
       "name": "FlashCUA & RIL",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Pranjal Aggarwal \u00b7 Sean Welleck (CMU L3 Lab)",
+      "creator": "Pranjal Aggarwal · Sean Welleck (CMU L3 Lab)",
       "license": "Unlisted",
       "open_weights": false,
       "platforms": [
@@ -2900,7 +2901,7 @@
       ],
       "date": "2026-12-28",
       "mode": "full-duplex",
-      "github_stars": 5,
+      "github_stars": 15,
       "summary": "Public-domain (CC0-1.0) native full-duplex voice computer-use stack (arXiv:2612.36607). Skydive-Neo-OSS pairs a frozen Qwen4-35B-A3B VLM with Qwen3-Omni-30B-A3B-Instruct Thinker, Streaming AuT, and CAM++ over slot-selective CrossLink ports and native MTP drafting across one 128K speech, screenshot, and action stream, with macOS and Windows desktop clients.",
       "caveat": "Skydive-Neo-OSS weights and clients are public on Hugging Face and GitHub (default server uses 2 GPUs; includes custom Python tokenizer modules and a pickled campplus.bin speaker file, so inspect or sandbox before loading). The authors withdrew the separate 15B acoustic bundle for Skydive-Neo-Internal; authors self-report 48.12% on 361 spoken OSWorld-Verified tasks and 14/20 on Skydive-Real-20 (unverified by us yet).",
       "links": {
@@ -4316,7 +4317,7 @@
       ],
       "date": "2026-12-28",
       "mode": "closed-client",
-      "github_stars": 8,
+      "github_stars": 21,
       "summary": "Swift 6, SwiftUI, Metal, and WebRTC iOS 27 and CarPlay client for controlling an iPhone by voice through OpenAI Skydive (fork of JuanQuenga/skydive-ios built on cell-use).",
       "caveat": "Requires a ChatGPT account with OpenAI Skydive access and self-signing with an Apple developer account; ships no open model weights.",
       "links": {
