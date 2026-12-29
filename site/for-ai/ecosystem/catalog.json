@@ -4223,6 +4223,105 @@
       "app_runner": "native Rust Linux app",
       "voice_support": "local Whisper (Vulkan GPU)",
       "screen_annotations": "status bar indicator"
+    },
+    {
+      "id": "modive",
+      "name": "MoDive",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "junjamrk",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "iOS",
+        "Android",
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "date": "2026-12-29",
+      "mode": "real-time",
+      "github_stars": 22,
+      "summary": "Model-agnostic real-time mobile computer-use engine and desktop device studio (MoDive Studio) for iOS and Android. Built on a Rust cross-platform microkernel with a binary DiveWire touch bus, 5-target native iOS ReplayKit/HID app, rootless Android driver, and multi-action trajectory batching.",
+      "caveat": "Mobile runtime and control studio rather than trained open weights; Cargo.toml declares MIT license (no top-level LICENSE file yet).",
+      "links": {
+        "github": "https://github.com/junjamrk/modive"
+      }
+    },
+    {
+      "id": "fasty",
+      "name": "Fasty",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "PixelpathStudio",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-27",
+      "mode": "turn-based",
+      "github_stars": 8,
+      "summary": "Open-source Swift voice computer-use app for macOS. Reads the screen, clicks, types, searches, and pauses automatically when you click or type in its window; bring your own OpenAI API key with no Fasty account or relay server.",
+      "caveat": "BYO OpenAI API key macOS desktop client; ships no open model weights.",
+      "links": {
+        "github": "https://github.com/PixelpathStudio/fasty",
+        "site": "https://fasty.pixelpathstudio.in"
+      }
+    },
+    {
+      "id": "openfall",
+      "name": "OpenFall",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "anastoyou",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "date": "2026-12-27",
+      "mode": "turn-based",
+      "github_stars": 6,
+      "summary": "Cross-platform MIT desktop assistant for Windows, macOS, and Linux controlled by voice, text, or phone companion. Wraps existing local coding agents such as Claude Code to open apps, click, type, browse, and handle files.",
+      "caveat": "Desktop wrapper around existing agent CLIs rather than open weights or a continuous visual motor.",
+      "links": {
+        "github": "https://github.com/anastoyou/openfall"
+      }
+    },
+    {
+      "id": "skydive-voice-pilot",
+      "name": "Skydive Voice Pilot",
+      "layer": "client",
+      "category": "closed-clients",
+      "creator": "MaoSource",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "iOS"
+      ],
+      "date": "2026-12-28",
+      "mode": "closed-client",
+      "github_stars": 8,
+      "summary": "Swift 6, SwiftUI, Metal, and WebRTC iOS 27 and CarPlay client for controlling an iPhone by voice through OpenAI Skydive (fork of JuanQuenga/skydive-ios built on cell-use).",
+      "caveat": "Requires a ChatGPT account with OpenAI Skydive access and self-signing with an Apple developer account; ships no open model weights.",
+      "links": {
+        "github": "https://github.com/MaoSource/skydive-voice-pilot"
+      }
     }
   ],
   "user_experiences": [

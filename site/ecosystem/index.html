@@ -94,7 +94,7 @@
   <article class="page directory">
     <div class="page-title" id="what-makes-skydive">
       <h1>Open ecosystem</h1>
-      <p>Looking for the best open Skydive alternative? We track 165 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
+      <p>Looking for the best open Skydive alternative? We track 169 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
       <nav class="guide-links" aria-label="On this page">
         <a href="#when-what-works">Why Skydive? (A / B / C) ↓</a>
         <a href="#directory">Browse the directory <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -795,6 +795,17 @@
             <div class="sources"><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/master-is-six/ComputerUse-Qwen3.5-9B-Uncensored-GGUF">GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Community abliterated fine-tune; companion GGUF repo omits mmproj vision weights (use BF16 safetensors for screenshot input).</p>
           </article>
+
+          <article class="project" id="sleight-2b" data-cat="gui-models" data-weights="true" data-os="macos linux windows">
+            <div class="project-heading">
+              <h3>Sleight-2B</h3>
+              <span class="project-type">2B local GUI grounding weights</span>
+            </div>
+            <div class="attribution">xyrod6 <span>Apache 2.0</span> <time datetime="2026-12-28">Dec 28, 2026</time></div>
+            <p>Apache-2.0 <code>Qwen3.5-2B</code> local GUI grounding model shipping safetensors, GGUF, and MLX weights. Same-GPU verified on <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (1,581 tasks)</a>: <strong>23.91%</strong> (378/1,581, 185.9&nbsp;ms p50, 3.6&nbsp;GB VRAM) in Q8_0 GGUF and <strong>22.83%</strong> (361/1,581, 169.1&nbsp;ms p50, 2.9&nbsp;GB VRAM) in Q4_K_M GGUF.</p>
+            <div class="sources"><a href="https://huggingface.co/xyrod6/Sleight-2B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-step click grounder trained primarily on macOS layouts rather than a multi-step agent; disable thinking mode (<code>--reasoning-budget 0</code>) in llama.cpp.</p>
+          </article>
         </section>
 
         <section id="harness-layer" aria-label="Apps and harnesses">
@@ -1012,7 +1023,40 @@
             <p class="caveat">BYO-model turn-based desktop shell.</p>
           </article>
 
+          <article id="fasty" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>Fasty</h3>
+              <span class="project-type">Native Swift macOS voice app</span>
+            </div>
+            <div class="attribution">PixelpathStudio <span>Apache 2.0</span> <time datetime="2026-12-27">Dec 27, 2026</time></div>
+            <p>Open-source Swift voice computer-use app for macOS that reads the screen, clicks, types, searches, and pauses automatically when you click or type in its active window. Bring your own OpenAI API key with no Fasty account or relay server.</p>
+            <div class="sources"><a href="https://github.com/PixelpathStudio/fasty">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://fasty.pixelpathstudio.in">Website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">BYO OpenAI API key macOS client; ships no open model weights.</p>
+          </article>
+
+          <article id="openfall" data-cat="runtimes" data-weights="false" data-os="windows macos linux">
+            <div class="project-heading">
+              <h3>OpenFall</h3>
+              <span class="project-type">Cross-platform voice &amp; text agent shell</span>
+            </div>
+            <div class="attribution">anastoyou <span>MIT</span> <time datetime="2026-12-27">Dec 27, 2026</time></div>
+            <p>MIT-licensed desktop assistant for Windows, macOS, and Linux controlled by voice, text, or a phone companion, wrapping existing local coding agents such as Claude Code to open apps, click, type, browse, and manage files.</p>
+            <div class="sources"><a href="https://github.com/anastoyou/openfall">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Desktop shell around existing coding-agent CLIs rather than trained weights or a continuous motor.</p>
+          </article>
+
           <div class="group-label" id="runners">Low-latency capture and actuation runtimes</div>
+
+          <article id="modive" data-cat="runtimes" data-weights="false" data-os="ios android macos linux windows">
+            <div class="project-heading">
+              <h3>MoDive</h3>
+              <span class="project-type">Real-time mobile CUA engine &amp; studio</span>
+            </div>
+            <div class="attribution">junjamrk <span>MIT (Cargo.toml)</span> <time datetime="2026-12-29">Dec 29, 2026</time></div>
+            <p>Model-agnostic real-time mobile computer-use engine and desktop MoDive Studio for iOS and Android, built on a Rust cross-platform microkernel with a binary <code>DiveWire</code> touch bus, 5-target native iOS ReplayKit/HID app, rootless Android driver, and multi-action trajectory batching.</p>
+            <div class="sources"><a href="https://github.com/junjamrk/modive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Mobile runtime and control studio rather than trained open weights; Cargo.toml declares MIT license (no top-level LICENSE file yet).</p>
+          </article>
 
           <article id="deskdive" data-cat="runtimes" data-weights="false" data-os="linux macos windows">
             <div class="project-heading">
@@ -1959,6 +2003,17 @@
             <p>Claude Code skill that dispatches GUI tasks directly into OpenAI’s macOS Skydive panel and returns the completed status inside the same coding chat (25★).</p>
             <div class="sources"><a href="https://github.com/Envious-Labs-LLC/skydive-skill">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Bridge for OpenAI’s closed macOS Skydive client; ships no open weights.</p>
+          </article>
+
+          <article id="skydive-voice-pilot" data-cat="closed-clients" data-weights="false" data-os="ios">
+            <div class="project-heading">
+              <h3>Skydive Voice Pilot</h3>
+              <span class="project-type">iOS 27 &amp; CarPlay client for OpenAI Skydive</span>
+            </div>
+            <div class="attribution">MaoSource <span>Apache 2.0</span> <time datetime="2026-12-28">Dec 28, 2026</time></div>
+            <p>Swift 6, SwiftUI, Metal, and WebRTC iOS 27 and CarPlay client for controlling an iPhone by voice through OpenAI Skydive (fork of <code>JuanQuenga/skydive-ios</code> built on <code>cell-use</code>).</p>
+            <div class="sources"><a href="https://github.com/MaoSource/skydive-voice-pilot">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Requires a ChatGPT account with OpenAI Skydive access and self-signing with an Apple developer account; ships no open model weights.</p>
           </article>
         </section>
         <section id="benchmarks">
