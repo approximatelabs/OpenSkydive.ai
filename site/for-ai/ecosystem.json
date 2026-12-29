@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2888,19 +2888,25 @@
       "layer": "model",
       "category": "live-models",
       "creator": "Skywalker-yqz",
-      "license": "Research preprint",
-      "open_weights": false,
-      "ships_weights": false,
-      "open_model": false,
-      "downloadable": false,
+      "license": "CC0-1.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
       "platforms": [
-        "Linux"
+        "Linux",
+        "macOS",
+        "Windows"
       ],
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "mode": "full-duplex",
-      "summary": "Full-duplex native voice computer-use architecture (arXiv:2612.36607) aligning a causal audio adapter and slot-selective CrossLink ports onto a frozen 27B VLM.",
-      "caveat": "Paper is public on arXiv; linked GitHub and Hugging Face weight repositories are currently gated or not yet publicly accessible.",
+      "github_stars": 5,
+      "summary": "Public-domain (CC0-1.0) native full-duplex voice computer-use stack (arXiv:2612.36607). Skydive-Neo-OSS pairs a frozen Qwen4-35B-A3B VLM with Qwen3-Omni-30B-A3B-Instruct Thinker, Streaming AuT, and CAM++ over slot-selective CrossLink ports and native MTP drafting across one 128K speech, screenshot, and action stream, with macOS and Windows desktop clients.",
+      "caveat": "Skydive-Neo-OSS weights and clients are public on Hugging Face and GitHub (default server uses 2 GPUs; includes custom Python tokenizer modules and a pickled campplus.bin speaker file, so inspect or sandbox before loading). The authors withdrew the separate 15B acoustic bundle for Skydive-Neo-Internal; authors self-report 48.12% on 361 spoken OSWorld-Verified tasks and 14/20 on Skydive-Real-20 (unverified by us yet).",
       "links": {
+        "github": "https://github.com/Skywalker-yqz/Skydive-Neo",
+        "huggingface": "https://huggingface.co/Skywalker0410/Skydive-Neo",
+        "site": "https://skywalker-yqz.github.io/Skydive-Neo/",
         "paper": "https://arxiv.org/abs/2612.36607"
       }
     },

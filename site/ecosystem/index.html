@@ -500,15 +500,15 @@
             <p class="caveat">Experimental PyTorch/MLX research checkpoint (ships custom Python modules and a <code>.pt</code> weight file; inspect or sandbox before loading).</p>
           </article>
 
-          <article class="project" id="skydive-neo" data-cat="live-models" data-weights="false" data-os="linux">
+          <article class="project" id="skydive-neo" data-cat="live-models" data-weights="true" data-os="linux macos windows">
             <div class="project-heading">
               <h3>Skydive-Neo</h3>
-              <span class="project-type">Native full-duplex 27B voice CUA paper</span>
+              <span class="project-type">Full-duplex voice CUA · open weights</span>
             </div>
-            <div class="attribution">Skywalker-yqz <span>Research preprint</span> <time datetime="2026-12-23">Dec 23, 2026</time></div>
-            <p>Full-duplex native voice computer-use architecture (<code>arXiv:2612.36607</code>) aligning a causal audio adapter and slot-selective CrossLink ports onto a frozen 27B VLM so speech understanding, live screen updates and action emission run concurrently.</p>
-            <div class="sources"><a href="https://arxiv.org/abs/2612.36607">Paper (arXiv) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Paper is public on arXiv; linked GitHub and Hugging Face weight repositories are currently gated or not yet publicly accessible.</p>
+            <div class="attribution">Skywalker-yqz <span>CC0-1.0</span> <time datetime="2026-12-28">Dec 28, 2026</time></div>
+            <p>Public-domain native full-duplex voice computer-use stack (<code>arXiv:2612.36607</code>). <code>Skydive-Neo-OSS</code> connects a frozen <code>Qwen4-35B-A3B</code> VLM to <code>Qwen3-Omni-30B-A3B-Instruct</code> Thinker, Streaming AuT, and CAM++ via slot-selective CrossLink ports and native MTP drafting across one 128K speech, screenshot, and action stream, with macOS and Windows desktop clients.</p>
+            <div class="sources"><a href="https://github.com/Skywalker-yqz/Skydive-Neo">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Skywalker0410/Skydive-Neo">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://skywalker-yqz.github.io/Skydive-Neo/">Project page <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2612.36607">Paper (arXiv) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Default <code>OSS</code> server requires 2 GPUs and ships custom Python tokenizer modules plus a pickled <code>campplus.bin</code> speaker file (inspect or sandbox before loading). The separate 15B acoustic bundle for <code>Internal</code> was withdrawn; authors self-report 48.12% on 361 spoken OSWorld-Verified tasks and 14/20 on Skydive-Real-20 (not yet independently verified).</p>
           </article>
 
           <div class="group-label" id="research-models">Experimental multimodal and decision-model research</div>

@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -2888,19 +2888,25 @@
       "layer": "model",
       "category": "live-models",
       "creator": "Skywalker-yqz",
-      "license": "Research preprint",
-      "open_weights": false,
-      "ships_weights": false,
-      "open_model": false,
-      "downloadable": false,
+      "license": "CC0-1.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
       "platforms": [
-        "Linux"
+        "Linux",
+        "macOS",
+        "Windows"
       ],
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "mode": "full-duplex",
-      "summary": "Full-duplex native voice computer-use architecture (arXiv:2612.36607) aligning a causal audio adapter and slot-selective CrossLink ports onto a frozen 27B VLM.",
-      "caveat": "Paper is public on arXiv; linked GitHub and Hugging Face weight repositories are currently gated or not yet publicly accessible.",
+      "github_stars": 5,
+      "summary": "Public-domain (CC0-1.0) native full-duplex voice computer-use stack (arXiv:2612.36607). Skydive-Neo-OSS pairs a frozen Qwen4-35B-A3B VLM with Qwen3-Omni-30B-A3B-Instruct Thinker, Streaming AuT, and CAM++ over slot-selective CrossLink ports and native MTP drafting across one 128K speech, screenshot, and action stream, with macOS and Windows desktop clients.",
+      "caveat": "Skydive-Neo-OSS weights and clients are public on Hugging Face and GitHub (default server uses 2 GPUs; includes custom Python tokenizer modules and a pickled campplus.bin speaker file, so inspect or sandbox before loading). The authors withdrew the separate 15B acoustic bundle for Skydive-Neo-Internal; authors self-report 48.12% on 361 spoken OSWorld-Verified tasks and 14/20 on Skydive-Real-20 (unverified by us yet).",
       "links": {
+        "github": "https://github.com/Skywalker-yqz/Skydive-Neo",
+        "huggingface": "https://huggingface.co/Skywalker0410/Skydive-Neo",
+        "site": "https://skywalker-yqz.github.io/Skydive-Neo/",
         "paper": "https://arxiv.org/abs/2612.36607"
       }
     },
@@ -4129,6 +4135,94 @@
         "repo": "https://github.com/0xtigerclaw/skybench",
         "leaderboard": "https://0xtigerclaw.github.io/skybench/"
       }
+    },
+    {
+      "id": "hover-hcompany",
+      "name": "Hover",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "H Company",
+      "license": "MIT",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-23",
+      "mode": "turn-based",
+      "github_stars": 47,
+      "summary": "H Company's official MIT-licensed Swift desktop client for Holo 4 models on macOS and Windows (preview). Accepts voice or text while working, checks macOS accessibility trees to verify clicks, pauses for confirmation before irreversible actions, and connects to a local or remote Holo server.",
+      "caveat": "Desktop client rather than weights; connects to a local or hosted Holo 4 model server.",
+      "links": {
+        "repo": "https://github.com/hcompai/hover"
+      },
+      "control_loop": "screenshot-step",
+      "trained_weights": "connects to Holo 4",
+      "app_runner": "native Swift desktop app (macOS, Windows preview)",
+      "voice_support": "voice and text input",
+      "screen_annotations": "none"
+    },
+    {
+      "id": "sleight-2b",
+      "name": "Sleight-2B",
+      "layer": "model",
+      "category": "open-models",
+      "creator": "xyrod6",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-27",
+      "mode": "hybrid",
+      "github_stars": 0,
+      "summary": "Apache-2.0 fine-tune of Qwen3.5-2B for fast local computer use (1.3 GB+ in MLX-4bit, GGUF Q4_K_M/Q8_0, and full safetensors). Reads system accessibility trees or screenshots, begins acting while you speak, and reports step confidence so hard steps can escalate to a larger planner.",
+      "caveat": "Small 2B reflex/action model designed to pair with a larger planner on harder multi-step workflows; not yet benchmarked on our RTX PRO 6000.",
+      "links": {
+        "weights": "https://huggingface.co/xyrod6/Sleight-2B"
+      },
+      "control_loop": "hybrid reflex + planner handoff",
+      "trained_weights": "2B Qwen3.5 fine-tune (safetensors, GGUF, MLX)",
+      "app_runner": "Python / llama.cpp / MLX",
+      "voice_support": "streaming prefix start",
+      "screen_annotations": "none"
+    },
+    {
+      "id": "skydive-linux",
+      "name": "Skydive Linux",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "omerdeb",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-25",
+      "mode": "turn-based",
+      "github_stars": 19,
+      "summary": "Native Rust voice and text desktop assistant for Linux supporting KDE Plasma, GNOME, Xfce, Cinnamon, MATE, and Sway, with local Vulkan GPU Whisper transcription and a top-of-screen status bar.",
+      "caveat": "Desktop shell and voice runner rather than trained open weights; speed depends on the connected model.",
+      "links": {
+        "repo": "https://github.com/omerdeb/skydive-linux",
+        "site": "https://skydive-linux.vercel.app"
+      },
+      "control_loop": "screenshot-step",
+      "trained_weights": "BYO model",
+      "app_runner": "native Rust Linux app",
+      "voice_support": "local Whisper (Vulkan GPU)",
+      "screen_annotations": "status bar indicator"
     }
   ],
   "user_experiences": [
