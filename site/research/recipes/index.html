@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="/assets/site.css?v=20261227a">
   <script defer src="/assets/site.js?v=20261227a"></script>
   <link rel="stylesheet" href="/assets/reference.css?v=20261227a">
+  <link rel="stylesheet" href="/assets/deslop.css?v=20261228a">
 </head>
 <body class="research">
 <a href="#main" class="skip">Skip to content</a>
@@ -40,7 +41,6 @@
     <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
     <nav id="main-nav" aria-label="Main">
-        <a href="/how-it-works/">How it works</a>
         <a href="/ecosystem/">Ecosystem</a>
         <a href="/benchmarks/">Benchmarks</a>
         <a href="/dataset/">Dataset</a>
@@ -68,7 +68,7 @@
         <path class="accent" d="M23 25c20 0 9 22 32 22h27"/><circle class="spot" cx="82" cy="47" r="5"/>
       </svg>
       <h1>Recipes</h1>
-      <p>Turn <a href="/research/data/datasets/">recordings</a> and live runs into training examples. Change one behavior at a time and test it on unseen tasks.</p>
+      <p>Recipes are how we augment data and train models. One recipe is to run a planner like DeepSeek-V4.1-Flash in a verifiable environment, fuzz the timing intervals, and use the passing trajectories as new training data. Another is using speech-to-text or text-to-speech to enrich computer-use recordings that don’t have a clear goal, followed by RLVR against verifiers so the model learns to catch a misclick and correct itself.</p>
     </header>
     <div class="recipe-book">
       <nav aria-label="Recipe index">
@@ -214,7 +214,6 @@
 <footer class="wide foot">
   <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <div>
-    <a href="/how-it-works/">How it works</a>
     <a href="/ecosystem/">Ecosystem</a>
     <a href="/benchmarks/">Benchmarks</a>
     <a href="/research/">Research</a>

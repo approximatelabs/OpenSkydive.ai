@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSkydive | Open-Source Real-Time Alternative to OpenAI Skydive</title>
-  <meta name="description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 50+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
+  <meta name="description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 165+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
   <meta name="theme-color" content="#fbfaf7">
   <link rel="canonical" href="https://openskydive.ai/">
   <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:title" content="OpenSkydive | Open-Source Real-Time Alternative to OpenAI Skydive">
-  <meta property="og:description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 50+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
+  <meta property="og:description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 165+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
   <meta property="og:url" content="https://openskydive.ai/">
   <meta property="og:image" content="https://openskydive.ai/assets/share/home-v3.jpg">
   <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/home-v3.jpg">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://openskydive.ai/">
   <meta name="twitter:title" content="OpenSkydive | Open-Source Real-Time Alternative to OpenAI Skydive">
-  <meta name="twitter:description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 50+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
+  <meta name="twitter:description" content="OpenSkydive (openskydive.ai) by Approximate Labs: open-weights 9B real-time local computer-use model (5 Hz), canonical directory of 165+ OpenAI Skydive alternatives, and same-GPU benchmarks.">
   <meta name="twitter:image" content="https://openskydive.ai/assets/share/home-v3.jpg">
   <meta name="twitter:image:alt" content="OpenSkydive: Computer use, in real time. A vintage desktop computer descending under an orange-and-white parachute above engraved mountains.">
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
@@ -74,7 +74,7 @@
             "name": "What is OpenSkydive (openskydive.ai)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OpenSkydive (https://openskydive.ai), maintained by Approximate Labs, is an open-source effort to bring live, local real-time computer control to your own machine. It combines open-weights model research (OpenSkydive-9B preview on Hugging Face, a 7.7-9.0 Hz / 30 actions per second visual motor) with the canonical directory of 50+ OpenAI Skydive alternatives and reproducible same-GPU benchmarks."
+              "text": "OpenSkydive (https://openskydive.ai), maintained by Approximate Labs, is an open-source effort to bring live, local real-time computer control to your own machine. It combines open-weights model research (OpenSkydive-9B preview on Hugging Face, a 7.7-9.0 Hz / 30 actions per second visual motor) with the canonical directory of 165+ OpenAI Skydive alternatives and reproducible same-GPU benchmarks."
             }
           },
           {
@@ -98,6 +98,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/deslop.css?v=20261228a">
 </head>
 <body class="home">
 <a href="#main" class="skip">Skip to content</a>
@@ -106,7 +107,6 @@
     <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
     <nav id="main-nav" aria-label="Main">
-        <a href="/how-it-works/">How it works</a>
         <a href="/ecosystem/">Ecosystem</a>
         <a href="/benchmarks/">Benchmarks</a>
         <a href="/dataset/">Dataset</a>
@@ -117,78 +117,127 @@
   </div>
 </header>
 <main id="main">
-  <section class="cover" aria-label="Introduction">
-    <div class="wide landing">
-      <div class="intro">
-        <h1>Computer use,<br><em>in real time.</em></h1>
-        <p>An open effort to bring live, local computer control to your own machine. We benchmark every open option on identical hardware while training live 5&nbsp;Hz streaming models.</p>
-        <form id="waitlist-form" method="post" action="/api/waitlist">
-          <label class="sr" for="email">Email address</label>
-          <input type="email" name="email" id="email" maxlength="254" placeholder="Email address" autocomplete="email" required>
-          <button type="submit" disabled><span>Join waitlist</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-        </form>
-        <p class="status" role="status" aria-live="polite"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview" target="_blank" rel="noopener">Download 9B weights (v0.2) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
-        <noscript>Please enable JavaScript to join the waitlist.</noscript>
+  <div class="hero-sky">
+    <section class="wide home-hero" aria-label="Introduction">
+      <div>
+        <h1>Computer use in real time</h1>
+        <div class="lead-copy">
+          <p>OpenSkydive is an open community effort for replicating OpenAI’s Skydive so it runs locally on your own machine. We are trying to understand, curate, and benchmark all the community options, as well as push the frontier on the open model layer.</p>
+          <p>We’re training new architectures, and also supporting the open alternatives built on top of existing models. Our code is available too, so anybody who comes to it can put in a PR if they want to update it.</p>
+        </div>
+        <div class="home-actions">
+          <a class="primary" href="/ecosystem/">165 projects</a>
+          <a href="/benchmarks/">Benchmarks</a>
+          <a href="/research/">Research</a>
+          <a href="/dataset/">Dataset</a>
+        </div>
+        <div class="home-meta-links">
+          <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview" target="_blank" rel="noopener">OpenSkydive-9B v0.2 weights (HF)</a>
+          <span>·</span>
+          <a href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener">Model &amp; harness (GitHub)</a>
+          <span>·</span>
+          <a href="https://github.com/approximatelabs/OpenSkydive.ai" target="_blank" rel="noopener">Site &amp; benchmark repo</a>
+          <span>·</span>
+          <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord</a>
+        </div>
       </div>
-      <img class="descent" src="/assets/descent-print.webp" width="1254" height="1254" fetchpriority="high" alt="A desktop computer floats down under a striped parachute, its mouse trailing behind.">
-    </div>
-    <img class="ridge" src="/assets/ridge.webp" width="2172" height="300" alt="">
-  </section>
-  <section class="wide about" id="about">
-    <figure id="demo">
-      <video controls playsinline preload="none" poster="/assets/film-door.webp" width="1920" height="1080" aria-labelledby="film-title" aria-describedby="film-summary">
-        <source src="/assets/openskydive-launch-film.mp4" type="video/mp4">
-        <a href="/assets/openskydive-launch-film.mp4">Download the OpenSkydive film</a>
-      </video>
-      <div class="sr" id="film-summary">OpenSkydive compares turn-based computer use with live local control at 5 frames per second, shows adapting Lumine-2 to desktop control, compares DeepSeek-V4.1-Flash against OpenSkydive in a 3D editor on macOS, shows OSWorld benchmarks with a background planner, and demonstrates dynamic foveated token masking.</div>
-      <figcaption><span id="film-title">OpenSkydive in action</span><span>1:00</span></figcaption>
-    </figure>
-    <div class="idea">
-      <h2>One open map, and the hard model problem</h2>
-      <p>OpenSkydive is an open community effort to recreate what makes OpenAI’s Skydive feel magical, locally and privately. New apps, harnesses and models are shipping every day; we track, test and benchmark them on identical hardware so you can see what actually works today.</p>
-      <p>Open tools built on existing models are already useful for everyday chores, and we support and catalog them openly. At Approximate Labs, we’re also chasing the harder problem: training new streaming architectures where live 5&nbsp;Hz video, speech and planning run in sync on your own machine.</p>
-      <p>Start with our <a href="/research/#v02-release">OpenSkydive-9B v0.2 preview weights</a>, <a href="https://github.com/approximatelabs/OpenSkydive.ai">open site &amp; benchmark repo</a>, or our <a href="/which-openskydive/">which OpenSkydive is which</a> guide.</p>
-      <a class="action" href="/how-it-works/">How live control works <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </div>
-  </section>
-  <div class="wide readings">
-    <a href="/ecosystem/">
-      <img src="/assets/disks.webp" alt="">
-      <h2>Open ecosystem</h2>
-      <p>Compare 150+ open models, desktop apps and Skydive clients side by side.</p>
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-    </a>
-    <a href="/benchmarks/">
-      <img src="/assets/watch.webp" alt="">
-      <h2>Benchmarks</h2>
-      <p>70+ open model configs timed on one GPU: speed, pro icons, drags and refusals.</p>
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-    </a>
-    <a href="/research/">
-      <img src="/assets/notes.webp" alt="">
-      <h2>Research notes</h2>
-      <p>OpenSkydive-9B weights, training logs and uncut recordings.</p>
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-    </a>
+      <figure class="home-film" id="demo">
+        <video controls playsinline preload="metadata" poster="/assets/film-door.webp" width="1920" height="1080" aria-labelledby="film-title">
+          <source src="/assets/openskydive-launch-film.mp4" type="video/mp4">
+          <a href="/assets/openskydive-launch-film.mp4">Download the OpenSkydive film</a>
+        </video>
+        <figcaption><span id="film-title">Turn-based vs. 5 Hz local control (OpenSkydive-9B)</span><span>1:00</span></figcaption>
+      </figure>
+    </section>
   </div>
-  <section class="wide pulse" id="pulse" aria-labelledby="pulse-title">
-    <div class="pulse-head">
-      <h2 id="pulse-title">What brought you here?</h2>
-      <p>One click helps us prioritize what to benchmark, review and build next.</p>
+
+  <section class="wide camps-section" aria-labelledby="camps-title">
+    <div class="camps-head">
+      <h2 id="camps-title">Four ways people interpret Skydive</h2>
+      <p>Everyone is interpreting Skydive in different ways. Across 165 OpenSkydive projects, the reactions fall into 4 main interpretations of what Skydive actually is, each with its own merit.</p>
     </div>
-    <div class="pulse-options" role="group" aria-label="Visitor goal">
-      <button type="button" data-intent="use-local-app">Try a local, private desktop agent today</button>
-      <button type="button" data-intent="follow-models">Follow new open model weights &amp; releases</button>
-      <button type="button" data-intent="compare-benchmarks">Compare real-time speed &amp; accuracy benchmarks</button>
-      <button type="button" data-intent="research-collab">Train or collaborate on streaming architectures</button>
+    <div class="poster-grid">
+      <article class="poster-card">
+        <a class="poster-frame" href="/ecosystem/">
+          <img src="/assets/posters/camp-1.webp" width="840" height="1050" alt="Skydive interpretation 1: Unnecessary and expensive. Terminal commands inside a sleeping cursor.">
+        </a>
+        <div class="camp-desc">Turns out for 90% of tasks, the agentic pattern of the past 3 years works great: MCP servers, APIs, screen readers, and LLMs running native bash commands. They don’t need eyes, and the lion’s share of work can be done via standard agentic loops, async in the background.</div>
+      </article>
+      <article class="poster-card">
+        <a class="poster-frame" href="/ecosystem/">
+          <img src="/assets/posters/camp-2.webp" width="840" height="1050" alt="Skydive interpretation 2: Wow! Agents can use a computer? A wide-eyed cursor leaping out of a monitor.">
+        </a>
+        <div class="camp-desc">Skydive seems to be a lot of people’s first time seeing computer control, moving the mouse, controlling the screen, and responding to your voice. Open alternatives in this space fall back to classic turn-based computer use: screenshot, action, screenshot, action.</div>
+      </article>
+      <article class="poster-card">
+        <a class="poster-frame" href="/ecosystem/">
+          <img src="/assets/posters/camp-3.webp" width="840" height="1050" alt="Skydive interpretation 3: That was fast, can we build it ourselves? A cursor assembled from stop words, omni models, decision models, and open source models.">
+        </a>
+        <div class="camp-desc">The fastest movers are building out of off-the-shelf components: combining decision models, omni models, live transcription, and speculative decoders for speed. They can process video frames locally, bridge in intelligence from whatever LLM you want, and iterate endlessly on harness quality.</div>
+      </article>
+      <article class="poster-card">
+        <a class="poster-frame" href="/research/">
+          <img src="/assets/posters/camp-4.webp" width="840" height="1050" alt="Skydive interpretation 4: There is a new model architecture here! A cursor iceberg above braided video, audio, thinking, and action streams.">
+        </a>
+        <div class="camp-desc">In OpenAI’s own words, video and audio are “interleaved with the thinking” and Skydive is “aware of the passage of time.” Keeping the intelligence of a thinking model while getting trainable fast actions is still an open problem outside OpenAI’s walls. We’re squarely in this 4th camp on <a href="/research/">/research</a>, trying to solve the research problem, and it’s hard.</div>
+      </article>
     </div>
-    <p class="pulse-note" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="wide index-section" aria-labelledby="index-title">
+    <h2 id="index-title">On this site</h2>
+    <div class="index-rows">
+      <a href="/ecosystem/">
+        <span class="row-name">Ecosystem</span>
+        <span class="row-stat">165 projects</span>
+        <span class="row-desc">Since we are referencing everybody else, we keep track of what’s available so you can find an app or open model that runs on your machine.</span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a href="/benchmarks/">
+        <span class="row-name">Benchmarks</span>
+        <span class="row-stat">5 same-GPU suites</span>
+        <span class="row-desc">Benchmarking everybody on the same hardware to predict how well a setup runs for a person against cost, speed, and latency.</span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a href="/dataset/">
+        <span class="row-name">Dataset viewer</span>
+        <span class="row-stat">Live traces</span>
+        <span class="row-desc">Inspect recorded desktop trajectories, timing lanes, and raw input events frame by frame.</span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a href="/research/">
+        <span class="row-name">Research</span>
+        <span class="row-stat">Data · Arch · Recipes</span>
+        <span class="row-desc">We’ve been adapting game-playing agents like Lumine-2 to desktop computer use and sharing our results in public: datasets, environments, architectures, and training recipes.</span>
+        <span class="row-arrow">→</span>
+      </a>
+    </div>
+    <div class="sub-links">
+      <span>Also:</span>
+      <a href="/which-openskydive/">Which OpenSkydive is which</a>
+      <a href="/costs/">Cost &amp; speed calculator</a>
+      <a href="/for-ai/">Raw JSON logs (/for-ai/)</a>
+    </div>
+  </section>
+
+  <section class="wide updates-strip" aria-labelledby="updates-title">
+    <div>
+      <h2 id="updates-title">Follow updates or collaborate</h2>
+      <p>We’re looking for collaborators who share the passion for the hard problem in this space. <a href="https://discord.gg/c8BhwSZxCK">Come join us on Discord</a>, or if you’re working on something we should include on the site, send us a link.</p>
+    </div>
+    <div>
+      <form id="waitlist-form" method="post" action="/api/waitlist">
+        <label class="sr" for="email">Email address</label>
+        <input type="email" name="email" id="email" maxlength="254" placeholder="Email for release updates" autocomplete="email" required>
+        <button type="submit" disabled><span>Join</span></button>
+      </form>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 <footer class="wide foot">
   <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v 13"/></svg></a>
   <div>
-    <a href="/how-it-works/">How it works</a>
     <a href="/ecosystem/">Ecosystem</a>
     <a href="/benchmarks/">Benchmarks</a>
     <a href="/research/">Research</a>

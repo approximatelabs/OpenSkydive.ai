@@ -72,6 +72,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/deslop.css?v=20261228a">
 </head>
 <body class="ecosystem">
 <a href="#main" class="skip">Skip to content</a>
@@ -80,7 +81,6 @@
     <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
     <nav id="main-nav" aria-label="Main">
-        <a href="/how-it-works/">How it works</a>
         <a href="/ecosystem/" aria-current="page">Ecosystem</a>
         <a href="/benchmarks/">Benchmarks</a>
         <a href="/dataset/">Dataset</a>
@@ -93,42 +93,36 @@
 <main id="main">
   <article class="page directory">
     <div class="page-title" id="what-makes-skydive">
-      <img class="chapter" src="/assets/disks.webp" width="400" height="268" alt="">
       <h1>Open ecosystem</h1>
-      <p>Compare 150+ open models, desktop apps and clients built after OpenAI’s Skydive launch. Start with the task you want to do, search the directory, or read our <a href="/which-openskydive/">OpenSkydive name disambiguation guide</a> to tell apart the dozen repos sharing the name.</p>
+      <p>Looking for the best open Skydive alternative? We track 165 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
       <nav class="guide-links" aria-label="On this page">
-        <a href="#which-to-pick">Choose a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#when-what-works">Why Skydive? (A / B / C) ↓</a>
         <a href="#directory">Browse the directory <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
       </nav>
     </div>
     <section id="when-what-works" class="project-guide" aria-labelledby="approaches">
       <div id="stack-layers">
-        <h2 id="approaches">When do you need live control?</h2>
-      </div>
-      <div class="guide-row">
-        <h3>Everyday chores where the screen waits for you</h3>
-        <div>
-          <p>Think of filling out an expense form, booking a flight, sorting emails, renaming files or changing a setting. The next button stays put.</p>
-          <p><a href="#freefall-shell">Freefall</a> and <a href="#opensky">Opensky</a> send a screenshot to an AI model and wait for it to choose where to click. A pause of 1 to 5 seconds between clicks is fine here. For a single command offline, try <a href="#swooplet">Swooplet</a>.</p>
-        </div>
-      </div>
-      <div class="guide-row">
-        <h3>Background work while you keep your mouse</h3>
-        <div>
-          <p>Let Claude Code or Codex test your web app, export spreadsheets or click through the same admin pages while you keep coding.</p>
-          <p><a href="#cua">Cua</a> gives the agent a separate desktop in a virtual machine. <a href="#mars-crm-openskydive">Mars-CRM MCP</a> lets it click in a background window. Either way, you keep your cursor.</p>
-        </div>
-      </div>
-      <div class="guide-row">
-        <h3>Live steering, dragging and coaching out loud</h3>
-        <div>
-          <p>Drag through a video to find a scene, adjust a slider in Premiere or CapCut, or sketch in Figma or Excalidraw. You might say “a little left, stop” halfway through a drag.</p>
-          <p>By the time a screenshot app replies, a button can disappear. <a href="#openskydive">OpenSkydive</a> and <a href="#dexter">Dexter-1</a> watch the screen as the mouse moves, so they can change course. That also helps in games like 2048 or Minecraft.</p>
-          <p>Want to do the clicking yourself? <a href="#miniskydive">MiniSkydive</a>, <a href="#deskdive">DeskDive</a> and <a href="#doppio">Doppio</a> can draw temporary guides you can click through.</p>
+        <h2 id="approaches">Why do you want Skydive?</h2>
+        <div class="eco-paths">
+          <div class="eco-path">
+            <span class="path-k">Option A</span>
+            <h3>Local computer use for everyday tasks</h3>
+            <p>Start with computer use inside the tools you already use (Claude Code or Codex). For open local desktop apps you can install today, look at <strong>Freefall</strong>, <strong>OpenSky</strong>, <strong>Hover</strong> (Holo 4), or <strong>Cua</strong> (isolated VM).</p>
+          </div>
+          <div class="eco-path">
+            <span class="path-k">Option B</span>
+            <h3>Fast, live voice control</h3>
+            <p>Check out the fast wrappers, streaming harnesses, and specialized decoders (<strong>DeskDive</strong>, <strong>MiniSkydive</strong>, <strong>Oxidive</strong>, <strong>Swooplet</strong>, <strong>FlashCUA</strong>). That is what most of the projects in this directory are built for.</p>
+          </div>
+          <div class="eco-path">
+            <span class="path-k">Option C</span>
+            <h3>Full Skydive: intelligence + speed, locally</h3>
+            <p>Honestly, intelligence meeting real-time speed all running locally doesn’t quite exist right now. If you have a big GPU (RTX PRO 6000 or B300), look at fast setups like <strong>FlashCUA</strong> with DeepSeek, or <strong>NorthCUA-Mini</strong> / <strong>Holo4-35B-A3B</strong> on <a href="/benchmarks/">Benchmarks</a>. For native streaming models, see <a href="/research/">Research</a>.</p>
+          </div>
         </div>
       </div>
     </section>
-    <section id="which-to-pick" class="project-guide" aria-labelledby="stack-title">
+    <details class="eco-drawer"><summary>Hardware fit &amp; quick picks by app (click to expand)</summary><section id="which-to-pick" class="project-guide" aria-labelledby="stack-title">
       <h2 id="stack-title">Choosing a project</h2>
       <div class="fit-bar" id="hardware-fit">
         <div class="fit-head">
@@ -293,7 +287,7 @@
       </div>
       <p class="fine fit-fine">Marks assume the platform under each project name. Sizes and speeds come from each project’s entry below.</p>
       <p class="client-note"><strong>Using OpenAI’s closed Skydive on Linux or Windows?</strong> <a href="#freefall-protocol">colonelpanic8/<wbr>freefall</a> and <a href="#opendyv">opendyv</a> connect those systems to Skydive. <a href="#skydive-bridges">skydive-mac-cli</a> connects command-line tools on Mac. All three use your ChatGPT account. None includes an open model.</p>
-    </section>
+    </section></details>
     <div id="directory">
       <h2>Project directory</h2>
       <div class="dir-controls" hidden aria-label="Filter ecosystem directory">
@@ -2039,7 +2033,6 @@
 <footer class="wide foot">
   <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <div>
-    <a href="/how-it-works/">How it works</a>
     <a href="/ecosystem/">Ecosystem</a>
     <a href="/benchmarks/">Benchmarks</a>
     <a href="/research/">Research</a>

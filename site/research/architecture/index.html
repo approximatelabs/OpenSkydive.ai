@@ -33,6 +33,7 @@
   <script defer src="/assets/site.js?v=20261227a"></script>
   <link rel="stylesheet" href="/assets/reference.css?v=20261227a">
   <script src="/assets/mask-study.js?v=20261219c" defer></script>
+  <link rel="stylesheet" href="/assets/deslop.css?v=20261228a">
 </head>
 <body class="research">
 <a href="#main" class="skip">Skip to content</a>
@@ -41,7 +42,6 @@
     <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
     <nav id="main-nav" aria-label="Main">
-        <a href="/how-it-works/">How it works</a>
         <a href="/ecosystem/">Ecosystem</a>
         <a href="/benchmarks/">Benchmarks</a>
         <a href="/dataset/">Dataset</a>
@@ -70,7 +70,7 @@
             <circle cx="41" cy="48" r="5" class="spot"/>
       </svg>
       <h1>Architecture</h1>
-      <p>Someone says “stop” mid-drag. How does a model hear the interruption, release the button and cancel the next move?</p>
+      <p>The core split here is interleaved versus woven architectures, plus multi-agent harnesses. Interleaved models alternate vision and action in one stream (like Decision Transformer or Lumine-2 9B). Woven models give each modality its own token stream on its own clock and communicate via shared KV or cross-attention. Hybrids keep vision-action interleaved while weaving in audio or thinking through KV, alongside T-RoPE, learned foveated rendering, and Affordance apps that manage context asynchronously across live agents.</p>
     </header>
     <nav class="chapter-links" aria-label="Architecture layers">
       <a href="#model">01 Single model <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -405,7 +405,6 @@
 <footer class="wide foot">
   <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <div>
-    <a href="/how-it-works/">How it works</a>
     <a href="/ecosystem/">Ecosystem</a>
     <a href="/benchmarks/">Benchmarks</a>
     <a href="/research/">Research</a>

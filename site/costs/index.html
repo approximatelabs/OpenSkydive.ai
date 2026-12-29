@@ -42,6 +42,7 @@
     "isBasedOn": "https://openskydive.ai/benchmarks.json"
   }
   </script>
+  <link rel="stylesheet" href="/assets/deslop.css?v=20261228a">
 </head>
 <body class="benchmarks">
 <a href="#main" class="skip">Skip to content</a>
@@ -50,7 +51,6 @@
     <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
     <nav id="main-nav" aria-label="Main">
-        <a href="/how-it-works/">How it works</a>
         <a href="/ecosystem/">Ecosystem</a>
         <a href="/benchmarks/">Benchmarks</a>
         <a href="/dataset/">Dataset</a>
@@ -63,9 +63,8 @@
 <main id="main">
   <article class="page results costs" id="article">
     <header class="page-title">
-      <img class="chapter" src="/assets/watch.webp" width="400" height="460" alt="">
       <h1>Cost &amp; speed</h1>
-      <p>A hosted vision API bills you per token. A model on your own GPU bills you per second of GPU time. This page puts both on one scale: what a batch of computer-use steps costs, how long it takes, and how many tokens it moves.</p>
+      <p>Raw measurements (cost, speed, latency, VRAM) put the real-world tradeoff on one scale. A hosted vision API bills per token; a model on your own GPU bills per second of GPU time. Enter your own provider prices below to compare.</p>
       <nav class="bench-links" aria-label="Cost sections">
         <a href="#calculator"><span class="long">Price a workload</span><span class="short">Calculator</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#tokens"><span class="long">Screenshot tokens</span><span class="short">Tokens</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -180,7 +179,6 @@
 <footer class="wide foot">
   <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <div>
-    <a href="/how-it-works/">How it works</a>
     <a href="/ecosystem/">Ecosystem</a>
     <a href="/benchmarks/">Benchmarks</a>
     <a href="/research/">Research</a>
