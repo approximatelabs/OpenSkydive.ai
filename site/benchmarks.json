@@ -10221,6 +10221,21 @@
       }
     ],
     "results": {
+      "Holo4-27B (Q4_K_M GGUF)": {
+        "model": "Holo4-27B (Q4_K_M GGUF)",
+        "repo": "Hcompany/Holo4-27B-GGUF",
+        "runtime": "llama.cpp CUDA GGUF (realtime unpaused)",
+        "passed": 36,
+        "total": 287,
+        "pass_pct": 12.54,
+        "ci95": [
+          9.2,
+          16.88
+        ],
+        "median_win_s": 96.6,
+        "median_all_s": 974.8,
+        "games_count": 50
+      },
       "Holo4-27B (bf16)": {
         "model": "Holo4-27B (bf16)",
         "repo": "Hcompany/Holo4-27B",
