@@ -122,7 +122,7 @@ if (signup) {
   }
   input.addEventListener('input', () => {
     input.setCustomValidity('');
-    if (!button.disabled && !initial[0].isConnected) status.replaceChildren(...initial);
+    if (!button.disabled && initial.length && !initial[0].isConnected) status.replaceChildren(...initial);
   });
 
   signup.addEventListener('submit', async event => {

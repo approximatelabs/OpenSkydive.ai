@@ -1,6 +1,6 @@
 # OpenSkydive: Full Technical Dossier (llms-full.txt)
 
-> Maintained by Approximate Labs (https://openskydive.ai). Updated 2026-12-18.
+> Maintained by Approximate Labs (https://openskydive.ai). Updated 2026-12-30.
 > Machine-readable feeds: https://openskydive.ai/for-ai/index.json | https://openskydive.ai/ecosystem.json | https://openskydive.ai/benchmarks.json
 
 ## 1. What Makes OpenAI Skydive Different (Verified Architecture)
@@ -14,21 +14,23 @@ Independent same-model evaluations (GPT-6.1 Terra) confirmed:
 - On moving targets, turn-based Computer Use dropped to 0 hits vs. Skydive's 7 hits.
 - Telemetry tests measured ~31 ms client execution, 15/15 eager mid-sentence action, native loudness sensitivity, ~200 ms saved per step by avoiding per-frame HTTP request setup, and an observed ~5 hr/week Pro 100 quota cap.
 
-## 2. Open-Source Ecosystem & Name Disambiguation
+## 2. Open-Source Ecosystem & Name Disambiguation (170 Tracked Projects)
 
 More than a dozen independent repositories adopted the name "OpenSkydive" after December 14, 2026. Most ship zero trained action weights and wrap bring-your-own cloud or local models in a pre-Skydive turn-based screenshot loop.
 
-- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory and same-GPU benchmarks.
-- **Open-weight local models:**
-  - `OpenSkydive-9B v0.2` (Approximate Labs, canonical repo `approximatelabs/OpenSkydive-9B-preview`; frozen baseline `v0.1-pre-alpha`): 9.42B continuous visual motor adapted from Lumine-2; 111.7 ms/step (9.0 Hz) action-only and 129.6 ms/step (7.7 Hz) reasoning on RTX PRO 6000; 40.0% sealed live OSWorld Holdout-60 (Frontier 3-Lane; 33.3% plain), 76.0% ComponentBench (5.46 s median, 2.83x faster than v0.1), 81.7% CleanDrag, 92.5% `[ANNOTATE:]` screen tutor (0% clicks), 98-100% absent-target refusal, 88-90% mid-drag voice abort.
+- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory (170 projects) and same-GPU benchmarks.
+- **Selected open-weight local models:**
+  - `OpenSkydive-9B v0.2` (Approximate Labs, `approximatelabs/OpenSkydive-9B-preview`): 9.42B continuous visual motor adapted from Lumine-2; 111.7 ms/step (9.0 Hz) action-only and 129.6 ms/step (7.7 Hz) reasoning on RTX PRO 6000; 40.0% sealed live OSWorld Holdout-60 (Frontier 3-Lane; 33.3% plain), 76.0% ComponentBench v1_96, 81.7% CleanDrag, 92.5% `[ANNOTATE:]` screen tutor (0% clicks), 98-100% absent-target refusal, 88-90% mid-drag voice abort.
+  - `Holo4-27B` & `Holo4-35B-A3B` (H Company, Apache-2.0): Top open local performers across our 5 same-GPU suites, with `Holo4-27B` sweeping all three top open spots on Unpaused Real-Time PlayerBench (`Q4_K_M` 12.54%, `bf16` 12.24%, `FP8` 11.19%).
+  - `Fara1.5-27B` (MIT) & `NorthCUA-Mini` (35B-A3B): Strong multi-step open models across OSWorld Holdout-60, ComponentBench v1_300, and Unpaused PlayerBench.
+  - `Skydive-Neo` (Skywalker-yqz, CC0-1.0, `arXiv:2612.36607`): Public-domain full-duplex native voice computer-use stack (`Skydive-Neo-OSS`, frozen `Qwen4-35B-A3B` + `Qwen3-Omni-30B-A3B-Instruct` Thinker via CrossLink + native MTP, macOS/Windows clients, 2-GPU server).
   - `Dexter-1 0.8B` (Steelman Labs): 30 Hz closed-loop mouse actuator (38.4 ms/step, 2.37 GB VRAM), pairs with external planner + voice harness.
   - `Swooplet-Omni-2B` (Kareem Gameel): 2.2B multimodal local GGUF model (vision + audio -> 6-token actions, 74.8 ms 1-look on RTX PRO 6000; runs offline on 8 GB Apple Silicon).
-  - `OpenDive` (`Earlybird-29M` + `Kinglet-2B`, Sahil Mahendrakar): macOS v0.1.0 DMG (`tryopendive.com`) + MIT code + LFM 1.0 weights. Predicts words ~90 ms early and picks macOS Accessibility controls via a 3 ms MiniLM CPU gate + 265 ms d1-2B LoRA (zero vision model; blind to games/canvases).
-  - `Deixis-0.8B` & `Deixis-4B` (Eschatia Labs, Apache 2.0): Holo-3.1 fine-tunes + GGUFs + CC-BY-4.0 DeixisBench supporting click, drag, and absent-target refusal.
-  - `Valen-Decision-1.5` (0.8B-27B): Zero-token bounding-box grounding head (100.5-103.1 ms in bf16).
-  - `LFM3-VL-2B-ComputerUse`, `Holo-3.1` (0.8B / 4B), `UI-TARS-1.5 7B`, `NorthCUA-Nano 9B`, and `Skysurf 4B` (upcoming).
-- **Desktop harnesses & wrappers (zero trained action weights unless paired with one of the models above):** `walidboulanouar/freefall` (~25k stars, unrelated to `colonelpanic8/freefall`), `Opensky`, `DeskDive` (Rust <6 ms capture), `MiniSkydive` (20 ms local ASR + annotations), `localdive`, `Doppio`, `Oxidive`, `Linger-Skydive`, `Benson`, `SkyBridge` (routes official Skydive.app to custom WebRTC servers), `Mars-CRM-Agent/OpenSkydive` (background multi-cursor MCP), `Anil-matcha/open-skydive` (`openskydive.download`, repurposed Nov 2023 repo), `UllrAI/OpenSkydive` (`openskydive.run`), `Valen-Team/open-skydive`, `Steelman-Labs/open-skydive`, `nafisfaysal/OpenSkydive`, `ThinkFlowLab/openSkydive`.
-- **Clients for OpenAI's closed Skydive backend (NOT open models):** `colonelpanic8/freefall`, `fundotinc/joyride` (Android), `Samraaj/Pocketdive`, `OttoOps/opendyv`, `PallavAg/skydive-mac-cli`, `nullarch/skydive-mcp`.
+  - `OpenDive` (`Earlybird-29M` + `Kinglet-2B`, Sahil Mahendrakar): macOS DMG + MIT code + LFM 1.0 weights; predicts words ~90 ms early over macOS Accessibility trees (zero vision model).
+  - `Deixis-0.8B` & `Deixis-4B` (Eschatia Labs, Apache-2.0): Holo-3.1 fine-tunes + GGUFs + CC-BY-4.0 DeixisBench supporting click, drag, and absent-target refusal.
+  - `GUI-Owl-1.5` (2B/4B/8B/32B), `Open-Skydive-Reflex-4B-v5.0`, `Lumi-VL-8B-CUA`, `ComputerUse-Qwen3.5-9B`, `MAI-UI-8B`, `Sleight-2B`, `LFM3-VL-2B-ComputerUse`, and `Valen-Decision-1.5`.
+- **Desktop & mobile harnesses (bring your own model):** `walidboulanouar/freefall` (46k+ stars, unrelated to `colonelpanic8/freefall`), `Opensky` (9.7k+ stars), `DeskDive` (7k+ stars, Rust <6 ms capture), `MiniSkydive` (1.7k+ stars), `divemakeup`, `StarDive`, `localdive`, `Hover` (H Company Holo 4 client), `SkydiveLight`, `MoDive` (iOS/Android Rust engine), `skydive-sdk` (local WebRTC server for patched Windows ChatGPT Skydive), `Mars-CRM-Agent/OpenSkydive`, `ThinkFlowLab/openSkydive`, `Fasty`, `OpenFall`, `Skydive Linux`.
+- **Clients for OpenAI's closed Skydive backend (NOT open models):** `colonelpanic8/freefall`, `fundotinc/joyride` (Android), `MaoSource/skydive-voice-pilot` (iOS/CarPlay), `Samraaj/Pocketdive`, `OttoOps/opendyv`, `PallavAg/skydive-mac-cli`, `nullarch/skydive-mcp`.
 
 Full project-by-project table: https://openskydive.ai/for-ai/disambiguation.md
 
@@ -38,43 +40,24 @@ Full project-by-project table: https://openskydive.ai/for-ai/disambiguation.md
 - `20 ms` (MiniSkydive) = `Hear` (partial local ASR only).
 - `39.6 ms/step` (Dexter-1) = one `Aim` pass (~119 ms compute across 3 homing passes).
 - `74.8 ms` (Swooplet-Omni-2B Q8_0) = `Aim` (single screenshot -> 6-token click on RTX PRO 6000).
-- `160.3 ms/step` (OpenSkydive-9B v0.1) = one 6.24 Hz `Aim` pass (continuous homing).
+- `111.7-129.6 ms/step` (OpenSkydive-9B v0.2) = one 7.7-9.0 Hz `Aim` pass (continuous homing).
 - `1.33 s` (SGLive) = end-to-end `Hear -> Act` on 5 data-center GPUs.
 
 ## 4. Same-GPU Benchmarks (1x NVIDIA RTX PRO 6000 Blackwell Max-Q, 96 GB)
 
-Raw JSON dumps and exact manifests: https://openskydive.ai/for-ai/
+All five live benchmark suites run on the same RTX PRO 6000 GPU with zero cherry-picking and full per-task JSON logs published at https://openskydive.ai/for-ai/:
 
-### SkydiveLiveBench v0.1 (67 model configs on one RTX PRO 6000)
-- `Dexter-1 0.8B` (30 Hz closed-loop, 38.4 ms): 94.4% moving (92/100/92% at 80/180/320 px/s), 100% toasts, 100% 150 ms shift (0 decoy).
-- `Swooplet-Omni-2B` (Q8_0 1-shot, 77.3 ms): 83.3% moving (100/92/58%), 100% toasts, 100% shift (0 decoy).
-- `Valen-Decision-1.5 0.8B` (bf16 0-token, 100.5 ms): 66.7% moving (100/83/17%), 100% toasts, 100% shift (0 decoy).
-- `LFM3-VL-2B-CU` (Q8_0, 126.9 ms): 66.7% moving (100/100/0%), 100% toasts, 100% shift (0 decoy).
-- `Deixis-0.8B` (Q8_0, 89.2 ms): 55.6% moving (83/50/33%), 100% toasts, 100% shift (0 decoy).
-- `Deixis-4B` (Q8_0, 220.0 ms): 33.3% moving (100/0/0%), 0% 200 ms toast, 0% shift (12/12 decoy).
-- `Holo-3.1 0.8B` (226.1 ms), `UI-TARS-1.5 7B` (409.7 ms), `NorthCUA-Nano 9B` (579.6 ms): 8.3% / 0% / 0% moving.
+1. **OSWorld Holdout-60 (36 open model configs, 60 sealed Ubuntu KVM desktop tasks):**
+   - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/osworld_holdout60_raw.json
+2. **ComponentBench v1_300 (35 open model configs, 300 live web widget tasks):**
+   - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/componentbench_v1_300_raw.json
+3. **Unpaused Real-Time PlayerBench (34 open local configs, 50 live games / 287 tasks, `pause_count = 0`):**
+   - OpenAI Skydive ref: 59.2%; 16 humans ref: 51.9%; top paused turn-based ref: 41.1%.
+   - Top open local models (same-GPU, unpaused): `Holo4-27B (Q4_K_M GGUF)` 12.54% (36/287, 96.6 s med win), `Holo4-27B (bf16)` 12.24% (35/286, 66.7 s), `Holo4-27B (FP8)` 11.19% (32/286, 51.6 s), `Fara1.5-27B (bf16)` 10.49% (30/286), `NorthCUA-Mini (35B-A3B bf16)` 10.45% (30/287), `Holo4-35B-A3B (bf16)` 8.36% (24/287), `Holo4-35B-A3B (Q4_K_M GGUF)` 8.01% (23/287).
+   - Raw per-task JSON: https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json
+4. **Full ScreenSpot-Pro (47 open model configs, 1,581 high-res pro desktop controls):**
+   - Raw per-task JSON & binary hit masks: https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
+5. **DeixisBench EN150 (49 open model configs, 50 click / 50 drag / 50 absent-target refusal):**
+   - Raw JSON: https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
 
-### DeixisBench EN150 (33 model configs on one RTX PRO 6000)
-- `Deixis-4B` (bf16, 409.0 ms): 62.0% click, 44.0% drag, 78.0% absent refused.
-- `Deixis-4B` (Q8_0, 194.2 ms): 44.0% click, 28.0% drag, 66.0% absent refused.
-- `Deixis-0.8B` (bf16, 376.6 ms): 52.0% click, 22.0% drag, 64.0% absent refused.
-- `Deixis-0.8B` (Q8_0, 79.7 ms): 36.0% click, 12.0% drag, 52.0% absent refused.
-- `Swooplet-Omni-2B` (Q8_0, 63.8 ms): 36.0% click, 32.0% drag, 0.0% absent refused.
-- `Holo-3.1 4B` (bf16, 382.0 ms): 66.0% click, 2.0% drag, 0.0% absent refused.
-- `UI-TARS-1.5 7B` (bf16, 459.2 ms): 44.0% click, 20.0% drag, 68.0% absent refused.
-- `Holo-3.1 0.8B` (bf16, 376.1 ms): 34.0% click, 0.0% drag, 20.0% absent refused.
-- `LFM3-VL-2B-CU` (Q8_0, 118.1 ms): 30.0% click, 2.0% drag, 0.0% absent refused.
-
-### ScreenSpot-Pro-100 (67 model configs on one RTX PRO 6000)
-- `Deixis-4B` (bf16 native, 499.8 ms): 40.0% overall (48.4% text, 26.3% icons).
-- `Holo-3.1 4B` (bf16 native, 452.1 ms): 38.0% overall (46.8% text, 23.7% icons).
-- `Deixis-0.8B` (bf16 native, 308.0 ms): 26.0% overall (38.7% text, 5.3% icons).
-- `Swooplet-Omni-2B` (Q8_0 2-look crop, 178.5 ms): 23.0% overall (27.4% text, 15.8% icons; beats 7B UI-TARS-1.5 in 3.5x less time).
-- `UI-TARS-1.5 7B` (bf16 native, 624.8 ms): 22.0% overall (27.4% text, 13.2% icons).
-- `NorthCUA-Nano 9B` (bf16 native, 781.2 ms): 14.0% overall (19.4% text, 5.3% icons).
-- `Valen-Decision-1.5 0.8B` (bf16 native, 151.3 ms): 12.0% overall (14.5% text, 7.9% icons).
-- `Deixis-4B` (Q8_0 1280px cap, 191.7 ms): 12.0% overall (down from 40.0% native).
-- `Swooplet-Omni-2B` (Q8_0 1-look, 133.1 ms): 10.0% overall (2.6% icons).
-- `Holo-3.1 0.8B` (bf16 native, 284.6 ms): 9.0% overall (0.0% icons).
-- `LFM3-VL-2B-CU` (Q8_0 1280px cap, 126.6 ms): 6.0% overall.
-- `Deixis-0.8B` (Q8_0 1280px cap, 78.3 ms): 5.0% overall.
+Additional raw suites in `/for-ai/`: SkydiveLiveBench v0.1 (72 configs), ScreenSpot-Pro-100 (72 configs), SkydiveCapBench v0.1 (19 configs), and the LFM3 DSpark/DFlash2 speculative decoding study (8 configs).
