@@ -18,10 +18,10 @@ export function inputs(rec) {
   for (const [k, v] of keys) for (const [a, b] of v) { const t = Math.min(T - 1, Math.floor(a)); (a > 0 ? press : hold)[t].push(k); for (let j = t + 1; j < Math.min(T, Math.ceil(b)); j++) if (!hold[j].includes(k)) hold[j].push(k) }
   for (const [t, dy] of i?.wheel || []) wheel[Math.min(T - 1, Math.floor(t))] += dy
   if (turn) for (let q = 0; q < T * 6; q++) { const t = Math.floor(q / 6); turn[t * 2] += i.turn[q * 2]; turn[t * 2 + 1] += i.turn[q * 2 + 1] }
-  if (i?.path) { let px = -1, py = -1; for (let q = 0; q < T * 6; q++) { const x = i.path[q * 2], y = i.path[q * 2 + 1]; if (x < 0) continue; if (px >= 0) moved[Math.floor(q / 6)] += Math.hypot(x - px, y - py); px = x; py = y } }
+  if (i?.path) { let px = -1, py = -1; for (let q = 0; q < T * 6; q++) { const x = i.path[q * 2], y = i.path[q * 2 + 1]; if (x < 0) { if (i.blind) px = -1; continue } if (px >= 0) moved[Math.floor(q / 6)] += Math.hypot(x - px, y - py); px = x; py = y } }
   const extra = blank(T); for (const [t, w] of i?.extra || []) extra[Math.min(T - 1, Math.floor(t))].push(w)
   const known = !!(raw && (i || rec.raw)), way = t => { if (!turn) return ''; const x = turn[t * 2], y = turn[t * 2 + 1]; if (Math.hypot(x, y) < 3) return ''; return [Math.abs(x) > Math.abs(y) * .4 && (x > 0 ? 'right' : 'left'), Math.abs(y) > Math.abs(x) * .4 && (y > 0 ? 'down' : 'up')].filter(Boolean).join(' and ') }
   const person = rec.person ? inputs({ count: rec.count, input: rec.person }) : null, own = t => person?.does(t).map((x, i) => i ? x.toLowerCase() : x).join(', ')
   const does = t => [...extra[t], press[t].length && 'Pressed ' + [...new Set(press[t])].join(', '), hold[t].length && 'Holding ' + hold[t].join(', '), way(t) && 'Mouse turning ' + way(t), moved[t] > 20 && 'Pointer moving', wheel[t] && 'Scrolling ' + (wheel[t] > 0 ? 'up' : 'down'), own(t) && 'The person: ' + own(t)].filter(Boolean)
-  return { keys, press, hold, extra: i?.extra || [], taps: !!i?.taps, wheel, turn, moved, known, does, way, path: i?.path, nopath: !!i?.unknown?.includes('move'), person }
+  return { keys, press, hold, extra: i?.extra || [], taps: !!i?.taps, wheel, turn, moved, known, does, way, path: i?.path, nopath: !!i?.unknown?.includes('move'), blind: (i?.blind || []).map(([a, b, k, why]) => [a, b, k, why, [k.includes('move') && 'mouse', k.includes('button') && 'clicks', k.includes('press') && 'keys'].filter(Boolean).join(', ') + ' not known']), person }
 }

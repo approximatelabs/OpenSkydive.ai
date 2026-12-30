@@ -53,6 +53,7 @@ export function timeline(rec, st, inp, { seek, film }) {
     // ---- control
     { const y = top.control, hh = lanes[4][1]
       if (!as.control) none(y + hh / 2); else {
+        for (const [s, e, ks, , name] of inp.blind) if (e >= a && s <= b) { g.fillStyle = C.mask; g.globalAlpha = .55; g.fillRect(x(s), y + 1, x(e) - x(s), hh - 2); g.globalAlpha = 1; text(name[0].toUpperCase() + name.slice(1), x(s), x(e) - x(s), ks.includes('move') ? y + hh - 12 : y + 12, C.quiet, '11.5px ' + FONT) }
         inp.extra.forEach(([t, w], i) => { const l = x(t), r = inp.extra[i + 1] ? x(inp.extra[i + 1][0]) : W; g.fillStyle = C.draw; g.fillRect(l, y + 4, 3, 14); text(w, l, r - l, y + 11, C.draw, '12px ' + FONT) })
         rows.forEach((r, i) => { for (const [s, e, k] of r) if (e >= a && s <= b) bar(s, e, y + 4 + draws + i * 15, 13, x(e) - x(s) < 14 ? isMouse(k) ? C.tapmouse : C.tapkey : isMouse(k) ? C.rawmouse : C.rawkey, k, C.ink, '550 11.5px ' + FONT) })
         if (mouse) { const base = y + 4 + draws + rows.length * 15 + 21; if (inp.nopath) none(base - 9); g.fillStyle = C.move; for (let t = a; t < b; t++) { const v = Math.min(1, Math.sqrt(speed[t] / top98)) * 19; if (v > .5) g.fillRect(x(t), base - v, Math.max(1, px - gap), v) } g.fillStyle = C.click; for (let t = a; t < b; t++) if (inp.wheel[t]) { const l = x(t + .5), u = inp.wheel[t] > 0 ? -1 : 1; g.beginPath(); g.moveTo(l - 4, base - 9 - 3 * u); g.lineTo(l + 4, base - 9 - 3 * u); g.lineTo(l, base - 9 + 4 * u); g.fill() } }
@@ -73,7 +74,7 @@ export function timeline(rec, st, inp, { seek, film }) {
     if (id === 'text') return { spoken: '–', none: '–', task: st?.src?.task }[as.text] || rec.asks.findLast(q => q[0] * 5 <= t + 1)?.[2] || '–'
     if (id === 'audio') { if (as.audio === 'none') return '–'; const q = saying(t); return (q && as.audio !== 'room' ? as.audio === 'voice' ? 'Someone is speaking' : 'Original sound' : env.slice(t * 4, t * 4 + 4).some(v => v > 12) ? 'Sound, no words' : 'Quiet') }
     if (id === 'screen') { if (!as.screen) return '–'; return still[t] ? (still.slice(0, t).every(Boolean) ? 'The first picture again, held' : 'The same picture, held') : knows ? fresh[t] ? 'New picture' : 'Picture, same as before' : 'New picture' }
-    if (!as.control) return '–'; return inp.does(t).join('. ') || (inp.nopath && '– (path of the mouse not known)') || (st?.src?.coverage?.keyboard === false ? '– (key presses missing)' : '–')
+    if (!as.control) return '–'; const dark = inp.blind.find(u => u[0] < t + 1 && u[1] > t), known = inp.does(t).join('. '); if (dark) return `${known || '–'} (${dark[4]}: ${dark[3]})`; return known || (inp.nopath && '– (path of the mouse not known)') || (st?.src?.coverage?.keyboard === false ? '– (key presses missing)' : '–')
   }
   function words(id, a, b) {
     const hit = (s, e) => s < b + 1 && e > a, uniq = v => [...new Set(v)], steps = Array.from({ length: b - a + 1 }, (_, i) => a + i)
