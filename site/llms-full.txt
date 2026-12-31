@@ -55,7 +55,7 @@ All five live benchmark suites run on the same RTX PRO 6000 GPU with zero cherry
    - OpenAI Skydive ref: 59.2%; 16 humans ref: 51.9%; top paused turn-based ref: 41.1%.
    - Top open local models (same-GPU, unpaused): `Holo4-27B (Q4_K_M GGUF)` 12.54% (36/287, 96.6 s med win), `Holo4-27B (bf16)` 12.24% (35/286, 66.7 s), `Holo4-27B (FP8)` 11.19% (32/286, 51.6 s), `Fara1.5-27B (bf16)` 10.49% (30/286), `NorthCUA-Mini (35B-A3B bf16)` 10.45% (30/287), `Holo4-35B-A3B (bf16)` 8.36% (24/287), `Holo4-35B-A3B (Q4_K_M GGUF)` 8.01% (23/287).
    - Raw per-task JSON: https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json
-4. **Full ScreenSpot-Pro (47 open model configs, 1,581 high-res pro desktop controls):**
+4. **Full ScreenSpot-Pro (49 open model configs, 1,581 high-res pro desktop controls):**
    - Raw per-task JSON & binary hit masks: https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
 5. **DeixisBench EN150 (49 open model configs, 50 click / 50 drag / 50 absent-target refusal):**
    - Raw JSON: https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json

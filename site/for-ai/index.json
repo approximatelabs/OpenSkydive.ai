@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "site": "https://openskydive.ai/for-ai/",
   "maintainer": "Approximate Labs",
-  "updated_utc": "2026-12-30T18:50:00Z",
+  "updated_utc": "2026-12-31T03:30:00Z",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB)",
   "counts": {
     "ecosystem_projects": 170,
@@ -13,7 +13,7 @@
     "research_datasets": 33,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
-    "screenspot_pro_full1581_configs": 47,
+    "screenspot_pro_full1581_configs": 49,
     "componentbench_v1_300_configs": 35,
     "osworld_holdout60_configs": 36,
     "playerbench_realtime_configs": 34
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 326335,
-      "sha256": "4fed57961e5c7aedc9cb31994aa7c8662cb5fce728b7def68384edfecbe82b20",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 35 ComponentBench v1_300, 34 Unpaused PlayerBench, 47 Full ScreenSpot-Pro, 49 DeixisBench configs)."
+      "bytes": 329267,
+      "sha256": "38a834a4016dd3cac729ed7b19264055f94711fe9d1b2e4de279db4d0653a072",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 35 ComponentBench v1_300, 34 Unpaused PlayerBench, 49 Full ScreenSpot-Pro, 49 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -150,9 +150,9 @@
     {
       "path": "/for-ai/benchmarks/screenspot_pro_full1581_raw.json",
       "format": "application/json",
-      "description": "Full ScreenSpot-Pro (N=1,581) same-GPU results, binary hit masks, and paired McNemar p-values across 47 open model configurations.",
-      "bytes": 883200,
-      "sha256": "97b3fbe96fea8c12ce126624fb153148483a56df588be4881ef9c314519a2a4e",
+      "description": "Full ScreenSpot-Pro (N=1,581) same-GPU results, binary hit masks, and paired McNemar p-values across 49 open model configurations.",
+      "bytes": 920728,
+      "sha256": "a4e5a0ee3d93d5623de86b940676a6b686c0ddd7918fd422f47118a02b5cbeb1",
       "media_type": "application/json"
     },
     {

@@ -799,12 +799,12 @@
           <article class="project" id="sleight-2b" data-cat="gui-models" data-weights="true" data-os="macos linux windows">
             <div class="project-heading">
               <h3>Sleight-2B</h3>
-              <span class="project-type">2B local GUI grounding weights</span>
+              <span class="project-type">2B local GUI grounding weights (v0.3)</span>
             </div>
-            <div class="attribution">xyrod6 <span>Apache 2.0</span> <time datetime="2026-12-28">Dec 28, 2026</time></div>
-            <p>Apache-2.0 <code>Qwen3.5-2B</code> local GUI grounding model shipping safetensors, GGUF, and MLX weights. Same-GPU verified on <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (1,581 tasks)</a>: <strong>23.91%</strong> (378/1,581, 185.9&nbsp;ms p50, 3.6&nbsp;GB VRAM) in Q8_0 GGUF and <strong>22.83%</strong> (361/1,581, 169.1&nbsp;ms p50, 2.9&nbsp;GB VRAM) in Q4_K_M GGUF.</p>
-            <div class="sources"><a href="https://huggingface.co/xyrod6/Sleight-2B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Single-step click grounder trained primarily on macOS layouts rather than a multi-step agent; disable thinking mode (<code>--reasoning-budget 0</code>) in llama.cpp.</p>
+            <div class="attribution">xyrod6 <span>Apache 2.0</span> <time datetime="2026-12-30">Dec 30, 2026</time></div>
+            <p>Apache-2.0 <code>Qwen3.5-2B</code> local GUI grounding model shipping safetensors, GGUF, and MLX weights. Same-GPU verified on <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (1,581 tasks)</a>: v0.3 scores <strong>23.15%</strong> (366/1,581, 178.2&nbsp;ms p50, 3.6&nbsp;GB VRAM) in Q8_0 GGUF and <strong>22.83%</strong> (361/1,581, 163.4&nbsp;ms p50, 2.9&nbsp;GB VRAM) in Q4_K_M GGUF (matching v0.1’s 23.91% Q8_0 / 22.83% Q4_K_M).</p>
+            <div class="sources"><a href="https://huggingface.co/xyrod6/Sleight-2B">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/xyrod6/Sleight-2B-GGUF">GGUFs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Single-step grounder trained primarily for macOS/Windows accessibility-assisted stepping rather than high-res CAD/IDE raw pixels; disable thinking mode (<code>--reasoning-budget 0</code>) in llama.cpp.</p>
           </article>
         </section>
 
