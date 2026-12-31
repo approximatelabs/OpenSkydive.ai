@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -4345,6 +4345,57 @@
       "caveat": "Unofficial Windows 11 proof of concept that patches the ChatGPT Skydive client binary to point at 127.0.0.1; ships no open model weights.",
       "links": {
         "github": "https://github.com/vibheksoni/skydive-sdk"
+      }
+    },
+    {
+      "id": "voicedive",
+      "name": "VoiceDive",
+      "layer": "app",
+      "category": "desktop-apps",
+      "creator": "KinGao294",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-31",
+      "mode": "turn-based",
+      "github_stars": 38,
+      "summary": "Zero-dependency Swift 6.2 voice computer-use app (~2 MB download) for macOS 26+ Apple Silicon. Uses Q+Space push-to-start, connects via OpenRouter with spoken replies and custom vocabulary memory, and supports Chinese/English workflows including WeChat.",
+      "caveat": "BYO OpenRouter API key macOS desktop app licensed under PolyForm Noncommercial 1.0 (not OSI commercial open source); ships no open model weights.",
+      "links": {
+        "github": "https://github.com/KinGao294/voicedive"
+      }
+    },
+    {
+      "id": "tide-realtime",
+      "name": "Tide (RealtimeAgents)",
+      "layer": "benchmark",
+      "category": "benchmarks",
+      "creator": "RealtimeAgents",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "date": "2026-12-30",
+      "mode": "real-time",
+      "github_stars": 7,
+      "summary": "Apache-2.0 real-time evaluation framework built on Harbor by the Realtime-Bench team. Connects 25+ desktop agents and streaming HTTP/MCP models across 17 live benchmark adapters (Realtime-Bench 1.5, OSWorld/OSWorld2, OS-Omni, DynaCU-Bench, DuplexCUA-Bench, Skydive Arena, GameDojo, WebGames) with spoken follow-ups, mid-task interruptions, video replays, and timed grading.",
+      "caveat": "Evaluation harness rather than model weights; native desktop tasks (Realtime-Bench 1.5, MacAgentBench, MacOSWorld) expect an Apple Silicon Mac VM while Linux/browser suites run on Linux.",
+      "links": {
+        "github": "https://github.com/RealtimeAgents/tide",
+        "site": "https://realtimeagents.org/",
+        "docs": "https://realtimeagents.github.io/tide/",
+        "leaderboard": "https://realtimeagents.org/leaderboard/"
       }
     }
   ],
