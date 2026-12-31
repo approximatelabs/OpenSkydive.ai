@@ -793,6 +793,31 @@
       "license_spdx": "CC-BY-NC-4.0",
       "training_policy": "Eval-Only Holdout (Do Not Train)",
       "note": "Human-verified native macOS grounding evaluation holdout. Keep strictly excluded from training mixtures."
+    },
+    {
+      "id": "skycua-data",
+      "name": "SkyCUA-Data",
+      "org": "Accio-Lab (Alibaba / SJTU / EIT / CAS)",
+      "source": "https://huggingface.co/datasets/Accio-Lab/SkyCUA-Data",
+      "modalities": [
+        "Screenshots",
+        "Actions",
+        "Teacher reasoning",
+        "Plan handoff"
+      ],
+      "dynamics": "Multi-step",
+      "scale": {
+        "rows": 295094,
+        "screenshots": 147134
+      },
+      "tokens": {
+        "kind": "estimated",
+        "value": 129477920,
+        "calculation": "147,134 distinct screenshots × 880"
+      },
+      "license_spdx": "Apache-2.0",
+      "training_policy": "Training OK",
+      "note": "Four-stage Apache-2.0 GUI corpus from arXiv:2612.48821: 88,955 spatial grounding, 96,000 fast action, 71,827 reasoning internalization (39,612 with teacher annotations), 28,712 plan handoff, and 9,600 collaboration rows."
     }
   ]
 }

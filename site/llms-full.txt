@@ -14,15 +14,16 @@ Independent same-model evaluations (GPT-6.1 Terra) confirmed:
 - On moving targets, turn-based Computer Use dropped to 0 hits vs. Skydive's 7 hits.
 - Telemetry tests measured ~31 ms client execution, 15/15 eager mid-sentence action, native loudness sensitivity, ~200 ms saved per step by avoiding per-frame HTTP request setup, and an observed ~5 hr/week Pro 100 quota cap.
 
-## 2. Open-Source Ecosystem & Name Disambiguation (172 Tracked Projects)
+## 2. Open-Source Ecosystem & Name Disambiguation (173 Tracked Projects)
 
 More than a dozen independent repositories adopted the name "OpenSkydive" after December 14, 2026. Most ship zero trained action weights and wrap bring-your-own cloud or local models in a pre-Skydive turn-based screenshot loop.
 
-- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory (172 projects) and same-GPU benchmarks.
+- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory (173 projects) and same-GPU benchmarks.
 - **Selected open-weight local models:**
   - `OpenSkydive-9B v0.2` (Approximate Labs, `approximatelabs/OpenSkydive-9B-preview`): 9.42B continuous visual motor adapted from Lumine-2; 111.7 ms/step (9.0 Hz) action-only and 129.6 ms/step (7.7 Hz) reasoning on RTX PRO 6000; 40.0% sealed live OSWorld Holdout-60 (Frontier 3-Lane; 33.3% plain), 76.0% ComponentBench v1_96, 81.7% CleanDrag, 92.5% `[ANNOTATE:]` screen tutor (0% clicks), 98-100% absent-target refusal, 88-90% mid-drag voice abort.
   - `Holo4-27B` & `Holo4-35B-A3B` (H Company, Apache-2.0): Top open local performers across our 5 same-GPU suites, with `Holo4-27B` sweeping all three top open spots on Unpaused Real-Time PlayerBench (`Q4_K_M` 12.54%, `bf16` 12.24%, `FP8` 11.19%).
   - `Fara1.5-27B` (MIT) & `NorthCUA-Mini` (35B-A3B): Strong multi-step open models across OSWorld Holdout-60, ComponentBench v1_300, and Unpaused PlayerBench.
+  - `SkyCUA-27B` (Accio-Lab, Apache-2.0, `arXiv:2612.48821`): Dual-speed CUA sharing one frozen `Qwen3.8-27B` backbone between a 1-forward-pass fast action policy (learned thinking slots + hidden-state distillation) and slow reasoning fallback, plus Apache-2.0 `SkyCUA-Data` (147K screenshots).
   - `Skydive-Neo` (Skywalker-yqz, CC0-1.0, `arXiv:2612.36607`): Public-domain full-duplex native voice computer-use stack (`Skydive-Neo-OSS`, frozen `Qwen4-35B-A3B` + `Qwen3-Omni-30B-A3B-Instruct` Thinker via CrossLink + native MTP, macOS/Windows clients, 2-GPU server).
   - `Dexter-1 0.8B` (Steelman Labs): 30 Hz closed-loop mouse actuator (38.4 ms/step, 2.37 GB VRAM), pairs with external planner + voice harness.
   - `Swooplet-Omni-2B` (Kareem Gameel): 2.2B multimodal local GGUF model (vision + audio -> 6-token actions, 74.8 ms 1-look on RTX PRO 6000; runs offline on 8 GB Apple Silicon).

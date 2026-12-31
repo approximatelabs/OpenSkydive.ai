@@ -81,12 +81,12 @@
     <section aria-label="Datasets registry" class="registry">
 <!-- registry:start -->
       <form class="registry-filters" hidden>
-          <label>Modality<select name="modalities"><option value="">All</option><option>Video</option><option>Mouse / keys</option><option>Annotations</option><option>Audio / voice</option><option>AX tree</option><option>Screenshots</option></select></label>
+          <label>Modality<select name="modalities"><option value="">All</option><option>Video</option><option>Mouse / keys</option><option>Annotations</option><option>Audio / voice</option><option>AX tree</option><option>Screenshots</option><option>Actions</option><option>Teacher reasoning</option><option>Plan handoff</option></select></label>
           <label>Dynamics<select name="dynamics"><option value="">All</option><option>Continuous</option><option>Multi-step</option><option>1-shot</option><option>Audio duplex</option></select></label>
           <label>Training policy<select name="training_policy"><option value="">All</option><option>Training OK</option><option>Verify License</option><option>Research-Only</option><option>Eval-Only Holdout (Do Not Train)</option></select></label>
       </form>
       <div class="registry-tools">
-        <span role="status"><span id="matches">33</span> datasets</span>
+        <span role="status"><span id="matches">34</span> datasets</span>
         <button type="button" hidden>Reset filters</button>
         <a href="/research/datasets.json" download>datasets.json ↓</a>
       </div>
@@ -322,6 +322,13 @@
           <div><b>1,283 rows · 1.94 GB</b><span>1,129,040 tokens (estimated)</span><span class="calculation">1,283 macOS views × 880</span></div>
           <div class="policy caution"><b>Eval-Only Holdout (Do Not Train)</b><span>CC-BY-NC-4.0</span></div>
           <p>Human-verified native macOS grounding evaluation holdout. Keep strictly excluded from training mixtures.</p>
+        </article>
+        <article id="skycua-data" data-modalities="Screenshots|Actions|Teacher reasoning|Plan handoff" data-dynamics="Multi-step" data-training_policy="Training OK">
+          <h2><a href="https://huggingface.co/datasets/Accio-Lab/SkyCUA-Data">SkyCUA-Data&nbsp;↗</a><span>Accio-Lab (Alibaba / SJTU / EIT / CAS)</span></h2>
+          <div><b>Multi-step</b><span>Screenshots · Actions · Teacher reasoning · Plan handoff</span></div>
+          <div><b>295,094 rows · 147,134 screenshots</b><span>129,477,920 tokens (estimated)</span><span class="calculation">147,134 distinct screenshots × 880</span></div>
+          <div class="policy"><b>Training OK</b><span>Apache-2.0</span></div>
+          <p>Four-stage Apache-2.0 GUI corpus from arXiv:2612.48821: 88,955 spatial grounding, 96,000 fast action, 71,827 reasoning internalization (39,612 with teacher annotations), 28,712 plan handoff, and 9,600 collaboration rows.</p>
         </article>
 <!-- registry:end -->
     </section>

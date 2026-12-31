@@ -4397,6 +4397,33 @@
         "docs": "https://realtimeagents.github.io/tide/",
         "leaderboard": "https://realtimeagents.org/leaderboard/"
       }
+    },
+    {
+      "id": "skycua-27b",
+      "name": "SkyCUA-27B",
+      "layer": "model",
+      "category": "live-models",
+      "creator": "Accio-Lab (Alibaba Accio Team / SJTU / EIT / CAS)",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux"
+      ],
+      "date": "2026-12-31",
+      "mode": "real-time",
+      "github_stars": 62,
+      "summary": "Apache-2.0 dual-speed computer-use architecture (arXiv:2612.48821) sharing one frozen Qwen3.8-27B backbone between a single-forward-pass fast action policy (learned thinking slots + structured heads trained via teacher pre-action hidden-state distillation) and explicit slow reasoning with plan handoff, served via a unified vLLM engine. Ships open weights (SkyCUA-27B), training/serving code, and the 147K-screenshot Apache-2.0 SkyCUA-Data corpus.",
+      "caveat": "Vision-only dual-speed action policy (no full-duplex voice/audio stream or screen annotations). Paper also reports a 9B UI-Venus-2-9B variant (SkyCUA-9B), though only 27B weights are published so far; author-reported OSWorld-50 (65.62%, 4.04x speedup) and Aim Trainer (315.3 ms) numbers are queued for independent same-GPU verification.",
+      "links": {
+        "github": "https://github.com/Accio-org/SkyCUA",
+        "huggingface": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+        "dataset": "https://huggingface.co/datasets/Accio-Lab/SkyCUA-Data",
+        "site": "https://accio-org.github.io/SkyCUA",
+        "paper": "https://arxiv.org/abs/2612.48821"
+      }
     }
   ],
   "user_experiences": [
