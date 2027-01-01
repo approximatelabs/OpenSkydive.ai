@@ -12,7 +12,7 @@
 
 ## Name disambiguation ("OpenSkydive")
 
-More than a dozen repos adopted the name "OpenSkydive" after December 14, 2026. `openskydive.ai` (Approximate Labs) is the project training open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`) while maintaining the canonical ecosystem directory (173 projects) and same-GPU benchmarks. Full project-by-project guide: https://openskydive.ai/which-openskydive/ (markdown: https://openskydive.ai/for-ai/disambiguation.md)
+More than a dozen repos adopted the name "OpenSkydive" after December 14, 2026. `openskydive.ai` (Approximate Labs) is the project training open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`) while maintaining the canonical ecosystem directory (174 projects) and same-GPU benchmarks. Full project-by-project guide: https://openskydive.ai/which-openskydive/ (markdown: https://openskydive.ai/for-ai/disambiguation.md)
 
 ## Raw data & experiment logs for AI agents (`/for-ai/`)
 
@@ -31,12 +31,12 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - DeixisBench EN150 (50 open model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
 - SkydiveLiveBench v0.1 (72 model configs x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json
 - LFM3 DSpark/DFlash2 speculative decoding speed study (8 configs): https://openskydive.ai/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json
-- Ecosystem snapshot (173 projects, JSON): https://openskydive.ai/for-ai/ecosystem/catalog.json
+- Ecosystem snapshot (174 projects, JSON): https://openskydive.ai/for-ai/ecosystem/catalog.json
 
 ## Pages & machine-readable feeds
 
 - Home: https://openskydive.ai/
-- Ecosystem directory (173 tracked projects: open models, desktop apps, harnesses, and closed clients): https://openskydive.ai/ecosystem/
+- Ecosystem directory (174 tracked projects: open models, desktop apps, harnesses, and closed clients): https://openskydive.ai/ecosystem/
 - Benchmarks (5 same-GPU RTX PRO 6000 suites: OSWorld Holdout-60, ComponentBench v1_300, Unpaused PlayerBench, Full ScreenSpot-Pro, DeixisBench EN150): https://openskydive.ai/benchmarks/ (and free open-model benchmark queue: https://openskydive.ai/benchmarks/queue/)
 - Dataset viewer (recorded desktop trajectories, timing lanes, and raw input events): https://openskydive.ai/dataset/
 - Cost & speed (GPU time per step for same-GPU model configs vs. hosted vision API billing, calculator): https://openskydive.ai/costs/
@@ -49,7 +49,7 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - Environment registry: https://openskydive.ai/research/environments.json (mirror: https://openskydive.ai/for-ai/research/environments.json)
 - OpenSkydive-9B preview weights (canonical HF repo, v0.2 latest): https://huggingface.co/approximatelabs/OpenSkydive-9B-preview
 - OpenSkydive code (GitHub): https://github.com/approximatelabs/OpenSkydive
-- Ecosystem JSON (v3.0, 173 projects): https://openskydive.ai/ecosystem.json
+- Ecosystem JSON (v3.0, 174 projects): https://openskydive.ai/ecosystem.json
 - Benchmarks JSON (v3.0): https://openskydive.ai/benchmarks.json
 - Full markdown dossier: https://openskydive.ai/llms-full.txt
 - Discord: https://discord.gg/c8BhwSZxCK

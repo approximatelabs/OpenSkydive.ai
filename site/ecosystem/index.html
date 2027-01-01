@@ -94,7 +94,7 @@
   <article class="page directory">
     <div class="page-title" id="what-makes-skydive">
       <h1>Open ecosystem</h1>
-      <p>Looking for the best open Skydive alternative? We track 173 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
+      <p>Looking for the best open Skydive alternative? We track 174 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
       <nav class="guide-links" aria-label="On this page">
         <a href="#when-what-works">Why Skydive? (A / B / C) ↓</a>
         <a href="#directory">Browse the directory <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -769,9 +769,20 @@
               <span class="project-type">Open GUI grounding model (Qwen3.5-9B)</span>
             </div>
             <div class="attribution">BH-Language-AI <span>Custom open weights</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
-            <p>Merged <code>Qwen/Qwen3.5-9B</code> GUI tap grounding fine-tune in pure safetensors (18.2&nbsp;GB true VRAM). Independently verified on our RTX PRO 6000 <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (N=1,581)</a>: <strong>64.83%</strong> (1,025/1,581, 0 parse errors, 1,023&nbsp;ms) at 4&nbsp;MP (#1 single-model score, beating NorthCUA-Mini 35B by +6.89&nbsp;pts, <em>p</em>&nbsp;&lt;&nbsp;10<sup>-6</sup>) and <strong>55.72%</strong> (571&nbsp;ms) at 2&nbsp;MP.</p>
+            <p>Merged <code>Qwen/Qwen3.5-9B</code> GUI tap grounding fine-tune in pure safetensors (18.2&nbsp;GB true VRAM). Independently verified on our RTX PRO 6000 <a href="/benchmarks/#screenspot-pro">full ScreenSpot-Pro (N=1,581)</a>: <strong>64.83%</strong> (1,025/1,581, 0 parse errors, 1,023&nbsp;ms) at 4&nbsp;MP (#2 single-model score behind SkyCUA-27B at 65.59%, beating NorthCUA-Mini 35B by +6.89&nbsp;pts, <em>p</em>&nbsp;&lt;&nbsp;10<sup>-6</sup>) and <strong>55.72%</strong> (571&nbsp;ms) at 2&nbsp;MP.</p>
             <div class="sources"><a href="https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Tap-only specialist (DeixisBench EN150: 64% click, 0% drag, 0% absent-target refusal); needs an external planner and non-click action layer for multi-step desktop control.</p>
+          </article>
+
+          <article class="project" id="lumi-vl-27b-cua-v2" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>LUMI-VL-27B-CUA v2</h3>
+              <span class="project-type">Open GUI grounding LoRA (Qwen3.5-27B)</span>
+            </div>
+            <div class="attribution">BH-Language-AI <span>Apache 2.0</span> <time datetime="2026-12-30">Dec 30, 2026</time></div>
+            <p>Apache 2.0 <code>Qwen/Qwen3.5-27B</code> GUI grounding LoRA adapter (r64/alpha128) trained on GroundCUA-derived desktop pairs with crop augmentation. Author-reported full ScreenSpot-Pro (1,581 items): <strong>72.49%</strong> (1,146/1,581; 84.14% text, 53.64% icon) single-pass without zoom and <strong>78.30%</strong> (1,238/1,581) with 2-pass 50% zoom (per-item predictions published in repo; queued for same-GPU verification).</p>
+            <div class="sources"><a href="https://huggingface.co/BH-Language-AI/lumi-vl-27b-cua-v2">Adapter (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/BH-Language-AI/bh-vision-2-27b-cua">v1 / BH-Vision-2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Ships as a LoRA adapter only (requires base Qwen/Qwen3.5-27B weights); tap-grounding specialist that needs an external planner and non-click action layer for multi-step workflows.</p>
           </article>
 
           <article class="project" id="cua-s1-4b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">

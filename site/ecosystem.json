@@ -2979,10 +2979,34 @@
       ],
       "date": "2026-12-16",
       "mode": "turn-based",
-      "summary": "Merged Qwen/Qwen3.5-9B GUI tap grounding fine-tune in pure safetensors (18.2 GB true VRAM). Independently verified on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581): 64.83% (1,025/1,581, 0 parse errors, 1,023 ms) at 4 MP (#1 single-model score, beating NorthCUA-Mini 35B by +6.89 pts, p < 1e-6) and 55.72% (571 ms) at 2 MP.",
+      "summary": "Merged Qwen/Qwen3.5-9B GUI tap grounding fine-tune in pure safetensors (18.2 GB true VRAM). Independently verified on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581): 64.83% (1,025/1,581, 0 parse errors, 1,023 ms) at 4 MP (#2 single-model score behind SkyCUA-27B at 65.59%, beating NorthCUA-Mini 35B by +6.89 pts, p < 1e-6) and 55.72% (571 ms) at 2 MP.",
       "caveat": "Tap-only specialist (DeixisBench EN150: 64% click, 0% drag, 0% absent-target refusal); needs an external planner and non-click action layer for multi-step desktop control.",
       "links": {
         "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-8b-cua-merged"
+      }
+    },
+    {
+      "id": "lumi-vl-27b-cua-v2",
+      "name": "LUMI-VL-27B-CUA v2",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "BH-Language-AI",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-30",
+      "mode": "turn-based",
+      "summary": "Apache-2.0 Qwen/Qwen3.5-27B GUI grounding LoRA (r64/alpha128) trained on GroundCUA-derived desktop pairs with crop augmentation; outputs normalized 0-1000 coordinates via tool calls. Author-reported full ScreenSpot-Pro (1,581 items): 72.49% (1,146/1,581; 84.14% text, 53.64% icon) single-pass without zoom and 78.30% (1,238/1,581) with 2-pass 50% zoom (per-item predictions published in repo; queued for same-GPU verification).",
+      "caveat": "Ships as a LoRA adapter only (requires base Qwen/Qwen3.5-27B weights); tap-grounding specialist that needs an external planner and non-click action layer for multi-step workflows.",
+      "links": {
+        "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-27b-cua-v2"
       }
     },
     {
