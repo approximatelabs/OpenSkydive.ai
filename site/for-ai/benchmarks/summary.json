@@ -3059,6 +3059,22 @@
         "absent_refused": "49/50",
         "click_p50_ms": 1358.3,
         "all_p50_ms": 1369.7
+      },
+      "tuk-cua-9B (bf16)": {
+        "model": "tuk-cua-9B (bf16)",
+        "repo": "noahoksuz/tuk-cua-9B",
+        "runtime": "vLLM bf16 (merged LoRA)",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 19.03,
+        "click_acc_pct": 66.0,
+        "click_hits": "33/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 56.0,
+        "drag_hits": "28/50",
+        "absent_refusal_pct": 0.0,
+        "absent_refused": "0/50",
+        "click_p50_ms": 348.9,
+        "all_p50_ms": 466.8
       }
     }
   },
@@ -7848,6 +7864,58 @@
             "pct": 50.0
           }
         }
+      },
+      "tuk-cua-9B (bf16)": {
+        "model": "tuk-cua-9B (bf16)",
+        "repo": "noahoksuz/tuk-cua-9B",
+        "runtime": "vLLM bf16 (merged LoRA)",
+        "vram_gb": 19.03,
+        "n_total": 1581,
+        "hits": 916,
+        "overall_pct": 57.94,
+        "ci95": [
+          55.49,
+          60.35
+        ],
+        "text_hits": "693/977",
+        "text_pct": 70.93,
+        "icon_hits": "223/604",
+        "icon_pct": 36.92,
+        "p50_ms": 489.9,
+        "p95_ms": 502.4,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 164,
+            "total": 299,
+            "pct": 54.8
+          },
+          "CAD": {
+            "hits": 129,
+            "total": 261,
+            "pct": 49.4
+          },
+          "Creative": {
+            "hits": 191,
+            "total": 341,
+            "pct": 56.0
+          },
+          "Scientific": {
+            "hits": 156,
+            "total": 254,
+            "pct": 61.4
+          },
+          "Office": {
+            "hits": 177,
+            "total": 230,
+            "pct": 77.0
+          },
+          "OS": {
+            "hits": 99,
+            "total": 196,
+            "pct": 50.5
+          }
+        }
       }
     }
   },
@@ -9088,6 +9156,31 @@
         "datepickers": "6/21",
         "other": "100/132",
         "parse_errors": 0
+      },
+      "tuk-cua-9B (bf16)": {
+        "model": "tuk-cua-9B (bf16)",
+        "repo": "noahoksuz/tuk-cua-9B",
+        "runtime": "vLLM bf16 (merged LoRA)",
+        "vram_gb": 19.03,
+        "passed": 206,
+        "total": 300,
+        "pass_pct": 68.7,
+        "ci95": [
+          63.2,
+          73.7
+        ],
+        "median_wall_s": 1.58,
+        "mean_wall_s": 3.45,
+        "median_passed_wall_s": 1.24,
+        "step_p50_ms": 377.9,
+        "text_inputs": "29/47",
+        "dropdowns": "29/44",
+        "sliders": "5/12",
+        "drag_and_drop": "12/19",
+        "toggles": "22/25",
+        "datepickers": "8/21",
+        "other": "101/132",
+        "parse_errors": 13
       }
     }
   },

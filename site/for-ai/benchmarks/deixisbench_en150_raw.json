@@ -768,6 +768,22 @@
       "absent_refused": "49/50",
       "click_p50_ms": 1358.3,
       "all_p50_ms": 1369.7
+    },
+    "tuk-cua-9B (bf16)": {
+      "model": "tuk-cua-9B (bf16)",
+      "repo": "noahoksuz/tuk-cua-9B",
+      "runtime": "vLLM bf16 (merged LoRA)",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.03,
+      "click_acc_pct": 66.0,
+      "click_hits": "33/50",
+      "false_refusal_pct": 0.0,
+      "drag_acc_pct": 56.0,
+      "drag_hits": "28/50",
+      "absent_refusal_pct": 0.0,
+      "absent_refused": "0/50",
+      "click_p50_ms": 348.9,
+      "all_p50_ms": 466.8
     }
   }
 }
