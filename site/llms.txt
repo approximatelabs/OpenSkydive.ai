@@ -26,7 +26,7 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - Open benchmark runner (GitHub): https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench
 - OSWorld Holdout-60 (36 open model configs x 60 live Ubuntu KVM desktop tasks): https://openskydive.ai/for-ai/benchmarks/osworld_holdout60_raw.json
 - ComponentBench v1_300 (36 open model configs x 300 live web widget tasks): https://openskydive.ai/for-ai/benchmarks/componentbench_v1_300_raw.json
-- Unpaused Real-Time PlayerBench (34 open local models x 287 live game tasks, pause_count=0): https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json
+- Unpaused Real-Time PlayerBench (35 open local models x 287 live game tasks, pause_count=0): https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json
 - Full ScreenSpot-Pro (50 open model configs x 1,581 high-res pro desktop controls): https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
 - DeixisBench EN150 (50 open model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
 - SkydiveLiveBench v0.1 (72 model configs x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json

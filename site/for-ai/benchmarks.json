@@ -10850,6 +10850,21 @@
         "median_all_s": 315.7,
         "games_count": 50
       },
+      "SkyCUA-27B (fast 1-pass)": {
+        "model": "SkyCUA-27B (fast 1-pass)",
+        "repo": "Accio-Lab/SkyCUA-27B",
+        "runtime": "SkyCUA vLLM unified (skycua_fast, realtime unpaused)",
+        "passed": 9,
+        "total": 287,
+        "pass_pct": 3.14,
+        "ci95": [
+          1.66,
+          5.85
+        ],
+        "median_win_s": 22.4,
+        "median_all_s": 176.1,
+        "games_count": 50
+      },
       "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
         "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
         "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",

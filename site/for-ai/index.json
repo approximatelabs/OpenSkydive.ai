@@ -16,7 +16,7 @@
     "screenspot_pro_full1581_configs": 50,
     "componentbench_v1_300_configs": 36,
     "osworld_holdout60_configs": 36,
-    "playerbench_realtime_configs": 34
+    "playerbench_realtime_configs": 35
   },
   "files": [
     {
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 332035,
-      "sha256": "5fe025e9182fce0f2bd53a09fa109b69883ae18a5eebcb75d96fc26bea9a49bf",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 36 ComponentBench v1_300, 34 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 50 DeixisBench configs)."
+      "bytes": 332456,
+      "sha256": "3e126a5832e84407037d0c4ef9fd5ee472cd809e5a5d8837dd8d4e1a3136baae",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 36 ComponentBench v1_300, 35 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 50 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -175,9 +175,9 @@
       "path": "/for-ai/benchmarks/playerbench_realtime_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json",
       "media_type": "application/json",
-      "bytes": 162552,
-      "sha256": "2924781ced14a082ede52281752a4c5d27a24e02b27ca01d24a05e9e5e8f3eb3",
-      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 34 open models vs. OpenAI Skydive and 16-human baselines."
+      "bytes": 167305,
+      "sha256": "aca0436b10359a94344fce274a6accdc58b9f95530fbd65e233de7b7e45740cd",
+      "description": "Unpaused real-time PlayerBench (50 games / 287 tasks, pause_count=0) same-GPU results across 35 open models vs. OpenAI Skydive and 16-human baselines."
     },
     {
       "path": "/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json",

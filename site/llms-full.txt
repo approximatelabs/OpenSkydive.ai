@@ -52,7 +52,7 @@ All five live benchmark suites run on the same RTX PRO 6000 GPU with zero cherry
    - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/osworld_holdout60_raw.json
 2. **ComponentBench v1_300 (36 open model configs, 300 live web widget tasks):**
    - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/componentbench_v1_300_raw.json
-3. **Unpaused Real-Time PlayerBench (34 open local configs, 50 live games / 287 tasks, `pause_count = 0`):**
+3. **Unpaused Real-Time PlayerBench (35 open local configs, 50 live games / 287 tasks, `pause_count = 0`):**
    - OpenAI Skydive ref: 59.2%; 16 humans ref: 51.9%; top paused turn-based ref: 41.1%.
    - Top open local models (same-GPU, unpaused): `Holo4-27B (Q4_K_M GGUF)` 12.54% (36/287, 96.6 s med win), `Holo4-27B (bf16)` 12.24% (35/286, 66.7 s), `Holo4-27B (FP8)` 11.19% (32/286, 51.6 s), `Fara1.5-27B (bf16)` 10.49% (30/286), `NorthCUA-Mini (35B-A3B bf16)` 10.45% (30/287), `Holo4-35B-A3B (bf16)` 8.36% (24/287), `Holo4-35B-A3B (Q4_K_M GGUF)` 8.01% (23/287).
    - Raw per-task JSON: https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json

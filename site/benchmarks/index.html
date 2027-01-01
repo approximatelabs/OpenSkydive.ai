@@ -389,31 +389,31 @@
 
     <section id="playerbench" aria-labelledby="playerbench-heading">
       <span class="layer-kicker">Layer 1 · Real-world performance</span>
-      <h2 id="playerbench-heading">Unpaused real-time control (PlayerBench, 287 tasks, 34 local models)</h2>
-      <div class="story-strip"><div><b>User story</b>"Keep up with a live app, video player or game that does not freeze while you decide where to click next."</div><div><b>Skydive capability</b>Acting under a live unpaused clock (<code>pause_count = 0</code>), where thinking latency directly costs you state transitions and task wins.</div><div><b>Who qualifies</b>Models that emit full mouse and keyboard actions continuously over a live viewport (34 verified same-GPU open local configs).</div></div>
+      <h2 id="playerbench-heading">Unpaused real-time control (PlayerBench, 287 tasks, 35 local models)</h2>
+      <div class="story-strip"><div><b>User story</b>"Keep up with a live app, video player or game that does not freeze while you decide where to click next."</div><div><b>Skydive capability</b>Acting under a live unpaused clock (<code>pause_count = 0</code>), where thinking latency directly costs you state transitions and task wins.</div><div><b>Who qualifies</b>Models that emit full mouse and keyboard actions continuously over a live viewport (35 verified same-GPU open local configs).</div></div>
       <figure>
 <!-- AUTO:PLAYERBENCH_CHART:START -->
 <div class="auto-pareto" id="playerbench-chart">
   <div class="axis-title"><span>PlayerBench unpaused real-time completion (50 games / 287 tasks, pause_count = 0) →</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Higher is better</span></div>
-  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenAI Skydive (ref)</span><span class="lg-item"><i class="lg-dot ext"></i>Human / paused refs</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU unpaused open models (34 complete)</span><span class="lg-item"><i class="lg-ci"></i>95% Wilson CI (N=287)</span></div>
-  <svg class="auto-plot" viewBox="0 0 920 1520" role="img" aria-labelledby="playerbench-title">
-    <title id="playerbench-title">PlayerBench unpaused real-time completion across 34 same-GPU open models vs. Skydive and human baselines</title>
-    <line x1="258.0" y1="32.0" x2="258.0" y2="1490.0" stroke="#0b1023" stroke-width="1.2"/>
-    <text x="258.0" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">0%</text>
-    <line x1="341.4" y1="32.0" x2="341.4" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="341.4" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">10%</text>
-    <line x1="424.9" y1="32.0" x2="424.9" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="424.9" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">20%</text>
-    <line x1="508.3" y1="32.0" x2="508.3" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="508.3" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">30%</text>
-    <line x1="591.7" y1="32.0" x2="591.7" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="591.7" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">40%</text>
-    <line x1="675.1" y1="32.0" x2="675.1" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="675.1" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">50%</text>
-    <line x1="758.6" y1="32.0" x2="758.6" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="758.6" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">60%</text>
-    <line x1="842.0" y1="32.0" x2="842.0" y2="1490.0" stroke="#e7ecf1" stroke-width="1"/>
-    <text x="842.0" y="1509.0" text-anchor="middle" fill="#475569" font-size="12.5">70%</text>
+  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenAI Skydive (ref)</span><span class="lg-item"><i class="lg-dot ext"></i>Human / paused refs</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU unpaused open models (35 complete)</span><span class="lg-item"><i class="lg-ci"></i>95% Wilson CI (N=287)</span></div>
+  <svg class="auto-plot" viewBox="0 0 920 1558" role="img" aria-labelledby="playerbench-title">
+    <title id="playerbench-title">PlayerBench unpaused real-time completion across 35 same-GPU open models vs. Skydive and human baselines</title>
+    <line x1="258.0" y1="32.0" x2="258.0" y2="1528.0" stroke="#0b1023" stroke-width="1.2"/>
+    <text x="258.0" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">0%</text>
+    <line x1="341.4" y1="32.0" x2="341.4" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="341.4" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">10%</text>
+    <line x1="424.9" y1="32.0" x2="424.9" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="424.9" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">20%</text>
+    <line x1="508.3" y1="32.0" x2="508.3" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="508.3" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">30%</text>
+    <line x1="591.7" y1="32.0" x2="591.7" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="591.7" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">40%</text>
+    <line x1="675.1" y1="32.0" x2="675.1" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="675.1" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">50%</text>
+    <line x1="758.6" y1="32.0" x2="758.6" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="758.6" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">60%</text>
+    <line x1="842.0" y1="32.0" x2="842.0" y2="1528.0" stroke="#e7ecf1" stroke-width="1"/>
+    <text x="842.0" y="1547.0" text-anchor="middle" fill="#475569" font-size="12.5">70%</text>
     <g class="pt" tabindex="0" data-tip="OpenAI Skydive (unpaused realtime): 59.2% · Official PlayerBench real-time unpaused score (50 games / 287 tasks, pause_count=0; median 64s on shared wins)."><title>OpenAI Skydive (unpaused realtime): 59.2% · Official PlayerBench real-time unpaused score (50 games / 287 tasks, pause_count=0; median 64s on shared wins).</title>
       <text x="246.0" y="59.4" text-anchor="end" fill="#bd3100" font-size="12.8" font-weight="680">OpenAI Skydive (unpaused)</text>
       <rect x="258.0" y="42.0" width="493.9" height="26.0" rx="4" fill="#ff4c0b" opacity="0.9"/>
@@ -647,61 +647,69 @@
       <line x1="306.8" y1="1181.0" x2="306.8" y2="1189.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <text x="315.8" y="1189.4" fill="#0735e8" font-size="12.5" font-weight="700">3.1% (9/287)</text>
     </g>
+    <g class="pt" tabindex="0" data-tip="SkyCUA-27B (fast 1-pass): 3.14% (9/287, 95% CI [1.7-5.8%]) · 22.4s med win · SkyCUA vLLM unified (skycua_fast, realtime unpaused)"><title>SkyCUA-27B (fast 1-pass): 3.14% (9/287, 95% CI [1.7-5.8%]) · 22.4s med win · SkyCUA vLLM unified (skycua_fast, realtime unpaused)</title>
+      <text x="246.0" y="1227.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">SkyCUA-27B (fast 1-pass)</text>
+      <rect x="258.0" y="1210.0" width="26.2" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="271.8" y1="1223.0" x2="306.8" y2="1223.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="271.8" y1="1219.0" x2="271.8" y2="1227.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="306.8" y1="1219.0" x2="306.8" y2="1227.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="315.8" y="1227.4" fill="#0735e8" font-size="12.5" font-weight="700">3.1% (9/287)</text>
+    </g>
     <g class="pt" tabindex="0" data-tip="GUI-Owl-1.5-2B (Q8_0 GGUF): 2.79% (8/287, 95% CI [1.4-5.4%]) · 15.3s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>GUI-Owl-1.5-2B (Q8_0 GGUF): 2.79% (8/287, 95% CI [1.4-5.4%]) · 15.3s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1227.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">GUI-Owl-1.5-2B Q8</text>
-      <rect x="258.0" y="1210.0" width="23.3" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="269.8" y1="1223.0" x2="303.1" y2="1223.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="269.8" y1="1219.0" x2="269.8" y2="1227.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="303.1" y1="1219.0" x2="303.1" y2="1227.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="312.1" y="1227.4" fill="#0735e8" font-size="12.5" font-weight="700">2.8% (8/287)</text>
+      <text x="246.0" y="1265.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">GUI-Owl-1.5-2B Q8</text>
+      <rect x="258.0" y="1248.0" width="23.3" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="269.8" y1="1261.0" x2="303.1" y2="1261.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="269.8" y1="1257.0" x2="269.8" y2="1265.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="303.1" y1="1257.0" x2="303.1" y2="1265.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="312.1" y="1265.4" fill="#0735e8" font-size="12.5" font-weight="700">2.8% (8/287)</text>
     </g>
     <g class="pt" tabindex="0" data-tip="Holo-3.1-0.8B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 9.7s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Holo-3.1-0.8B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 9.7s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1265.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Holo-3.1 0.8B Q8</text>
-      <rect x="258.0" y="1248.0" width="20.4" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="267.9" y1="1261.0" x2="299.5" y2="1261.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="267.9" y1="1257.0" x2="267.9" y2="1265.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="299.5" y1="1257.0" x2="299.5" y2="1265.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="308.5" y="1265.4" fill="#0735e8" font-size="12.5" font-weight="700">2.5% (7/286)</text>
-    </g>
-    <g class="pt" tabindex="0" data-tip="Fara-7B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 25.1s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Fara-7B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 25.1s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1303.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Fara-7B Q8</text>
+      <text x="246.0" y="1303.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Holo-3.1 0.8B Q8</text>
       <rect x="258.0" y="1286.0" width="20.4" height="26.0" rx="4" fill="#0735e8"/>
       <line x1="267.9" y1="1299.0" x2="299.5" y2="1299.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="267.9" y1="1295.0" x2="267.9" y2="1303.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="299.5" y1="1295.0" x2="299.5" y2="1303.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <text x="308.5" y="1303.4" fill="#0735e8" font-size="12.5" font-weight="700">2.5% (7/286)</text>
     </g>
-    <g class="pt" tabindex="0" data-tip="Deixis-0.8B-Games (Q8_0 GGUF): 2.10% (6/286, 95% CI [1.0-4.5%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Deixis-0.8B-Games (Q8_0 GGUF): 2.10% (6/286, 95% CI [1.0-4.5%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1341.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Deixis-0.8B-G Q8</text>
-      <rect x="258.0" y="1324.0" width="17.5" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="266.0" y1="1337.0" x2="295.5" y2="1337.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="266.0" y1="1333.0" x2="266.0" y2="1341.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="295.5" y1="1333.0" x2="295.5" y2="1341.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="304.5" y="1341.4" fill="#0735e8" font-size="12.5" font-weight="700">2.1% (6/286)</text>
+    <g class="pt" tabindex="0" data-tip="Fara-7B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 25.1s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Fara-7B (Q8_0 GGUF): 2.45% (7/286, 95% CI [1.2-5.0%]) · 25.1s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
+      <text x="246.0" y="1341.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Fara-7B Q8</text>
+      <rect x="258.0" y="1324.0" width="20.4" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="267.9" y1="1337.0" x2="299.5" y2="1337.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="267.9" y1="1333.0" x2="267.9" y2="1341.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="299.5" y1="1333.0" x2="299.5" y2="1341.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="308.5" y="1341.4" fill="#0735e8" font-size="12.5" font-weight="700">2.5% (7/286)</text>
     </g>
-    <g class="pt" tabindex="0" data-tip="LFM3-VL-2B-CU (Q8_0 GGUF): 2.09% (6/287, 95% CI [1.0-4.5%]) · 6.0s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>LFM3-VL-2B-CU (Q8_0 GGUF): 2.09% (6/287, 95% CI [1.0-4.5%]) · 6.0s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1379.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">LFM3-VL 2B</text>
-      <rect x="258.0" y="1362.0" width="17.4" height="26.0" rx="4" fill="#0735e8"/>
+    <g class="pt" tabindex="0" data-tip="Deixis-0.8B-Games (Q8_0 GGUF): 2.10% (6/286, 95% CI [1.0-4.5%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Deixis-0.8B-Games (Q8_0 GGUF): 2.10% (6/286, 95% CI [1.0-4.5%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
+      <text x="246.0" y="1379.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Deixis-0.8B-G Q8</text>
+      <rect x="258.0" y="1362.0" width="17.5" height="26.0" rx="4" fill="#0735e8"/>
       <line x1="266.0" y1="1375.0" x2="295.5" y2="1375.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="266.0" y1="1371.0" x2="266.0" y2="1379.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
       <line x1="295.5" y1="1371.0" x2="295.5" y2="1379.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="304.5" y="1379.4" fill="#0735e8" font-size="12.5" font-weight="700">2.1% (6/287)</text>
+      <text x="304.5" y="1379.4" fill="#0735e8" font-size="12.5" font-weight="700">2.1% (6/286)</text>
+    </g>
+    <g class="pt" tabindex="0" data-tip="LFM3-VL-2B-CU (Q8_0 GGUF): 2.09% (6/287, 95% CI [1.0-4.5%]) · 6.0s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>LFM3-VL-2B-CU (Q8_0 GGUF): 2.09% (6/287, 95% CI [1.0-4.5%]) · 6.0s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
+      <text x="246.0" y="1417.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">LFM3-VL 2B</text>
+      <rect x="258.0" y="1400.0" width="17.4" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="266.0" y1="1413.0" x2="295.5" y2="1413.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="266.0" y1="1409.0" x2="266.0" y2="1417.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="295.5" y1="1409.0" x2="295.5" y2="1417.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="304.5" y="1417.4" fill="#0735e8" font-size="12.5" font-weight="700">2.1% (6/287)</text>
     </g>
     <g class="pt" tabindex="0" data-tip="Deixis-0.8B (Q8_0 GGUF): 1.74% (5/287, 95% CI [0.8-4.0%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Deixis-0.8B (Q8_0 GGUF): 1.74% (5/287, 95% CI [0.8-4.0%]) · 21.7s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1417.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Deixis-0.8B Q8</text>
-      <rect x="258.0" y="1400.0" width="14.5" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="264.3" y1="1413.0" x2="291.5" y2="1413.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="264.3" y1="1409.0" x2="264.3" y2="1417.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="291.5" y1="1409.0" x2="291.5" y2="1417.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="300.5" y="1417.4" fill="#0735e8" font-size="12.5" font-weight="700">1.7% (5/287)</text>
+      <text x="246.0" y="1455.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Deixis-0.8B Q8</text>
+      <rect x="258.0" y="1438.0" width="14.5" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="264.3" y1="1451.0" x2="291.5" y2="1451.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="264.3" y1="1447.0" x2="264.3" y2="1455.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="291.5" y1="1447.0" x2="291.5" y2="1455.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="300.5" y="1455.4" fill="#0735e8" font-size="12.5" font-weight="700">1.7% (5/287)</text>
     </g>
     <g class="pt" tabindex="0" data-tip="Swooplet-Omni-2B (Q8_0 GGUF): 1.39% (4/287, 95% CI [0.5-3.5%]) · 21.8s med win · llama.cpp CUDA GGUF (realtime unpaused)"><title>Swooplet-Omni-2B (Q8_0 GGUF): 1.39% (4/287, 95% CI [0.5-3.5%]) · 21.8s med win · llama.cpp CUDA GGUF (realtime unpaused)</title>
-      <text x="246.0" y="1455.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Swooplet Q8</text>
-      <rect x="258.0" y="1438.0" width="11.6" height="26.0" rx="4" fill="#0735e8"/>
-      <line x1="262.5" y1="1451.0" x2="287.5" y2="1451.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="262.5" y1="1447.0" x2="262.5" y2="1455.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <line x1="287.5" y1="1447.0" x2="287.5" y2="1455.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
-      <text x="296.5" y="1455.4" fill="#0735e8" font-size="12.5" font-weight="700">1.4% (4/287)</text>
+      <text x="246.0" y="1493.4" text-anchor="end" fill="#1e293b" font-size="12.8" font-weight="650">Swooplet Q8</text>
+      <rect x="258.0" y="1476.0" width="11.6" height="26.0" rx="4" fill="#0735e8"/>
+      <line x1="262.5" y1="1489.0" x2="287.5" y2="1489.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="262.5" y1="1485.0" x2="262.5" y2="1493.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <line x1="287.5" y1="1485.0" x2="287.5" y2="1493.0" stroke="#0b1023" stroke-width="1.5" opacity="0.65"/>
+      <text x="296.5" y="1493.4" fill="#0735e8" font-size="12.5" font-weight="700">1.4% (4/287)</text>
     </g>
   </svg>
   <div class="time-title"><span>0%</span>Tasks completed across 50 live unpaused web games (287 tasks, pause_count = 0)<span>70%</span></div>
