@@ -27,8 +27,8 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - OSWorld Holdout-60 (36 open model configs x 60 live Ubuntu KVM desktop tasks): https://openskydive.ai/for-ai/benchmarks/osworld_holdout60_raw.json
 - ComponentBench v1_300 (37 open model configs x 300 live web widget tasks): https://openskydive.ai/for-ai/benchmarks/componentbench_v1_300_raw.json
 - Unpaused Real-Time PlayerBench (35 open local models x 287 live game tasks, pause_count=0): https://openskydive.ai/for-ai/benchmarks/playerbench_realtime_raw.json
-- Full ScreenSpot-Pro (51 open model configs x 1,581 high-res pro desktop controls): https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
-- DeixisBench EN150 (51 open model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
+- Full ScreenSpot-Pro (52 open model configs x 1,581 high-res pro desktop controls): https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
+- DeixisBench EN150 (52 open model configs x 150 click/drag/refusal trials): https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
 - SkydiveLiveBench v0.1 (72 model configs x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json
 - LFM3 DSpark/DFlash2 speculative decoding speed study (8 configs): https://openskydive.ai/for-ai/benchmarks/lfm3_dspark_dflash2_speed_raw.json
 - Ecosystem snapshot (176 projects, JSON): https://openskydive.ai/for-ai/ecosystem/catalog.json

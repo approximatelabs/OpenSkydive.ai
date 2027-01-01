@@ -3043,6 +3043,22 @@
         "absent_refused": "0/50",
         "click_p50_ms": 200.3,
         "all_p50_ms": 211.6
+      },
+      "LUMI-VL-27B-CUA v2 (bf16, native)": {
+        "model": "LUMI-VL-27B-CUA v2 (bf16, native)",
+        "repo": "BH-Language-AI/lumi-vl-27b-cua-v2",
+        "runtime": "vLLM bf16 + PEFT LoRA r64",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 54.93,
+        "click_acc_pct": 62.0,
+        "click_hits": "31/50",
+        "false_refusal_pct": 0.0,
+        "drag_acc_pct": 40.0,
+        "drag_hits": "20/50",
+        "absent_refusal_pct": 98.0,
+        "absent_refused": "49/50",
+        "click_p50_ms": 1358.3,
+        "all_p50_ms": 1369.7
       }
     }
   },
@@ -5129,6 +5145,58 @@
       }
     ],
     "results": {
+      "LUMI-VL-27B-CUA v2 (bf16, native)": {
+        "model": "LUMI-VL-27B-CUA v2 (bf16, native)",
+        "repo": "BH-Language-AI/lumi-vl-27b-cua-v2",
+        "runtime": "vLLM bf16 + PEFT LoRA r64 (native)",
+        "vram_gb": 54.93,
+        "n_total": 1581,
+        "hits": 1166,
+        "overall_pct": 73.75,
+        "ci95": [
+          71.53,
+          75.86
+        ],
+        "text_hits": "832/977",
+        "text_pct": 85.16,
+        "icon_hits": "334/604",
+        "icon_pct": 55.3,
+        "p50_ms": 3657.0,
+        "p95_ms": 5935.4,
+        "parse_errors": 0,
+        "by_group": {
+          "Dev": {
+            "hits": 224,
+            "total": 299,
+            "pct": 74.9
+          },
+          "CAD": {
+            "hits": 172,
+            "total": 261,
+            "pct": 65.9
+          },
+          "Creative": {
+            "hits": 229,
+            "total": 341,
+            "pct": 67.2
+          },
+          "Scientific": {
+            "hits": 187,
+            "total": 254,
+            "pct": 73.6
+          },
+          "Office": {
+            "hits": 203,
+            "total": 230,
+            "pct": 88.3
+          },
+          "OS": {
+            "hits": 151,
+            "total": 196,
+            "pct": 77.0
+          }
+        }
+      },
       "SkyCUA-27B (fast 1-pass)": {
         "model": "SkyCUA-27B (fast 1-pass)",
         "repo": "Accio-Lab/SkyCUA-27B",
