@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 171445,
-      "sha256": "65014350266b3660b7dc0d7848c80068fc34556143df1a73d89974171c8cffd4",
+      "bytes": 171768,
+      "sha256": "856f3c2108b64da62f13c1fc177176bf544c698dc6409573c7a9bdb5d0a44b1e",
       "description": "Structured catalog of 173 open-source Skydive alternatives, live motors, GUI models, mobile and desktop voice harnesses, robotics bridges, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -188,5 +188,5 @@
       "description": "Same-GPU RTX PRO 6000 speculative decoding speed comparison (8 configs: LFM3-VL-2B F16, QAD-Q4_0, and LFM3-VL-2B-ComputerUse Q8_0 plain vs. DSpark-Q4_0 and DFlash2-Q4_0)."
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2027-01-01"
 }

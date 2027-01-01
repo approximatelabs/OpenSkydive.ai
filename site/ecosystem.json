@@ -1322,11 +1322,12 @@
       "license": "MIT",
       "open_weights": false,
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
-      "date": "2026-12-18",
-      "summary": "Native macOS 14+ overlay and TypeScript engine (@open-skydive/core) with four modes (Drive, Guide ink callouts, Background AX/CGEventPostToPid, Dry-run), two-stage 4K ROI cropping, single-IPC Accessibility snapshots, and instant human takeover (Esc x2 <170 ms).",
-      "caveat": "macOS 14+ harness with no trained weights of its own (BYO local Qwen4 or frontier VLM APIs); turn-based two-stage ROI grounding rather than continuous video motor.",
+      "date": "2026-12-31",
+      "summary": "Native macOS 14+ (SwiftUI) and Windows 11 (Rust/Win32) overlay and TypeScript engine (@linger-skydive/core), built into Linger Desktop. Supports Drive, Guide ink callouts, Background (AXUIElement / CGEventPostToPid), and Dry-run modes, two-stage 4K ROI cropping, local voice (SenseVoice + Silero VAD + Kokoro TTS with WebRTC AEC3), and instant human takeover (Esc x2 <170 ms). Ships a fully local Apple Silicon preset for 4-bit Qwen4-35B-A3B and author-reported evals on OSWorld-G, ScreenSpot-Pro 4K, and SkydiveCapBench v0.1.",
+      "caveat": "macOS 14+ and Windows 11 harness with no trained weights of its own (connects to local Qwen4-35B-A3B or BYOK frontier VLM APIs); turn-based two-stage ROI grounding rather than a continuous video motor.",
       "links": {
         "github": "https://github.com/simplexai-labs/linger-skydive",
         "demo": "https://x.com/HeyLingerAI/status/2133936221818912813"
@@ -1335,7 +1336,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 9
+      "github_stars": 82
     },
     {
       "id": "oxidive",

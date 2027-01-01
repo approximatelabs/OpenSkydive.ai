@@ -1222,15 +1222,15 @@
             <p class="caveat">macOS alpha; requires a TypeSafe API key. Turn-based background delegation via Accessibility/browser DOM rather than a live video motor or voice app.</p>
           </article>
 
-          <article id="linger-skydive" data-cat="runtimes" data-weights="false" data-os="macos">
+          <article id="linger-skydive" data-cat="runtimes" data-weights="false" data-os="macos windows">
             <div class="project-heading">
               <h3>Linger-Skydive</h3>
               <span class="project-type">Voice app + screen guides (BYO AI)</span>
             </div>
-            <div class="attribution">SimplexAI Labs · Linger <span>MIT</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
-            <p>Native macOS 14+ overlay and TypeScript engine (<code>@open-skydive/core</code>) with four modes: shared-control Drive, read-only Guide ink callouts, Background (<code>AXUIElement</code> / <code>CGEventPostToPid</code> without moving your cursor) and Dry-run. Uses two-stage 4K ROI cropping, single-IPC Accessibility snapshots and instant physical-mouse takeover (<code>Esc × 2</code> under 170&nbsp;ms).</p>
-            <div class="sources"><a href="https://github.com/simplexai-labs/linger-skydive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/HeyLingerAI/status/2133936221818912813">Demo post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">macOS 14+ harness with no trained weights of its own (connects to local Qwen4 or frontier VLM APIs); turn-based two-stage ROI grounding rather than a continuous video motor.</p>
+            <div class="attribution">SimplexAI Labs · Linger <span>MIT</span> <time datetime="2026-12-31">Dec 31, 2026</time></div>
+            <p>Native macOS 14+ (SwiftUI) and Windows 11 (Rust/Win32) overlay and TypeScript engine (<code>@linger-skydive/core</code>), built directly into <a href="https://github.com/simplexai-labs/linger">Linger Desktop</a>. Supports shared-control Drive, read-only Guide ink callouts, Background (<code>AXUIElement</code> / <code>CGEventPostToPid</code> without moving your cursor) and Dry-run, using two-stage 4K ROI cropping, local voice (SenseVoice + Silero VAD + Kokoro TTS with WebRTC AEC3), instant physical-mouse takeover (<code>Esc × 2</code> under 170&nbsp;ms), and a local Apple Silicon preset for 4-bit <code>Qwen4-35B-A3B</code>.</p>
+            <div class="sources"><a href="https://github.com/simplexai-labs/linger-skydive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/simplexai-labs/linger">Linger Desktop <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/HeyLingerAI/status/2133936221818912813">Demo post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">macOS 14+ and Windows 11 harness with no trained weights of its own (connects to local Qwen4-35B-A3B or BYOK frontier VLM APIs); turn-based two-stage ROI grounding rather than a continuous video motor.</p>
           </article>
 
           <article id="oxidive" data-cat="runtimes" data-weights="false" data-os="macos">
