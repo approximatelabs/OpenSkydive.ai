@@ -94,7 +94,7 @@
   <article class="page directory">
     <div class="page-title" id="what-makes-skydive">
       <h1>Open ecosystem</h1>
-      <p>Looking for the best open Skydive alternative? We track 174 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
+      <p>Looking for the best open Skydive alternative? We track 176 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
       <nav class="guide-links" aria-label="On this page">
         <a href="#when-what-works">Why Skydive? (A / B / C) ↓</a>
         <a href="#directory">Browse the directory <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -785,6 +785,17 @@
             <p class="caveat">Ships as a LoRA adapter only (requires base Qwen/Qwen3.5-27B weights); tap-grounding specialist that needs an external planner and non-click action layer for multi-step workflows.</p>
           </article>
 
+          <article class="project" id="tuk-cua" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+            <div class="project-heading">
+              <h3>tuk-cua-4B &amp; 9B</h3>
+              <span class="project-type">Open GUI computer-use models (Holo-3.1 4B/9B)</span>
+            </div>
+            <div class="attribution">Noah Oksuz <span>Apache 2.0</span> <time datetime="2026-12-30">Dec 30, 2026</time></div>
+            <p>Apache 2.0 GUI-only computer-use fine-tunes of <code>Hcompany/Holo-3.1-4B</code> and <code>Holo-3.1-9B</code> in pure safetensors (plus static GGUFs via <code>mradermacher/tuk-cua-4B-GGUF</code>) with open data collection, SFT, and OSWorld protocol-P eval code. Author-reported OSWorld-Verified (50 steps, mean of 3 runs, GUI-only): <strong>59.1%</strong> at 4B (+9.0&nbsp;pts over Holo-3.1-4B, 0.11% malformed tool calls; queued for same-GPU verification).</p>
+            <div class="sources"><a href="https://huggingface.co/noahoksuz/tuk-cua-4B">4B Weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/noahoksuz/tuk-cua-9B">9B Weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/NoahOksuz/tuk-cua">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Turn-based single-screenshot GUI action policy rather than a continuous video motor; author-reported OSWorld numbers use a 50-step protocol-P harness not directly comparable to our 25-step Holdout-60 until same-GPU verified.</p>
+          </article>
+
           <article class="project" id="cua-s1-4b" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
             <div class="project-heading">
               <h3>Cua-S1-4B (0.2)</h3>
@@ -1231,6 +1242,17 @@
             <p>MCP server and CLI (<code>npm install -g jevdrive</code>) that offloads click-heavy GUI chores from Claude Code, Codex or Pi to TypeSafe’s Jev API (~0.5&nbsp;s per step) and executes them in the background via a forked Cua Driver over macOS Accessibility trees or your own browser tab.</p>
             <div class="sources"><a href="https://github.com/awesamarth/jevdrive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/awesamarth_/status/2133551647762911655">Demo post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">macOS alpha; requires a TypeSafe API key. Turn-based background delegation via Accessibility/browser DOM rather than a live video motor or voice app.</p>
+          </article>
+
+          <article id="scmd" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>scmd</h3>
+              <span class="project-type">Native macOS command bridge for CUA agents</span>
+            </div>
+            <div class="attribution">SuperCmd (shobhit99) <span>MIT</span> <time datetime="2026-12-29">Dec 29, 2026</time></div>
+            <p>Native macOS 15+ action bridge (DMG and <code>brew install --cask shobhit99/tap/scmd</code>) that lets computer-use agents open apps, switch browser tabs, tile windows, trigger menu items, and change system settings with short commands instead of pixel-hunting; works with keyboard/mouse-only agents as well as shell agents.</p>
+            <div class="sources"><a href="https://github.com/shobhit99/scmd">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">macOS 15+ action-shortcut companion (Camp 1 utility layer) with no AI model or voice loop of its own.</p>
           </article>
 
           <article id="linger-skydive" data-cat="runtimes" data-weights="false" data-os="macos windows">

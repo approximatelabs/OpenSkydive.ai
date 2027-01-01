@@ -10,7 +10,7 @@
       "name": "OpenDive (Kinglet + Earlybird)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Sahil Mahendrakar · Cerebellum Labs",
+      "creator": "Sahil Mahendrakar \u00b7 Cerebellum Labs",
       "license": "MIT code / LFM-1.0 weights",
       "open_weights": true,
       "platforms": [
@@ -46,7 +46,7 @@
       "name": "Skysurf 4B (Upcoming Teaser)",
       "layer": "model",
       "category": "live-models",
-      "creator": "Jian Liao · Singular Intelligence",
+      "creator": "Jian Liao \u00b7 Singular Intelligence",
       "license": "Unreleased (research preview)",
       "open_weights": false,
       "platforms": [
@@ -162,7 +162,7 @@
       "open_model": true,
       "downloadable": true,
       "mode": "servo",
-      "type": "All 5 layers · Live 9B stack",
+      "type": "All 5 layers \u00b7 Live 9B stack",
       "control_loop": "Live continuous: 5 Hz video -> 30 Hz mouse/keys + async planner",
       "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
@@ -199,7 +199,7 @@
       "name": "VegaML and Vegaflow",
       "layer": "model",
       "category": "research-models",
-      "creator": "Nandakishor M · Embedding Space",
+      "creator": "Nandakishor M \u00b7 Embedding Space",
       "license": "Apache-2.0 engine / Closed free app",
       "open_weights": "partial",
       "platforms": [
@@ -276,7 +276,7 @@
       "name": "MOSS-VL-Realtime",
       "layer": "model",
       "category": "research-models",
-      "creator": "OpenMOSS Team · Shanghai Innovation Institute",
+      "creator": "OpenMOSS Team \u00b7 Shanghai Innovation Institute",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -515,7 +515,7 @@
       "name": "Steelman and Valen open-skydive clients",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Steelman Labs · Valen Team",
+      "creator": "Steelman Labs \u00b7 Valen Team",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -540,7 +540,7 @@
       "name": "MiniSkydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Chaoyou Fu · MiG Lab, Nanjing University",
+      "creator": "Chaoyou Fu \u00b7 MiG Lab, Nanjing University",
       "license": "Apache-2.0",
       "open_weights": false,
       "platforms": [
@@ -597,7 +597,7 @@
       "name": "Doppio",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Zilong Zheng · BIGAI NLCo",
+      "creator": "Zilong Zheng \u00b7 BIGAI NLCo",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -908,7 +908,7 @@
       "name": "skydive-mac-cli and Skydive MCP",
       "layer": "harness",
       "category": "closed-clients",
-      "creator": "Pallav Agarwal · nullarch",
+      "creator": "Pallav Agarwal \u00b7 nullarch",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1193,7 +1193,7 @@
       "name": "SkyBridge",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Quyu Kong · OpenGCUA",
+      "creator": "Quyu Kong \u00b7 OpenGCUA",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -1234,6 +1234,29 @@
       "downloadable": true,
       "mode": "background-mcp",
       "github_stars": 21
+    },
+    {
+      "id": "scmd",
+      "name": "scmd",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "SuperCmd (shobhit99)",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2026-12-29",
+      "summary": "Native macOS 15+ action bridge (DMG and Homebrew cask) that gives computer-use agents short commands to open apps, switch browser tabs, tile windows, trigger menu items, and control system settings without hunting with the mouse; works with both keyboard/mouse-only agents and shell agents.",
+      "caveat": "macOS 15+ action-shortcut companion (Camp 1 utility layer) with no AI model or voice loop of its own.",
+      "links": {
+        "github": "https://github.com/shobhit99/scmd"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 39
     },
     {
       "id": "joyride",
@@ -1289,7 +1312,7 @@
       "name": "Deixis (0.8B & 4B)",
       "layer": "model",
       "category": "gui-models",
-      "creator": "Mert Kaya · Eschatia Labs",
+      "creator": "Mert Kaya \u00b7 Eschatia Labs",
       "license": "Apache-2.0",
       "open_weights": true,
       "platforms": [
@@ -1318,7 +1341,7 @@
       "name": "Linger-Skydive",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "SimplexAI Labs · Linger",
+      "creator": "SimplexAI Labs \u00b7 Linger",
       "license": "MIT",
       "open_weights": false,
       "platforms": [
@@ -2688,7 +2711,7 @@
       "name": "FlashCUA & RIL",
       "layer": "harness",
       "category": "runtimes",
-      "creator": "Pranjal Aggarwal · Sean Welleck (CMU L3 Lab)",
+      "creator": "Pranjal Aggarwal \u00b7 Sean Welleck (CMU L3 Lab)",
       "license": "Unlisted",
       "open_weights": false,
       "platforms": [
@@ -3008,6 +3031,33 @@
       "links": {
         "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-27b-cua-v2"
       }
+    },
+    {
+      "id": "tuk-cua",
+      "name": "tuk-cua-4B & 9B",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Noah Oksuz",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-30",
+      "mode": "turn-based",
+      "summary": "Apache-2.0 GUI-only computer-use fine-tunes of Hcompany/Holo-3.1-4B and Holo-3.1-9B in pure safetensors (plus static GGUFs via mradermacher/tuk-cua-4B-GGUF) with open data collection, SFT, and OSWorld protocol-P eval code. Author-reported OSWorld-Verified (50 steps, mean of 3 runs, GUI-only): 59.1% at 4B (+9.0 pts over Holo-3.1-4B, 0.11% malformed tool calls; queued for same-GPU verification).",
+      "caveat": "Turn-based single-screenshot GUI action policy rather than a continuous video motor; author-reported OSWorld numbers use a 50-step protocol-P harness not directly comparable to our 25-step Holdout-60 until same-GPU verified.",
+      "links": {
+        "huggingface": "https://huggingface.co/noahoksuz/tuk-cua-4B",
+        "weights_9b": "https://huggingface.co/noahoksuz/tuk-cua-9B",
+        "github": "https://github.com/NoahOksuz/tuk-cua"
+      },
+      "github_stars": 3
     },
     {
       "id": "cua-s1-4b",
