@@ -857,15 +857,15 @@
       </div>
 
       <div id="deixisbench" style="margin-top:40px">
-        <h3>Drags &amp; absent-target restraint (DeixisBench EN150, 49 model configs)</h3>
-        <div class="story-strip phys"><div><b>User story</b>"Drag this window splitter smoothly, and do NOT click something random when the button I asked for isn’t on screen."</div><div><b>Skydive capability</b>Continuous drag actuation and absent-target refusal (preventing accidental clicks during live daily work).</div><div><b>Who qualifies</b>All 49 same-GPU open agents and grounders tested across all 50 English drags, all 50 absent-target refusals, and 50 real-app clicks from <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench</a>.</div></div>
+        <h3>Drags &amp; absent-target restraint (DeixisBench EN150, 50 model configs)</h3>
+        <div class="story-strip phys"><div><b>User story</b>"Drag this window splitter smoothly, and do NOT click something random when the button I asked for isn’t on screen."</div><div><b>Skydive capability</b>Continuous drag actuation and absent-target refusal (preventing accidental clicks during live daily work).</div><div><b>Who qualifies</b>All 50 same-GPU open agents and grounders tested across all 50 English drags, all 50 absent-target refusals, and 50 real-app clicks from <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench</a>.</div></div>
         <figure>
 <!-- AUTO:DEIXIS_CHART:START -->
 <div class="auto-pareto" id="deixis-chart">
   <div class="axis-title"><span>Composite score (40% click + 40% drag + 20% refusal) ↑</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span></div>
-  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenSkydive</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU Pareto frontier</span><span class="lg-item"><i class="lg-dot other"></i>Other configs (49 total)</span></div>
+  <div class="chart-legend" aria-hidden="true"><span class="lg-item"><i class="lg-dot own"></i>OpenSkydive</span><span class="lg-item"><i class="lg-dot front"></i>Same-GPU Pareto frontier</span><span class="lg-item"><i class="lg-dot other"></i>Other configs (50 total)</span></div>
   <svg class="auto-plot" viewBox="0 0 920 395" role="img" aria-labelledby="deixis-title">
-    <title id="deixis-title">DeixisBench EN150 composite click, drag &amp; refusal score vs. step latency (49 model configs)</title>
+    <title id="deixis-title">DeixisBench EN150 composite click, drag &amp; refusal score vs. step latency (50 model configs)</title>
     <rect x="62.0" y="46" width="254.2" height="299" fill="#eff4ff"/>
     <line x1="62" y1="345.0" x2="888" y2="345.0" stroke="#d6dfe8" stroke-width="1"/>
     <text x="52" y="349.0" text-anchor="end" fill="#475569" font-size="13">0%</text>
@@ -937,6 +937,7 @@
     <g class="pt" tabindex="0" data-tip="Holo2-4B (Q8_0 GGUF): composite 34.4% (click 46%, drag 28%, refused 24%, N=50/split) · 302.2 ms"><title>Holo2-4B (Q8_0 GGUF): composite 34.4% (click 46%, drag 28%, refused 24%, N=50/split) · 302.2 ms</title><circle cx="403.4" cy="198.1" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt" tabindex="0" data-tip="Holo4-35B-A3B (Q4_K_M GGUF): composite 34.4% (click 70%, drag 16%, refused 0%, N=50/split) · 397.1 ms"><title>Holo4-35B-A3B (Q4_K_M GGUF): composite 34.4% (click 70%, drag 16%, refused 0%, N=50/split) · 397.1 ms</title><circle cx="461.0" cy="198.1" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt" tabindex="0" data-tip="Holo4-27B (FP8): composite 36.8% (click 58%, drag 34%, refused 0%, N=50/split) · 782.4 ms"><title>Holo4-27B (FP8): composite 36.8% (click 58%, drag 34%, refused 0%, N=50/split) · 782.4 ms</title><circle cx="604.2" cy="187.8" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="pt" tabindex="0" data-tip="SkyCUA-27B (fast 1-pass): composite 38.0% (click 70%, drag 10%, refused 30%, N=50/split) · 648.8 ms"><title>SkyCUA-27B (fast 1-pass): composite 38.0% (click 70%, drag 10%, refused 30%, N=50/split) · 648.8 ms</title><circle cx="564.7" cy="182.7" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt" tabindex="0" data-tip="Holo-3.1-9B (Q8_0 GGUF): composite 38.4% (click 62%, drag 34%, refused 0%, N=50/split) · 433.4 ms"><title>Holo-3.1-9B (Q8_0 GGUF): composite 38.4% (click 62%, drag 34%, refused 0%, N=50/split) · 433.4 ms</title><circle cx="479.5" cy="181.0" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt" tabindex="0" data-tip="UI-TARS-1.5-7B: composite 39.2% (click 44%, drag 20%, refused 68%, N=50/split) · 459.2 ms"><title>UI-TARS-1.5-7B: composite 39.2% (click 44%, drag 20%, refused 68%, N=50/split) · 459.2 ms</title><circle cx="491.7" cy="177.6" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
     <g class="pt" tabindex="0" data-tip="Holo4-27B (Q4_K_M GGUF): composite 40.0% (click 62%, drag 38%, refused 0%, N=50/split) · 986.1 ms"><title>Holo4-27B (Q4_K_M GGUF): composite 40.0% (click 62%, drag 38%, refused 0%, N=50/split) · 986.1 ms</title><circle cx="653.1" cy="174.1" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/></g>
@@ -980,7 +981,7 @@
   <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
 </div>
 <!-- AUTO:DEIXIS_CHART:END -->
-          <figcaption>All 49 model configs on DeixisBench EN150 (weighted composite: 40% click + 40% drag + 20% absent-target refusal vs. click p50 latency on one RTX PRO 6000; hover any dot for per-task splits). <a href="/for-ai/benchmarks/deixisbench_en150_raw.json">Raw JSON</a>.</figcaption>
+          <figcaption>All 50 model configs on DeixisBench EN150 (weighted composite: 40% click + 40% drag + 20% absent-target refusal vs. click p50 latency on one RTX PRO 6000; hover any dot for per-task splits). <a href="/for-ai/benchmarks/deixisbench_en150_raw.json">Raw JSON</a>.</figcaption>
         </figure>
       </div>
     </section>

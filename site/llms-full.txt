@@ -59,7 +59,7 @@ All five live benchmark suites run on the same RTX PRO 6000 GPU with zero cherry
 4. **Full ScreenSpot-Pro (50 open model configs, 1,581 high-res pro desktop controls):**
    - #1 overall: `SkyCUA-27B (fast 1-pass)` 65.59% (1,037/1,581, text 76.7%, icons 47.7%, 58.1 GB VRAM, single forward pass), ahead of `Lumi-VL-8B-CUA (4 MP)` 64.83% and `Holo4-27B (FP8)` 59.65%.
    - Raw per-task JSON & binary hit masks: https://openskydive.ai/for-ai/benchmarks/screenspot_pro_full1581_raw.json
-5. **DeixisBench EN150 (49 open model configs, 50 click / 50 drag / 50 absent-target refusal):**
+5. **DeixisBench EN150 (50 open model configs, 50 click / 50 drag / 50 absent-target refusal):**
    - Raw JSON: https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json
 
 Additional raw suites in `/for-ai/`: SkydiveLiveBench v0.1 (72 configs), ScreenSpot-Pro-100 (72 configs), SkydiveCapBench v0.1 (19 configs), and the LFM3 DSpark/DFlash2 speculative decoding study (8 configs).

@@ -9,7 +9,7 @@
     "skydive_capbench_v01_configs": 19,
     "skydive_livebench_v01_configs": 72,
     "screenspot_pro_100_configs": 72,
-    "deixisbench_en150_configs": 49,
+    "deixisbench_en150_configs": 50,
     "research_datasets": 34,
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 330759,
-      "sha256": "f63a7a62b1411e402137c930854985268c13d6506739dff5cf8bda26476d204f",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 35 ComponentBench v1_300, 34 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 49 DeixisBench configs)."
+      "bytes": 331330,
+      "sha256": "2232a11385b73684916da6313f7db31f5c2b6272afdbc0a7c55f244c31eee3ce",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 35 ComponentBench v1_300, 34 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 50 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -79,9 +79,9 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 24071,
-      "sha256": "043f92033f505aa9f9b6514c8e6aba9f90fecefcf4973a38ca3bf67f10862a9a",
-      "description": "DeixisBench EN150 same-GPU results across 49 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
+      "bytes": 24610,
+      "sha256": "07de7ee6e046e4fe11e781e06de8a89e7d536c97b4befd987910491c70ee45c5",
+      "description": "DeixisBench EN150 same-GPU results across 50 open model configurations (50 click, 50 drag, 50 absent-target refusal)."
     },
     {
       "path": "/for-ai/benchmarks/deixisbench_en150_manifest.json",
