@@ -50,7 +50,7 @@ All five live benchmark suites run on the same RTX PRO 6000 GPU with zero cherry
 
 1. **OSWorld Holdout-60 (36 open model configs, 60 sealed Ubuntu KVM desktop tasks):**
    - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/osworld_holdout60_raw.json
-2. **ComponentBench v1_300 (35 open model configs, 300 live web widget tasks):**
+2. **ComponentBench v1_300 (36 open model configs, 300 live web widget tasks):**
    - Full results & paired McNemar stats: https://openskydive.ai/for-ai/benchmarks/componentbench_v1_300_raw.json
 3. **Unpaused Real-Time PlayerBench (34 open local configs, 50 live games / 287 tasks, `pause_count = 0`):**
    - OpenAI Skydive ref: 59.2%; 16 humans ref: 51.9%; top paused turn-based ref: 41.1%.

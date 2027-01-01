@@ -14,7 +14,7 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 50,
-    "componentbench_v1_300_configs": 35,
+    "componentbench_v1_300_configs": 36,
     "osworld_holdout60_configs": 36,
     "playerbench_realtime_configs": 34
   },
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 331330,
-      "sha256": "2232a11385b73684916da6313f7db31f5c2b6272afdbc0a7c55f244c31eee3ce",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 35 ComponentBench v1_300, 34 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 50 DeixisBench configs)."
+      "bytes": 332035,
+      "sha256": "5fe025e9182fce0f2bd53a09fa109b69883ae18a5eebcb75d96fc26bea9a49bf",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 36 ComponentBench v1_300, 34 Unpaused PlayerBench, 50 Full ScreenSpot-Pro, 50 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -158,9 +158,9 @@
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
-      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 35 open CUA configs.",
-      "bytes": 2239071,
-      "sha256": "95b5e2dd3253f8efaa2970a25b7d966502f5a5876f2035aec2752cf66096774c",
+      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 36 open CUA configs.",
+      "bytes": 2302730,
+      "sha256": "bd9f47de0ca3cd2d3e06b86ca800318a2b141c5c9e9174d470bbb85832bc0c21",
       "media_type": "application/json"
     },
     {

@@ -8902,6 +8902,31 @@
         "datepickers": "2/21",
         "other": "51/132",
         "parse_errors": 369
+      },
+      "SkyCUA-27B (dual)": {
+        "model": "SkyCUA-27B (dual)",
+        "repo": "Accio-Lab/SkyCUA-27B",
+        "runtime": "SkyCUA vLLM unified (skycua_dual, browser)",
+        "vram_gb": 57.97,
+        "passed": 241,
+        "total": 300,
+        "pass_pct": 80.3,
+        "ci95": [
+          75.5,
+          84.4
+        ],
+        "median_wall_s": 2.89,
+        "mean_wall_s": 15.07,
+        "median_passed_wall_s": 1.79,
+        "step_p50_ms": 889.6,
+        "text_inputs": "39/47",
+        "dropdowns": "35/44",
+        "sliders": "6/12",
+        "drag_and_drop": "13/19",
+        "toggles": "24/25",
+        "datepickers": "13/21",
+        "other": "111/132",
+        "parse_errors": 14
       }
     }
   },
