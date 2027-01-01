@@ -3050,7 +3050,7 @@
       ],
       "date": "2026-12-30",
       "mode": "turn-based",
-      "summary": "Apache-2.0 GUI-only computer-use fine-tunes of Hcompany/Holo-3.1-4B and Holo-3.1-9B in pure safetensors (plus static GGUFs via mradermacher/tuk-cua-4B-GGUF) with open data collection, SFT, and OSWorld protocol-P eval code. Author-reported OSWorld-Verified (50 steps, mean of 3 runs, GUI-only): 59.1% at 4B (+9.0 pts over Holo-3.1-4B, 0.11% malformed tool calls; queued for same-GPU verification).",
+      "summary": "Apache-2.0 GUI-only computer-use fine-tunes of Hcompany/Holo-3.1-4B (merged safetensors, 9.66 GB VRAM; static GGUFs via mradermacher/tuk-cua-4B-GGUF) and Holo-3.1-9B (321 MB LoRA adapter) with open data collection, SFT, and OSWorld protocol-P eval code. Same-GPU verified on our RTX PRO 6000 for tuk-cua-4B (bf16): 53.00% (838/1,581, 0 parse errors, 294.9 ms p50; +1.96 pts over Holo-3.1-4B Q8_0) on Full ScreenSpot-Pro, 67.3% (202/300, 0.92 s median winning wall, 209 ms/step) on ComponentBench v1_300, and 64.0% click (200.3 ms p50, 0% false refusal, 4% drag, 0% absent refusal) on DeixisBench EN150.",
       "caveat": "Turn-based single-screenshot GUI action policy rather than a continuous video motor; author-reported OSWorld numbers use a 50-step protocol-P harness not directly comparable to our 25-step Holdout-60 until same-GPU verified.",
       "links": {
         "huggingface": "https://huggingface.co/noahoksuz/tuk-cua-4B",
