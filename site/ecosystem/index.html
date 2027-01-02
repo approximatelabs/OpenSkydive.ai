@@ -94,7 +94,7 @@
   <article class="page directory">
     <div class="page-title" id="what-makes-skydive">
       <h1>Open ecosystem</h1>
-      <p>Looking for the best open Skydive alternative? We track 177 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
+      <p>Looking for the best open Skydive alternative? We track 183 open models, desktop apps, and harnesses built around OpenAI’s Skydive. Pick what you actually want below, or jump straight to the directory. Anybody can put in a PR on GitHub to add or update a project.</p>
       <nav class="guide-links" aria-label="On this page">
         <a href="#when-what-works">Why Skydive? (A / B / C) ↓</a>
         <a href="#directory">Browse the directory <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -618,7 +618,7 @@
             </div>
             <div class="attribution">Valen-Team <span>Apache 2.0</span> <time datetime="2026-12-16">Dec 16, 2026</time></div>
             <p>4B-class computer-use decision model built on the <code>Valen-Decision-1.5</code> architecture specifically for <code>Valen-Team/open-skydive</code>, outputting structured GUI decisions and grounding predictions.</p>
-            <div class="sources"><a href="https://huggingface.co/Valen-Team/Valen-CUA-Preview">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Valen-Team/open-skydive">Valen open-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="sources"><a href="https://huggingface.co/Valen-Team/Valen-CUA-Preview">Weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Valen-Team/Valen-Skydive">Valen-Skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Uses custom modeling code via Hugging Face <code>auto_map</code>; audit custom Python files before loading.</p>
           </article>
 
@@ -1186,7 +1186,7 @@
             </div>
             <div class="attribution">Steelman Labs · Valen Team <span>Apache 2.0</span></div>
             <p>Steelman’s macOS client pairs local MLX speech and a planner with the <a href="#dexter">Dexter-1 0.8B</a> mouse motor. It can start moving while you speak. Valen’s cross-platform client pairs local Sherpa-ONNX speech, OCR and an MCP server with <a href="#valen">Valen-Decision-1.5</a> for pre-Skydive turn-based clicks.</p>
-            <div class="sources"><a href="https://github.com/Steelman-Labs/open-skydive">Steelman open-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Valen-Team/open-skydive">Valen open-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="sources"><a href="https://github.com/Steelman-Labs/open-skydive">Steelman open-skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/Valen-Team/Valen-Skydive">Valen-Skydive <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </article>
 
           <article id="miniskydive" data-cat="runtimes" data-weights="false" data-os="macos">
@@ -1264,6 +1264,72 @@
             <p>Apache 2.0 Rust desktop assistant for Windows and Linux (Ubuntu) with prebuilt releases. Sees your screen, clicks, types, and moves across apps while supporting mid-task voice or text steering, local speech-to-text, or live Gemini/OpenAI voice; brings your own ChatGPT/Claude/Google plan, API key (OpenAI, Claude, Gemini, DeepSeek, OpenRouter), or local model.</p>
             <div class="sources"><a href="https://github.com/marwanvx/highdive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/marwanvx/highdive/releases/latest">Releases <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://x.com/m4rwanx/status/2139238317019349047">Post <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             <p class="caveat">Windows and Linux BYO-AI harness with no trained weights of its own; turn-based screenshot/input control rather than a continuous video motor.</p>
+          </article>
+
+          <article id="codex-go" data-cat="runtimes" data-weights="false" data-os="android">
+            <div class="project-heading">
+              <h3>codex go</h3>
+              <span class="project-type">Android live screen-sharing &amp; voice agent</span>
+            </div>
+            <div class="attribution">chongyangzhang92-hub <span>Apache 2.0</span> <time datetime="2027-01-02">Jan 2, 2027</time></div>
+            <p>Runs Codex CLI and virtual screens directly on Android so an AI agent can operate your Android apps with Skydive-style live screen sharing and voice control while you keep using your phone, supporting any compatible model backend without requiring a ChatGPT subscription.</p>
+            <div class="sources"><a href="https://github.com/chongyangzhang92-hub/codex-go">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Android BYO-model harness with no trained weights of its own; orchestrates Codex CLI over virtual Android screens rather than a continuous local video motor.</p>
+          </article>
+
+          <article id="kern-browser" data-cat="runtimes" data-weights="false" data-os="linux macos">
+            <div class="project-heading">
+              <h3>Kern (Kern Browser)</h3>
+              <span class="project-type">Rootless CUA sandbox &amp; voice/text browser</span>
+            </div>
+            <div class="attribution">getkern <span>Apache 2.0</span> <time datetime="2026-12-29">Dec 29, 2026</time></div>
+            <p>Rootless, daemonless sandbox runtime for containers, AI agent environments, and isolated browsers (PyPI <code>kern-sandbox</code>, npm <code>kern-sandbox</code>). Ships Kern Browser so you can talk or type tasks while an agent operates an isolated browser session safely.</p>
+            <div class="sources"><a href="https://github.com/getkern/kern">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/getkern/kern/releases/latest">Releases <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Isolated sandbox runtime and browser harness with no trained model weights of its own.</p>
+          </article>
+
+          <article id="skydive-worker" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>skydive_worker</h3>
+              <span class="project-type">Mac team workspace &amp; queue for Skydive</span>
+            </div>
+            <div class="attribution">Octer AI <span>MIT</span> <time datetime="2027-01-02">Jan 2, 2027</time></div>
+            <p>Open-source macOS workspace ("Give Skydive a desk") adding a shared team inbox, work queue, work log, mid-task brief updates, and local Self-Evolving Memory so a Skydive session can pick up teammate requests, resume unfinished work, and reply in place.</p>
+            <div class="sources"><a href="https://github.com/octer-ai/skydive_worker">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">macOS workflow and team-queue wrapper around Skydive; ships no local computer-use model weights.</p>
+          </article>
+
+          <article id="jester-cua" data-cat="runtimes" data-weights="false" data-os="linux macos windows android">
+            <div class="project-heading">
+              <h3>Jester</h3>
+              <span class="project-type">Cross-platform desktop &amp; Android CUA app (BYO AI)</span>
+            </div>
+            <div class="attribution">Projectmonetspace <span>Apache 2.0</span> <time datetime="2027-01-02">Jan 2, 2027</time></div>
+            <p>Cross-platform screen-seeing AI assistant for Windows, macOS, Linux (X11), and Android 11+. Connects to OpenRouter, OpenAI, Anthropic, Gemini, Ollama, LM Studio, or any OpenAI-compatible endpoint, asks confirmation before sending/buying/deleting, and exposes desktop control to Codex, Claude Code, Cursor, and OpenCode.</p>
+            <div class="sources"><a href="https://github.com/Projectmonetspace/Jester">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">BYO-AI turn-based desktop and Android harness with no trained weights of its own.</p>
+          </article>
+
+          <article id="divebolt" data-cat="runtimes" data-weights="false" data-os="windows">
+            <div class="project-heading">
+              <h3>Divebolt</h3>
+              <span class="project-type">Windows .NET voice CUA app (BYO AI)</span>
+            </div>
+            <div class="attribution">Ste2027 <span>MIT</span> <time datetime="2027-01-02">Jan 2, 2027</time></div>
+            <p>C# / .NET 10 Windows Skydive alternative with on-device speech recognition: talk or type tasks and the agent drives mouse and keyboard across Windows apps using Claude, ChatGPT, or a local model.</p>
+            <div class="sources"><a href="https://github.com/Ste2027/Divebolt">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Windows-only BYO-AI harness with no trained weights of its own; turn-based screenshot/input control.</p>
+          </article>
+
+          <article id="deskpincer" data-cat="runtimes" data-weights="false" data-os="macos windows">
+            <div class="project-heading">
+              <h3>DeskPincer</h3>
+              <span class="project-type">Rust desktop voice &amp; text CUA app (BYO AI)</span>
+            </div>
+            <div class="attribution">zen-builds <span>MIT</span> <time datetime="2027-01-02">Jan 2, 2027</time></div>
+            <p>Rust open-source Skydive alternative for macOS and Windows with prebuilt releases; speak or type tasks and drive native desktop apps with Claude, ChatGPT, or local models.</p>
+            <div class="sources"><a href="https://github.com/zen-builds/DeskPincer">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zen-builds/DeskPincer/releases/latest">Releases <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">macOS and Windows BYO-AI harness with no trained weights of its own; turn-based screenshot/input loop.</p>
           </article>
 
           <article id="linger-skydive" data-cat="runtimes" data-weights="false" data-os="macos windows">

@@ -14,11 +14,11 @@ Independent same-model evaluations (GPT-6.1 Terra) confirmed:
 - On moving targets, turn-based Computer Use dropped to 0 hits vs. Skydive's 7 hits.
 - Telemetry tests measured ~31 ms client execution, 15/15 eager mid-sentence action, native loudness sensitivity, ~200 ms saved per step by avoiding per-frame HTTP request setup, and an observed ~5 hr/week Pro 100 quota cap.
 
-## 2. Open-Source Ecosystem & Name Disambiguation (177 Tracked Projects)
+## 2. Open-Source Ecosystem & Name Disambiguation (183 Tracked Projects)
 
 More than a dozen independent repositories adopted the name "OpenSkydive" after December 14, 2026. Most ship zero trained action weights and wrap bring-your-own cloud or local models in a pre-Skydive turn-based screenshot loop.
 
-- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory (177 projects) and same-GPU benchmarks.
+- **OpenSkydive (`openskydive.ai`, Approximate Labs):** Trains open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`, 7.7-9.0 Hz perception / 30 actions/s, Apache-2.0 harness at `approximatelabs/OpenSkydive`) while maintaining the canonical ecosystem directory (183 projects) and same-GPU benchmarks.
 - **Selected open-weight local models:**
   - `OpenSkydive-9B v0.2` (Approximate Labs, `approximatelabs/OpenSkydive-9B-preview`): 9.42B continuous visual motor adapted from Lumine-2; 111.7 ms/step (9.0 Hz) action-only and 129.6 ms/step (7.7 Hz) reasoning on RTX PRO 6000; 40.0% sealed live OSWorld Holdout-60 (Frontier 3-Lane; 33.3% plain), 76.0% ComponentBench v1_96, 81.7% CleanDrag, 92.5% `[ANNOTATE:]` screen tutor (0% clicks), 98-100% absent-target refusal, 88-90% mid-drag voice abort.
   - `Holo4-27B` & `Holo4-35B-A3B` (H Company, Apache-2.0): Top open local performers across our 5 same-GPU suites, with `Holo4-27B` sweeping all three top open spots on Unpaused Real-Time PlayerBench (`Q4_K_M` 12.54%, `bf16` 12.24%, `FP8` 11.19%).

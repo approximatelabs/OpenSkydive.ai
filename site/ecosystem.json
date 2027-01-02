@@ -527,7 +527,7 @@
       "summary": "Open orchestrators pairing on-device speech and safety gates with dedicated local action/grounding models (Dexter-1 and Valen-Decision-1.5).",
       "links": {
         "steelman": "https://github.com/Steelman-Labs/open-skydive",
-        "valen": "https://github.com/Valen-Team/open-skydive"
+        "valen": "https://github.com/Valen-Team/Valen-Skydive"
       },
       "ships_weights": false,
       "open_model": false,
@@ -1361,6 +1361,151 @@
       "downloadable": true,
       "mode": "turn-based",
       "github_stars": 4
+    },
+    {
+      "id": "codex-go",
+      "name": "codex go",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "chongyangzhang92-hub",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "Android"
+      ],
+      "date": "2027-01-02",
+      "summary": "Runs Codex CLI and virtual screens directly on Android so an AI agent can drive Android apps with Skydive-style live screen sharing and voice control while you keep using your phone, supporting any compatible model backend without a ChatGPT subscription.",
+      "caveat": "Android BYO-model harness with no trained weights of its own; orchestrates Codex CLI over virtual Android screens rather than a continuous local video motor.",
+      "links": {
+        "github": "https://github.com/chongyangzhang92-hub/codex-go"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 180
+    },
+    {
+      "id": "kern-browser",
+      "name": "Kern (Kern Browser)",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "getkern",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "date": "2026-12-29",
+      "summary": "Rootless, daemonless sandbox runtime for containers, AI agent environments, and isolated browsers (PyPI/npm kern-sandbox). Ships Kern Browser so you can talk or type tasks while an agent operates an isolated browser session safely.",
+      "caveat": "Isolated sandbox runtime and browser harness with no trained model weights of its own.",
+      "links": {
+        "github": "https://github.com/getkern/kern",
+        "releases": "https://github.com/getkern/kern/releases/latest"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 504
+    },
+    {
+      "id": "skydive-worker",
+      "name": "skydive_worker",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Octer AI",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2027-01-02",
+      "summary": "Open-source macOS workspace ('Give Skydive a desk') adding a shared team inbox, work queue, work log, mid-task brief updates, and local Self-Evolving Memory so a Skydive session can pick up teammate requests, resume unfinished work, and reply in place.",
+      "caveat": "macOS workflow and team-queue wrapper around Skydive; ships no local computer-use model weights.",
+      "links": {
+        "github": "https://github.com/octer-ai/skydive_worker"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 9
+    },
+    {
+      "id": "jester-cua",
+      "name": "Jester",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Projectmonetspace",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Android"
+      ],
+      "date": "2027-01-02",
+      "summary": "Cross-platform screen-seeing AI assistant for Windows, macOS, Linux (X11), and Android 11+. Connects to OpenRouter, OpenAI, Anthropic, Gemini, Ollama, LM Studio, or any OpenAI-compatible server, asks confirmation before sending/buying/deleting, and exposes desktop control to Codex, Claude Code, Cursor, and OpenCode.",
+      "caveat": "BYO-AI turn-based desktop and Android harness with no trained weights of its own.",
+      "links": {
+        "github": "https://github.com/Projectmonetspace/Jester"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 3
+    },
+    {
+      "id": "divebolt",
+      "name": "Divebolt",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Ste2027",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "C# / .NET 10 Windows Skydive alternative with on-device speech recognition: talk or type tasks and the agent drives mouse and keyboard across Windows apps using Claude, ChatGPT, or a local model.",
+      "caveat": "Windows-only BYO-AI harness with no trained weights of its own; turn-based screenshot/input control.",
+      "links": {
+        "github": "https://github.com/Ste2027/Divebolt"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 3
+    },
+    {
+      "id": "deskpincer",
+      "name": "DeskPincer",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "zen-builds",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "Rust open-source Skydive alternative for macOS and Windows with prebuilt releases; speak or type tasks and drive native desktop apps with Claude, ChatGPT, or local models.",
+      "caveat": "macOS and Windows BYO-AI harness with no trained weights of its own; turn-based screenshot/input loop.",
+      "links": {
+        "github": "https://github.com/zen-builds/DeskPincer",
+        "releases": "https://github.com/zen-builds/DeskPincer/releases/latest"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 3
     },
     {
       "id": "linger-skydive",
@@ -2979,11 +3124,11 @@
       ],
       "date": "2026-12-16",
       "mode": "decision-model",
-      "summary": "4B-class computer-use decision model built on the Valen-Decision-1.5 architecture specifically for Valen-Team/open-skydive.",
+      "summary": "4B-class computer-use decision model built on the Valen-Decision-1.5 architecture specifically for Valen-Team/Valen-Skydive.",
       "caveat": "Uses custom modeling code via Hugging Face auto_map; audit custom Python files before loading.",
       "links": {
         "huggingface": "https://huggingface.co/Valen-Team/Valen-CUA-Preview",
-        "repo": "https://github.com/Valen-Team/open-skydive"
+        "repo": "https://github.com/Valen-Team/Valen-Skydive"
       }
     },
     {
