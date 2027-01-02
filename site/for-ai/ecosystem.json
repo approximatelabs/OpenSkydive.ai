@@ -1337,6 +1337,32 @@
       "github_stars": 37
     },
     {
+      "id": "highdive",
+      "name": "Highdive",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Marwan (@m4rwanx)",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "Apache-2.0 Rust desktop assistant for Windows and Linux (Ubuntu) with prebuilt releases. Sees your screen, clicks, types, and moves across apps with mid-task voice or text steering, local speech-to-text, or live Gemini/OpenAI voice; supports ChatGPT/Claude/Google plans, OpenAI/Anthropic/Gemini/DeepSeek/OpenRouter APIs, or local models.",
+      "caveat": "Windows and Linux BYO-AI harness with no trained weights of its own; turn-based screenshot/input control rather than a continuous video motor.",
+      "links": {
+        "github": "https://github.com/marwanvx/highdive",
+        "releases": "https://github.com/marwanvx/highdive/releases/latest",
+        "demo": "https://x.com/m4rwanx/status/2139238317019349047"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 4
+    },
+    {
       "id": "linger-skydive",
       "name": "Linger-Skydive",
       "layer": "harness",
