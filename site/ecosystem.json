@@ -1337,6 +1337,104 @@
       "github_stars": 37
     },
     {
+      "id": "benson",
+      "name": "Benson",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Kenvero Works",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "Native Swift (macOS) and .NET (Windows) plus Linux open-source Skydive alternative with prebuilt releases, 100% local voice recognition, and streaming actions that start before you finish speaking, running free with your own API key or local model.",
+      "caveat": "Cross-platform BYO-AI desktop voice harness with no trained weights of its own; turn-based screenshot/action pipeline rather than a continuous video motor.",
+      "links": {
+        "github": "https://github.com/kenveroworks/benson",
+        "website": "https://usebenson.com",
+        "releases": "https://github.com/kenveroworks/benson/releases/latest"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 447
+    },
+    {
+      "id": "zehen",
+      "name": "ZEHEN",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "priyanshusta",
+      "license": "AGPL-3.0",
+      "open_weights": false,
+      "platforms": [
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "Open-source Windows 10/11 voice computer-use agent triggered by 'Hey Zehen' (English, Hindi, or Hinglish). Reads the screen, clicks, types, fills forms, and ships built-in shortcut knowledge for 46 Windows apps.",
+      "caveat": "Windows-only BYO-AI harness with no trained weights of its own; turn-based screen-and-shortcut execution.",
+      "links": {
+        "github": "https://github.com/priyanshusta/ZEHEN"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 16
+    },
+    {
+      "id": "swoopdive",
+      "name": "SwoopDive",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "faysaliteng",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2027-01-02",
+      "summary": "Open-source macOS, Windows, and Linux Skydive alternative and MCP server that gives any AI real mouse and keyboard control across desktop apps by voice or text, checking results as it goes.",
+      "caveat": "BYO-AI desktop harness and MCP server with no trained model weights of its own.",
+      "links": {
+        "github": "https://github.com/faysaliteng/swoopdive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 5
+    },
+    {
+      "id": "lucky-skydive",
+      "name": "Lucky Skydive",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "Luckycat133",
+      "license": "MIT",
+      "open_weights": false,
+      "platforms": [
+        "macOS"
+      ],
+      "date": "2027-01-02",
+      "summary": "Native macOS 15+ (Swift / SwiftUI / AppKit / Metal, Liquid Glass 26/27) clean-room recreation of Skydive with BYOK and local-first voice, vision, screen annotations, and computer-use control.",
+      "caveat": "macOS-only BYOK/local-first Swift harness with no trained weights of its own.",
+      "links": {
+        "github": "https://github.com/Luckycat133/lucky-skydive"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 4
+    },
+    {
       "id": "highdive",
       "name": "Highdive",
       "layer": "harness",
