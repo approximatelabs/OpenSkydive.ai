@@ -14,7 +14,7 @@
     "research_environments": 19,
     "componentbench_v1_96_configs": 15,
     "screenspot_pro_full1581_configs": 53,
-    "componentbench_v1_300_configs": 38,
+    "componentbench_v1_300_configs": 39,
     "osworld_holdout60_configs": 36,
     "playerbench_realtime_configs": 35
   },
@@ -39,9 +39,9 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 339143,
-      "sha256": "8461015b4b81f4b5dd7261ff9423cd9c9d41929e3d8167fbdaaf98b9294ec67a",
-      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 38 ComponentBench v1_300, 35 Unpaused PlayerBench, 53 Full ScreenSpot-Pro, 53 DeixisBench configs)."
+      "bytes": 339858,
+      "sha256": "252db9e034a77944d90331bc9191dc6de9212949fdda3cacc76d98b176eb83f6",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 36 OSWorld Holdout-60, 39 ComponentBench v1_300, 35 Unpaused PlayerBench, 53 Full ScreenSpot-Pro, 53 DeixisBench configs)."
     },
     {
       "path": "/for-ai/benchmarks/skydive_capbench_v01_raw.json",
@@ -111,8 +111,8 @@
       "path": "/for-ai/ecosystem.json",
       "url": "https://openskydive.ai/for-ai/ecosystem.json",
       "media_type": "application/json",
-      "bytes": 175974,
-      "sha256": "35f138bce2f8917caea7ef5e4fcb27f3b6c4a973b7e16a298bb95fbceb1841dd",
+      "bytes": 176009,
+      "sha256": "35141e9eea9768f0c732300c075224793a59a38fd355e76ff0d77ea08fed6af6",
       "description": "Structured catalog of 176 open-source Skydive alternatives, live motors, GUI models, mobile and desktop voice harnesses, robotics bridges, and benchmarks (mirror of /ecosystem.json)."
     },
     {
@@ -158,15 +158,15 @@
     {
       "path": "/for-ai/benchmarks/componentbench_v1_300_raw.json",
       "format": "application/json",
-      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 38 open CUA configs.",
-      "bytes": 2430049,
-      "sha256": "dae493ed9189978a54e3498620d776432bd2fef9aa70862777252e6db5b101f0",
+      "description": "ComponentBench v1_300 (300 live web widgets) same-GPU results and paired McNemar p-values across 39 open CUA configs.",
+      "bytes": 2493760,
+      "sha256": "63bca7e840267ef3487af3af497f1b05685b9291a254dd95e9abc9c67bcfca77",
       "media_type": "application/json"
     },
     {
       "path": "/for-ai/benchmarks/osworld_holdout60_raw.json",
       "format": "application/json",
-      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 38 open CUA configs.",
+      "description": "Sealed OSWorld Holdout-60 (60 live Ubuntu KVM tasks) same-GPU results and paired McNemar p-values across 39 open CUA configs.",
       "bytes": 616856,
       "sha256": "75efa86177bb2b32f36ab3ed27068ea1777007e3af3629f145d9508d170eb00a",
       "media_type": "application/json"
@@ -188,5 +188,5 @@
       "description": "Same-GPU RTX PRO 6000 speculative decoding speed comparison (8 configs: LFM3-VL-2B F16, QAD-Q4_0, and LFM3-VL-2B-ComputerUse Q8_0 plain vs. DSpark-Q4_0 and DFlash2-Q4_0)."
     }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

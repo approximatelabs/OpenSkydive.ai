@@ -3026,7 +3026,7 @@
       ],
       "date": "2026-12-30",
       "mode": "turn-based",
-      "summary": "Apache-2.0 Qwen/Qwen3.5-27B GUI grounding LoRA (r64/alpha128) trained on GroundCUA-derived desktop pairs with crop augmentation; outputs normalized 0-1000 coordinates via tool calls. Independently verified #1 overall on our RTX PRO 6000 full ScreenSpot-Pro (N=1,581, single-pass native res, 0 parse errors): 73.75% (1,166/1,581; 85.16% text, 55.30% icon; 3,657 ms p50, 54.93 GB VRAM; +8.16 pts over SkyCUA-27B, p = 1.1e-11), and tied #1 composite (60.4%) on DeixisBench EN150 with 98.0% absent-target refusal (49/50) and 0.0% false refusals (62.0% click, 40.0% drag, 1,358 ms p50).",
+      "summary": "Apache-2.0 Qwen/Qwen3.5-27B GUI grounding LoRA (r64/alpha128) trained on GroundCUA-derived desktop pairs with crop augmentation; outputs normalized 0-1000 coordinates via tool calls. Independently verified on our RTX PRO 6000 (54.93 GB VRAM): #1 overall Full ScreenSpot-Pro-1581 (single-pass native res, 0 parse errors) at 73.75% (1,166/1,581; 85.16% text, 55.30% icon; +8.16 pts over SkyCUA-27B, p = 1.1e-11), #5 ComponentBench v1_300 at 77.0% (231/300, 3.12 s med win, +16.0 pts over Lumi-VL-8B-CUA), and tied #1 DeixisBench EN150 composite (60.4%) with 98.0% absent-target refusal (49/50) and 0.0% false refusals.",
       "caveat": "Ships as a LoRA adapter only (requires base Qwen/Qwen3.5-27B weights); tap-grounding specialist that needs an external planner and non-click action layer for multi-step workflows.",
       "links": {
         "huggingface": "https://huggingface.co/BH-Language-AI/lumi-vl-27b-cua-v2"

@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/benchmarks/",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "maintainer": "Approximate Labs",
   "hardware_profile": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
@@ -9181,6 +9181,31 @@
         "datepickers": "8/21",
         "other": "101/132",
         "parse_errors": 13
+      },
+      "LUMI-VL-27B-CUA v2 (bf16)": {
+        "model": "LUMI-VL-27B-CUA v2 (bf16)",
+        "repo": "BH-Language-AI/lumi-vl-27b-cua-v2",
+        "runtime": "vLLM bf16 + PEFT LoRA r64",
+        "vram_gb": 54.93,
+        "passed": 231,
+        "total": 300,
+        "pass_pct": 77.0,
+        "ci95": [
+          71.9,
+          81.4
+        ],
+        "median_wall_s": 3.2,
+        "mean_wall_s": 7.65,
+        "median_passed_wall_s": 3.12,
+        "step_p50_ms": 1332.7,
+        "text_inputs": "39/47",
+        "dropdowns": "33/44",
+        "sliders": "7/12",
+        "drag_and_drop": "12/19",
+        "toggles": "24/25",
+        "datepickers": "10/21",
+        "other": "106/132",
+        "parse_errors": 8
       }
     }
   },
